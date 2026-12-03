@@ -37,6 +37,8 @@ type _JitActivationDeactivateRequest JitActivationDeactivateRequest
 func NewJitActivationDeactivateRequest(connectionId string) *JitActivationDeactivateRequest {
 	this := JitActivationDeactivateRequest{}
 	this.ConnectionId = connectionId
+	var requestOrigin string = "api"
+	this.RequestOrigin = &requestOrigin
 	return &this
 }
 
@@ -45,6 +47,8 @@ func NewJitActivationDeactivateRequest(connectionId string) *JitActivationDeacti
 // but it doesn't guarantee that properties required by API are set
 func NewJitActivationDeactivateRequestWithDefaults() *JitActivationDeactivateRequest {
 	this := JitActivationDeactivateRequest{}
+	var requestOrigin string = "api"
+	this.RequestOrigin = &requestOrigin
 	return &this
 }
 

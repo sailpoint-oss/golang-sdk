@@ -1353,12 +1353,11 @@ components:
           workspaceId: T789
         activationPeriodMins: 120
         requestOrigin: slack
-        connectionId: 757fb803-9024-5861-e510-83a56e4c5bd3
+        connectionId: 8c190e6787aa4ed9a90bd9d5344523fb
       properties:
         connectionId:
           description: Entitlement connection identifier for the activation.
-          example: 757fb803-9024-5861-e510-83a56e4c5bd3
-          format: uuid
+          example: 8c190e6787aa4ed9a90bd9d5344523fb
           type: string
         activationPeriodMins:
           description: Requested activation duration in minutes.
@@ -1367,6 +1366,7 @@ components:
           minimum: 1
           type: integer
         requestOrigin:
+          default: api
           description: Origin of the request.
           example: slack
           type: string
@@ -1522,14 +1522,14 @@ components:
           channelId: C456
           workspaceId: T789
         requestOrigin: slack
-        connectionId: 757fb803-9024-5861-e510-83a56e4c5bd3
+        connectionId: 8c190e6787aa4ed9a90bd9d5344523fb
       properties:
         connectionId:
           description: Entitlement connection identifier for the activation to deactivate.
-          example: 757fb803-9024-5861-e510-83a56e4c5bd3
-          format: uuid
+          example: 8c190e6787aa4ed9a90bd9d5344523fb
           type: string
         requestOrigin:
+          default: api
           description: Origin of the request.
           example: slack
           type: string
@@ -1588,12 +1588,11 @@ components:
           workspaceId: T789
         activationPeriodExtensionMins: 120
         requestOrigin: slack
-        connectionId: 757fb803-9024-5861-e510-83a56e4c5bd3
+        connectionId: 8c190e6787aa4ed9a90bd9d5344523fb
       properties:
         connectionId:
           description: Entitlement connection identifier for the activation to extend.
-          example: 757fb803-9024-5861-e510-83a56e4c5bd3
-          format: uuid
+          example: 8c190e6787aa4ed9a90bd9d5344523fb
           type: string
         activationPeriodExtensionMins:
           description: Number of minutes to extend the activation period.
@@ -1602,6 +1601,7 @@ components:
           minimum: 1
           type: integer
         requestOrigin:
+          default: api
           description: Origin of the request.
           example: slack
           type: string

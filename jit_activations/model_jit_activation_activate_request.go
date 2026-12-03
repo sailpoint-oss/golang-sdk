@@ -40,6 +40,8 @@ func NewJitActivationActivateRequest(connectionId string, activationPeriodMins i
 	this := JitActivationActivateRequest{}
 	this.ConnectionId = connectionId
 	this.ActivationPeriodMins = activationPeriodMins
+	var requestOrigin string = "api"
+	this.RequestOrigin = &requestOrigin
 	return &this
 }
 
@@ -48,6 +50,8 @@ func NewJitActivationActivateRequest(connectionId string, activationPeriodMins i
 // but it doesn't guarantee that properties required by API are set
 func NewJitActivationActivateRequestWithDefaults() *JitActivationActivateRequest {
 	this := JitActivationActivateRequest{}
+	var requestOrigin string = "api"
+	this.RequestOrigin = &requestOrigin
 	return &this
 }
 

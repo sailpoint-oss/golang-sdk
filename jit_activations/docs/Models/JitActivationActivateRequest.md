@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ConnectionId** | **string** | Entitlement connection identifier for the activation. | 
 **ActivationPeriodMins** | **int32** | Requested activation duration in minutes. | 
-**RequestOrigin** | Pointer to **string** | Origin of the request. | [optional] 
+**RequestOrigin** | Pointer to **string** | Origin of the request. | [optional] [default to "api"]
 **MetaData** | Pointer to [**JitActivationCallerMetadata**](jit-activation-caller-metadata) |  | [optional] 
 
 ## Methods

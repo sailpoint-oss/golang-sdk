@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'JitActivationDeactivateRequest', 'V1J
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ConnectionId** | **string** | Entitlement connection identifier for the activation to deactivate. | 
-**RequestOrigin** | Pointer to **string** | Origin of the request. | [optional] 
+**RequestOrigin** | Pointer to **string** | Origin of the request. | [optional] [default to "api"]
 **MetaData** | Pointer to [**JitActivationCallerMetadata**](jit-activation-caller-metadata) |  | [optional] 
 
 ## Methods

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ConnectionId** | **string** | Entitlement connection identifier for the activation to extend. | 
 **ActivationPeriodExtensionMins** | **int32** | Number of minutes to extend the activation period. | 
-**RequestOrigin** | Pointer to **string** | Origin of the request. | [optional] 
+**RequestOrigin** | Pointer to **string** | Origin of the request. | [optional] [default to "api"]
 **MetaData** | Pointer to [**JitActivationCallerMetadata**](jit-activation-caller-metadata) |  | [optional] 
 
 ## Methods

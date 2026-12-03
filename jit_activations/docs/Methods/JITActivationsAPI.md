@@ -472,7 +472,7 @@ func main() {
           },
           "activationPeriodMins" : 120,
           "requestOrigin" : "slack",
-          "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+          "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
         }`) // JitActivationActivateRequest | 
 
     var jitActivationActivateRequest jit_activations.JitActivationActivateRequest
@@ -570,7 +570,7 @@ func main() {
             "workspaceId" : "T789"
           },
           "requestOrigin" : "slack",
-          "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+          "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
         }`) // JitActivationDeactivateRequest | 
 
     var jitActivationDeactivateRequest jit_activations.JitActivationDeactivateRequest
@@ -670,7 +670,7 @@ func main() {
           },
           "activationPeriodExtensionMins" : 120,
           "requestOrigin" : "slack",
-          "connectionId" : "757fb803-9024-5861-e510-83a56e4c5bd3"
+          "connectionId" : "8c190e6787aa4ed9a90bd9d5344523fb"
         }`) // JitActivationExtendRequest | 
 
     var jitActivationExtendRequest jit_activations.JitActivationExtendRequest
