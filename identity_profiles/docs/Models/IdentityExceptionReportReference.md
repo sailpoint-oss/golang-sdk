@@ -15,8 +15,8 @@ tags: ['SDK', 'Software Development Kit', 'IdentityExceptionReportReference', 'V
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TaskResultId** | Pointer to **string** | Task result ID. | [optional] 
-**ReportName** | Pointer to **string** | Report name. | [optional] 
+**TaskResultId** | Pointer to **string** | Task result ID. | [optional] [default to ""]
+**ReportName** | Pointer to **string** | Report name. | [optional] [default to ""]
 
 ## Methods
 

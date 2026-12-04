@@ -3719,8 +3719,7 @@ components:
         id: 2c91808568c529c60168cca6f90c1313
         type: IDENTITY
     AccountAttributesCreate_attributes:
-      additionalProperties:
-        type: string
+      additionalProperties: true
       description: The schema attribute values for the account
       example:
         sourceId: 34bfcbe116c9407464af37acbaf7a4dc

@@ -21,10 +21,15 @@ type Index string
 const (
 	INDEX_ACCESSPROFILES Index = "accessprofiles"
 	INDEX_ACCOUNTACTIVITIES Index = "accountactivities"
+	INDEX_ACTIVATIONHISTORIES Index = "activationhistories"
+	INDEX_CONNECTIONS Index = "connections"
 	INDEX_ENTITLEMENTS Index = "entitlements"
 	INDEX_EVENTS Index = "events"
 	INDEX_IDENTITIES Index = "identities"
+	INDEX_MACHINEIDENTITIES Index = "machineidentities"
+	INDEX_RESOURCES Index = "resources"
 	INDEX_ROLES Index = "roles"
+	INDEX_WORKFLOWEXECUTIONS Index = "workflowexecutions"
 	INDEX_WORKFLOWSUMMARIES Index = "workflowsummaries"
 	INDEX_STAR Index = "*"
 )
@@ -33,10 +38,15 @@ const (
 var AllowedIndexEnumValues = []Index{
 	"accessprofiles",
 	"accountactivities",
+	"activationhistories",
+	"connections",
 	"entitlements",
 	"events",
 	"identities",
+	"machineidentities",
+	"resources",
 	"roles",
+	"workflowexecutions",
 	"workflowsummaries",
 	"*",
 }

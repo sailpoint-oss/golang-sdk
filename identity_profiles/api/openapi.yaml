@@ -633,7 +633,6 @@ paths:
         name: identity-profile-id
         required: true
         schema:
-          format: uuid
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listIdentityProfilesV1
@@ -735,13 +734,12 @@ paths:
       operationId: getIdentityProfileV1
       parameters:
       - description: Identity profile ID.
-        example: 2b838de9-db9b-abcf-e646-d4f274ad4238
+        example: 2b838de9db9babcfe646d4f274ad4238
         explode: false
         in: path
         name: identity-profile-id
         required: true
         schema:
-          format: uuid
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listIdentityProfilesV1
@@ -851,7 +849,6 @@ paths:
         name: identity-profile-id
         required: true
         schema:
-          format: uuid
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listIdentityProfilesV1
@@ -977,13 +974,12 @@ paths:
       operationId: getDefaultIdentityAttributeConfigV1
       parameters:
       - description: The Identity Profile ID.
-        example: 2b838de9-db9b-abcf-e646-d4f274ad4238
+        example: 2b838de9db9babcfe646d4f274ad4238
         explode: false
         in: path
         name: identity-profile-id
         required: true
         schema:
-          format: uuid
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listIdentityProfilesV1
@@ -1108,7 +1104,6 @@ paths:
         name: identity-profile-id
         required: true
         schema:
-          format: uuid
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listIdentityProfilesV1
@@ -1530,15 +1525,16 @@ components:
     IdentityExceptionReportReference:
       example:
         reportName: My annual report
-        taskResultId: 2b838de9-db9b-abcf-e646-d4f274ad4238
+        taskResultId: 2b838de9db9babcfe646d4f274ad4238
       nullable: true
       properties:
         taskResultId:
+          default: ""
           description: Task result ID.
-          example: 2b838de9-db9b-abcf-e646-d4f274ad4238
-          format: uuid
+          example: 2b838de9db9babcfe646d4f274ad4238
           type: string
         reportName:
+          default: ""
           description: Report name.
           example: My annual report
           type: string
@@ -1594,7 +1590,7 @@ components:
           type: IDENTITY
         identityExceptionReportReference:
           reportName: My annual report
-          taskResultId: 2b838de9-db9b-abcf-e646-d4f274ad4238
+          taskResultId: 2b838de9db9babcfe646d4f274ad4238
         authoritativeSource:
           name: HR Active Directory
           id: 2c9180835d191a86015d28455b4b232a
@@ -1773,7 +1769,7 @@ components:
             type: IDENTITY
           identityExceptionReportReference:
             reportName: My annual report
-            taskResultId: 2b838de9-db9b-abcf-e646-d4f274ad4238
+            taskResultId: 2b838de9db9babcfe646d4f274ad4238
           authoritativeSource:
             name: HR Active Directory
             id: 2c9180835d191a86015d28455b4b232a
@@ -1979,7 +1975,7 @@ components:
       type: object
     IdentityPreviewRequest:
       example:
-        identityId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        identityId: 2c9180857893f12901789445619b0366
         identityAttributeConfig:
           attributeTransforms:
           - transformDefinition:
@@ -2000,10 +1996,12 @@ components:
       properties:
         identityId:
           description: The Identity id
-          format: uuid
+          example: 2c9180857893f12901789445619b0366
           type: string
         identityAttributeConfig:
           $ref: '#/components/schemas/IdentityAttributeConfig'
+      required:
+      - identityId
       title: Identity Preview Request
       type: object
     ErrorMessageDtoList:

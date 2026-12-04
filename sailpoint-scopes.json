@@ -4662,6 +4662,22 @@
         "HELPDESK"
       ]
     },
+    "getAccountRequestConfigV2": {
+      "resource": "account-request-config",
+      "tag": "Account Request Config",
+      "sdkName": "GetAccountRequestConfigV2",
+      "httpMethod": "GET",
+      "path": "/accounts/v2/account-request-config",
+      "userAuth": [
+        "idn:account-request-config:read"
+      ],
+      "applicationAuth": [
+        "idn:account-request-config:read"
+      ],
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
     "getAccountV1": {
       "resource": "accounts",
       "tag": "Accounts",
@@ -15867,6 +15883,22 @@
         "ORG_ADMIN",
         "SOURCE_ADMIN",
         "SOURCE_SUBADMIN"
+      ]
+    },
+    "updateAccountRequestConfigV2": {
+      "resource": "account-request-config",
+      "tag": "Account Request Config",
+      "sdkName": "UpdateAccountRequestConfigV2",
+      "httpMethod": "PATCH",
+      "path": "/accounts/v2/account-request-config",
+      "userAuth": [
+        "idn:account-request-config:update"
+      ],
+      "applicationAuth": [
+        "idn:account-request-config:update"
+      ],
+      "userLevels": [
+        "ORG_ADMIN"
       ]
     },
     "updateAccountV1": {

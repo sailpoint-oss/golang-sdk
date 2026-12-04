@@ -15,14 +15,14 @@ tags: ['SDK', 'Software Development Kit', 'IdentityPreviewRequest', 'V1IdentityP
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**IdentityId** | Pointer to **string** | The Identity id | [optional] 
+**IdentityId** | **string** | The Identity id | 
 **IdentityAttributeConfig** | Pointer to [**IdentityAttributeConfig**](identity-attribute-config) |  | [optional] 
 
 ## Methods
 
 ### NewIdentityPreviewRequest
 
-`func NewIdentityPreviewRequest() *IdentityPreviewRequest`
+`func NewIdentityPreviewRequest(identityId string, ) *IdentityPreviewRequest`
 
 NewIdentityPreviewRequest instantiates a new IdentityPreviewRequest object
 This constructor will assign default values to properties that have it defined,
@@ -56,11 +56,6 @@ and a boolean to check if the value has been set.
 
 SetIdentityId sets IdentityId field to given value.
 
-### HasIdentityId
-
-`func (o *IdentityPreviewRequest) HasIdentityId() bool`
-
-HasIdentityId returns a boolean if a field has been set.
 
 ### GetIdentityAttributeConfig
 

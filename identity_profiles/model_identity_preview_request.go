@@ -12,6 +12,7 @@ package identity_profiles
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the IdentityPreviewRequest type satisfies the MappedNullable interface at compile time
@@ -20,7 +21,7 @@ var _ MappedNullable = &IdentityPreviewRequest{}
 // IdentityPreviewRequest struct for IdentityPreviewRequest
 type IdentityPreviewRequest struct {
 	// The Identity id
-	IdentityId *string `json:"identityId,omitempty"`
+	IdentityId string `json:"identityId"`
 	IdentityAttributeConfig *IdentityAttributeConfig `json:"identityAttributeConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,8 +32,9 @@ type _IdentityPreviewRequest IdentityPreviewRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIdentityPreviewRequest() *IdentityPreviewRequest {
+func NewIdentityPreviewRequest(identityId string) *IdentityPreviewRequest {
 	this := IdentityPreviewRequest{}
+	this.IdentityId = identityId
 	return &this
 }
 
@@ -44,36 +46,28 @@ func NewIdentityPreviewRequestWithDefaults() *IdentityPreviewRequest {
 	return &this
 }
 
-// GetIdentityId returns the IdentityId field value if set, zero value otherwise.
+// GetIdentityId returns the IdentityId field value
 func (o *IdentityPreviewRequest) GetIdentityId() string {
-	if o == nil || IsNil(o.IdentityId) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.IdentityId
+
+	return o.IdentityId
 }
 
-// GetIdentityIdOk returns a tuple with the IdentityId field value if set, nil otherwise
+// GetIdentityIdOk returns a tuple with the IdentityId field value
 // and a boolean to check if the value has been set.
 func (o *IdentityPreviewRequest) GetIdentityIdOk() (*string, bool) {
-	if o == nil || IsNil(o.IdentityId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.IdentityId, true
+	return &o.IdentityId, true
 }
 
-// HasIdentityId returns a boolean if a field has been set.
-func (o *IdentityPreviewRequest) HasIdentityId() bool {
-	if o != nil && !IsNil(o.IdentityId) {
-		return true
-	}
-
-	return false
-}
-
-// SetIdentityId gets a reference to the given string and assigns it to the IdentityId field.
+// SetIdentityId sets field value
 func (o *IdentityPreviewRequest) SetIdentityId(v string) {
-	o.IdentityId = &v
+	o.IdentityId = v
 }
 
 // GetIdentityAttributeConfig returns the IdentityAttributeConfig field value if set, zero value otherwise.
@@ -118,9 +112,7 @@ func (o IdentityPreviewRequest) MarshalJSON() ([]byte, error) {
 
 func (o IdentityPreviewRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.IdentityId) {
-		toSerialize["identityId"] = o.IdentityId
-	}
+	toSerialize["identityId"] = o.IdentityId
 	if !IsNil(o.IdentityAttributeConfig) {
 		toSerialize["identityAttributeConfig"] = o.IdentityAttributeConfig
 	}
@@ -133,6 +125,27 @@ func (o IdentityPreviewRequest) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *IdentityPreviewRequest) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"identityId",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varIdentityPreviewRequest := _IdentityPreviewRequest{}
 
 	err = json.Unmarshal(data, &varIdentityPreviewRequest)

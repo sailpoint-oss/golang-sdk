@@ -89,7 +89,7 @@ func main() {
           },
           "identityExceptionReportReference" : {
             "reportName" : "My annual report",
-            "taskResultId" : "2b838de9-db9b-abcf-e646-d4f274ad4238"
+            "taskResultId" : "2b838de9db9babcfe646d4f274ad4238"
           },
           "authoritativeSource" : {
             "name" : "HR Active Directory",
@@ -405,7 +405,7 @@ import (
 
 func main() {
     identitypreviewrequestJson := []byte(`{
-          "identityId" : "046b6c7f-0b8a-43b9-b35d-6489e6daee91",
+          "identityId" : "2c9180857893f12901789445619b0366",
           "identityAttributeConfig" : {
             "attributeTransforms" : [ {
               "transformDefinition" : {
@@ -501,7 +501,7 @@ import (
 )
 
 func main() {
-    identityProfileId := `2b838de9-db9b-abcf-e646-d4f274ad4238` // string | The Identity Profile ID. # string | The Identity Profile ID.
+    identityProfileId := `2b838de9db9babcfe646d4f274ad4238` // string | The Identity Profile ID. # string | The Identity Profile ID.
 
     
 
@@ -567,7 +567,7 @@ import (
 )
 
 func main() {
-    identityProfileId := `2b838de9-db9b-abcf-e646-d4f274ad4238` // string | Identity profile ID. # string | Identity profile ID.
+    identityProfileId := `2b838de9db9babcfe646d4f274ad4238` // string | Identity profile ID. # string | Identity profile ID.
 
     
 

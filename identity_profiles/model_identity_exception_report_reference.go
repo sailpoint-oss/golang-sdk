@@ -34,6 +34,10 @@ type _IdentityExceptionReportReference IdentityExceptionReportReference
 // will change when the set of required properties is changed
 func NewIdentityExceptionReportReference() *IdentityExceptionReportReference {
 	this := IdentityExceptionReportReference{}
+	var taskResultId string = ""
+	this.TaskResultId = &taskResultId
+	var reportName string = ""
+	this.ReportName = &reportName
 	return &this
 }
 
@@ -42,6 +46,10 @@ func NewIdentityExceptionReportReference() *IdentityExceptionReportReference {
 // but it doesn't guarantee that properties required by API are set
 func NewIdentityExceptionReportReferenceWithDefaults() *IdentityExceptionReportReference {
 	this := IdentityExceptionReportReference{}
+	var taskResultId string = ""
+	this.TaskResultId = &taskResultId
+	var reportName string = ""
+	this.ReportName = &reportName
 	return &this
 }
 

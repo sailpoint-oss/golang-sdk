@@ -1690,15 +1690,15 @@ paths:
 
           **owners.primaryIdentity.id**: *eq, in, sw*
 
-          **owners.primaryIdentity.name**: *eq, in, isnull, pr*
+          **owners.primaryIdentity.name**: *eq, ne, in, sw, co, isnull*
 
           **owners.secondaryIdentity.id**: *eq, in, sw*
 
-          **owners.secondaryIdentity.name**: *eq, in, isnull, pr*
+          **owners.secondaryIdentity.name**: *eq, ne, in, sw, co, isnull*
 
           **owners.secondaryGovernanceGroup.id**: *eq, in*
 
-          **owners.secondaryGovernanceGroup.name**: *eq, in, isnull, pr*
+          **owners.secondaryGovernanceGroup.name**: *eq, ne, in, sw, co, isnull*
 
           **source.id**: *eq, in*
 
@@ -1722,9 +1722,21 @@ paths:
 
           **insights**: *eq*
 
-          Business Application filters require Business Applications to be enabled for the tenant. Filter values are case-sensitive. When Business Applications is not enabled, these filters are not allowed and return `400`.
+          **attributes.hostname**: *eq, ne, in, sw, co, isnull*
 
-          `sessionCount`, `suspiciousSessionCount`, `entroId`, and `insights` require Entro enrichment to be enabled for the tenant. When it is not, those filters return `400`. `entroId` is an exact, case-sensitive match. `insights` matches one whole array element and does not match a substring. `sessionCount` and `suspiciousSessionCount` treat null as not enriched; `0` is a real count.
+          **attributes.connectedServices.serviceName**: *in*
+
+          **attributes.owners**: *isnull*
+
+          Business Application filters require Business Applications to be enabled for the tenant. When Business Applications is not enabled, these filters are not allowed and return `400`.
+
+          `attributes.hostname`, `nativeIdentity`, `source.name`, `owners.primaryIdentity.name`, `owners.secondaryIdentity.name`, and `owners.secondaryGovernanceGroup.name` are compared case and accent insensitively.
+
+          There is no `notnull` operator. A field that accepts `isnull` also accepts `not (<field> isnull)`. `entroId` and `insights` do not accept `isnull`.
+
+          `sessionCount`, `suspiciousSessionCount`, `entroId`, `insights`, and `attributes.connectedServices.serviceName` require Entro enrichment to be enabled for the tenant. When it is not, those filters return `400`. `entroId` is an exact, case-sensitive match. `insights` matches one whole array element and does not match a substring. `attributes.connectedServices.serviceName` matches an object whose `serviceName` equals the value, or a legacy string element of the same text. The match is case-sensitive. `sessionCount` and `suspiciousSessionCount` treat null as not enriched; `0` is a real count.
+
+          `attributes.owners` accepts `isnull` only. `isnull` means the key is absent or json null. An empty array is not null. There is no `notnull` operator. Not-null is `not (attributes.owners isnull)`. `attributes.owners` is not gated by Entro enrichment.
         example: identityId eq "2c9180858082150f0180893dbaf44201"
         explode: true
         in: query
@@ -1736,9 +1748,9 @@ paths:
       - description: |-
           Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
-          Sorting is supported for the following fields: **nativeIdentity, name, owners.primaryIdentity.name, source.name, created, modified, sessionCount, suspiciousSessionCount**
+          Sorting is supported for the following fields: **nativeIdentity, name, owners.primaryIdentity.name, source.name, created, modified, sessionCount, suspiciousSessionCount, attributes.hostname, attributes.lastSeen**
 
-          `entroId` and `insights` are not sortable. `sessionCount` and `suspiciousSessionCount` require Entro enrichment to be enabled; otherwise those sorters return `400`. Null counts sort as not enriched, distinct from `0`.
+          `entroId`, `insights`, `attributes.connectedServices.serviceName`, and `attributes.owners` are not sortable. `attributes.hostname` null order follows PostgreSQL's default. `attributes.lastSeen` is sort-only. Null `attributes.lastSeen` values, and values that are not an ISO-8601 date or date-time, sort last. The sort key is the first 19 characters of the value (`YYYY-MM-DDTHH:MM:SS`), so precision is one second and the time zone is ignored. It is not indexable. `sessionCount` and `suspiciousSessionCount` require Entro enrichment to be enabled; otherwise those sorters return `400`. Null counts sort as not enriched, distinct from `0`.
         example: nativeIdentity
         explode: true
         in: query
@@ -1748,6 +1760,9 @@ paths:
           format: comma-separated
           type: string
         style: form
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: "When sorters is omitted,\
+            \ the service orders by id ascending. id is not a client sort key."
       - description: |-
           If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.
 
@@ -1793,7 +1808,7 @@ paths:
           type: integer
         style: form
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -1908,7 +1923,7 @@ paths:
       operationId: createMachineIdentityV2
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -2012,6 +2027,9 @@ paths:
       summary: Create machine identity
       tags:
       - Machine Identities
+      x-sailpoint-lint-ignore:
+        path-201-responses-must-define-location-header: The service returns the created
+          machine identity in the response body and does not set a Location header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
   /machine-identities/v2/{id}:

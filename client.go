@@ -26,6 +26,7 @@ import (
 	account_activities "github.com/sailpoint-oss/golang-sdk/v3/account_activities"
 	account_aggregations "github.com/sailpoint-oss/golang-sdk/v3/account_aggregations"
 	account_deletion_requests "github.com/sailpoint-oss/golang-sdk/v3/account_deletion_requests"
+	account_request_config "github.com/sailpoint-oss/golang-sdk/v3/account_request_config"
 	account_usages "github.com/sailpoint-oss/golang-sdk/v3/account_usages"
 	accounts "github.com/sailpoint-oss/golang-sdk/v3/accounts"
 	api_usage "github.com/sailpoint-oss/golang-sdk/v3/api_usage"
@@ -177,6 +178,7 @@ type APIClient struct {
 	AccountActivitiesAPI *account_activities.AccountActivitiesAPIService
 	AccountAggregationsAPI *account_aggregations.AccountAggregationsAPIService
 	AccountDeletionRequestsAPI *account_deletion_requests.AccountDeletionRequestsAPIService
+	AccountRequestConfigAPI *account_request_config.AccountRequestConfigAPIService
 	AccountUsagesAPI *account_usages.AccountUsagesAPIService
 	AccountsAPI *accounts.AccountsAPIService
 	ApiUsageAPI *api_usage.ApiUsageAPIService
@@ -410,6 +412,18 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	)
 	_cfgAccountDeletionRequests.HTTPClient = cfg.HTTPClient
 	c.AccountDeletionRequestsAPI = account_deletion_requests.NewAPIClient(_cfgAccountDeletionRequests).AccountDeletionRequestsAPI
+
+	_cfgAccountRequestConfig := account_request_config.NewConfiguration(
+		cfg.ClientConfiguration.ClientId,
+		cfg.ClientConfiguration.ClientSecret,
+		cfg.ClientConfiguration.BaseURL,
+		cfg.ClientConfiguration.TokenURL,
+		cfg.ClientConfiguration.Token,
+		consumerSuffix,
+		cfg.Experimental,
+	)
+	_cfgAccountRequestConfig.HTTPClient = cfg.HTTPClient
+	c.AccountRequestConfigAPI = account_request_config.NewAPIClient(_cfgAccountRequestConfig).AccountRequestConfigAPI
 
 	_cfgAccountUsages := account_usages.NewConfiguration(
 		cfg.ClientConfiguration.ClientId,
