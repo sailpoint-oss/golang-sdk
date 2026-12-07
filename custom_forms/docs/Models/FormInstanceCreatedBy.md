@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'FormInstanceCreatedBy', 'V1FormInstan
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | ID is a unique identifier | [optional] 
-**Type** | Pointer to **string** | Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource | [optional] 
+**Type** | Pointer to **string** | Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource ACCESS_REQUEST FormInstanceCreatedByTypeAccessRequest CREATE_MACHINE_ACCOUNT FormInstanceCreatedByTypeMachineAccount | [optional] 
 
 ## Methods
 

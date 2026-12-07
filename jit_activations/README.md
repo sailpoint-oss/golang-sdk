@@ -79,6 +79,7 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*JITActivationsAPI* | [**CancelJitActivationV1**](docs/JITActivationsAPI.md#canceljitactivationv1) | **Post** /jit-activations/v1/cancel | Cancel JIT activation before provisioning
 *JITActivationsAPI* | [**GetJitActivationFrictionsV1**](docs/JITActivationsAPI.md#getjitactivationfrictionsv1) | **Get** /jit-activations/v1/{activationId}/frictions | Get JIT activation frictions
 *JITActivationsAPI* | [**ListJitActivationHistoryForCurrentIdentityV1**](docs/JITActivationsAPI.md#listjitactivationhistoryforcurrentidentityv1) | **Get** /jit-activation-history/v1/current-identity | List JIT activation history (self)
 *JITActivationsAPI* | [**ListJitActivationHistoryV1**](docs/JITActivationsAPI.md#listjitactivationhistoryv1) | **Get** /jit-activation-history/v1 | List JIT activation history (admin)
@@ -94,6 +95,7 @@ Class | Method | HTTP request | Description
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [FrictionSubmittedData](docs/FrictionSubmittedData.md)
+ - [JITActivationCancelResponse](docs/JITActivationCancelResponse.md)
  - [JITActivationFrictionPatchRequest](docs/JITActivationFrictionPatchRequest.md)
  - [JITActivationFrictionResponse](docs/JITActivationFrictionResponse.md)
  - [JITActivationFrictionState](docs/JITActivationFrictionState.md)

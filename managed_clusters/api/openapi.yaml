@@ -1549,6 +1549,7 @@ components:
         configuration:
           clusterExternalId: externalId
           ccgVersion: 77.0.0
+          debug: false
         name: Managed Cluster Name
         description: A short description of the managed cluster.
         type: idn
@@ -1562,11 +1563,12 @@ components:
           $ref: '#/components/schemas/ManagedClusterTypes'
         configuration:
           additionalProperties:
-            type: string
+            $ref: '#/components/schemas/ManagedClusterRequest_configuration_value'
           description: ManagedProcess configuration map
           example:
             clusterExternalId: externalId
             ccgVersion: 77.0.0
+            debug: false
           type: object
         description:
           description: ManagedCluster description
@@ -1819,6 +1821,14 @@ components:
           nullable: true
           type: string
       type: object
+    ManagedClusterRequest_configuration_value:
+      description: Configuration values are stored as strings. Boolean and number
+        values are accepted and converted to their string form. Objects and arrays
+        are not supported.
+      oneOf:
+      - type: string
+      - type: boolean
+      - type: number
     array_inner:
       anyOf:
       - type: string

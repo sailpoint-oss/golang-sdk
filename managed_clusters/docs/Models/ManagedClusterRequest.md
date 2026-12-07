@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | ManagedCluster name | 
 **Type** | Pointer to **ManagedClusterTypes** |  | [optional] 
-**Configuration** | Pointer to **map[string]string** | ManagedProcess configuration map | [optional] 
+**Configuration** | Pointer to [**map[string]ManagedClusterRequestConfigurationValue**](managed-cluster-request-configuration-value) | ManagedProcess configuration map | [optional] 
 **Description** | Pointer to **NullableString** | ManagedCluster description | [optional] 
 
 ## Methods
@@ -86,20 +86,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetConfiguration
 
-`func (o *ManagedClusterRequest) GetConfiguration() map[string]string`
+`func (o *ManagedClusterRequest) GetConfiguration() map[string]ManagedClusterRequestConfigurationValue`
 
 GetConfiguration returns the Configuration field if non-nil, zero value otherwise.
 
 ### GetConfigurationOk
 
-`func (o *ManagedClusterRequest) GetConfigurationOk() (*map[string]string, bool)`
+`func (o *ManagedClusterRequest) GetConfigurationOk() (*map[string]ManagedClusterRequestConfigurationValue, bool)`
 
 GetConfigurationOk returns a tuple with the Configuration field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConfiguration
 
-`func (o *ManagedClusterRequest) SetConfiguration(v map[string]string)`
+`func (o *ManagedClusterRequest) SetConfiguration(v map[string]ManagedClusterRequestConfigurationValue)`
 
 SetConfiguration sets Configuration field to given value.
 

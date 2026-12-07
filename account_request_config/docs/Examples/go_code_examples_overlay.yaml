@@ -1,8 +1,8 @@
-- path: /accounts/v2/account-request-config
+- path: /accounts/v1/account-request-config
   method: Get
   xCodeSample:
     - lang: Go
-      label: SDK_tools/sdk/go/accountrequestconfig/methods/account-request-config#get-account-request-config-v2
+      label: SDK_tools/sdk/go/accountrequestconfig/methods/account-request-config#get-account-request-config-v1
       source: |
         package main
 
@@ -23,20 +23,20 @@
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV2(context.Background()).XSailPointExperimental(xSailPointExperimental).Execute()
-          //resp, r, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV2(context.Background()).XSailPointExperimental(xSailPointExperimental).Execute()
+          resp, r, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV1(context.Background()).XSailPointExperimental(xSailPointExperimental).Execute()
+          //resp, r, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV1(context.Background()).XSailPointExperimental(xSailPointExperimental).Execute()
           if err != nil {
-            fmt.Fprintf(os.Stderr, "Error when calling `AccountRequestConfigAPI.GetAccountRequestConfigV2``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Error when calling `AccountRequestConfigAPI.GetAccountRequestConfigV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `GetAccountRequestConfigV2`: AccountRequestConfig
-          fmt.Fprintf(os.Stdout, "Response from `AccountRequestConfigAPI.GetAccountRequestConfigV2`: %v\n", resp)
+          // response from `GetAccountRequestConfigV1`: AccountRequestConfig
+          fmt.Fprintf(os.Stdout, "Response from `AccountRequestConfigAPI.GetAccountRequestConfigV1`: %v\n", resp)
         }
-- path: /accounts/v2/account-request-config
+- path: /accounts/v1/account-request-config
   method: Patch
   xCodeSample:
     - lang: Go
-      label: SDK_tools/sdk/go/accountrequestconfig/methods/account-request-config#update-account-request-config-v2
+      label: SDK_tools/sdk/go/accountrequestconfig/methods/account-request-config#update-account-request-config-v1
       source: |
         package main
 
@@ -64,12 +64,12 @@
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV2(context.Background()).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
-          //resp, r, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV2(context.Background()).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
+          resp, r, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV1(context.Background()).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
+          //resp, r, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV1(context.Background()).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
           if err != nil {
-            fmt.Fprintf(os.Stderr, "Error when calling `AccountRequestConfigAPI.UpdateAccountRequestConfigV2``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Error when calling `AccountRequestConfigAPI.UpdateAccountRequestConfigV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `UpdateAccountRequestConfigV2`: AccountRequestConfig
-          fmt.Fprintf(os.Stdout, "Response from `AccountRequestConfigAPI.UpdateAccountRequestConfigV2`: %v\n", resp)
+          // response from `UpdateAccountRequestConfigV1`: AccountRequestConfig
+          fmt.Fprintf(os.Stdout, "Response from `AccountRequestConfigAPI.UpdateAccountRequestConfigV1`: %v\n", resp)
         }

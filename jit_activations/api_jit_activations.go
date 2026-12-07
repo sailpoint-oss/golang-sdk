@@ -23,6 +23,216 @@ import (
 // JITActivationsAPIService JITActivationsAPI service
 type JITActivationsAPIService service
 
+type ApiCancelJitActivationV1Request struct {
+	ctx context.Context
+	ApiService *JITActivationsAPIService
+	xSailPointExperimental *string
+	jitActivationDeactivateRequest *JitActivationDeactivateRequest
+}
+
+// Use this header to enable this experimental API.
+func (r ApiCancelJitActivationV1Request) XSailPointExperimental(xSailPointExperimental string) ApiCancelJitActivationV1Request {
+	r.xSailPointExperimental = &xSailPointExperimental
+	return r
+}
+
+func (r ApiCancelJitActivationV1Request) JitActivationDeactivateRequest(jitActivationDeactivateRequest JitActivationDeactivateRequest) ApiCancelJitActivationV1Request {
+	r.jitActivationDeactivateRequest = &jitActivationDeactivateRequest
+	return r
+}
+
+func (r ApiCancelJitActivationV1Request) Execute() (*JITActivationCancelResponse, *http.Response, error) {
+	return r.ApiService.CancelJitActivationV1Execute(r)
+}
+
+/*
+CancelJitActivationV1 Cancel JIT activation before provisioning
+
+Cancels a JIT Privileged (JIT P) activation before provisioning starts.
+
+Either **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage** is sufficient.
+The request body uses the same fields as deactivate. Cancel reads **connectionId** only.
+
+**connectionId** must be present and non-blank.
+
+Cancel is accepted only while the workflow status is **CREATING**, **ACTIVATING**, or
+**AWAITING_FRICTIONS**. Any other current status, including a missing status, returns **400**.
+A missing workflow returns **404**. A workflow that has already completed returns **400**.
+
+The response is HTTP 202 Accepted after the cancel signal is accepted. **status** is **CANCELLED**.
+
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiCancelJitActivationV1Request
+*/
+func (a *JITActivationsAPIService) CancelJitActivationV1(ctx context.Context) ApiCancelJitActivationV1Request {
+	return ApiCancelJitActivationV1Request{
+		ApiService: a,
+		ctx: ctx,
+	}
+}
+
+// Execute executes the request
+//  @return JITActivationCancelResponse
+func (a *JITActivationsAPIService) CancelJitActivationV1Execute(r ApiCancelJitActivationV1Request) (*JITActivationCancelResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *JITActivationCancelResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "JITActivationsAPIService.CancelJitActivationV1")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/jit-activations/v1/cancel"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	
+	if r.xSailPointExperimental == nil {
+		headerxSailPointExperimental := "true"
+		r.xSailPointExperimental = &headerxSailPointExperimental
+	}
+	
+	if r.xSailPointExperimental == nil {
+		return localVarReturnValue, nil, reportError("xSailPointExperimental is required and must be specified")
+	}
+	
+	if r.xSailPointExperimental == nil {
+		headerxSailPointExperimental := "true"
+		r.xSailPointExperimental = &headerxSailPointExperimental
+	}
+	
+	if r.jitActivationDeactivateRequest == nil {
+		return localVarReturnValue, nil, reportError("jitActivationDeactivateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	parameterAddToHeaderOrQuery(localVarHeaderParams, "X-SailPoint-Experimental", r.xSailPointExperimental, "simple", "")
+	// body params
+	localVarPostBody = r.jitActivationDeactivateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v StartActivateWorkflowV1401Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v StartActivateWorkflowV1429Response
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 500 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetJitActivationFrictionsV1Request struct {
 	ctx context.Context
 	ApiService *JITActivationsAPIService
@@ -48,9 +258,6 @@ Returns evaluated frictions for a JIT Privileged (JIT P) activation.
 Requires OAuth scope **idn:jit-activation-workflow:activate** or
 **idn:jit-activation-workflow:manage**. The JWT identity id must match the
 activation identity.
-
-Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or
-**PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.
 
 Returns HTTP 404 when the activation does not exist.
 
@@ -284,8 +491,6 @@ Returns JIT activation history records for the authenticated identity only.
 This is the self-service view - results are automatically scoped to the calling identity.
 Requires `idn:jit-activation-history-self:read`.
 
-Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled.
-
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListJitActivationHistoryForCurrentIdentityV1Request
@@ -347,9 +552,15 @@ func (a *JITActivationsAPIService) ListJitActivationHistoryForCurrentIdentityV1E
 	}
 	if r.sorters != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorters", r.sorters, "form", "")
+	} else {
+		var defaultValue string = "-activationInitiated"
+		r.sorters = &defaultValue
 	}
 	if r.searchAfter != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchAfter", r.searchAfter, "form", "")
+	} else {
+		var defaultValue string = ""
+		r.searchAfter = &defaultValue
 	}
 	if r.filters != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters", r.filters, "form", "")
@@ -529,8 +740,6 @@ Returns JIT activation history records for the tenant.
 This is the admin/operator view - it returns activations across all identities in the tenant.
 Requires `idn:jit-activation-history:read`.
 
-Returns HTTP 403 when the `PSPM_858_JIT_ACCESS_ACTIVATION_HISTORY_SEARCH` feature flag is disabled.
-
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiListJitActivationHistoryV1Request
@@ -592,9 +801,15 @@ func (a *JITActivationsAPIService) ListJitActivationHistoryV1Execute(r ApiListJi
 	}
 	if r.sorters != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sorters", r.sorters, "form", "")
+	} else {
+		var defaultValue string = "-activationInitiated"
+		r.sorters = &defaultValue
 	}
 	if r.searchAfter != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "searchAfter", r.searchAfter, "form", "")
+	} else {
+		var defaultValue string = ""
+		r.searchAfter = &defaultValue
 	}
 	if r.filters != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "filters", r.filters, "form", "")
@@ -740,9 +955,6 @@ Submits the current friction step for a JIT Privileged (JIT P) activation.
 Requires OAuth scope **idn:jit-activation-workflow:activate** or
 **idn:jit-activation-workflow:manage**. The JWT identity id must match the
 activation identity.
-
-Returns HTTP 403 when **PSPM_JIT_ACCESS_ACTIVATION** or
-**PSPM_JIT_ACCESS_ACTIVATION_15** is disabled.
 
 Request bodies larger than 16 KB return HTTP 413.
 

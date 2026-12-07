@@ -22,13 +22,125 @@ func Test_jit_access_JITAccessAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test JITAccessAPIService CreateJitNotificationActivationConfigV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.JITAccessAPI.CreateJitNotificationActivationConfigV1(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService CreateJitTicketActivationConfigV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.JITAccessAPI.CreateJitTicketActivationConfigV1(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService DeleteJitNotificationActivationConfigV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var configId string
+
+		httpRes, err := apiClient.JITAccessAPI.DeleteJitNotificationActivationConfigV1(context.Background(), configId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService DeleteJitTicketActivationConfigV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var configId string
+
+		httpRes, err := apiClient.JITAccessAPI.DeleteJitTicketActivationConfigV1(context.Background(), configId).Execute()
+
+		require.Nil(t, err)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test JITAccessAPIService GetJitActivationConfigV1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var configType string
+		resp, httpRes, err := apiClient.JITAccessAPI.GetJitActivationConfigV1(context.Background()).Execute()
 
-		resp, httpRes, err := apiClient.JITAccessAPI.GetJitActivationConfigV1(context.Background(), configType).Execute()
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService GetJitActivationConfigsV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.JITAccessAPI.GetJitActivationConfigsV1(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService GetJitNotificationActivationConfigByIdV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var configId string
+
+		resp, httpRes, err := apiClient.JITAccessAPI.GetJitNotificationActivationConfigByIdV1(context.Background(), configId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService GetJitNotificationActivationConfigV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.JITAccessAPI.GetJitNotificationActivationConfigV1(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService GetJitTicketActivationConfigByIdV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var configId string
+
+		resp, httpRes, err := apiClient.JITAccessAPI.GetJitTicketActivationConfigByIdV1(context.Background(), configId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService GetJitTicketActivationConfigV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.JITAccessAPI.GetJitTicketActivationConfigV1(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -40,9 +152,61 @@ func Test_jit_access_JITAccessAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var configType string
+		resp, httpRes, err := apiClient.JITAccessAPI.PatchJitActivationConfigV1(context.Background()).Execute()
 
-		resp, httpRes, err := apiClient.JITAccessAPI.PatchJitActivationConfigV1(context.Background(), configType).Execute()
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService PatchJitNotificationActivationConfigV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var configId string
+
+		resp, httpRes, err := apiClient.JITAccessAPI.PatchJitNotificationActivationConfigV1(context.Background(), configId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService PatchJitTicketActivationConfigV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var configId string
+
+		resp, httpRes, err := apiClient.JITAccessAPI.PatchJitTicketActivationConfigV1(context.Background(), configId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService TestJitTicketConnectionV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var configId string
+
+		resp, httpRes, err := apiClient.JITAccessAPI.TestJitTicketConnectionV1(context.Background(), configId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test JITAccessAPIService TestJitTicketReferenceV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.JITAccessAPI.TestJitTicketReferenceV1(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -1,0 +1,84 @@
+- path: /accounts/v1/account-requests/human-account-create
+  method: Post
+  xCodeSample:
+    - lang: Go
+      label: SDK_tools/sdk/go/humanaccountrequests/methods/human-account-requests#create-human-account-request-v1
+      source: |
+        package main
+
+        import (
+          "context"
+          "fmt"
+          "os"
+             "encoding/json"
+            human_account_requests "github.com/sailpoint-oss/golang-sdk/v3/human_account_requests"
+          sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+        )
+
+        func main() {
+          xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+           humanaccountcreaterequestJson := []byte(`{
+          "formId" : "f5dd23fe-3414-42b7-bb1c-869400ad7a10",
+          "identityId" : "2c91808568c529c60168cca6f90c1313",
+          "userInput" : {
+            "department" : "Engineering",
+            "location" : "Austin"
+          },
+          "subtypeId" : "38453251-6be2-5f8f-df93-5ce19e295838"
+        }`) // HumanAccountCreateRequest | The identity, human account subtype, and optional form input for the account to create.
+
+          
+          var humanAccountCreateRequest human_account_requests.HumanAccountCreateRequest
+          if err := json.Unmarshal(humanaccountcreaterequestJson, &humanAccountCreateRequest); err != nil {
+            fmt.Println("Error:", err)
+            return
+          }
+          
+
+
+          configuration := sailpoint.NewDefaultConfiguration()
+          apiClient := sailpoint.NewAPIClient(configuration)
+          resp, r, err := apiClient.HumanAccountRequestsAPI.CreateHumanAccountRequestV1(context.Background()).XSailPointExperimental(xSailPointExperimental).HumanAccountCreateRequest(humanAccountCreateRequest).Execute()
+          //resp, r, err := apiClient.HumanAccountRequestsAPI.CreateHumanAccountRequestV1(context.Background()).XSailPointExperimental(xSailPointExperimental).HumanAccountCreateRequest(humanAccountCreateRequest).Execute()
+          if err != nil {
+            fmt.Fprintf(os.Stderr, "Error when calling `HumanAccountRequestsAPI.CreateHumanAccountRequestV1``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+          }
+          // response from `CreateHumanAccountRequestV1`: HumanAccountCreateResponse
+          fmt.Fprintf(os.Stdout, "Response from `HumanAccountRequestsAPI.CreateHumanAccountRequestV1`: %v\n", resp)
+        }
+- path: /accounts/v1/account-requests/human-account-create/{accountRequestId}
+  method: Get
+  xCodeSample:
+    - lang: Go
+      label: SDK_tools/sdk/go/humanaccountrequests/methods/human-account-requests#get-human-account-request-v1
+      source: |
+        package main
+
+        import (
+          "context"
+          "fmt"
+          "os"
+            
+            
+          sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+        )
+
+        func main() {
+          xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+          accountRequestId := `2d81808474683da6017468693c260196` // string | Id returned when the human account create request was submitted. # string | Id returned when the human account create request was submitted.
+
+          
+
+
+          configuration := sailpoint.NewDefaultConfiguration()
+          apiClient := sailpoint.NewAPIClient(configuration)
+          resp, r, err := apiClient.HumanAccountRequestsAPI.GetHumanAccountRequestV1(context.Background(), accountRequestId).XSailPointExperimental(xSailPointExperimental).Execute()
+          //resp, r, err := apiClient.HumanAccountRequestsAPI.GetHumanAccountRequestV1(context.Background(), accountRequestId).XSailPointExperimental(xSailPointExperimental).Execute()
+          if err != nil {
+            fmt.Fprintf(os.Stderr, "Error when calling `HumanAccountRequestsAPI.GetHumanAccountRequestV1``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+          }
+          // response from `GetHumanAccountRequestV1`: HumanAccountCreateStatus
+          fmt.Fprintf(os.Stdout, "Response from `HumanAccountRequestsAPI.GetHumanAccountRequestV1`: %v\n", resp)
+        }

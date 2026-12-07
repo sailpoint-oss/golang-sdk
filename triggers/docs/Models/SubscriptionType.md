@@ -20,8 +20,6 @@ tags: ['SDK', 'Software Development Kit', 'SubscriptionType', 'V1SubscriptionTyp
 
 * `INLINE` (value: `"INLINE"`)
 
-* `SCRIPT` (value: `"SCRIPT"`)
-
 * `WORKFLOW` (value: `"WORKFLOW"`)
 
 

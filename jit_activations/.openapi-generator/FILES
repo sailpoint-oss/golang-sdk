@@ -11,6 +11,7 @@ docs/ActivationWorkflowStatus.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/FrictionSubmittedData.md
+docs/JITActivationCancelResponse.md
 docs/JITActivationFrictionPatchRequest.md
 docs/JITActivationFrictionResponse.md
 docs/JITActivationFrictionState.md
@@ -47,6 +48,7 @@ model_friction_submitted_data.go
 model_jit_activation_activate_request.go
 model_jit_activation_activate_response.go
 model_jit_activation_caller_metadata.go
+model_jit_activation_cancel_response.go
 model_jit_activation_deactivate_request.go
 model_jit_activation_deactivate_response.go
 model_jit_activation_extend_request.go

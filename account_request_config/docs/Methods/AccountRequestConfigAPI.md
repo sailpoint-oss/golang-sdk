@@ -17,11 +17,11 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get-account-request-config-v2**](#get-account-request-config-v2) | **Get** `/accounts/v2/account-request-config` | Get account request config
-[**update-account-request-config-v2**](#update-account-request-config-v2) | **Patch** `/accounts/v2/account-request-config` | Update account request config
+[**get-account-request-config-v1**](#get-account-request-config-v1) | **Get** `/accounts/v1/account-request-config` | Get account request config
+[**update-account-request-config-v1**](#update-account-request-config-v1) | **Patch** `/accounts/v1/account-request-config` | Update account request config
 
 
-## get-account-request-config-v2
+## get-account-request-config-v1
 :::warning experimental 
 This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
 :::
@@ -36,7 +36,7 @@ This API is currently in an experimental state. The API is subject to change bas
 Get account request config
 Get the tenant configuration that controls who may submit a standalone human account request. The first read for a tenant creates the configuration with every option false.
 
-[API Spec](https://developer.sailpoint.com/docs/api/get-account-request-config-v-2)
+[API Spec](https://developer.sailpoint.com/docs/api/get-account-request-config-v-1)
 
 ### Path Parameters
 
@@ -44,7 +44,7 @@ Get the tenant configuration that controls who may submit a standalone human acc
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiGetAccountRequestConfigV2Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiGetAccountRequestConfigV1Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -81,20 +81,20 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV2(context.Background()).XSailPointExperimental(xSailPointExperimental).Execute()
-	  //resp, r, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV2(context.Background()).XSailPointExperimental(xSailPointExperimental).Execute()
+    resp, r, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV1(context.Background()).XSailPointExperimental(xSailPointExperimental).Execute()
+	  //resp, r, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV1(context.Background()).XSailPointExperimental(xSailPointExperimental).Execute()
     if err != nil {
-	    fmt.Fprintf(os.Stderr, "Error when calling `AccountRequestConfigAPI.GetAccountRequestConfigV2``: %v\n", err)
+	    fmt.Fprintf(os.Stderr, "Error when calling `AccountRequestConfigAPI.GetAccountRequestConfigV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `GetAccountRequestConfigV2`: AccountRequestConfig
-    fmt.Fprintf(os.Stdout, "Response from `AccountRequestConfigAPI.GetAccountRequestConfigV2`: %v\n", resp)
+    // response from `GetAccountRequestConfigV1`: AccountRequestConfig
+    fmt.Fprintf(os.Stdout, "Response from `AccountRequestConfigAPI.GetAccountRequestConfigV1`: %v\n", resp)
 }
 ```
 
 [[Back to top]](#)
 
-## update-account-request-config-v2
+## update-account-request-config-v1
 :::warning experimental 
 This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
 :::
@@ -109,7 +109,7 @@ This API is currently in an experimental state. The API is subject to change bas
 Update account request config
 Update who may submit a standalone human account request. The body is a JSON Patch document. Each operation must replace one of `/allowRequestForSelf`, `/requestOnBehalfOfConfig/allowRequestOnBehalfOfAnyoneByAnyone`, or `/requestOnBehalfOfConfig/allowRequestOnBehalfOfEmployeeByManager` with a boolean. A request with any other path or operation returns 400 and leaves the stored configuration unchanged.
 
-[API Spec](https://developer.sailpoint.com/docs/api/update-account-request-config-v-2)
+[API Spec](https://developer.sailpoint.com/docs/api/update-account-request-config-v-1)
 
 ### Path Parameters
 
@@ -117,7 +117,7 @@ Update who may submit a standalone human account request. The body is a JSON Pat
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiUpdateAccountRequestConfigV2Request struct via the builder pattern
+Other parameters are passed through a pointer to a apiUpdateAccountRequestConfigV1Request struct via the builder pattern
 
 
 Name | Type | Description  | Notes
@@ -131,7 +131,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json-patch+json
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
@@ -161,14 +161,14 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV2(context.Background()).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
-	  //resp, r, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV2(context.Background()).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
+    resp, r, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV1(context.Background()).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
+	  //resp, r, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV1(context.Background()).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
     if err != nil {
-	    fmt.Fprintf(os.Stderr, "Error when calling `AccountRequestConfigAPI.UpdateAccountRequestConfigV2``: %v\n", err)
+	    fmt.Fprintf(os.Stderr, "Error when calling `AccountRequestConfigAPI.UpdateAccountRequestConfigV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `UpdateAccountRequestConfigV2`: AccountRequestConfig
-    fmt.Fprintf(os.Stdout, "Response from `AccountRequestConfigAPI.UpdateAccountRequestConfigV2`: %v\n", resp)
+    // response from `UpdateAccountRequestConfigV1`: AccountRequestConfig
+    fmt.Fprintf(os.Stdout, "Response from `AccountRequestConfigAPI.UpdateAccountRequestConfigV1`: %v\n", resp)
 }
 ```
 

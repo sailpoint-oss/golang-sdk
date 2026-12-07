@@ -14,37 +14,37 @@ import (
 	"encoding/json"
 )
 
-// checks if the GetJitActivationConfigV1429Response type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &GetJitActivationConfigV1429Response{}
+// checks if the GetJitActivationConfigsV1429Response type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &GetJitActivationConfigsV1429Response{}
 
-// GetJitActivationConfigV1429Response struct for GetJitActivationConfigV1429Response
-type GetJitActivationConfigV1429Response struct {
+// GetJitActivationConfigsV1429Response struct for GetJitActivationConfigsV1429Response
+type GetJitActivationConfigsV1429Response struct {
 	// A message describing the error
 	Message interface{} `json:"message,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _GetJitActivationConfigV1429Response GetJitActivationConfigV1429Response
+type _GetJitActivationConfigsV1429Response GetJitActivationConfigsV1429Response
 
-// NewGetJitActivationConfigV1429Response instantiates a new GetJitActivationConfigV1429Response object
+// NewGetJitActivationConfigsV1429Response instantiates a new GetJitActivationConfigsV1429Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetJitActivationConfigV1429Response() *GetJitActivationConfigV1429Response {
-	this := GetJitActivationConfigV1429Response{}
+func NewGetJitActivationConfigsV1429Response() *GetJitActivationConfigsV1429Response {
+	this := GetJitActivationConfigsV1429Response{}
 	return &this
 }
 
-// NewGetJitActivationConfigV1429ResponseWithDefaults instantiates a new GetJitActivationConfigV1429Response object
+// NewGetJitActivationConfigsV1429ResponseWithDefaults instantiates a new GetJitActivationConfigsV1429Response object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewGetJitActivationConfigV1429ResponseWithDefaults() *GetJitActivationConfigV1429Response {
-	this := GetJitActivationConfigV1429Response{}
+func NewGetJitActivationConfigsV1429ResponseWithDefaults() *GetJitActivationConfigsV1429Response {
+	this := GetJitActivationConfigsV1429Response{}
 	return &this
 }
 
 // GetMessage returns the Message field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetJitActivationConfigV1429Response) GetMessage() interface{} {
+func (o *GetJitActivationConfigsV1429Response) GetMessage() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
@@ -55,7 +55,7 @@ func (o *GetJitActivationConfigV1429Response) GetMessage() interface{} {
 // GetMessageOk returns a tuple with the Message field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetJitActivationConfigV1429Response) GetMessageOk() (*interface{}, bool) {
+func (o *GetJitActivationConfigsV1429Response) GetMessageOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Message) {
 		return nil, false
 	}
@@ -63,7 +63,7 @@ func (o *GetJitActivationConfigV1429Response) GetMessageOk() (*interface{}, bool
 }
 
 // HasMessage returns a boolean if a field has been set.
-func (o *GetJitActivationConfigV1429Response) HasMessage() bool {
+func (o *GetJitActivationConfigsV1429Response) HasMessage() bool {
 	if o != nil && !IsNil(o.Message) {
 		return true
 	}
@@ -72,11 +72,11 @@ func (o *GetJitActivationConfigV1429Response) HasMessage() bool {
 }
 
 // SetMessage gets a reference to the given interface{} and assigns it to the Message field.
-func (o *GetJitActivationConfigV1429Response) SetMessage(v interface{}) {
+func (o *GetJitActivationConfigsV1429Response) SetMessage(v interface{}) {
 	o.Message = v
 }
 
-func (o GetJitActivationConfigV1429Response) MarshalJSON() ([]byte, error) {
+func (o GetJitActivationConfigsV1429Response) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -84,7 +84,7 @@ func (o GetJitActivationConfigV1429Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o GetJitActivationConfigV1429Response) ToMap() (map[string]interface{}, error) {
+func (o GetJitActivationConfigsV1429Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Message != nil {
 		toSerialize["message"] = o.Message
@@ -97,16 +97,16 @@ func (o GetJitActivationConfigV1429Response) ToMap() (map[string]interface{}, er
 	return toSerialize, nil
 }
 
-func (o *GetJitActivationConfigV1429Response) UnmarshalJSON(data []byte) (err error) {
-	varGetJitActivationConfigV1429Response := _GetJitActivationConfigV1429Response{}
+func (o *GetJitActivationConfigsV1429Response) UnmarshalJSON(data []byte) (err error) {
+	varGetJitActivationConfigsV1429Response := _GetJitActivationConfigsV1429Response{}
 
-	err = json.Unmarshal(data, &varGetJitActivationConfigV1429Response)
+	err = json.Unmarshal(data, &varGetJitActivationConfigsV1429Response)
 
 	if err != nil {
 		return err
 	}
 
-	*o = GetJitActivationConfigV1429Response(varGetJitActivationConfigV1429Response)
+	*o = GetJitActivationConfigsV1429Response(varGetJitActivationConfigsV1429Response)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -118,38 +118,38 @@ func (o *GetJitActivationConfigV1429Response) UnmarshalJSON(data []byte) (err er
 	return err
 }
 
-type NullableGetJitActivationConfigV1429Response struct {
-	value *GetJitActivationConfigV1429Response
+type NullableGetJitActivationConfigsV1429Response struct {
+	value *GetJitActivationConfigsV1429Response
 	isSet bool
 }
 
-func (v NullableGetJitActivationConfigV1429Response) Get() *GetJitActivationConfigV1429Response {
+func (v NullableGetJitActivationConfigsV1429Response) Get() *GetJitActivationConfigsV1429Response {
 	return v.value
 }
 
-func (v *NullableGetJitActivationConfigV1429Response) Set(val *GetJitActivationConfigV1429Response) {
+func (v *NullableGetJitActivationConfigsV1429Response) Set(val *GetJitActivationConfigsV1429Response) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableGetJitActivationConfigV1429Response) IsSet() bool {
+func (v NullableGetJitActivationConfigsV1429Response) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableGetJitActivationConfigV1429Response) Unset() {
+func (v *NullableGetJitActivationConfigsV1429Response) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableGetJitActivationConfigV1429Response(val *GetJitActivationConfigV1429Response) *NullableGetJitActivationConfigV1429Response {
-	return &NullableGetJitActivationConfigV1429Response{value: val, isSet: true}
+func NewNullableGetJitActivationConfigsV1429Response(val *GetJitActivationConfigsV1429Response) *NullableGetJitActivationConfigsV1429Response {
+	return &NullableGetJitActivationConfigsV1429Response{value: val, isSet: true}
 }
 
-func (v NullableGetJitActivationConfigV1429Response) MarshalJSON() ([]byte, error) {
+func (v NullableGetJitActivationConfigsV1429Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableGetJitActivationConfigV1429Response) UnmarshalJSON(src []byte) error {
+func (v *NullableGetJitActivationConfigsV1429Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

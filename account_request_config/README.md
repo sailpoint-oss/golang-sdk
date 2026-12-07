@@ -79,8 +79,8 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*AccountRequestConfigAPI* | [**GetAccountRequestConfigV2**](docs/AccountRequestConfigAPI.md#getaccountrequestconfigv2) | **Get** /accounts/v2/account-request-config | Get account request config
-*AccountRequestConfigAPI* | [**UpdateAccountRequestConfigV2**](docs/AccountRequestConfigAPI.md#updateaccountrequestconfigv2) | **Patch** /accounts/v2/account-request-config | Update account request config
+*AccountRequestConfigAPI* | [**GetAccountRequestConfigV1**](docs/AccountRequestConfigAPI.md#getaccountrequestconfigv1) | **Get** /accounts/v1/account-request-config | Get account request config
+*AccountRequestConfigAPI* | [**UpdateAccountRequestConfigV1**](docs/AccountRequestConfigAPI.md#updateaccountrequestconfigv1) | **Patch** /accounts/v1/account-request-config | Update account request config
 
 
 ## Documentation For Models
@@ -90,8 +90,8 @@ Class | Method | HTTP request | Description
  - [ArrayInner](docs/ArrayInner.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
- - [GetAccountRequestConfigV2401Response](docs/GetAccountRequestConfigV2401Response.md)
- - [GetAccountRequestConfigV2429Response](docs/GetAccountRequestConfigV2429Response.md)
+ - [GetAccountRequestConfigV1401Response](docs/GetAccountRequestConfigV1401Response.md)
+ - [GetAccountRequestConfigV1429Response](docs/GetAccountRequestConfigV1429Response.md)
  - [JsonPatchOperation](docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](docs/JsonPatchOperationValue.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)

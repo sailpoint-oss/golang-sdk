@@ -14,37 +14,37 @@ import (
 	"encoding/json"
 )
 
-// checks if the GetJitActivationConfigV1401Response type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &GetJitActivationConfigV1401Response{}
+// checks if the GetJitActivationConfigsV1401Response type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &GetJitActivationConfigsV1401Response{}
 
-// GetJitActivationConfigV1401Response struct for GetJitActivationConfigV1401Response
-type GetJitActivationConfigV1401Response struct {
+// GetJitActivationConfigsV1401Response struct for GetJitActivationConfigsV1401Response
+type GetJitActivationConfigsV1401Response struct {
 	// A message describing the error
 	Error interface{} `json:"error,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _GetJitActivationConfigV1401Response GetJitActivationConfigV1401Response
+type _GetJitActivationConfigsV1401Response GetJitActivationConfigsV1401Response
 
-// NewGetJitActivationConfigV1401Response instantiates a new GetJitActivationConfigV1401Response object
+// NewGetJitActivationConfigsV1401Response instantiates a new GetJitActivationConfigsV1401Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetJitActivationConfigV1401Response() *GetJitActivationConfigV1401Response {
-	this := GetJitActivationConfigV1401Response{}
+func NewGetJitActivationConfigsV1401Response() *GetJitActivationConfigsV1401Response {
+	this := GetJitActivationConfigsV1401Response{}
 	return &this
 }
 
-// NewGetJitActivationConfigV1401ResponseWithDefaults instantiates a new GetJitActivationConfigV1401Response object
+// NewGetJitActivationConfigsV1401ResponseWithDefaults instantiates a new GetJitActivationConfigsV1401Response object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewGetJitActivationConfigV1401ResponseWithDefaults() *GetJitActivationConfigV1401Response {
-	this := GetJitActivationConfigV1401Response{}
+func NewGetJitActivationConfigsV1401ResponseWithDefaults() *GetJitActivationConfigsV1401Response {
+	this := GetJitActivationConfigsV1401Response{}
 	return &this
 }
 
 // GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetJitActivationConfigV1401Response) GetError() interface{} {
+func (o *GetJitActivationConfigsV1401Response) GetError() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
@@ -55,7 +55,7 @@ func (o *GetJitActivationConfigV1401Response) GetError() interface{} {
 // GetErrorOk returns a tuple with the Error field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetJitActivationConfigV1401Response) GetErrorOk() (*interface{}, bool) {
+func (o *GetJitActivationConfigsV1401Response) GetErrorOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Error) {
 		return nil, false
 	}
@@ -63,7 +63,7 @@ func (o *GetJitActivationConfigV1401Response) GetErrorOk() (*interface{}, bool) 
 }
 
 // HasError returns a boolean if a field has been set.
-func (o *GetJitActivationConfigV1401Response) HasError() bool {
+func (o *GetJitActivationConfigsV1401Response) HasError() bool {
 	if o != nil && !IsNil(o.Error) {
 		return true
 	}
@@ -72,11 +72,11 @@ func (o *GetJitActivationConfigV1401Response) HasError() bool {
 }
 
 // SetError gets a reference to the given interface{} and assigns it to the Error field.
-func (o *GetJitActivationConfigV1401Response) SetError(v interface{}) {
+func (o *GetJitActivationConfigsV1401Response) SetError(v interface{}) {
 	o.Error = v
 }
 
-func (o GetJitActivationConfigV1401Response) MarshalJSON() ([]byte, error) {
+func (o GetJitActivationConfigsV1401Response) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -84,7 +84,7 @@ func (o GetJitActivationConfigV1401Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o GetJitActivationConfigV1401Response) ToMap() (map[string]interface{}, error) {
+func (o GetJitActivationConfigsV1401Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Error != nil {
 		toSerialize["error"] = o.Error
@@ -97,16 +97,16 @@ func (o GetJitActivationConfigV1401Response) ToMap() (map[string]interface{}, er
 	return toSerialize, nil
 }
 
-func (o *GetJitActivationConfigV1401Response) UnmarshalJSON(data []byte) (err error) {
-	varGetJitActivationConfigV1401Response := _GetJitActivationConfigV1401Response{}
+func (o *GetJitActivationConfigsV1401Response) UnmarshalJSON(data []byte) (err error) {
+	varGetJitActivationConfigsV1401Response := _GetJitActivationConfigsV1401Response{}
 
-	err = json.Unmarshal(data, &varGetJitActivationConfigV1401Response)
+	err = json.Unmarshal(data, &varGetJitActivationConfigsV1401Response)
 
 	if err != nil {
 		return err
 	}
 
-	*o = GetJitActivationConfigV1401Response(varGetJitActivationConfigV1401Response)
+	*o = GetJitActivationConfigsV1401Response(varGetJitActivationConfigsV1401Response)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -118,38 +118,38 @@ func (o *GetJitActivationConfigV1401Response) UnmarshalJSON(data []byte) (err er
 	return err
 }
 
-type NullableGetJitActivationConfigV1401Response struct {
-	value *GetJitActivationConfigV1401Response
+type NullableGetJitActivationConfigsV1401Response struct {
+	value *GetJitActivationConfigsV1401Response
 	isSet bool
 }
 
-func (v NullableGetJitActivationConfigV1401Response) Get() *GetJitActivationConfigV1401Response {
+func (v NullableGetJitActivationConfigsV1401Response) Get() *GetJitActivationConfigsV1401Response {
 	return v.value
 }
 
-func (v *NullableGetJitActivationConfigV1401Response) Set(val *GetJitActivationConfigV1401Response) {
+func (v *NullableGetJitActivationConfigsV1401Response) Set(val *GetJitActivationConfigsV1401Response) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableGetJitActivationConfigV1401Response) IsSet() bool {
+func (v NullableGetJitActivationConfigsV1401Response) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableGetJitActivationConfigV1401Response) Unset() {
+func (v *NullableGetJitActivationConfigsV1401Response) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableGetJitActivationConfigV1401Response(val *GetJitActivationConfigV1401Response) *NullableGetJitActivationConfigV1401Response {
-	return &NullableGetJitActivationConfigV1401Response{value: val, isSet: true}
+func NewNullableGetJitActivationConfigsV1401Response(val *GetJitActivationConfigsV1401Response) *NullableGetJitActivationConfigsV1401Response {
+	return &NullableGetJitActivationConfigsV1401Response{value: val, isSet: true}
 }
 
-func (v NullableGetJitActivationConfigV1401Response) MarshalJSON() ([]byte, error) {
+func (v NullableGetJitActivationConfigsV1401Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableGetJitActivationConfigV1401Response) UnmarshalJSON(src []byte) error {
+func (v *NullableGetJitActivationConfigsV1401Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

@@ -21,7 +21,7 @@ var _ MappedNullable = &FormInstanceCreatedBy{}
 type FormInstanceCreatedBy struct {
 	// ID is a unique identifier
 	Id *string `json:"id,omitempty"`
-	// Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource
+	// Type is a form instance created by type enum value WORKFLOW_EXECUTION FormInstanceCreatedByTypeWorkflowExecution SOURCE FormInstanceCreatedByTypeSource ACCESS_REQUEST FormInstanceCreatedByTypeAccessRequest CREATE_MACHINE_ACCOUNT FormInstanceCreatedByTypeMachineAccount
 	Type *string `json:"type,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

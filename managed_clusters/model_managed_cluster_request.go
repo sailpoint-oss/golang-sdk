@@ -24,7 +24,7 @@ type ManagedClusterRequest struct {
 	Name string `json:"name"`
 	Type *ManagedClusterTypes `json:"type,omitempty"`
 	// ManagedProcess configuration map
-	Configuration *map[string]string `json:"configuration,omitempty"`
+	Configuration map[string]ManagedClusterRequestConfigurationValue `json:"configuration,omitempty"`
 	// ManagedCluster description
 	Description NullableString `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -107,19 +107,19 @@ func (o *ManagedClusterRequest) SetType(v ManagedClusterTypes) {
 }
 
 // GetConfiguration returns the Configuration field value if set, zero value otherwise.
-func (o *ManagedClusterRequest) GetConfiguration() map[string]string {
+func (o *ManagedClusterRequest) GetConfiguration() map[string]ManagedClusterRequestConfigurationValue {
 	if o == nil || IsNil(o.Configuration) {
-		var ret map[string]string
+		var ret map[string]ManagedClusterRequestConfigurationValue
 		return ret
 	}
-	return *o.Configuration
+	return o.Configuration
 }
 
 // GetConfigurationOk returns a tuple with the Configuration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ManagedClusterRequest) GetConfigurationOk() (*map[string]string, bool) {
+func (o *ManagedClusterRequest) GetConfigurationOk() (map[string]ManagedClusterRequestConfigurationValue, bool) {
 	if o == nil || IsNil(o.Configuration) {
-		return nil, false
+		return map[string]ManagedClusterRequestConfigurationValue{}, false
 	}
 	return o.Configuration, true
 }
@@ -133,9 +133,9 @@ func (o *ManagedClusterRequest) HasConfiguration() bool {
 	return false
 }
 
-// SetConfiguration gets a reference to the given map[string]string and assigns it to the Configuration field.
-func (o *ManagedClusterRequest) SetConfiguration(v map[string]string) {
-	o.Configuration = &v
+// SetConfiguration gets a reference to the given map[string]ManagedClusterRequestConfigurationValue and assigns it to the Configuration field.
+func (o *ManagedClusterRequest) SetConfiguration(v map[string]ManagedClusterRequestConfigurationValue) {
+	o.Configuration = v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).

@@ -79,17 +79,43 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*JITAccessAPI* | [**GetJitActivationConfigV1**](docs/JITAccessAPI.md#getjitactivationconfigv1) | **Get** /jit-activation-config/v1/{configType} | Get JIT activation policy configuration
-*JITAccessAPI* | [**PatchJitActivationConfigV1**](docs/JITAccessAPI.md#patchjitactivationconfigv1) | **Patch** /jit-activation-config/v1/{configType} | Update JIT activation policy configuration
+*JITAccessAPI* | [**CreateJitNotificationActivationConfigV1**](docs/JITAccessAPI.md#createjitnotificationactivationconfigv1) | **Post** /jit-activation-config/v1/notification | Create JIT notification configuration
+*JITAccessAPI* | [**CreateJitTicketActivationConfigV1**](docs/JITAccessAPI.md#createjitticketactivationconfigv1) | **Post** /jit-activation-config/v1/ticket | Create JIT ticket configuration
+*JITAccessAPI* | [**DeleteJitNotificationActivationConfigV1**](docs/JITAccessAPI.md#deletejitnotificationactivationconfigv1) | **Delete** /jit-activation-config/v1/notification/{configId} | Delete a JIT notification configuration
+*JITAccessAPI* | [**DeleteJitTicketActivationConfigV1**](docs/JITAccessAPI.md#deletejitticketactivationconfigv1) | **Delete** /jit-activation-config/v1/ticket/{configId} | Delete a JIT ticket configuration
+*JITAccessAPI* | [**GetJitActivationConfigV1**](docs/JITAccessAPI.md#getjitactivationconfigv1) | **Get** /jit-activation-config/v1/policy | Get JIT activation policy configuration
+*JITAccessAPI* | [**GetJitActivationConfigsV1**](docs/JITAccessAPI.md#getjitactivationconfigsv1) | **Get** /jit-activation-config/v1 | Get JIT activation configurations
+*JITAccessAPI* | [**GetJitNotificationActivationConfigByIdV1**](docs/JITAccessAPI.md#getjitnotificationactivationconfigbyidv1) | **Get** /jit-activation-config/v1/notification/{configId} | Get a JIT notification configuration
+*JITAccessAPI* | [**GetJitNotificationActivationConfigV1**](docs/JITAccessAPI.md#getjitnotificationactivationconfigv1) | **Get** /jit-activation-config/v1/notification | List JIT notification configurations
+*JITAccessAPI* | [**GetJitTicketActivationConfigByIdV1**](docs/JITAccessAPI.md#getjitticketactivationconfigbyidv1) | **Get** /jit-activation-config/v1/ticket/{configId} | Get a JIT ticket configuration
+*JITAccessAPI* | [**GetJitTicketActivationConfigV1**](docs/JITAccessAPI.md#getjitticketactivationconfigv1) | **Get** /jit-activation-config/v1/ticket | List JIT ticket configurations
+*JITAccessAPI* | [**PatchJitActivationConfigV1**](docs/JITAccessAPI.md#patchjitactivationconfigv1) | **Patch** /jit-activation-config/v1/policy | Update JIT activation policy configuration
+*JITAccessAPI* | [**PatchJitNotificationActivationConfigV1**](docs/JITAccessAPI.md#patchjitnotificationactivationconfigv1) | **Patch** /jit-activation-config/v1/notification/{configId} | Update a JIT notification configuration
+*JITAccessAPI* | [**PatchJitTicketActivationConfigV1**](docs/JITAccessAPI.md#patchjitticketactivationconfigv1) | **Patch** /jit-activation-config/v1/ticket/{configId} | Update a JIT ticket configuration
+*JITAccessAPI* | [**TestJitTicketConnectionV1**](docs/JITAccessAPI.md#testjitticketconnectionv1) | **Post** /jit-activation-config/v1/ticket/{configId}/test-connection | Test JIT ticket connection
+*JITAccessAPI* | [**TestJitTicketReferenceV1**](docs/JITAccessAPI.md#testjitticketreferencev1) | **Post** /jit-activation-config/v1/ticket/validate-reference | Test JIT ticket reference
 
 
 ## Documentation For Models
 
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
- - [GetJitActivationConfigV1401Response](docs/GetJitActivationConfigV1401Response.md)
- - [GetJitActivationConfigV1429Response](docs/GetJitActivationConfigV1429Response.md)
+ - [GetJitActivationConfigsV1401Response](docs/GetJitActivationConfigsV1401Response.md)
+ - [GetJitActivationConfigsV1429Response](docs/GetJitActivationConfigsV1429Response.md)
+ - [JITActivationConfigListInner](docs/JITActivationConfigListInner.md)
+ - [JITActivationConfigNotificationItem](docs/JITActivationConfigNotificationItem.md)
+ - [JITActivationConfigPolicyItem](docs/JITActivationConfigPolicyItem.md)
+ - [JITActivationConfigResourcePatchOperation](docs/JITActivationConfigResourcePatchOperation.md)
+ - [JITActivationConfigResourcePatchOperationValue](docs/JITActivationConfigResourcePatchOperationValue.md)
  - [JITActivationConfigResponse](docs/JITActivationConfigResponse.md)
+ - [JITActivationConfigTicketItem](docs/JITActivationConfigTicketItem.md)
+ - [JITNotificationConfig](docs/JITNotificationConfig.md)
+ - [JITNotificationConfigCreateRequest](docs/JITNotificationConfigCreateRequest.md)
+ - [JITTicketConfig](docs/JITTicketConfig.md)
+ - [JITTicketConfigCreateRequest](docs/JITTicketConfigCreateRequest.md)
+ - [JITTicketConnectionTestResponse](docs/JITTicketConnectionTestResponse.md)
+ - [JITTicketValidateReferenceRequest](docs/JITTicketValidateReferenceRequest.md)
+ - [JITTicketValidateReferenceResponse](docs/JITTicketValidateReferenceResponse.md)
  - [JitAccessOperationRequest](docs/JitAccessOperationRequest.md)
  - [JitAccessOperationRequestValue](docs/JitAccessOperationRequestValue.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)

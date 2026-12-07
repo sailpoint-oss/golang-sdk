@@ -22,7 +22,6 @@ const (
 	SUBSCRIPTIONTYPE_HTTP SubscriptionType = "HTTP"
 	SUBSCRIPTIONTYPE_EVENTBRIDGE SubscriptionType = "EVENTBRIDGE"
 	SUBSCRIPTIONTYPE_INLINE SubscriptionType = "INLINE"
-	SUBSCRIPTIONTYPE_SCRIPT SubscriptionType = "SCRIPT"
 	SUBSCRIPTIONTYPE_WORKFLOW SubscriptionType = "WORKFLOW"
 )
 
@@ -31,7 +30,6 @@ var AllowedSubscriptionTypeEnumValues = []SubscriptionType{
 	"HTTP",
 	"EVENTBRIDGE",
 	"INLINE",
-	"SCRIPT",
 	"WORKFLOW",
 }
 

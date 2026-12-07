@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'ServiceDeskIntegrationDto', 'V1Servic
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **string** | Unique identifier for the Service Desk integration | [optional] 
+**Id** | Pointer to **NullableString** | Unique identifier for the Service Desk integration | [optional] 
 **Name** | **string** | Service Desk integration's name. The name must be unique. | 
 **Created** | Pointer to **SailPointTime** | The date and time the Service Desk integration was created | [optional] 
 **Modified** | Pointer to **SailPointTime** | The date and time the Service Desk integration was last modified | [optional] 
@@ -23,8 +23,8 @@ Name | Type | Description | Notes
 **Type** | **string** | Service Desk integration types:  - ServiceNowSDIM - ServiceNow  | [default to "ServiceNowSDIM"]
 **OwnerRef** | Pointer to [**OwnerDto**](owner-dto) |  | [optional] 
 **ClusterRef** | Pointer to [**SourceClusterDto**](source-cluster-dto) |  | [optional] 
-**Cluster** | Pointer to **NullableString** | Cluster ID for the Service Desk integration (replaced by clusterRef, retained for backward compatibility). | [optional] 
-**ManagedSources** | Pointer to **[]string** | Source IDs for the Service Desk integration (replaced by provisioningConfig.managedSResourceRefs, but retained here for backward compatibility). | [optional] 
+**Cluster** | Pointer to **NullableString** | Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration. | [optional] 
+**ManagedSources** | Pointer to **[]string** | Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration. | [optional] 
 **ProvisioningConfig** | Pointer to [**ProvisioningConfig**](provisioning-config) |  | [optional] 
 **Attributes** | **map[string]interface{}** | Service Desk integration's attributes. Validation constraints enforced by the implementation. | 
 **BeforeProvisioningRule** | Pointer to [**BeforeProvisioningRuleDto**](before-provisioning-rule-dto) |  | [optional] 
@@ -73,6 +73,16 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### SetIdNil
+
+`func (o *ServiceDeskIntegrationDto) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *ServiceDeskIntegrationDto) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetName
 
 `func (o *ServiceDeskIntegrationDto) GetName() string`

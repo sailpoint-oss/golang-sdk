@@ -14,37 +14,37 @@ import (
 	"encoding/json"
 )
 
-// checks if the GetAccountRequestConfigV2401Response type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &GetAccountRequestConfigV2401Response{}
+// checks if the GetAccountRequestConfigV1401Response type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &GetAccountRequestConfigV1401Response{}
 
-// GetAccountRequestConfigV2401Response struct for GetAccountRequestConfigV2401Response
-type GetAccountRequestConfigV2401Response struct {
+// GetAccountRequestConfigV1401Response struct for GetAccountRequestConfigV1401Response
+type GetAccountRequestConfigV1401Response struct {
 	// A message describing the error
 	Error interface{} `json:"error,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
-type _GetAccountRequestConfigV2401Response GetAccountRequestConfigV2401Response
+type _GetAccountRequestConfigV1401Response GetAccountRequestConfigV1401Response
 
-// NewGetAccountRequestConfigV2401Response instantiates a new GetAccountRequestConfigV2401Response object
+// NewGetAccountRequestConfigV1401Response instantiates a new GetAccountRequestConfigV1401Response object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetAccountRequestConfigV2401Response() *GetAccountRequestConfigV2401Response {
-	this := GetAccountRequestConfigV2401Response{}
+func NewGetAccountRequestConfigV1401Response() *GetAccountRequestConfigV1401Response {
+	this := GetAccountRequestConfigV1401Response{}
 	return &this
 }
 
-// NewGetAccountRequestConfigV2401ResponseWithDefaults instantiates a new GetAccountRequestConfigV2401Response object
+// NewGetAccountRequestConfigV1401ResponseWithDefaults instantiates a new GetAccountRequestConfigV1401Response object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewGetAccountRequestConfigV2401ResponseWithDefaults() *GetAccountRequestConfigV2401Response {
-	this := GetAccountRequestConfigV2401Response{}
+func NewGetAccountRequestConfigV1401ResponseWithDefaults() *GetAccountRequestConfigV1401Response {
+	this := GetAccountRequestConfigV1401Response{}
 	return &this
 }
 
 // GetError returns the Error field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetAccountRequestConfigV2401Response) GetError() interface{} {
+func (o *GetAccountRequestConfigV1401Response) GetError() interface{} {
 	if o == nil {
 		var ret interface{}
 		return ret
@@ -55,7 +55,7 @@ func (o *GetAccountRequestConfigV2401Response) GetError() interface{} {
 // GetErrorOk returns a tuple with the Error field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetAccountRequestConfigV2401Response) GetErrorOk() (*interface{}, bool) {
+func (o *GetAccountRequestConfigV1401Response) GetErrorOk() (*interface{}, bool) {
 	if o == nil || IsNil(o.Error) {
 		return nil, false
 	}
@@ -63,7 +63,7 @@ func (o *GetAccountRequestConfigV2401Response) GetErrorOk() (*interface{}, bool)
 }
 
 // HasError returns a boolean if a field has been set.
-func (o *GetAccountRequestConfigV2401Response) HasError() bool {
+func (o *GetAccountRequestConfigV1401Response) HasError() bool {
 	if o != nil && !IsNil(o.Error) {
 		return true
 	}
@@ -72,11 +72,11 @@ func (o *GetAccountRequestConfigV2401Response) HasError() bool {
 }
 
 // SetError gets a reference to the given interface{} and assigns it to the Error field.
-func (o *GetAccountRequestConfigV2401Response) SetError(v interface{}) {
+func (o *GetAccountRequestConfigV1401Response) SetError(v interface{}) {
 	o.Error = v
 }
 
-func (o GetAccountRequestConfigV2401Response) MarshalJSON() ([]byte, error) {
+func (o GetAccountRequestConfigV1401Response) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -84,7 +84,7 @@ func (o GetAccountRequestConfigV2401Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o GetAccountRequestConfigV2401Response) ToMap() (map[string]interface{}, error) {
+func (o GetAccountRequestConfigV1401Response) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Error != nil {
 		toSerialize["error"] = o.Error
@@ -97,16 +97,16 @@ func (o GetAccountRequestConfigV2401Response) ToMap() (map[string]interface{}, e
 	return toSerialize, nil
 }
 
-func (o *GetAccountRequestConfigV2401Response) UnmarshalJSON(data []byte) (err error) {
-	varGetAccountRequestConfigV2401Response := _GetAccountRequestConfigV2401Response{}
+func (o *GetAccountRequestConfigV1401Response) UnmarshalJSON(data []byte) (err error) {
+	varGetAccountRequestConfigV1401Response := _GetAccountRequestConfigV1401Response{}
 
-	err = json.Unmarshal(data, &varGetAccountRequestConfigV2401Response)
+	err = json.Unmarshal(data, &varGetAccountRequestConfigV1401Response)
 
 	if err != nil {
 		return err
 	}
 
-	*o = GetAccountRequestConfigV2401Response(varGetAccountRequestConfigV2401Response)
+	*o = GetAccountRequestConfigV1401Response(varGetAccountRequestConfigV1401Response)
 
 	additionalProperties := make(map[string]interface{})
 
@@ -118,38 +118,38 @@ func (o *GetAccountRequestConfigV2401Response) UnmarshalJSON(data []byte) (err e
 	return err
 }
 
-type NullableGetAccountRequestConfigV2401Response struct {
-	value *GetAccountRequestConfigV2401Response
+type NullableGetAccountRequestConfigV1401Response struct {
+	value *GetAccountRequestConfigV1401Response
 	isSet bool
 }
 
-func (v NullableGetAccountRequestConfigV2401Response) Get() *GetAccountRequestConfigV2401Response {
+func (v NullableGetAccountRequestConfigV1401Response) Get() *GetAccountRequestConfigV1401Response {
 	return v.value
 }
 
-func (v *NullableGetAccountRequestConfigV2401Response) Set(val *GetAccountRequestConfigV2401Response) {
+func (v *NullableGetAccountRequestConfigV1401Response) Set(val *GetAccountRequestConfigV1401Response) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableGetAccountRequestConfigV2401Response) IsSet() bool {
+func (v NullableGetAccountRequestConfigV1401Response) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableGetAccountRequestConfigV2401Response) Unset() {
+func (v *NullableGetAccountRequestConfigV1401Response) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableGetAccountRequestConfigV2401Response(val *GetAccountRequestConfigV2401Response) *NullableGetAccountRequestConfigV2401Response {
-	return &NullableGetAccountRequestConfigV2401Response{value: val, isSet: true}
+func NewNullableGetAccountRequestConfigV1401Response(val *GetAccountRequestConfigV1401Response) *NullableGetAccountRequestConfigV1401Response {
+	return &NullableGetAccountRequestConfigV1401Response{value: val, isSet: true}
 }
 
-func (v NullableGetAccountRequestConfigV2401Response) MarshalJSON() ([]byte, error) {
+func (v NullableGetAccountRequestConfigV1401Response) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableGetAccountRequestConfigV2401Response) UnmarshalJSON(src []byte) error {
+func (v *NullableGetAccountRequestConfigV1401Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

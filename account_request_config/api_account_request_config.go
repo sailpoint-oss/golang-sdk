@@ -22,32 +22,32 @@ import (
 // AccountRequestConfigAPIService AccountRequestConfigAPI service
 type AccountRequestConfigAPIService service
 
-type ApiGetAccountRequestConfigV2Request struct {
+type ApiGetAccountRequestConfigV1Request struct {
 	ctx context.Context
 	ApiService *AccountRequestConfigAPIService
 	xSailPointExperimental *string
 }
 
 // Use this header to enable this experimental API.
-func (r ApiGetAccountRequestConfigV2Request) XSailPointExperimental(xSailPointExperimental string) ApiGetAccountRequestConfigV2Request {
+func (r ApiGetAccountRequestConfigV1Request) XSailPointExperimental(xSailPointExperimental string) ApiGetAccountRequestConfigV1Request {
 	r.xSailPointExperimental = &xSailPointExperimental
 	return r
 }
 
-func (r ApiGetAccountRequestConfigV2Request) Execute() (*AccountRequestConfig, *http.Response, error) {
-	return r.ApiService.GetAccountRequestConfigV2Execute(r)
+func (r ApiGetAccountRequestConfigV1Request) Execute() (*AccountRequestConfig, *http.Response, error) {
+	return r.ApiService.GetAccountRequestConfigV1Execute(r)
 }
 
 /*
-GetAccountRequestConfigV2 Get account request config
+GetAccountRequestConfigV1 Get account request config
 
 Get the tenant configuration that controls who may submit a standalone human account request. The first read for a tenant creates the configuration with every option false.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetAccountRequestConfigV2Request
+ @return ApiGetAccountRequestConfigV1Request
 */
-func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV2(ctx context.Context) ApiGetAccountRequestConfigV2Request {
-	return ApiGetAccountRequestConfigV2Request{
+func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV1(ctx context.Context) ApiGetAccountRequestConfigV1Request {
+	return ApiGetAccountRequestConfigV1Request{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -55,7 +55,7 @@ func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV2(ctx context.C
 
 // Execute executes the request
 //  @return AccountRequestConfig
-func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV2Execute(r ApiGetAccountRequestConfigV2Request) (*AccountRequestConfig, *http.Response, error) {
+func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV1Execute(r ApiGetAccountRequestConfigV1Request) (*AccountRequestConfig, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
@@ -63,12 +63,12 @@ func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV2Execute(r ApiG
 		localVarReturnValue  *AccountRequestConfig
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountRequestConfigAPIService.GetAccountRequestConfigV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountRequestConfigAPIService.GetAccountRequestConfigV1")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/accounts/v2/account-request-config"
+	localVarPath := localBasePath + "/accounts/v1/account-request-config"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -135,7 +135,7 @@ func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV2Execute(r ApiG
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GetAccountRequestConfigV2401Response
+			var v GetAccountRequestConfigV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -168,7 +168,7 @@ func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV2Execute(r ApiG
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v GetAccountRequestConfigV2429Response
+			var v GetAccountRequestConfigV1429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -203,7 +203,7 @@ func (a *AccountRequestConfigAPIService) GetAccountRequestConfigV2Execute(r ApiG
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiUpdateAccountRequestConfigV2Request struct {
+type ApiUpdateAccountRequestConfigV1Request struct {
 	ctx context.Context
 	ApiService *AccountRequestConfigAPIService
 	xSailPointExperimental *string
@@ -211,31 +211,31 @@ type ApiUpdateAccountRequestConfigV2Request struct {
 }
 
 // Use this header to enable this experimental API.
-func (r ApiUpdateAccountRequestConfigV2Request) XSailPointExperimental(xSailPointExperimental string) ApiUpdateAccountRequestConfigV2Request {
+func (r ApiUpdateAccountRequestConfigV1Request) XSailPointExperimental(xSailPointExperimental string) ApiUpdateAccountRequestConfigV1Request {
 	r.xSailPointExperimental = &xSailPointExperimental
 	return r
 }
 
 // JSON Patch operations, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).
-func (r ApiUpdateAccountRequestConfigV2Request) JsonPatchOperation(jsonPatchOperation []JsonPatchOperation) ApiUpdateAccountRequestConfigV2Request {
+func (r ApiUpdateAccountRequestConfigV1Request) JsonPatchOperation(jsonPatchOperation []JsonPatchOperation) ApiUpdateAccountRequestConfigV1Request {
 	r.jsonPatchOperation = &jsonPatchOperation
 	return r
 }
 
-func (r ApiUpdateAccountRequestConfigV2Request) Execute() (*AccountRequestConfig, *http.Response, error) {
-	return r.ApiService.UpdateAccountRequestConfigV2Execute(r)
+func (r ApiUpdateAccountRequestConfigV1Request) Execute() (*AccountRequestConfig, *http.Response, error) {
+	return r.ApiService.UpdateAccountRequestConfigV1Execute(r)
 }
 
 /*
-UpdateAccountRequestConfigV2 Update account request config
+UpdateAccountRequestConfigV1 Update account request config
 
 Update who may submit a standalone human account request. The body is a JSON Patch document. Each operation must replace one of `/allowRequestForSelf`, `/requestOnBehalfOfConfig/allowRequestOnBehalfOfAnyoneByAnyone`, or `/requestOnBehalfOfConfig/allowRequestOnBehalfOfEmployeeByManager` with a boolean. A request with any other path or operation returns 400 and leaves the stored configuration unchanged.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiUpdateAccountRequestConfigV2Request
+ @return ApiUpdateAccountRequestConfigV1Request
 */
-func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV2(ctx context.Context) ApiUpdateAccountRequestConfigV2Request {
-	return ApiUpdateAccountRequestConfigV2Request{
+func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV1(ctx context.Context) ApiUpdateAccountRequestConfigV1Request {
+	return ApiUpdateAccountRequestConfigV1Request{
 		ApiService: a,
 		ctx: ctx,
 	}
@@ -243,7 +243,7 @@ func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV2(ctx contex
 
 // Execute executes the request
 //  @return AccountRequestConfig
-func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV2Execute(r ApiUpdateAccountRequestConfigV2Request) (*AccountRequestConfig, *http.Response, error) {
+func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV1Execute(r ApiUpdateAccountRequestConfigV1Request) (*AccountRequestConfig, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPatch
 		localVarPostBody     interface{}
@@ -251,12 +251,12 @@ func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV2Execute(r A
 		localVarReturnValue  *AccountRequestConfig
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountRequestConfigAPIService.UpdateAccountRequestConfigV2")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AccountRequestConfigAPIService.UpdateAccountRequestConfigV1")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/accounts/v2/account-request-config"
+	localVarPath := localBasePath + "/accounts/v1/account-request-config"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -281,7 +281,7 @@ func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV2Execute(r A
 	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json-patch+json"}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -334,7 +334,7 @@ func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV2Execute(r A
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v GetAccountRequestConfigV2401Response
+			var v GetAccountRequestConfigV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -367,7 +367,7 @@ func (a *AccountRequestConfigAPIService) UpdateAccountRequestConfigV2Execute(r A
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
-			var v GetAccountRequestConfigV2429Response
+			var v GetAccountRequestConfigV1429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

@@ -22,11 +22,11 @@ func Test_account_request_config_AccountRequestConfigAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test AccountRequestConfigAPIService GetAccountRequestConfigV2", func(t *testing.T) {
+	t.Run("Test AccountRequestConfigAPIService GetAccountRequestConfigV1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV2(context.Background()).Execute()
+		resp, httpRes, err := apiClient.AccountRequestConfigAPI.GetAccountRequestConfigV1(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -34,11 +34,11 @@ func Test_account_request_config_AccountRequestConfigAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test AccountRequestConfigAPIService UpdateAccountRequestConfigV2", func(t *testing.T) {
+	t.Run("Test AccountRequestConfigAPIService UpdateAccountRequestConfigV1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV2(context.Background()).Execute()
+		resp, httpRes, err := apiClient.AccountRequestConfigAPI.UpdateAccountRequestConfigV1(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

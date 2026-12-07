@@ -118,6 +118,7 @@ Class | Method | HTTP request | Description
  - [ManagedClusterQueue](docs/ManagedClusterQueue.md)
  - [ManagedClusterRedis](docs/ManagedClusterRedis.md)
  - [ManagedClusterRequest](docs/ManagedClusterRequest.md)
+ - [ManagedClusterRequestConfigurationValue](docs/ManagedClusterRequestConfigurationValue.md)
  - [ManagedClusterTypes](docs/ManagedClusterTypes.md)
  - [ManagedClusterUpdatePreferences](docs/ManagedClusterUpdatePreferences.md)
  - [PutClientLogConfigurationV1Request](docs/PutClientLogConfigurationV1Request.md)

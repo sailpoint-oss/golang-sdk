@@ -20,7 +20,7 @@ var _ MappedNullable = &ProvisioningConfigPlanInitializerScript{}
 // ProvisioningConfigPlanInitializerScript This is a reference to a plan initializer script.
 type ProvisioningConfigPlanInitializerScript struct {
 	// This is a Rule that allows provisioning instruction changes.
-	Source *string `json:"source,omitempty"`
+	Source NullableString `json:"source,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -43,36 +43,46 @@ func NewProvisioningConfigPlanInitializerScriptWithDefaults() *ProvisioningConfi
 	return &this
 }
 
-// GetSource returns the Source field value if set, zero value otherwise.
+// GetSource returns the Source field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProvisioningConfigPlanInitializerScript) GetSource() string {
-	if o == nil || IsNil(o.Source) {
+	if o == nil || IsNil(o.Source.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Source
+	return *o.Source.Get()
 }
 
 // GetSourceOk returns a tuple with the Source field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ProvisioningConfigPlanInitializerScript) GetSourceOk() (*string, bool) {
-	if o == nil || IsNil(o.Source) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Source, true
+	return o.Source.Get(), o.Source.IsSet()
 }
 
 // HasSource returns a boolean if a field has been set.
 func (o *ProvisioningConfigPlanInitializerScript) HasSource() bool {
-	if o != nil && !IsNil(o.Source) {
+	if o != nil && o.Source.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSource gets a reference to the given string and assigns it to the Source field.
+// SetSource gets a reference to the given NullableString and assigns it to the Source field.
 func (o *ProvisioningConfigPlanInitializerScript) SetSource(v string) {
-	o.Source = &v
+	o.Source.Set(&v)
+}
+// SetSourceNil sets the value for Source to be an explicit nil
+func (o *ProvisioningConfigPlanInitializerScript) SetSourceNil() {
+	o.Source.Set(nil)
+}
+
+// UnsetSource ensures that no value is present for Source, not even an explicit nil
+func (o *ProvisioningConfigPlanInitializerScript) UnsetSource() {
+	o.Source.Unset()
 }
 
 func (o ProvisioningConfigPlanInitializerScript) MarshalJSON() ([]byte, error) {
@@ -85,8 +95,8 @@ func (o ProvisioningConfigPlanInitializerScript) MarshalJSON() ([]byte, error) {
 
 func (o ProvisioningConfigPlanInitializerScript) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Source) {
-		toSerialize["source"] = o.Source
+	if o.Source.IsSet() {
+		toSerialize["source"] = o.Source.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

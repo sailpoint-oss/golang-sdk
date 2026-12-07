@@ -22,7 +22,7 @@ var _ MappedNullable = &ServiceDeskIntegrationDto{}
 // ServiceDeskIntegrationDto struct for ServiceDeskIntegrationDto
 type ServiceDeskIntegrationDto struct {
 	// Unique identifier for the Service Desk integration
-	Id *string `json:"id,omitempty"`
+	Id NullableString `json:"id,omitempty"`
 	// Service Desk integration's name. The name must be unique.
 	Name string `json:"name"`
 	// The date and time the Service Desk integration was created
@@ -35,10 +35,10 @@ type ServiceDeskIntegrationDto struct {
 	Type string `json:"type"`
 	OwnerRef *OwnerDto `json:"ownerRef,omitempty"`
 	ClusterRef *SourceClusterDto `json:"clusterRef,omitempty"`
-	// Cluster ID for the Service Desk integration (replaced by clusterRef, retained for backward compatibility).
+	// Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration.
 	// Deprecated
 	Cluster NullableString `json:"cluster,omitempty"`
-	// Source IDs for the Service Desk integration (replaced by provisioningConfig.managedSResourceRefs, but retained here for backward compatibility).
+	// Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration.
 	// Deprecated
 	ManagedSources []string `json:"managedSources,omitempty"`
 	ProvisioningConfig *ProvisioningConfig `json:"provisioningConfig,omitempty"`
@@ -73,36 +73,46 @@ func NewServiceDeskIntegrationDtoWithDefaults() *ServiceDeskIntegrationDto {
 	return &this
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceDeskIntegrationDto) GetId() string {
-	if o == nil || IsNil(o.Id) {
+	if o == nil || IsNil(o.Id.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Id
+	return *o.Id.Get()
 }
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceDeskIntegrationDto) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return o.Id.Get(), o.Id.IsSet()
 }
 
 // HasId returns a boolean if a field has been set.
 func (o *ServiceDeskIntegrationDto) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
+	if o != nil && o.Id.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
 func (o *ServiceDeskIntegrationDto) SetId(v string) {
-	o.Id = &v
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *ServiceDeskIntegrationDto) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *ServiceDeskIntegrationDto) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetName returns the Name field value
@@ -483,8 +493,8 @@ func (o ServiceDeskIntegrationDto) MarshalJSON() ([]byte, error) {
 
 func (o ServiceDeskIntegrationDto) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	toSerialize["name"] = o.Name
 	if !IsNil(o.Created) {

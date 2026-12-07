@@ -34,6 +34,7 @@ docs/ManagedClusterKeyPair.md
 docs/ManagedClusterQueue.md
 docs/ManagedClusterRedis.md
 docs/ManagedClusterRequest.md
+docs/ManagedClusterRequestConfigurationValue.md
 docs/ManagedClusterTypes.md
 docs/ManagedClusterUpdatePreferences.md
 docs/ManagedClustersAPI.md
@@ -71,6 +72,7 @@ model_managed_cluster_key_pair.go
 model_managed_cluster_queue.go
 model_managed_cluster_redis.go
 model_managed_cluster_request.go
+model_managed_cluster_request_configuration_value.go
 model_managed_cluster_types.go
 model_managed_cluster_update_preferences.go
 model_put_client_log_configuration_v1_request.go

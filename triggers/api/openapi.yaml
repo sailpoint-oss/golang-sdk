@@ -3475,7 +3475,6 @@ components:
       - HTTP
       - EVENTBRIDGE
       - INLINE
-      - SCRIPT
       - WORKFLOW
       example: HTTP
       type: string

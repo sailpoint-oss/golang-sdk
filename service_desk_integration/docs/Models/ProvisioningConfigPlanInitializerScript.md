@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'ProvisioningConfigPlanInitializerScri
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Source** | Pointer to **string** | This is a Rule that allows provisioning instruction changes. | [optional] 
+**Source** | Pointer to **NullableString** | This is a Rule that allows provisioning instruction changes. | [optional] 
 
 ## Methods
 
@@ -61,4 +61,14 @@ SetSource sets Source field to given value.
 
 HasSource returns a boolean if a field has been set.
 
+### SetSourceNil
+
+`func (o *ProvisioningConfigPlanInitializerScript) SetSourceNil(b bool)`
+
+ SetSourceNil sets the value for Source to be an explicit nil
+
+### UnsetSource
+`func (o *ProvisioningConfigPlanInitializerScript) UnsetSource()`
+
+UnsetSource ensures that no value is present for Source, not even an explicit nil
 
