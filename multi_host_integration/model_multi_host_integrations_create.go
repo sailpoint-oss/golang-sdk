@@ -25,13 +25,13 @@ type MultiHostIntegrationsCreate struct {
 	Name string `json:"name"`
 	// Multi-Host Integration's human-readable description.
 	Description string `json:"description"`
-	Owner MultiHostIntegrationsOwner `json:"owner"`
-	Cluster NullableMultiHostIntegrationsCluster `json:"cluster,omitempty"`
+	Owner MultiHostIntegrationsCreateOwner `json:"owner"`
+	Cluster NullableMultiHostIntegrationsCreateCluster `json:"cluster,omitempty"`
 	// Connector script name.
 	Connector string `json:"connector"`
 	// Multi-Host Integration specific configuration. User can add any number of additional attributes. e.g. maxSourcesPerAggGroup, maxAllowedSources etc.
 	ConnectorAttributes map[string]interface{} `json:"connectorAttributes,omitempty"`
-	ManagementWorkgroup NullableMultiHostIntegrationsManagementWorkgroup `json:"managementWorkgroup,omitempty"`
+	ManagementWorkgroup NullableMultiHostIntegrationsCreateManagementWorkgroup `json:"managementWorkgroup,omitempty"`
 	// Date-time when the source was created
 	Created *SailPointTime `json:"created,omitempty"`
 	// Date-time when the source was last modified.
@@ -45,7 +45,7 @@ type _MultiHostIntegrationsCreate MultiHostIntegrationsCreate
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMultiHostIntegrationsCreate(name string, description string, owner MultiHostIntegrationsOwner, connector string) *MultiHostIntegrationsCreate {
+func NewMultiHostIntegrationsCreate(name string, description string, owner MultiHostIntegrationsCreateOwner, connector string) *MultiHostIntegrationsCreate {
 	this := MultiHostIntegrationsCreate{}
 	this.Name = name
 	this.Description = description
@@ -111,9 +111,9 @@ func (o *MultiHostIntegrationsCreate) SetDescription(v string) {
 }
 
 // GetOwner returns the Owner field value
-func (o *MultiHostIntegrationsCreate) GetOwner() MultiHostIntegrationsOwner {
+func (o *MultiHostIntegrationsCreate) GetOwner() MultiHostIntegrationsCreateOwner {
 	if o == nil {
-		var ret MultiHostIntegrationsOwner
+		var ret MultiHostIntegrationsCreateOwner
 		return ret
 	}
 
@@ -122,7 +122,7 @@ func (o *MultiHostIntegrationsCreate) GetOwner() MultiHostIntegrationsOwner {
 
 // GetOwnerOk returns a tuple with the Owner field value
 // and a boolean to check if the value has been set.
-func (o *MultiHostIntegrationsCreate) GetOwnerOk() (*MultiHostIntegrationsOwner, bool) {
+func (o *MultiHostIntegrationsCreate) GetOwnerOk() (*MultiHostIntegrationsCreateOwner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -130,14 +130,14 @@ func (o *MultiHostIntegrationsCreate) GetOwnerOk() (*MultiHostIntegrationsOwner,
 }
 
 // SetOwner sets field value
-func (o *MultiHostIntegrationsCreate) SetOwner(v MultiHostIntegrationsOwner) {
+func (o *MultiHostIntegrationsCreate) SetOwner(v MultiHostIntegrationsCreateOwner) {
 	o.Owner = v
 }
 
 // GetCluster returns the Cluster field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MultiHostIntegrationsCreate) GetCluster() MultiHostIntegrationsCluster {
+func (o *MultiHostIntegrationsCreate) GetCluster() MultiHostIntegrationsCreateCluster {
 	if o == nil || IsNil(o.Cluster.Get()) {
-		var ret MultiHostIntegrationsCluster
+		var ret MultiHostIntegrationsCreateCluster
 		return ret
 	}
 	return *o.Cluster.Get()
@@ -146,7 +146,7 @@ func (o *MultiHostIntegrationsCreate) GetCluster() MultiHostIntegrationsCluster 
 // GetClusterOk returns a tuple with the Cluster field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MultiHostIntegrationsCreate) GetClusterOk() (*MultiHostIntegrationsCluster, bool) {
+func (o *MultiHostIntegrationsCreate) GetClusterOk() (*MultiHostIntegrationsCreateCluster, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -162,8 +162,8 @@ func (o *MultiHostIntegrationsCreate) HasCluster() bool {
 	return false
 }
 
-// SetCluster gets a reference to the given NullableMultiHostIntegrationsCluster and assigns it to the Cluster field.
-func (o *MultiHostIntegrationsCreate) SetCluster(v MultiHostIntegrationsCluster) {
+// SetCluster gets a reference to the given NullableMultiHostIntegrationsCreateCluster and assigns it to the Cluster field.
+func (o *MultiHostIntegrationsCreate) SetCluster(v MultiHostIntegrationsCreateCluster) {
 	o.Cluster.Set(&v)
 }
 // SetClusterNil sets the value for Cluster to be an explicit nil
@@ -233,9 +233,9 @@ func (o *MultiHostIntegrationsCreate) SetConnectorAttributes(v map[string]interf
 }
 
 // GetManagementWorkgroup returns the ManagementWorkgroup field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MultiHostIntegrationsCreate) GetManagementWorkgroup() MultiHostIntegrationsManagementWorkgroup {
+func (o *MultiHostIntegrationsCreate) GetManagementWorkgroup() MultiHostIntegrationsCreateManagementWorkgroup {
 	if o == nil || IsNil(o.ManagementWorkgroup.Get()) {
-		var ret MultiHostIntegrationsManagementWorkgroup
+		var ret MultiHostIntegrationsCreateManagementWorkgroup
 		return ret
 	}
 	return *o.ManagementWorkgroup.Get()
@@ -244,7 +244,7 @@ func (o *MultiHostIntegrationsCreate) GetManagementWorkgroup() MultiHostIntegrat
 // GetManagementWorkgroupOk returns a tuple with the ManagementWorkgroup field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MultiHostIntegrationsCreate) GetManagementWorkgroupOk() (*MultiHostIntegrationsManagementWorkgroup, bool) {
+func (o *MultiHostIntegrationsCreate) GetManagementWorkgroupOk() (*MultiHostIntegrationsCreateManagementWorkgroup, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -260,8 +260,8 @@ func (o *MultiHostIntegrationsCreate) HasManagementWorkgroup() bool {
 	return false
 }
 
-// SetManagementWorkgroup gets a reference to the given NullableMultiHostIntegrationsManagementWorkgroup and assigns it to the ManagementWorkgroup field.
-func (o *MultiHostIntegrationsCreate) SetManagementWorkgroup(v MultiHostIntegrationsManagementWorkgroup) {
+// SetManagementWorkgroup gets a reference to the given NullableMultiHostIntegrationsCreateManagementWorkgroup and assigns it to the ManagementWorkgroup field.
+func (o *MultiHostIntegrationsCreate) SetManagementWorkgroup(v MultiHostIntegrationsCreateManagementWorkgroup) {
 	o.ManagementWorkgroup.Set(&v)
 }
 // SetManagementWorkgroupNil sets the value for ManagementWorkgroup to be an explicit nil

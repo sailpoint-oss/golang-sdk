@@ -17,11 +17,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **string** | Multi-Host Integration's human-readable name. | 
 **Description** | **string** | Multi-Host Integration's human-readable description. | 
-**Owner** | [**MultiHostIntegrationsOwner**](multi-host-integrations-owner) |  | 
-**Cluster** | Pointer to [**NullableMultiHostIntegrationsCluster**](multi-host-integrations-cluster) |  | [optional] 
+**Owner** | [**MultiHostIntegrationsCreateOwner**](multi-host-integrations-create-owner) |  | 
+**Cluster** | Pointer to [**NullableMultiHostIntegrationsCreateCluster**](multi-host-integrations-create-cluster) |  | [optional] 
 **Connector** | **string** | Connector script name. | 
 **ConnectorAttributes** | Pointer to **map[string]interface{}** | Multi-Host Integration specific configuration. User can add any number of additional attributes. e.g. maxSourcesPerAggGroup, maxAllowedSources etc. | [optional] 
-**ManagementWorkgroup** | Pointer to [**NullableMultiHostIntegrationsManagementWorkgroup**](multi-host-integrations-management-workgroup) |  | [optional] 
+**ManagementWorkgroup** | Pointer to [**NullableMultiHostIntegrationsCreateManagementWorkgroup**](multi-host-integrations-create-management-workgroup) |  | [optional] 
 **Created** | Pointer to **SailPointTime** | Date-time when the source was created | [optional] 
 **Modified** | Pointer to **SailPointTime** | Date-time when the source was last modified. | [optional] 
 
@@ -29,7 +29,7 @@ Name | Type | Description | Notes
 
 ### NewMultiHostIntegrationsCreate
 
-`func NewMultiHostIntegrationsCreate(name string, description string, owner MultiHostIntegrationsOwner, connector string, ) *MultiHostIntegrationsCreate`
+`func NewMultiHostIntegrationsCreate(name string, description string, owner MultiHostIntegrationsCreateOwner, connector string, ) *MultiHostIntegrationsCreate`
 
 NewMultiHostIntegrationsCreate instantiates a new MultiHostIntegrationsCreate object
 This constructor will assign default values to properties that have it defined,
@@ -86,40 +86,40 @@ SetDescription sets Description field to given value.
 
 ### GetOwner
 
-`func (o *MultiHostIntegrationsCreate) GetOwner() MultiHostIntegrationsOwner`
+`func (o *MultiHostIntegrationsCreate) GetOwner() MultiHostIntegrationsCreateOwner`
 
 GetOwner returns the Owner field if non-nil, zero value otherwise.
 
 ### GetOwnerOk
 
-`func (o *MultiHostIntegrationsCreate) GetOwnerOk() (*MultiHostIntegrationsOwner, bool)`
+`func (o *MultiHostIntegrationsCreate) GetOwnerOk() (*MultiHostIntegrationsCreateOwner, bool)`
 
 GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOwner
 
-`func (o *MultiHostIntegrationsCreate) SetOwner(v MultiHostIntegrationsOwner)`
+`func (o *MultiHostIntegrationsCreate) SetOwner(v MultiHostIntegrationsCreateOwner)`
 
 SetOwner sets Owner field to given value.
 
 
 ### GetCluster
 
-`func (o *MultiHostIntegrationsCreate) GetCluster() MultiHostIntegrationsCluster`
+`func (o *MultiHostIntegrationsCreate) GetCluster() MultiHostIntegrationsCreateCluster`
 
 GetCluster returns the Cluster field if non-nil, zero value otherwise.
 
 ### GetClusterOk
 
-`func (o *MultiHostIntegrationsCreate) GetClusterOk() (*MultiHostIntegrationsCluster, bool)`
+`func (o *MultiHostIntegrationsCreate) GetClusterOk() (*MultiHostIntegrationsCreateCluster, bool)`
 
 GetClusterOk returns a tuple with the Cluster field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCluster
 
-`func (o *MultiHostIntegrationsCreate) SetCluster(v MultiHostIntegrationsCluster)`
+`func (o *MultiHostIntegrationsCreate) SetCluster(v MultiHostIntegrationsCreateCluster)`
 
 SetCluster sets Cluster field to given value.
 
@@ -186,20 +186,20 @@ HasConnectorAttributes returns a boolean if a field has been set.
 
 ### GetManagementWorkgroup
 
-`func (o *MultiHostIntegrationsCreate) GetManagementWorkgroup() MultiHostIntegrationsManagementWorkgroup`
+`func (o *MultiHostIntegrationsCreate) GetManagementWorkgroup() MultiHostIntegrationsCreateManagementWorkgroup`
 
 GetManagementWorkgroup returns the ManagementWorkgroup field if non-nil, zero value otherwise.
 
 ### GetManagementWorkgroupOk
 
-`func (o *MultiHostIntegrationsCreate) GetManagementWorkgroupOk() (*MultiHostIntegrationsManagementWorkgroup, bool)`
+`func (o *MultiHostIntegrationsCreate) GetManagementWorkgroupOk() (*MultiHostIntegrationsCreateManagementWorkgroup, bool)`
 
 GetManagementWorkgroupOk returns a tuple with the ManagementWorkgroup field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetManagementWorkgroup
 
-`func (o *MultiHostIntegrationsCreate) SetManagementWorkgroup(v MultiHostIntegrationsManagementWorkgroup)`
+`func (o *MultiHostIntegrationsCreate) SetManagementWorkgroup(v MultiHostIntegrationsCreateManagementWorkgroup)`
 
 SetManagementWorkgroup sets ManagementWorkgroup field to given value.
 

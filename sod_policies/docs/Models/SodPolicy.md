@@ -32,10 +32,10 @@ Name | Type | Description | Notes
 **Tags** | Pointer to **[]string** | tags for this policy object | [optional] 
 **CreatorId** | Pointer to **string** | Policy's creator ID | [optional] [readonly] 
 **ModifierId** | Pointer to **NullableString** | Policy's modifier ID | [optional] [readonly] 
-**ViolationOwnerAssignmentConfig** | Pointer to [**ViolationOwnerAssignmentConfig**](violation-owner-assignment-config) |  | [optional] 
+**ViolationOwnerAssignmentConfig** | Pointer to [**NullableViolationOwnerAssignmentConfig**](violation-owner-assignment-config) |  | [optional] 
 **Scheduled** | Pointer to **bool** | defines whether a policy has been scheduled or not | [optional] [default to false]
 **Type** | Pointer to **string** | whether a policy is query based or conflicting access based | [optional] [default to "GENERAL"]
-**ConflictingAccessCriteria** | Pointer to [**SodPolicyConflictingAccessCriteria**](sod-policy-conflicting-access-criteria) |  | [optional] 
+**ConflictingAccessCriteria** | Pointer to [**NullableConflictingAccessCriteria**](conflicting-access-criteria) |  | [optional] 
 
 ## Methods
 
@@ -566,6 +566,16 @@ SetViolationOwnerAssignmentConfig sets ViolationOwnerAssignmentConfig field to g
 
 HasViolationOwnerAssignmentConfig returns a boolean if a field has been set.
 
+### SetViolationOwnerAssignmentConfigNil
+
+`func (o *SodPolicy) SetViolationOwnerAssignmentConfigNil(b bool)`
+
+ SetViolationOwnerAssignmentConfigNil sets the value for ViolationOwnerAssignmentConfig to be an explicit nil
+
+### UnsetViolationOwnerAssignmentConfig
+`func (o *SodPolicy) UnsetViolationOwnerAssignmentConfig()`
+
+UnsetViolationOwnerAssignmentConfig ensures that no value is present for ViolationOwnerAssignmentConfig, not even an explicit nil
 ### GetScheduled
 
 `func (o *SodPolicy) GetScheduled() bool`
@@ -618,20 +628,20 @@ HasType returns a boolean if a field has been set.
 
 ### GetConflictingAccessCriteria
 
-`func (o *SodPolicy) GetConflictingAccessCriteria() SodPolicyConflictingAccessCriteria`
+`func (o *SodPolicy) GetConflictingAccessCriteria() ConflictingAccessCriteria`
 
 GetConflictingAccessCriteria returns the ConflictingAccessCriteria field if non-nil, zero value otherwise.
 
 ### GetConflictingAccessCriteriaOk
 
-`func (o *SodPolicy) GetConflictingAccessCriteriaOk() (*SodPolicyConflictingAccessCriteria, bool)`
+`func (o *SodPolicy) GetConflictingAccessCriteriaOk() (*ConflictingAccessCriteria, bool)`
 
 GetConflictingAccessCriteriaOk returns a tuple with the ConflictingAccessCriteria field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetConflictingAccessCriteria
 
-`func (o *SodPolicy) SetConflictingAccessCriteria(v SodPolicyConflictingAccessCriteria)`
+`func (o *SodPolicy) SetConflictingAccessCriteria(v ConflictingAccessCriteria)`
 
 SetConflictingAccessCriteria sets ConflictingAccessCriteria field to given value.
 
@@ -641,4 +651,14 @@ SetConflictingAccessCriteria sets ConflictingAccessCriteria field to given value
 
 HasConflictingAccessCriteria returns a boolean if a field has been set.
 
+### SetConflictingAccessCriteriaNil
+
+`func (o *SodPolicy) SetConflictingAccessCriteriaNil(b bool)`
+
+ SetConflictingAccessCriteriaNil sets the value for ConflictingAccessCriteria to be an explicit nil
+
+### UnsetConflictingAccessCriteria
+`func (o *SodPolicy) UnsetConflictingAccessCriteria()`
+
+UnsetConflictingAccessCriteria ensures that no value is present for ConflictingAccessCriteria, not even an explicit nil
 

@@ -52,6 +52,7 @@ docs/MachineIdentityDailyCounts.md
 docs/MachineIdentityDailyCountsDay.md
 docs/MachineIdentityDiscoveredCounts.md
 docs/MachineIdentityDtoOwners.md
+docs/MachineIdentityDtoOwnersPrimaryIdentity.md
 docs/MachineIdentityEntitlementSource.md
 docs/MachineIdentityOwnersV2.md
 docs/MachineIdentityOwnersV2Primary.md
@@ -127,6 +128,7 @@ model_machine_identity_daily_counts.go
 model_machine_identity_daily_counts_day.go
 model_machine_identity_discovered_counts.go
 model_machine_identity_dto_owners.go
+model_machine_identity_dto_owners_primary_identity.go
 model_machine_identity_entitlement_source.go
 model_machine_identity_owners_v2.go
 model_machine_identity_owners_v2_primary.go

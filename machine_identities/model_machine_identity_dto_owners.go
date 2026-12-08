@@ -12,7 +12,6 @@ package machine_identities
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the MachineIdentityDtoOwners type satisfies the MappedNullable interface at compile time
@@ -20,10 +19,9 @@ var _ MappedNullable = &MachineIdentityDtoOwners{}
 
 // MachineIdentityDtoOwners The owner configuration associated to the machine identity
 type MachineIdentityDtoOwners struct {
-	// Defines the identity which is selected as the primary owner
-	PrimaryIdentity map[string]interface{} `json:"primaryIdentity"`
+	PrimaryIdentity NullableMachineIdentityDtoOwnersPrimaryIdentity `json:"primaryIdentity,omitempty"`
 	// Defines the identities which are selected as secondary owners
-	SecondaryIdentities []BaseReferenceDto `json:"secondaryIdentities"`
+	SecondaryIdentities []BaseReferenceDto `json:"secondaryIdentities,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,10 +31,8 @@ type _MachineIdentityDtoOwners MachineIdentityDtoOwners
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMachineIdentityDtoOwners(primaryIdentity map[string]interface{}, secondaryIdentities []BaseReferenceDto) *MachineIdentityDtoOwners {
+func NewMachineIdentityDtoOwners() *MachineIdentityDtoOwners {
 	this := MachineIdentityDtoOwners{}
-	this.PrimaryIdentity = primaryIdentity
-	this.SecondaryIdentities = secondaryIdentities
 	return &this
 }
 
@@ -48,50 +44,77 @@ func NewMachineIdentityDtoOwnersWithDefaults() *MachineIdentityDtoOwners {
 	return &this
 }
 
-// GetPrimaryIdentity returns the PrimaryIdentity field value
-func (o *MachineIdentityDtoOwners) GetPrimaryIdentity() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
+// GetPrimaryIdentity returns the PrimaryIdentity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineIdentityDtoOwners) GetPrimaryIdentity() MachineIdentityDtoOwnersPrimaryIdentity {
+	if o == nil || IsNil(o.PrimaryIdentity.Get()) {
+		var ret MachineIdentityDtoOwnersPrimaryIdentity
 		return ret
 	}
-
-	return o.PrimaryIdentity
+	return *o.PrimaryIdentity.Get()
 }
 
-// GetPrimaryIdentityOk returns a tuple with the PrimaryIdentity field value
+// GetPrimaryIdentityOk returns a tuple with the PrimaryIdentity field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MachineIdentityDtoOwners) GetPrimaryIdentityOk() (map[string]interface{}, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineIdentityDtoOwners) GetPrimaryIdentityOk() (*MachineIdentityDtoOwnersPrimaryIdentity, bool) {
 	if o == nil {
-		return map[string]interface{}{}, false
+		return nil, false
 	}
-	return o.PrimaryIdentity, true
+	return o.PrimaryIdentity.Get(), o.PrimaryIdentity.IsSet()
 }
 
-// SetPrimaryIdentity sets field value
-func (o *MachineIdentityDtoOwners) SetPrimaryIdentity(v map[string]interface{}) {
-	o.PrimaryIdentity = v
+// HasPrimaryIdentity returns a boolean if a field has been set.
+func (o *MachineIdentityDtoOwners) HasPrimaryIdentity() bool {
+	if o != nil && o.PrimaryIdentity.IsSet() {
+		return true
+	}
+
+	return false
 }
 
-// GetSecondaryIdentities returns the SecondaryIdentities field value
+// SetPrimaryIdentity gets a reference to the given NullableMachineIdentityDtoOwnersPrimaryIdentity and assigns it to the PrimaryIdentity field.
+func (o *MachineIdentityDtoOwners) SetPrimaryIdentity(v MachineIdentityDtoOwnersPrimaryIdentity) {
+	o.PrimaryIdentity.Set(&v)
+}
+// SetPrimaryIdentityNil sets the value for PrimaryIdentity to be an explicit nil
+func (o *MachineIdentityDtoOwners) SetPrimaryIdentityNil() {
+	o.PrimaryIdentity.Set(nil)
+}
+
+// UnsetPrimaryIdentity ensures that no value is present for PrimaryIdentity, not even an explicit nil
+func (o *MachineIdentityDtoOwners) UnsetPrimaryIdentity() {
+	o.PrimaryIdentity.Unset()
+}
+
+// GetSecondaryIdentities returns the SecondaryIdentities field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentityDtoOwners) GetSecondaryIdentities() []BaseReferenceDto {
 	if o == nil {
 		var ret []BaseReferenceDto
 		return ret
 	}
-
 	return o.SecondaryIdentities
 }
 
-// GetSecondaryIdentitiesOk returns a tuple with the SecondaryIdentities field value
+// GetSecondaryIdentitiesOk returns a tuple with the SecondaryIdentities field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentityDtoOwners) GetSecondaryIdentitiesOk() ([]BaseReferenceDto, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.SecondaryIdentities) {
 		return nil, false
 	}
 	return o.SecondaryIdentities, true
 }
 
-// SetSecondaryIdentities sets field value
+// HasSecondaryIdentities returns a boolean if a field has been set.
+func (o *MachineIdentityDtoOwners) HasSecondaryIdentities() bool {
+	if o != nil && !IsNil(o.SecondaryIdentities) {
+		return true
+	}
+
+	return false
+}
+
+// SetSecondaryIdentities gets a reference to the given []BaseReferenceDto and assigns it to the SecondaryIdentities field.
 func (o *MachineIdentityDtoOwners) SetSecondaryIdentities(v []BaseReferenceDto) {
 	o.SecondaryIdentities = v
 }
@@ -106,8 +129,12 @@ func (o MachineIdentityDtoOwners) MarshalJSON() ([]byte, error) {
 
 func (o MachineIdentityDtoOwners) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["primaryIdentity"] = o.PrimaryIdentity
-	toSerialize["secondaryIdentities"] = o.SecondaryIdentities
+	if o.PrimaryIdentity.IsSet() {
+		toSerialize["primaryIdentity"] = o.PrimaryIdentity.Get()
+	}
+	if o.SecondaryIdentities != nil {
+		toSerialize["secondaryIdentities"] = o.SecondaryIdentities
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -117,28 +144,6 @@ func (o MachineIdentityDtoOwners) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *MachineIdentityDtoOwners) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"primaryIdentity",
-		"secondaryIdentities",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
 	varMachineIdentityDtoOwners := _MachineIdentityDtoOwners{}
 
 	err = json.Unmarshal(data, &varMachineIdentityDtoOwners)

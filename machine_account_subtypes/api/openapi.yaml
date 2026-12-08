@@ -3120,7 +3120,7 @@ components:
       type: array
     SourceSubtypeWithSource:
       example:
-        sourceId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
+        sourceId: 6d0458373bec4b4b80460992b76016da
         displayName: Mr Foo
         created: 2025-07-28T16:13:42.8013Z
         systemManaged: true
@@ -3141,7 +3141,7 @@ components:
           type: string
         sourceId:
           description: The ID of the source.
-          format: uuid
+          example: 6d0458373bec4b4b80460992b76016da
           readOnly: true
           type: string
         technicalName:
@@ -3170,6 +3170,10 @@ components:
           description: Type of the subtype. Either MACHINE OR null.
           example: MACHINE
           type: string
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: Existing wire contract returns
+              this field as type for the subtype entity type (MACHINE or null). Renaming
+              it would break existing API consumers.
         source:
           $ref: '#/components/schemas/SourceSubtypeWithSource_source'
         systemManaged:
@@ -3910,6 +3914,10 @@ components:
           - SOURCE
           example: SOURCE
           type: string
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: Existing wire contract returns
+              the standard SailPoint reference discriminator field as type (SOURCE).
+              Renaming it would break existing API consumers.
         id:
           description: Unique identifier for the source.
           example: 6d0458373bec4b4b80460992b76016da

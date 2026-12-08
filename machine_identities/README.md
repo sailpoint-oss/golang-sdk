@@ -158,6 +158,7 @@ Class | Method | HTTP request | Description
  - [MachineIdentityDailyCountsDay](docs/MachineIdentityDailyCountsDay.md)
  - [MachineIdentityDiscoveredCounts](docs/MachineIdentityDiscoveredCounts.md)
  - [MachineIdentityDtoOwners](docs/MachineIdentityDtoOwners.md)
+ - [MachineIdentityDtoOwnersPrimaryIdentity](docs/MachineIdentityDtoOwnersPrimaryIdentity.md)
  - [MachineIdentityEntitlementSource](docs/MachineIdentityEntitlementSource.md)
  - [MachineIdentityOwnersV2](docs/MachineIdentityOwnersV2.md)
  - [MachineIdentityOwnersV2Primary](docs/MachineIdentityOwnersV2Primary.md)

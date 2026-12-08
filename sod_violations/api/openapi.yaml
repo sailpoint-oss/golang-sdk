@@ -1871,6 +1871,7 @@ components:
           - ENTITLEMENT
           - ACCESS_PROFILE
           - ROLE
+          - DIMENSION
           example: ENTITLEMENT
           nullable: false
           type: string

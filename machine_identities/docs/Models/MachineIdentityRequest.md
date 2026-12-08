@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Description of machine identity | [optional] 
 **Attributes** | Pointer to **map[string]interface{}** | A map of custom machine identity attributes | [optional] 
 **Subtype** | **string** | The subtype value associated to the machine identity | 
-**Owners** | Pointer to [**MachineIdentityDtoOwners**](machine-identity-dto-owners) |  | [optional] 
+**Owners** | Pointer to [**NullableMachineIdentityDtoOwners**](machine-identity-dto-owners) |  | [optional] 
 **SourceId** | Pointer to **string** | The source id associated to the machine identity | [optional] 
 **Uuid** | Pointer to **string** | The UUID associated to the machine identity directly aggregated from a source | [optional] 
 **UserEntitlements** | Pointer to [**[]MachineIdentityRequestUserEntitlements**](machine-identity-request-user-entitlements) | The user entitlements associated to the machine identity | [optional] 
@@ -267,6 +267,16 @@ SetOwners sets Owners field to given value.
 
 HasOwners returns a boolean if a field has been set.
 
+### SetOwnersNil
+
+`func (o *MachineIdentityRequest) SetOwnersNil(b bool)`
+
+ SetOwnersNil sets the value for Owners to be an explicit nil
+
+### UnsetOwners
+`func (o *MachineIdentityRequest) UnsetOwners()`
+
+UnsetOwners ensures that no value is present for Owners, not even an explicit nil
 ### GetSourceId
 
 `func (o *MachineIdentityRequest) GetSourceId() string`

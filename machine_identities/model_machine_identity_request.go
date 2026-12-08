@@ -37,7 +37,7 @@ type MachineIdentityRequest struct {
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
 	// The subtype value associated to the machine identity
 	Subtype string `json:"subtype"`
-	Owners *MachineIdentityDtoOwners `json:"owners,omitempty"`
+	Owners NullableMachineIdentityDtoOwners `json:"owners,omitempty"`
 	// The source id associated to the machine identity
 	SourceId *string `json:"sourceId,omitempty"`
 	// The UUID associated to the machine identity directly aggregated from a source
@@ -303,36 +303,46 @@ func (o *MachineIdentityRequest) SetSubtype(v string) {
 	o.Subtype = v
 }
 
-// GetOwners returns the Owners field value if set, zero value otherwise.
+// GetOwners returns the Owners field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentityRequest) GetOwners() MachineIdentityDtoOwners {
-	if o == nil || IsNil(o.Owners) {
+	if o == nil || IsNil(o.Owners.Get()) {
 		var ret MachineIdentityDtoOwners
 		return ret
 	}
-	return *o.Owners
+	return *o.Owners.Get()
 }
 
 // GetOwnersOk returns a tuple with the Owners field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentityRequest) GetOwnersOk() (*MachineIdentityDtoOwners, bool) {
-	if o == nil || IsNil(o.Owners) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Owners, true
+	return o.Owners.Get(), o.Owners.IsSet()
 }
 
 // HasOwners returns a boolean if a field has been set.
 func (o *MachineIdentityRequest) HasOwners() bool {
-	if o != nil && !IsNil(o.Owners) {
+	if o != nil && o.Owners.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOwners gets a reference to the given MachineIdentityDtoOwners and assigns it to the Owners field.
+// SetOwners gets a reference to the given NullableMachineIdentityDtoOwners and assigns it to the Owners field.
 func (o *MachineIdentityRequest) SetOwners(v MachineIdentityDtoOwners) {
-	o.Owners = &v
+	o.Owners.Set(&v)
+}
+// SetOwnersNil sets the value for Owners to be an explicit nil
+func (o *MachineIdentityRequest) SetOwnersNil() {
+	o.Owners.Set(nil)
+}
+
+// UnsetOwners ensures that no value is present for Owners, not even an explicit nil
+func (o *MachineIdentityRequest) UnsetOwners() {
+	o.Owners.Unset()
 }
 
 // GetSourceId returns the SourceId field value if set, zero value otherwise.
@@ -459,8 +469,8 @@ func (o MachineIdentityRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["attributes"] = o.Attributes
 	}
 	toSerialize["subtype"] = o.Subtype
-	if !IsNil(o.Owners) {
-		toSerialize["owners"] = o.Owners
+	if o.Owners.IsSet() {
+		toSerialize["owners"] = o.Owners.Get()
 	}
 	if !IsNil(o.SourceId) {
 		toSerialize["sourceId"] = o.SourceId

@@ -53,12 +53,12 @@ type SodPolicy struct {
 	CreatorId *string `json:"creatorId,omitempty"`
 	// Policy's modifier ID
 	ModifierId NullableString `json:"modifierId,omitempty"`
-	ViolationOwnerAssignmentConfig *ViolationOwnerAssignmentConfig `json:"violationOwnerAssignmentConfig,omitempty"`
+	ViolationOwnerAssignmentConfig NullableViolationOwnerAssignmentConfig `json:"violationOwnerAssignmentConfig,omitempty"`
 	// defines whether a policy has been scheduled or not
 	Scheduled *bool `json:"scheduled,omitempty"`
 	// whether a policy is query based or conflicting access based
 	Type *string `json:"type,omitempty"`
-	ConflictingAccessCriteria *SodPolicyConflictingAccessCriteria `json:"conflictingAccessCriteria,omitempty"`
+	ConflictingAccessCriteria NullableConflictingAccessCriteria `json:"conflictingAccessCriteria,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -693,36 +693,46 @@ func (o *SodPolicy) UnsetModifierId() {
 	o.ModifierId.Unset()
 }
 
-// GetViolationOwnerAssignmentConfig returns the ViolationOwnerAssignmentConfig field value if set, zero value otherwise.
+// GetViolationOwnerAssignmentConfig returns the ViolationOwnerAssignmentConfig field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SodPolicy) GetViolationOwnerAssignmentConfig() ViolationOwnerAssignmentConfig {
-	if o == nil || IsNil(o.ViolationOwnerAssignmentConfig) {
+	if o == nil || IsNil(o.ViolationOwnerAssignmentConfig.Get()) {
 		var ret ViolationOwnerAssignmentConfig
 		return ret
 	}
-	return *o.ViolationOwnerAssignmentConfig
+	return *o.ViolationOwnerAssignmentConfig.Get()
 }
 
 // GetViolationOwnerAssignmentConfigOk returns a tuple with the ViolationOwnerAssignmentConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SodPolicy) GetViolationOwnerAssignmentConfigOk() (*ViolationOwnerAssignmentConfig, bool) {
-	if o == nil || IsNil(o.ViolationOwnerAssignmentConfig) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ViolationOwnerAssignmentConfig, true
+	return o.ViolationOwnerAssignmentConfig.Get(), o.ViolationOwnerAssignmentConfig.IsSet()
 }
 
 // HasViolationOwnerAssignmentConfig returns a boolean if a field has been set.
 func (o *SodPolicy) HasViolationOwnerAssignmentConfig() bool {
-	if o != nil && !IsNil(o.ViolationOwnerAssignmentConfig) {
+	if o != nil && o.ViolationOwnerAssignmentConfig.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetViolationOwnerAssignmentConfig gets a reference to the given ViolationOwnerAssignmentConfig and assigns it to the ViolationOwnerAssignmentConfig field.
+// SetViolationOwnerAssignmentConfig gets a reference to the given NullableViolationOwnerAssignmentConfig and assigns it to the ViolationOwnerAssignmentConfig field.
 func (o *SodPolicy) SetViolationOwnerAssignmentConfig(v ViolationOwnerAssignmentConfig) {
-	o.ViolationOwnerAssignmentConfig = &v
+	o.ViolationOwnerAssignmentConfig.Set(&v)
+}
+// SetViolationOwnerAssignmentConfigNil sets the value for ViolationOwnerAssignmentConfig to be an explicit nil
+func (o *SodPolicy) SetViolationOwnerAssignmentConfigNil() {
+	o.ViolationOwnerAssignmentConfig.Set(nil)
+}
+
+// UnsetViolationOwnerAssignmentConfig ensures that no value is present for ViolationOwnerAssignmentConfig, not even an explicit nil
+func (o *SodPolicy) UnsetViolationOwnerAssignmentConfig() {
+	o.ViolationOwnerAssignmentConfig.Unset()
 }
 
 // GetScheduled returns the Scheduled field value if set, zero value otherwise.
@@ -789,36 +799,46 @@ func (o *SodPolicy) SetType(v string) {
 	o.Type = &v
 }
 
-// GetConflictingAccessCriteria returns the ConflictingAccessCriteria field value if set, zero value otherwise.
-func (o *SodPolicy) GetConflictingAccessCriteria() SodPolicyConflictingAccessCriteria {
-	if o == nil || IsNil(o.ConflictingAccessCriteria) {
-		var ret SodPolicyConflictingAccessCriteria
+// GetConflictingAccessCriteria returns the ConflictingAccessCriteria field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SodPolicy) GetConflictingAccessCriteria() ConflictingAccessCriteria {
+	if o == nil || IsNil(o.ConflictingAccessCriteria.Get()) {
+		var ret ConflictingAccessCriteria
 		return ret
 	}
-	return *o.ConflictingAccessCriteria
+	return *o.ConflictingAccessCriteria.Get()
 }
 
 // GetConflictingAccessCriteriaOk returns a tuple with the ConflictingAccessCriteria field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SodPolicy) GetConflictingAccessCriteriaOk() (*SodPolicyConflictingAccessCriteria, bool) {
-	if o == nil || IsNil(o.ConflictingAccessCriteria) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SodPolicy) GetConflictingAccessCriteriaOk() (*ConflictingAccessCriteria, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ConflictingAccessCriteria, true
+	return o.ConflictingAccessCriteria.Get(), o.ConflictingAccessCriteria.IsSet()
 }
 
 // HasConflictingAccessCriteria returns a boolean if a field has been set.
 func (o *SodPolicy) HasConflictingAccessCriteria() bool {
-	if o != nil && !IsNil(o.ConflictingAccessCriteria) {
+	if o != nil && o.ConflictingAccessCriteria.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetConflictingAccessCriteria gets a reference to the given SodPolicyConflictingAccessCriteria and assigns it to the ConflictingAccessCriteria field.
-func (o *SodPolicy) SetConflictingAccessCriteria(v SodPolicyConflictingAccessCriteria) {
-	o.ConflictingAccessCriteria = &v
+// SetConflictingAccessCriteria gets a reference to the given NullableConflictingAccessCriteria and assigns it to the ConflictingAccessCriteria field.
+func (o *SodPolicy) SetConflictingAccessCriteria(v ConflictingAccessCriteria) {
+	o.ConflictingAccessCriteria.Set(&v)
+}
+// SetConflictingAccessCriteriaNil sets the value for ConflictingAccessCriteria to be an explicit nil
+func (o *SodPolicy) SetConflictingAccessCriteriaNil() {
+	o.ConflictingAccessCriteria.Set(nil)
+}
+
+// UnsetConflictingAccessCriteria ensures that no value is present for ConflictingAccessCriteria, not even an explicit nil
+func (o *SodPolicy) UnsetConflictingAccessCriteria() {
+	o.ConflictingAccessCriteria.Unset()
 }
 
 func (o SodPolicy) MarshalJSON() ([]byte, error) {
@@ -882,8 +902,8 @@ func (o SodPolicy) ToMap() (map[string]interface{}, error) {
 	if o.ModifierId.IsSet() {
 		toSerialize["modifierId"] = o.ModifierId.Get()
 	}
-	if !IsNil(o.ViolationOwnerAssignmentConfig) {
-		toSerialize["violationOwnerAssignmentConfig"] = o.ViolationOwnerAssignmentConfig
+	if o.ViolationOwnerAssignmentConfig.IsSet() {
+		toSerialize["violationOwnerAssignmentConfig"] = o.ViolationOwnerAssignmentConfig.Get()
 	}
 	if !IsNil(o.Scheduled) {
 		toSerialize["scheduled"] = o.Scheduled
@@ -891,8 +911,8 @@ func (o SodPolicy) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
-	if !IsNil(o.ConflictingAccessCriteria) {
-		toSerialize["conflictingAccessCriteria"] = o.ConflictingAccessCriteria
+	if o.ConflictingAccessCriteria.IsSet() {
+		toSerialize["conflictingAccessCriteria"] = o.ConflictingAccessCriteria.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

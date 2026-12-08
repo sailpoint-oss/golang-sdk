@@ -2494,6 +2494,7 @@ components:
           name: Support
           id: 2c9180a46faadee4016fb4e018c20639
           type: IDENTITY
+      nullable: true
       properties:
         assignmentRule:
           description: |-
@@ -2544,6 +2545,26 @@ components:
       title: Access Criteria
       type: object
     ConflictingAccessCriteria:
+      example:
+        leftCriteria:
+          name: money-in
+          criteriaList:
+          - type: ENTITLEMENT
+            id: 2c9180866166b5b0016167c32ef31a66
+            name: Administrator
+          - type: ENTITLEMENT
+            id: 2c9180866166b5b0016167c32ef31a67
+            name: Administrator
+        rightCriteria:
+          name: money-in
+          criteriaList:
+          - type: ENTITLEMENT
+            id: 2c9180866166b5b0016167c32ef31a66
+            name: Administrator
+          - type: ENTITLEMENT
+            id: 2c9180866166b5b0016167c32ef31a67
+            name: Administrator
+      nullable: true
       properties:
         leftCriteria:
           $ref: '#/components/schemas/AccessCriteria'
@@ -2733,7 +2754,7 @@ components:
           example: GENERAL
           type: string
         conflictingAccessCriteria:
-          $ref: '#/components/schemas/SodPolicy_conflictingAccessCriteria'
+          $ref: '#/components/schemas/ConflictingAccessCriteria'
       title: Sod Policy
       type: object
     LocaleOrigin:
@@ -3144,6 +3165,7 @@ components:
           - MANAGER
           - null
           example: IDENTITY
+          nullable: true
           type: string
         id:
           description: Owner's ID.
@@ -3160,6 +3182,8 @@ components:
           description: Type of the propery to which this reference applies to
           enum:
           - ENTITLEMENT
+          - ROLE
+          - ACCESS_PROFILE
           example: ENTITLEMENT
           type: string
         id:
@@ -3230,29 +3254,6 @@ components:
           example: Mitigating Control 1
           type: string
       type: object
-    SodPolicy_conflictingAccessCriteria:
-      allOf:
-      - $ref: '#/components/schemas/ConflictingAccessCriteria'
-      - nullable: true
-      example:
-        leftCriteria:
-          name: money-in
-          criteriaList:
-          - type: ENTITLEMENT
-            id: 2c9180866166b5b0016167c32ef31a66
-            name: Administrator
-          - type: ENTITLEMENT
-            id: 2c9180866166b5b0016167c32ef31a67
-            name: Administrator
-        rightCriteria:
-          name: money-in
-          criteriaList:
-          - type: ENTITLEMENT
-            id: 2c9180866166b5b0016167c32ef31a66
-            name: Administrator
-          - type: ENTITLEMENT
-            id: 2c9180866166b5b0016167c32ef31a67
-            name: Administrator
     array_inner:
       anyOf:
       - type: string

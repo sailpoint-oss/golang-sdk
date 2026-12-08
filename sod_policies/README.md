@@ -122,7 +122,6 @@ Class | Method | HTTP request | Description
  - [SelectorType](docs/SelectorType.md)
  - [SodPolicy](docs/SodPolicy.md)
  - [SodPolicyAllowedControlsInner](docs/SodPolicyAllowedControlsInner.md)
- - [SodPolicyConflictingAccessCriteria](docs/SodPolicyConflictingAccessCriteria.md)
  - [SodPolicyOwnerRef](docs/SodPolicyOwnerRef.md)
  - [SodPolicySchedule](docs/SodPolicySchedule.md)
  - [SodPolicySecondaryOwnerRefsInner](docs/SodPolicySecondaryOwnerRefsInner.md)

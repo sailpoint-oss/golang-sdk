@@ -4926,6 +4926,9 @@ components:
             description: Description of machine identity
             example: ""
             type: string
+            x-sailpoint-lint-ignore:
+              schema-optional-properties-must-have-default: "Description is optional;\
+                \ when omitted, the field is left unset."
           attributes:
             $ref: '#/components/schemas/MachineIdentityDto_attributes'
           subtype:
@@ -4938,11 +4941,17 @@ components:
             description: The source id associated to the machine identity
             example: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
             type: string
+            x-sailpoint-lint-ignore:
+              schema-optional-properties-must-have-default: "No default sourceId;\
+                \ when omitted, the machine identity is not linked to a source."
           uuid:
             description: The UUID associated to the machine identity directly aggregated
               from a source
             example: f5dd23fe-3414-42b7-bb1c-869400ad7a10
             type: string
+            x-sailpoint-lint-ignore:
+              schema-optional-properties-must-have-default: "No default uuid; when\
+                \ omitted, the field is left unset."
         required:
         - nativeIdentity
         - subtype
@@ -4981,7 +4990,10 @@ components:
         created: 2015-05-28T14:07:17Z
         description: ""
         owners:
-          primaryIdentity: "{}"
+          primaryIdentity:
+            name: William Wilson
+            id: 2c91808568c529c60168cca6f90c1313
+            type: IDENTITY
           secondaryIdentities:
           - name: William Wilson
             id: 2c91808568c529c60168cca6f90c1313
@@ -5111,7 +5123,10 @@ components:
         description: ""
         attributes: "{\"Region\":\"EU\"}"
         owners:
-          primaryIdentity: "{}"
+          primaryIdentity:
+            name: William Wilson
+            id: 2c91808568c529c60168cca6f90c1313
+            type: IDENTITY
           secondaryIdentities:
           - name: William Wilson
             id: 2c91808568c529c60168cca6f90c1313
@@ -7292,13 +7307,48 @@ components:
       description: A map of custom machine identity attributes
       example: "{\"Region\":\"EU\"}"
       type: object
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: "Custom attributes are optional;\
+          \ when omitted, no custom attributes are set."
     MachineIdentityDto_owners_primaryIdentity:
       description: Defines the identity which is selected as the primary owner
+      example:
+        name: William Wilson
+        id: 2c91808568c529c60168cca6f90c1313
+        type: IDENTITY
+      nullable: true
+      properties:
+        type:
+          $ref: '#/components/schemas/DtoType'
+        id:
+          description: ID of the object to which this reference applies
+          example: 2c91808568c529c60168cca6f90c1313
+          type: string
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: No default id; each owner
+              reference carries a specific identity ID.
+        name:
+          description: Human-readable display name of the object to which this reference
+            applies
+          example: William Wilson
+          type: string
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: No default name; display
+              name is resolved from the referenced identity.
       type: object
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: "Primary owner and its reference\
+          \ fields (type, id, name) are optional; when omitted, no primary owner is\
+          \ assigned."
+        schema-property-names-must-not-be-type: Property name "type" matches BaseReferenceDto
+          wire contract (IDENTITY). Renaming it would break existing API consumers.
     MachineIdentityDto_owners:
       description: The owner configuration associated to the machine identity
       example:
-        primaryIdentity: "{}"
+        primaryIdentity:
+          name: William Wilson
+          id: 2c91808568c529c60168cca6f90c1313
+          type: IDENTITY
         secondaryIdentities:
         - name: William Wilson
           id: 2c91808568c529c60168cca6f90c1313
@@ -7306,19 +7356,25 @@ components:
         - name: William Wilson
           id: 2c91808568c529c60168cca6f90c1313
           type: IDENTITY
+      nullable: true
       properties:
         primaryIdentity:
-          description: Defines the identity which is selected as the primary owner
-          type: object
+          $ref: '#/components/schemas/MachineIdentityDto_owners_primaryIdentity'
         secondaryIdentities:
           description: Defines the identities which are selected as secondary owners
           items:
             $ref: '#/components/schemas/BaseReferenceDto'
+          nullable: true
           type: array
-      required:
-      - primaryIdentity
-      - secondaryIdentities
+          x-sailpoint-lint-ignore:
+            schema-arrays-must-not-be-nullable: The service returns null for secondaryIdentities
+              when no secondary owners are set and accepts null on write.
+            schema-optional-properties-must-have-default: "Secondary owners are optional;\
+              \ when omitted, no secondary owners are assigned."
       type: object
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: "Owners are optional; when omitted,\
+          \ no owner configuration is assigned."
     Machine_Identity_Response_source:
       description: The source of the machine identity
       type: object
