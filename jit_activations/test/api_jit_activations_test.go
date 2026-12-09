@@ -34,6 +34,20 @@ func Test_jit_activations_JITActivationsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test JITActivationsAPIService GetJitActivationEffectiveDurationForConnectionV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var connectionId string
+
+		resp, httpRes, err := apiClient.JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1(context.Background(), connectionId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test JITActivationsAPIService GetJitActivationFrictionsV1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

@@ -27,7 +27,7 @@ type ProvisioningConfig struct {
 	// Name of an attribute that when true disables the saving of ProvisioningRequest objects whenever plans are sent through this integration.
 	NoProvisioningRequests *bool `json:"noProvisioningRequests,omitempty"`
 	// When saving pending requests is enabled, this defines the number of hours the request is allowed to live before it is considered expired and no longer affects plan compilation.
-	ProvisioningRequestExpiration *int32 `json:"provisioningRequestExpiration,omitempty"`
+	ProvisioningRequestExpiration NullableInt32 `json:"provisioningRequestExpiration,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -192,36 +192,46 @@ func (o *ProvisioningConfig) SetNoProvisioningRequests(v bool) {
 	o.NoProvisioningRequests = &v
 }
 
-// GetProvisioningRequestExpiration returns the ProvisioningRequestExpiration field value if set, zero value otherwise.
+// GetProvisioningRequestExpiration returns the ProvisioningRequestExpiration field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProvisioningConfig) GetProvisioningRequestExpiration() int32 {
-	if o == nil || IsNil(o.ProvisioningRequestExpiration) {
+	if o == nil || IsNil(o.ProvisioningRequestExpiration.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.ProvisioningRequestExpiration
+	return *o.ProvisioningRequestExpiration.Get()
 }
 
 // GetProvisioningRequestExpirationOk returns a tuple with the ProvisioningRequestExpiration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ProvisioningConfig) GetProvisioningRequestExpirationOk() (*int32, bool) {
-	if o == nil || IsNil(o.ProvisioningRequestExpiration) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ProvisioningRequestExpiration, true
+	return o.ProvisioningRequestExpiration.Get(), o.ProvisioningRequestExpiration.IsSet()
 }
 
 // HasProvisioningRequestExpiration returns a boolean if a field has been set.
 func (o *ProvisioningConfig) HasProvisioningRequestExpiration() bool {
-	if o != nil && !IsNil(o.ProvisioningRequestExpiration) {
+	if o != nil && o.ProvisioningRequestExpiration.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetProvisioningRequestExpiration gets a reference to the given int32 and assigns it to the ProvisioningRequestExpiration field.
+// SetProvisioningRequestExpiration gets a reference to the given NullableInt32 and assigns it to the ProvisioningRequestExpiration field.
 func (o *ProvisioningConfig) SetProvisioningRequestExpiration(v int32) {
-	o.ProvisioningRequestExpiration = &v
+	o.ProvisioningRequestExpiration.Set(&v)
+}
+// SetProvisioningRequestExpirationNil sets the value for ProvisioningRequestExpiration to be an explicit nil
+func (o *ProvisioningConfig) SetProvisioningRequestExpirationNil() {
+	o.ProvisioningRequestExpiration.Set(nil)
+}
+
+// UnsetProvisioningRequestExpiration ensures that no value is present for ProvisioningRequestExpiration, not even an explicit nil
+func (o *ProvisioningConfig) UnsetProvisioningRequestExpiration() {
+	o.ProvisioningRequestExpiration.Unset()
 }
 
 func (o ProvisioningConfig) MarshalJSON() ([]byte, error) {
@@ -246,8 +256,8 @@ func (o ProvisioningConfig) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.NoProvisioningRequests) {
 		toSerialize["noProvisioningRequests"] = o.NoProvisioningRequests
 	}
-	if !IsNil(o.ProvisioningRequestExpiration) {
-		toSerialize["provisioningRequestExpiration"] = o.ProvisioningRequestExpiration
+	if o.ProvisioningRequestExpiration.IsSet() {
+		toSerialize["provisioningRequestExpiration"] = o.ProvisioningRequestExpiration.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

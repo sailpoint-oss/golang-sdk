@@ -11,7 +11,7 @@ tags: ['SDK', 'Software Development Kit', 'JITActivations', 'V1JITActivations']
 
 # JITActivationsAPI
   Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,
-to read and submit activation frictions, and to search activation history.
+to read effective activation durations, to read and submit activation frictions, and to search activation history.
 
 OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
 Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
@@ -22,6 +22,7 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**cancel-jit-activation-v1**](#cancel-jit-activation-v1) | **Post** `/jit-activations/v1/cancel` | Cancel JIT activation before provisioning
+[**get-jit-activation-effective-duration-for-connection-v1**](#get-jit-activation-effective-duration-for-connection-v1) | **Get** `/jit-activations/v1/effective-duration/connection/{connectionId}` | Get effective activation durations
 [**get-jit-activation-frictions-v1**](#get-jit-activation-frictions-v1) | **Get** `/jit-activations/v1/{activationId}/frictions` | Get JIT activation frictions
 [**list-jit-activation-history-for-current-identity-v1**](#list-jit-activation-history-for-current-identity-v1) | **Get** `/jit-activation-history/v1/current-identity` | List JIT activation history (self)
 [**list-jit-activation-history-v1**](#list-jit-activation-history-v1) | **Get** `/jit-activation-history/v1` | List JIT activation history (admin)
@@ -130,6 +131,99 @@ func main() {
     }
     // response from `CancelJitActivationV1`: JITActivationCancelResponse
     fmt.Fprintf(os.Stdout, "Response from `JITActivationsAPI.CancelJitActivationV1`: %v\n", resp)
+}
+```
+
+[[Back to top]](#)
+
+## get-jit-activation-effective-duration-for-connection-v1
+:::warning experimental 
+This API is currently in an experimental state. The API is subject to change based on feedback and further testing. You must include the X-SailPoint-Experimental header and set it to `true` to use this endpoint.
+:::
+:::tip setting x-sailpoint-experimental header
+ on the configuration object you can set the `x-sailpoint-experimental` header to `true' to enable all experimantl endpoints within the SDK.
+ Example:
+ ```go
+   configuration = Configuration()
+   configuration.Experimental = true
+ ```
+:::
+Get effective activation durations
+Returns the effective activation and extension duration limits for a JIT entitlement connection.
+Use these values to show the allowed durations before you start or extend an activation.
+
+Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies
+are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant
+global JIT duration settings are returned.
+
+You can only read durations for connections you are allowed to activate.
+
+Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.
+
+Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not
+authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT
+activation policy configuration has not been stored.
+
+
+[API Spec](https://developer.sailpoint.com/docs/api/get-jit-activation-effective-duration-for-connection-v-1)
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**connectionId** | **string** | Identifier of the JIT entitlement connection. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetJitActivationEffectiveDurationForConnectionV1Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xSailPointExperimental** | **string** | Use this header to enable this experimental API. | [default to &quot;true&quot;]
+
+### Return type
+
+[**JITActivationEffectiveDurationResponse**](../models/jit-activation-effective-duration-response)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+  
+    
+	sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+)
+
+func main() {
+    connectionId := `8c190e6787aa4ed9a90bd9d5344523fb` // string | Identifier of the JIT entitlement connection. # string | Identifier of the JIT entitlement connection.
+    xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+
+    
+
+    configuration := sailpoint.NewDefaultConfiguration()
+    apiClient := sailpoint.NewAPIClient(configuration)
+    resp, r, err := apiClient.JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1(context.Background(), connectionId).XSailPointExperimental(xSailPointExperimental).Execute()
+	  //resp, r, err := apiClient.JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1(context.Background(), connectionId).XSailPointExperimental(xSailPointExperimental).Execute()
+    if err != nil {
+	    fmt.Fprintf(os.Stderr, "Error when calling `JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1``: %v\n", err)
+	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetJitActivationEffectiveDurationForConnectionV1`: JITActivationEffectiveDurationResponse
+    fmt.Fprintf(os.Stdout, "Response from `JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1`: %v\n", resp)
 }
 ```
 

@@ -12,6 +12,7 @@ docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/FrictionSubmittedData.md
 docs/JITActivationCancelResponse.md
+docs/JITActivationEffectiveDurationResponse.md
 docs/JITActivationFrictionPatchRequest.md
 docs/JITActivationFrictionResponse.md
 docs/JITActivationFrictionState.md
@@ -51,6 +52,7 @@ model_jit_activation_caller_metadata.go
 model_jit_activation_cancel_response.go
 model_jit_activation_deactivate_request.go
 model_jit_activation_deactivate_response.go
+model_jit_activation_effective_duration_response.go
 model_jit_activation_extend_request.go
 model_jit_activation_extend_response.go
 model_jit_activation_friction_patch_request.go

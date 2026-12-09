@@ -436,8 +436,8 @@ import (
 	"context"
 	"fmt"
 	"os"
-  "encoding/json"
-    access_requests "github.com/sailpoint-oss/golang-sdk/v3/access_requests"
+  
+    
 	sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
 )
 
@@ -611,11 +611,6 @@ func main() {
           } ]
         }`) // AccessRequest | 
 
-    var accessRequest access_requests.AccessRequest
-    if err := json.Unmarshal(accessrequestJson, &accessRequest); err != nil {
-      fmt.Println("Error:", err)
-      return
-    }
     
 
     configuration := sailpoint.NewDefaultConfiguration()

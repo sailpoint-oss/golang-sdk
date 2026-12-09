@@ -51,6 +51,41 @@
           // response from `CancelJitActivationV1`: JITActivationCancelResponse
           fmt.Fprintf(os.Stdout, "Response from `JITActivationsAPI.CancelJitActivationV1`: %v\n", resp)
         }
+- path: /jit-activations/v1/effective-duration/connection/{connectionId}
+  method: Get
+  xCodeSample:
+    - lang: Go
+      label: SDK_tools/sdk/go/jitactivations/methods/jit-activations#get-jit-activation-effective-duration-for-connection-v1
+      source: |
+        package main
+
+        import (
+          "context"
+          "fmt"
+          "os"
+            
+            
+          sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+        )
+
+        func main() {
+          connectionId := `8c190e6787aa4ed9a90bd9d5344523fb` // string | Identifier of the JIT entitlement connection. # string | Identifier of the JIT entitlement connection.
+          xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+
+          
+
+
+          configuration := sailpoint.NewDefaultConfiguration()
+          apiClient := sailpoint.NewAPIClient(configuration)
+          resp, r, err := apiClient.JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1(context.Background(), connectionId).XSailPointExperimental(xSailPointExperimental).Execute()
+          //resp, r, err := apiClient.JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1(context.Background(), connectionId).XSailPointExperimental(xSailPointExperimental).Execute()
+          if err != nil {
+            fmt.Fprintf(os.Stderr, "Error when calling `JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+          }
+          // response from `GetJitActivationEffectiveDurationForConnectionV1`: JITActivationEffectiveDurationResponse
+          fmt.Fprintf(os.Stdout, "Response from `JITActivationsAPI.GetJitActivationEffectiveDurationForConnectionV1`: %v\n", resp)
+        }
 - path: /jit-activations/v1/{activationId}/frictions
   method: Get
   xCodeSample:

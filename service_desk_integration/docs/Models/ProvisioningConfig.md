@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **ManagedResourceRefs** | Pointer to [**[]ServiceDeskSource**](service-desk-source) | References to sources for the Service Desk integration template.  May only be specified if universalManager is false. | [optional] 
 **PlanInitializerScript** | Pointer to [**NullableProvisioningConfigPlanInitializerScript**](provisioning-config-plan-initializer-script) |  | [optional] 
 **NoProvisioningRequests** | Pointer to **bool** | Name of an attribute that when true disables the saving of ProvisioningRequest objects whenever plans are sent through this integration. | [optional] [default to false]
-**ProvisioningRequestExpiration** | Pointer to **int32** | When saving pending requests is enabled, this defines the number of hours the request is allowed to live before it is considered expired and no longer affects plan compilation. | [optional] 
+**ProvisioningRequestExpiration** | Pointer to **NullableInt32** | When saving pending requests is enabled, this defines the number of hours the request is allowed to live before it is considered expired and no longer affects plan compilation. | [optional] 
 
 ## Methods
 
@@ -175,4 +175,14 @@ SetProvisioningRequestExpiration sets ProvisioningRequestExpiration field to giv
 
 HasProvisioningRequestExpiration returns a boolean if a field has been set.
 
+### SetProvisioningRequestExpirationNil
+
+`func (o *ProvisioningConfig) SetProvisioningRequestExpirationNil(b bool)`
+
+ SetProvisioningRequestExpirationNil sets the value for ProvisioningRequestExpiration to be an explicit nil
+
+### UnsetProvisioningRequestExpiration
+`func (o *ProvisioningConfig) UnsetProvisioningRequestExpiration()`
+
+UnsetProvisioningRequestExpiration ensures that no value is present for ProvisioningRequestExpiration, not even an explicit nil
 

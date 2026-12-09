@@ -1038,6 +1038,7 @@ components:
             \ expired and no longer affects plan compilation."
           example: 7
           format: int32
+          nullable: true
           type: integer
           x-sailpoint-lint-ignore:
             schema-optional-properties-must-have-default: There is no fixed default

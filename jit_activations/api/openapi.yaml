@@ -33,7 +33,7 @@ security:
 tags:
 - description: |
     Use this API to start and manage Just-In-Time (JIT) Privileged activation workflows for entitlement connections,
-    to read and submit activation frictions, and to search activation history.
+    to read effective activation durations, to read and submit activation frictions, and to search activation history.
 
     OAuth scopes: **idn:jit-activation-workflow:*** (activate, extend, deactivate, manage) for workflow APIs.
     Cancel uses **idn:jit-activation-workflow:deactivate** or **idn:jit-activation-workflow:manage**.
@@ -380,6 +380,145 @@ paths:
       - JIT Activations
       x-sailpoint-userLevels:
       - USER
+  /jit-activations/v1/effective-duration/connection/{connectionId}:
+    get:
+      description: |
+        Returns the effective activation and extension duration limits for a JIT entitlement connection.
+        Use these values to show the allowed durations before you start or extend an activation.
+
+        Limits are resolved for the identity and entitlement of the connection. Matching JIT duration policies
+        are evaluated and the most restrictive values are returned. When no duration policy matches, the tenant
+        global JIT duration settings are returned.
+
+        You can only read durations for connections you are allowed to activate.
+
+        Returns HTTP 403 when JIT activation or JIT duration policies are not enabled for the tenant.
+
+        Returns HTTP 404 when the connection does not exist, is not a JIT connection, or the caller is not
+        authorized for it. HTTP 404 is also returned when no duration policy matches and the tenant JIT
+        activation policy configuration has not been stored.
+      operationId: getJitActivationEffectiveDurationForConnectionV1
+      parameters:
+      - description: Identifier of the JIT entitlement connection.
+        example: 8c190e6787aa4ed9a90bd9d5344523fb
+        explode: false
+        in: path
+        name: connectionId
+        required: true
+        schema:
+          type: string
+        style: simple
+        x-sailpoint-resource-operation-id: listEntitlementConnectionsV1
+      - description: Use this header to enable this experimental API.
+        example: "true"
+        explode: false
+        in: header
+        name: X-SailPoint-Experimental
+        required: true
+        schema:
+          default: "true"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+                maxActivationPeriodMins: 1440
+                maxActivationPeriodExtensionMins: 720
+                defaultMaxActivationPeriodMins: 480
+                defaultMaxActivationPeriodExtensionMins: 240
+              schema:
+                $ref: '#/components/schemas/JITActivationEffectiveDurationResponse'
+          description: Effective activation and extension duration values for the
+            connection.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Client Error - Returned if the request body is invalid.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/startActivateWorkflowV1_401_response'
+          description: "Unauthorized - Returned if there is no authorization header,\
+            \ or if the JWT token is expired."
+        "403":
+          content:
+            application/json:
+              examples:
+                "403":
+                  summary: An example of a 403 response object
+                  value:
+                    detailCode: 403 Forbidden
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server understood the request but refuses to authorize
+                        it.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Forbidden - Returned if the user you are running as, doesn't\
+            \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/startActivateWorkflowV1_429_response'
+          description: Too Many Requests - Returned in response to too many requests
+            in a given period of time - rate limited. The Retry-After header in the
+            response includes how long to wait before trying again.
+        "500":
+          content:
+            application/json:
+              examples:
+                "500":
+                  summary: An example of a 500 response object
+                  value:
+                    detailCode: 500.0 Internal Fault
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: An internal fault occurred.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Internal Server Error - Returned if there is an unexpected
+            error.
+      security:
+      - userAuth:
+        - idn:jit-activation-workflow:activate
+        - idn:jit-activation-workflow:manage
+      summary: Get effective activation durations
+      tags:
+      - JIT Activations
+      x-sailpoint-userLevels:
+      - USER
+    x-sailpoint-lint-ignore:
+      path-resource-names-must-be-plural: "The service, Launchpad, Slack, and Teams\
+        \ already call /effective-duration/connection/{connectionId}. A plural segment\
+        \ would be a different URL."
   /jit-activations/v1/extend:
     post:
       description: |
@@ -1743,6 +1882,55 @@ components:
       - startTime
       - status
       title: JIT Activation Deactivate Response
+      type: object
+    JITActivationEffectiveDurationResponse:
+      description: |
+        Effective activation and extension duration limits for a JIT entitlement connection.
+        Durations are in minutes and are between 30 and 2880.
+      example:
+        defaultMaxActivationPeriodMins: 480
+        maxActivationPeriodMins: 1440
+        defaultMaxActivationPeriodExtensionMins: 240
+        maxActivationPeriodExtensionMins: 720
+      properties:
+        maxActivationPeriodMins:
+          description: Maximum activation duration in minutes allowed for the connection.
+          example: 1440
+          format: int32
+          maximum: 2880
+          minimum: 30
+          type: integer
+        maxActivationPeriodExtensionMins:
+          description: Maximum extension duration in minutes allowed for the connection.
+          example: 720
+          format: int32
+          maximum: 2880
+          minimum: 30
+          type: integer
+        defaultMaxActivationPeriodMins:
+          description: |
+            Default activation duration in minutes for the connection.
+            This value does not exceed `maxActivationPeriodMins`.
+          example: 480
+          format: int32
+          maximum: 2880
+          minimum: 30
+          type: integer
+        defaultMaxActivationPeriodExtensionMins:
+          description: |
+            Default extension duration in minutes for the connection.
+            This value does not exceed `maxActivationPeriodExtensionMins`.
+          example: 240
+          format: int32
+          maximum: 2880
+          minimum: 30
+          type: integer
+      required:
+      - defaultMaxActivationPeriodExtensionMins
+      - defaultMaxActivationPeriodMins
+      - maxActivationPeriodExtensionMins
+      - maxActivationPeriodMins
+      title: JIT Activation Effective Duration Response
       type: object
     JitActivationExtendRequest:
       example:

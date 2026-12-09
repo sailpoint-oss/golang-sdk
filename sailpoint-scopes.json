@@ -6791,6 +6791,21 @@
         "ORG_ADMIN"
       ]
     },
+    "getJitActivationEffectiveDurationForConnectionV1": {
+      "resource": "jit-activations",
+      "tag": "JIT Activations",
+      "sdkName": "GetJitActivationEffectiveDurationForConnectionV1",
+      "httpMethod": "GET",
+      "path": "/jit-activations/v1/effective-duration/connection/{connectionId}",
+      "userAuth": [
+        "idn:jit-activation-workflow:activate",
+        "idn:jit-activation-workflow:manage"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "USER"
+      ]
+    },
     "getJitActivationFrictionsV1": {
       "resource": "jit-activations",
       "tag": "JIT Activations",
