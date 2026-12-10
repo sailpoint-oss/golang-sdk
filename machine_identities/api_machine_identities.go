@@ -6196,6 +6196,19 @@ UpdateMachineIdentityV1 Update machine identity details
 
 Use this API to update machine identity details.
 
+Some `attributes` keys are set by SailPoint and can't be changed with this API. A request that adds or changes one
+returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example `attributes.status`. Setting a
+key to `null` also counts as a change. Sending back the current value is allowed.
+
+Protected keys are `status`, `agentType`, `origin`, and `riskModified`. Devices also protect `hostname`, `osType`,
+`osVersion`, `sentinelVersion`, `detectionModuleVersion`, and `email`. AI Agents also protect `entroId`, `insights`,
+`connectedServices`, `entroAgentType`, and `classification`. The Device and AI Agent keys also apply when the
+request changes the subtype to or from Device or AI Agent.
+
+AI Agent keys can't be removed once set. Other protected keys can be removed, and SailPoint sets them again on the
+next aggregation. Manually created machine identities are not affected. `lastSeen` and custom keys can always be
+changed.
+
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Machine Identity ID.
@@ -6410,6 +6423,19 @@ Existing `AUTOMATIC` correlations cannot be overridden (`400` / `ILLEGAL_UPDATE_
 
 `entroId`, `insights`, `sessionCount`, and `suspiciousSessionCount` are read-only. A patch that targets them is rejected
 with `400`; aggregation is the only writer. `entroRiskBand`, `agentSource`, and `integrationType` are not response fields.
+
+Some `attributes` keys are set by SailPoint and can't be changed with this API. A request that adds or changes one
+returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example `attributes.status`. Setting a
+key to `null` also counts as a change. Sending back the current value is allowed.
+
+Protected keys are `status`, `agentType`, `origin`, and `riskModified`. Devices also protect `hostname`, `osType`,
+`osVersion`, `sentinelVersion`, `detectionModuleVersion`, and `email`. AI Agents also protect `entroId`, `insights`,
+`connectedServices`, `entroAgentType`, and `classification`. The Device and AI Agent keys also apply when the
+request changes the subtype to or from Device or AI Agent.
+
+AI Agent keys can't be removed once set. Other protected keys can be removed, and SailPoint sets them again on the
+next aggregation. Manually created machine identities are not affected. `lastSeen` and custom keys can always be
+changed.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().

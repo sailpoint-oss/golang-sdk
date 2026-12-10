@@ -455,6 +455,7 @@ func main() {
               "requestedAppId" : "2c91808f7892918f0178b78da4a305a1"
             },
             "removeDate" : "2020-07-11T21:23:15Z",
+            "isSODViolated" : false,
             "comment" : "Requesting access profile for John Doe",
             "id" : "2c9180835d2e5168015d32f890ca1581",
             "formInstanceId" : "9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e",
@@ -468,6 +469,7 @@ func main() {
               "requestedAppId" : "2c91808f7892918f0178b78da4a305a1"
             },
             "removeDate" : "2020-07-11T21:23:15Z",
+            "isSODViolated" : false,
             "comment" : "Requesting access profile for John Doe",
             "id" : "2c9180835d2e5168015d32f890ca1581",
             "formInstanceId" : "9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e",
@@ -1088,6 +1090,7 @@ func main() {
               "requestedAppId" : "2c91808f7892918f0178b78da4a305a1"
             },
             "removeDate" : "2020-07-11T21:23:15Z",
+            "isSODViolated" : false,
             "comment" : "Requesting access profile for John Doe",
             "id" : "2c9180835d2e5168015d32f890ca1581",
             "formInstanceId" : "9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e",
@@ -1101,6 +1104,7 @@ func main() {
               "requestedAppId" : "2c91808f7892918f0178b78da4a305a1"
             },
             "removeDate" : "2020-07-11T21:23:15Z",
+            "isSODViolated" : false,
             "comment" : "Requesting access profile for John Doe",
             "id" : "2c9180835d2e5168015d32f890ca1581",
             "formInstanceId" : "9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e",
@@ -1114,6 +1118,7 @@ func main() {
               "requestedAppId" : "2c91808f7892918f0178b78da4a305a1"
             },
             "removeDate" : "2020-07-11T21:23:15Z",
+            "isSODViolated" : false,
             "comment" : "Requesting access profile for John Doe",
             "id" : "2c9180835d2e5168015d32f890ca1581",
             "formInstanceId" : "9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e",
@@ -1127,6 +1132,7 @@ func main() {
               "requestedAppId" : "2c91808f7892918f0178b78da4a305a1"
             },
             "removeDate" : "2020-07-11T21:23:15Z",
+            "isSODViolated" : false,
             "comment" : "Requesting access profile for John Doe",
             "id" : "2c9180835d2e5168015d32f890ca1581",
             "formInstanceId" : "9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e",
@@ -1140,6 +1146,7 @@ func main() {
               "requestedAppId" : "2c91808f7892918f0178b78da4a305a1"
             },
             "removeDate" : "2020-07-11T21:23:15Z",
+            "isSODViolated" : false,
             "comment" : "Requesting access profile for John Doe",
             "id" : "2c9180835d2e5168015d32f890ca1581",
             "formInstanceId" : "9f3a1d2e-3f4a-5b6c-7d8e-9f0a1b2c3d4e",

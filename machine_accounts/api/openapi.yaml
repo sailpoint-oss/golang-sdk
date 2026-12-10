@@ -286,7 +286,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listMachineAccountsV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -388,7 +388,20 @@ paths:
       - SOURCE_SUBADMIN
       - HELPDESK
     patch:
-      description: "Use this API to update machine accounts details. \n"
+      description: |
+        Use this API to update machine accounts details.
+
+        On `MACHINE_DATASET` accounts, some `attributes` keys are set by SailPoint and can't be changed with this API. A
+        request that adds or changes one returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example
+        `attributes.status`. Setting a key to `null` also counts as a change. Sending back the current value is allowed.
+        Other account types are not affected.
+
+        Protected keys are `status`, `origin`, `accountSubtype`, `entroSource`, `entroId`, `permissions`, `flags`,
+        `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags`.
+
+        `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags` can't be
+        removed once set. Other protected keys can be removed, and SailPoint sets them again on the next aggregation.
+        `permissionLevel` and custom keys can always be changed.
       operationId: updateMachineAccountV1
       parameters:
       - description: Machine Account ID.
@@ -402,7 +415,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listMachineAccountsV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -2496,7 +2509,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listMachineAccountsV2
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -2604,6 +2617,18 @@ paths:
         A caller who owns the machine account can update it. Other callers need the **idn:mis-account:update** right.
 
         When this capability is not enabled for the tenant, this API returns `403`.
+
+        On `MACHINE_DATASET` accounts, some `attributes` keys are set by SailPoint and can't be changed with this API. A
+        request that adds or changes one returns `400` / `ILLEGAL_UPDATE_ATTEMPT`, and the error names the key, for example
+        `attributes.status`. Setting a key to `null` also counts as a change. Sending back the current value is allowed.
+        Other account types are not affected.
+
+        Protected keys are `status`, `origin`, `accountSubtype`, `entroSource`, `entroId`, `permissions`, `flags`,
+        `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags`.
+
+        `entroId`, `permissions`, `flags`, `lifecycle`, `riskSummary`, `correlatedRisks`, `compliance`, and `tags` can't be
+        removed once set. Other protected keys can be removed, and SailPoint sets them again on the next aggregation.
+        `permissionLevel` and custom keys can always be changed.
       operationId: updateMachineAccountV2
       parameters:
       - description: Machine Account ID.
@@ -2617,7 +2642,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listMachineAccountsV2
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental

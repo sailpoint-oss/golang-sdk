@@ -3506,7 +3506,7 @@ paths:
       requestBody:
         $ref: '#/components/requestBodies/File'
       responses:
-        "200":
+        "201":
           content:
             application/json:
               schema:
@@ -7579,7 +7579,7 @@ paths:
       requestBody:
         $ref: '#/components/requestBodies/File'
       responses:
-        "200":
+        "201":
           content:
             application/json:
               schema:

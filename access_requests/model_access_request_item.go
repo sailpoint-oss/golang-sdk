@@ -26,7 +26,7 @@ type AccessRequestItem struct {
 	// ID of Role, Access Profile or Entitlement being requested.
 	Id string `json:"id"`
 	// Comment provided by requester. * Comment is required when the request is of type Revoke Access. 
-	Comment *string `json:"comment,omitempty"`
+	Comment NullableString `json:"comment,omitempty"`
 	// Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on associated APIs such as /account-activities and /access-request-status.
 	ClientMetadata *map[string]string `json:"clientMetadata,omitempty"`
 	// The date and time the role or access profile or entitlement is/will be provisioned to the specified identity. Also known as the sunrise date. * Specify a date-time in the future. * This date-time can be used to indicate date-time when access item will be provisioned on the identity account. A GRANT_ACCESS request can use startDate to specify when to schedule provisioning of access item for an identity/account & a MODIFY_ACCESS request can use startDate to change the provisioning date-time of already assigned access item. But REVOKE_ACCESS request can not have startDate field. You can change the sunrise date in requests for yourself or others you are authorized to request for. * If the startDate is in the past, then the provisioning will be processed as soon as possible, but no guarantees can be made about when the provisioning will occur. If the startDate is in the future, then the provisioning will be scheduled to occur on that date and time. If no startDate is provided, then the provisioning will be processed as soon as possible. 
@@ -39,6 +39,8 @@ type AccessRequestItem struct {
 	NativeIdentity NullableString `json:"nativeIdentity,omitempty"`
 	// Optional ID of a completed form instance for this line item. For human GRANT_ACCESS requests, include when the requested role, access profile, or entitlement has an associated `formDefinitionId` in its request configuration. An empty `formInstanceId` on a GRANT_ACCESS item is rejected with HTTP 400. Not used for REVOKE_ACCESS.
 	FormInstanceId NullableString `json:"formInstanceId,omitempty"`
+	// True when the Microsoft Teams integration has already evaluated this item for separation-of-duties violations. Identity Security Cloud ignores the field. It is accepted so Cloudflare API Shield does not reject the Teams request body.
+	IsSODViolated *bool `json:"isSODViolated,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -111,36 +113,46 @@ func (o *AccessRequestItem) SetId(v string) {
 	o.Id = v
 }
 
-// GetComment returns the Comment field value if set, zero value otherwise.
+// GetComment returns the Comment field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccessRequestItem) GetComment() string {
-	if o == nil || IsNil(o.Comment) {
+	if o == nil || IsNil(o.Comment.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Comment
+	return *o.Comment.Get()
 }
 
 // GetCommentOk returns a tuple with the Comment field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRequestItem) GetCommentOk() (*string, bool) {
-	if o == nil || IsNil(o.Comment) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Comment, true
+	return o.Comment.Get(), o.Comment.IsSet()
 }
 
 // HasComment returns a boolean if a field has been set.
 func (o *AccessRequestItem) HasComment() bool {
-	if o != nil && !IsNil(o.Comment) {
+	if o != nil && o.Comment.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetComment gets a reference to the given string and assigns it to the Comment field.
+// SetComment gets a reference to the given NullableString and assigns it to the Comment field.
 func (o *AccessRequestItem) SetComment(v string) {
-	o.Comment = &v
+	o.Comment.Set(&v)
+}
+// SetCommentNil sets the value for Comment to be an explicit nil
+func (o *AccessRequestItem) SetCommentNil() {
+	o.Comment.Set(nil)
+}
+
+// UnsetComment ensures that no value is present for Comment, not even an explicit nil
+func (o *AccessRequestItem) UnsetComment() {
+	o.Comment.Unset()
 }
 
 // GetClientMetadata returns the ClientMetadata field value if set, zero value otherwise.
@@ -375,6 +387,38 @@ func (o *AccessRequestItem) UnsetFormInstanceId() {
 	o.FormInstanceId.Unset()
 }
 
+// GetIsSODViolated returns the IsSODViolated field value if set, zero value otherwise.
+func (o *AccessRequestItem) GetIsSODViolated() bool {
+	if o == nil || IsNil(o.IsSODViolated) {
+		var ret bool
+		return ret
+	}
+	return *o.IsSODViolated
+}
+
+// GetIsSODViolatedOk returns a tuple with the IsSODViolated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccessRequestItem) GetIsSODViolatedOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsSODViolated) {
+		return nil, false
+	}
+	return o.IsSODViolated, true
+}
+
+// HasIsSODViolated returns a boolean if a field has been set.
+func (o *AccessRequestItem) HasIsSODViolated() bool {
+	if o != nil && !IsNil(o.IsSODViolated) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsSODViolated gets a reference to the given bool and assigns it to the IsSODViolated field.
+func (o *AccessRequestItem) SetIsSODViolated(v bool) {
+	o.IsSODViolated = &v
+}
+
 func (o AccessRequestItem) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -387,8 +431,8 @@ func (o AccessRequestItem) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
 	toSerialize["id"] = o.Id
-	if !IsNil(o.Comment) {
-		toSerialize["comment"] = o.Comment
+	if o.Comment.IsSet() {
+		toSerialize["comment"] = o.Comment.Get()
 	}
 	if !IsNil(o.ClientMetadata) {
 		toSerialize["clientMetadata"] = o.ClientMetadata
@@ -407,6 +451,9 @@ func (o AccessRequestItem) ToMap() (map[string]interface{}, error) {
 	}
 	if o.FormInstanceId.IsSet() {
 		toSerialize["formInstanceId"] = o.FormInstanceId.Get()
+	}
+	if !IsNil(o.IsSODViolated) {
+		toSerialize["isSODViolated"] = o.IsSODViolated
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -461,6 +508,7 @@ func (o *AccessRequestItem) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "assignmentId")
 		delete(additionalProperties, "nativeIdentity")
 		delete(additionalProperties, "formInstanceId")
+		delete(additionalProperties, "isSODViolated")
 		o.AdditionalProperties = additionalProperties
 	}
 
