@@ -150,6 +150,16 @@ SetClientMetadata sets ClientMetadata field to given value.
 
 HasClientMetadata returns a boolean if a field has been set.
 
+### SetClientMetadataNil
+
+`func (o *AccessRequest) SetClientMetadataNil(b bool)`
+
+ SetClientMetadataNil sets the value for ClientMetadata to be an explicit nil
+
+### UnsetClientMetadata
+`func (o *AccessRequest) UnsetClientMetadata()`
+
+UnsetClientMetadata ensures that no value is present for ClientMetadata, not even an explicit nil
 ### GetRequestedForWithRequestedItems
 
 `func (o *AccessRequest) GetRequestedForWithRequestedItems() []RequestedForDtoRef`

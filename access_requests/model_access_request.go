@@ -25,7 +25,7 @@ type AccessRequest struct {
 	// * Used for human identity requests with the 'requestedFor' field. * Must be omitted (do not send an empty array) when using `requestedForWithRequestedItems`.
 	RequestedItems []AccessRequestItem
 	// Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on associated APIs such as /account-activities.
-	ClientMetadata *map[string]string
+	ClientMetadata map[string]string
 	// Additional submit data structure with requestedFor containing requestedItems allowing distinction for each request item and Identity. * Can only be used when 'requestedFor' and 'requestedItems' are not separately provided * Adds ability to specify which account the user wants the access on, in case they have multiple accounts on a source. * Allows the ability to request items with different start dates and remove dates. * Also allows different combinations of request items and identities in the same request. * For human identities, primarily used with GRANT_ACCESS (and related multi-account flows). Human REVOKE_ACCESS continues to use the flat `requestedFor` / `requestedItems` shape. * Required for machine identity access requests. Set `identityType: MACHINE` on each entry. Machine requests support GRANT_ACCESS, MODIFY_ACCESS, and REVOKE_ACCESS with the constraints documented on the create endpoint and item schemas (entitlement-only; grant/modify account selection; revoke nativeIdentity). 
 	RequestedForWithRequestedItems []RequestedForDtoRef
 	AdditionalProperties map[string]interface{}
@@ -156,22 +156,23 @@ func (o *AccessRequest) SetRequestedItems(v []AccessRequestItem) {
 	o.RequestedItems = v
 }
 
-// GetClientMetadata returns the ClientMetadata field value if set, zero value otherwise.
+// GetClientMetadata returns the ClientMetadata field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccessRequest) GetClientMetadata() map[string]string {
-	if o == nil || IsNil(o.ClientMetadata) {
+	if o == nil {
 		var ret map[string]string
 		return ret
 	}
-	return *o.ClientMetadata
+	return o.ClientMetadata
 }
 
 // GetClientMetadataOk returns a tuple with the ClientMetadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRequest) GetClientMetadataOk() (*map[string]string, bool) {
 	if o == nil || IsNil(o.ClientMetadata) {
 		return nil, false
 	}
-	return o.ClientMetadata, true
+	return &o.ClientMetadata, true
 }
 
 // HasClientMetadata returns a boolean if a field has been set.
@@ -185,7 +186,7 @@ func (o *AccessRequest) HasClientMetadata() bool {
 
 // SetClientMetadata gets a reference to the given map[string]string and assigns it to the ClientMetadata field.
 func (o *AccessRequest) SetClientMetadata(v map[string]string) {
-	o.ClientMetadata = &v
+	o.ClientMetadata = v
 }
 
 // GetRequestedForWithRequestedItems returns the RequestedForWithRequestedItems field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -240,7 +241,7 @@ func (o AccessRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RequestedItems) {
 		toSerialize["requestedItems"] = o.RequestedItems
 	}
-	if !IsNil(o.ClientMetadata) {
+	if o.ClientMetadata != nil {
 		toSerialize["clientMetadata"] = o.ClientMetadata
 	}
 	if o.RequestedForWithRequestedItems != nil {

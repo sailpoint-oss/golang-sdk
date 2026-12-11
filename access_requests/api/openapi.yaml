@@ -2401,6 +2401,7 @@ components:
           example:
             requestedAppName: test-app
             requestedAppId: 2c91808f7892918f0178b78da4a305a1
+          nullable: true
           type: object
           x-sailpoint-lint-ignore:
             schema-optional-properties-must-have-default: Existing optional request
@@ -2414,6 +2415,7 @@ components:
             * If the startDate is in the past, then the provisioning will be processed as soon as possible, but no guarantees can be made about when the provisioning will occur. If the startDate is in the future, then the provisioning will be scheduled to occur on that date and time. If no startDate is provided, then the provisioning will be processed as soon as possible.
           example: 2020-06-12T21:22:23Z
           format: date-time
+          nullable: true
           type: string
           x-sailpoint-lint-ignore:
             schema-optional-properties-must-have-default: Existing optional request
@@ -2889,6 +2891,13 @@ components:
           items:
             type: string
           type: array
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: "Existing optional request\
+              \ property. It is sent only with the flat requestedFor / requestedItems\
+              \ shape, so a default would conflict with requestedForWithRequestedItems\
+              \ (Rule 316)."
+            schema-array-names-should-be-plural: requestedFor is the existing wire
+              name. Renaming it would be a breaking change (Rule 120).
         requestType:
           $ref: '#/components/schemas/AccessRequestType'
         requestedItems:
@@ -2899,10 +2908,14 @@ components:
             $ref: '#/components/schemas/AccessRequestItem'
           minItems: 1
           type: array
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: "Existing optional request\
+              \ property. It is sent only with the flat requestedFor / requestedItems\
+              \ shape, so a default would conflict with requestedForWithRequestedItems\
+              \ (Rule 316)."
         clientMetadata:
           additionalProperties:
-            example: "{\"requestedAppId\":\"2c91808f7892918f0178b78da4a305a1\",\"\
-              requestedAppName\":\"test-app\"}"
+            example: test-app
             type: string
           description: Arbitrary key-value pairs. They will never be processed by
             the IdentityNow system but will be returned on associated APIs such as
@@ -2910,7 +2923,12 @@ components:
           example:
             requestedAppId: 2c91808f7892918f0178b78da4a305a1
             requestedAppName: test-app
+          nullable: true
           type: object
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: Slack integration sends
+              clientMetadata as null when it is unset. A default would make generated
+              SDKs send this object on every request (Rule 316).
         requestedForWithRequestedItems:
           description: |
             Additional submit data structure with requestedFor containing requestedItems allowing distinction for each request item and Identity.
@@ -2924,6 +2942,13 @@ components:
             $ref: '#/components/schemas/RequestedForDtoRef'
           nullable: true
           type: array
+          x-sailpoint-lint-ignore:
+            schema-optional-properties-must-have-default: "Existing optional request\
+              \ property. It is sent only when requestedFor and requestedItems are\
+              \ omitted, so a default would conflict with the flat shape (Rule 316)."
+            schema-arrays-must-not-be-nullable: "Existing public API contract. Clients\
+              \ send null when they use the flat requestedFor / requestedItems shape,\
+              \ and an empty array is not equivalent (Rule 124)."
       title: Access Request
       type: object
     RequestedItemDetails:

@@ -203,6 +203,8 @@ CreateConnectorCustomizerVersionV1 Creates a connector customizer version
 
 Creates a new version for the customizer.
 
+**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The id of the connector customizer.
  @return ApiCreateConnectorCustomizerVersionV1Request

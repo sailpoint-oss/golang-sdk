@@ -28,9 +28,9 @@ type AccessRequestItem struct {
 	// Comment provided by requester. * Comment is required when the request is of type Revoke Access. 
 	Comment NullableString `json:"comment,omitempty"`
 	// Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on associated APIs such as /account-activities and /access-request-status.
-	ClientMetadata *map[string]string `json:"clientMetadata,omitempty"`
+	ClientMetadata map[string]string `json:"clientMetadata,omitempty"`
 	// The date and time the role or access profile or entitlement is/will be provisioned to the specified identity. Also known as the sunrise date. * Specify a date-time in the future. * This date-time can be used to indicate date-time when access item will be provisioned on the identity account. A GRANT_ACCESS request can use startDate to specify when to schedule provisioning of access item for an identity/account & a MODIFY_ACCESS request can use startDate to change the provisioning date-time of already assigned access item. But REVOKE_ACCESS request can not have startDate field. You can change the sunrise date in requests for yourself or others you are authorized to request for. * If the startDate is in the past, then the provisioning will be processed as soon as possible, but no guarantees can be made about when the provisioning will occur. If the startDate is in the future, then the provisioning will be scheduled to occur on that date and time. If no startDate is provided, then the provisioning will be processed as soon as possible. 
-	StartDate *SailPointTime `json:"startDate,omitempty"`
+	StartDate NullableTime `json:"startDate,omitempty"`
 	// The date and time the role or access profile or entitlement is no longer assigned to the specified identity. Also known as the expiration date. * Specify a date-time in the future. * The current SLA for the deprovisioning is 24 hours. * This date-time can be used to change the duration of an existing access item assignment for the specified identity. A GRANT_ACCESS request can extend duration or even remove an expiration date, and either a  GRANT_ACCESS or REVOKE_ACCESS request can reduce duration or add an expiration date where one has not previously been present. You can change the expiration date in requests for yourself or others you are authorized to request for. * Omitting `removeDate` and sending `null` have the same effect:    * GRANT_ACCESS and MODIFY_ACCESS: if the identity already has the access with an expiration date, the expiration date is removed. If the access has no expiration date and nothing else changes, the request is canceled as a duplicate.   * GRANT_ACCESS: if the item requires an end date, the expiration date is set from the item's maximum access duration, or from the fallback access duration in the access request configuration. If neither is configured, the item fails.   * MODIFY_ACCESS for machine identities: each item must set `startDate` or `removeDate`; otherwise the request fails with a 400 error.   * REVOKE_ACCESS: the access is removed immediately instead of on a scheduled date. 
 	RemoveDate NullableTime `json:"removeDate,omitempty"`
 	// The assignmentId for a specific role assignment on the identity. This id is used to revoke that specific roleAssignment on that identity. * For use with REVOKE_ACCESS requests for roles for identities with multiple accounts on a single source. 
@@ -155,22 +155,23 @@ func (o *AccessRequestItem) UnsetComment() {
 	o.Comment.Unset()
 }
 
-// GetClientMetadata returns the ClientMetadata field value if set, zero value otherwise.
+// GetClientMetadata returns the ClientMetadata field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccessRequestItem) GetClientMetadata() map[string]string {
-	if o == nil || IsNil(o.ClientMetadata) {
+	if o == nil {
 		var ret map[string]string
 		return ret
 	}
-	return *o.ClientMetadata
+	return o.ClientMetadata
 }
 
 // GetClientMetadataOk returns a tuple with the ClientMetadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRequestItem) GetClientMetadataOk() (*map[string]string, bool) {
 	if o == nil || IsNil(o.ClientMetadata) {
 		return nil, false
 	}
-	return o.ClientMetadata, true
+	return &o.ClientMetadata, true
 }
 
 // HasClientMetadata returns a boolean if a field has been set.
@@ -184,39 +185,49 @@ func (o *AccessRequestItem) HasClientMetadata() bool {
 
 // SetClientMetadata gets a reference to the given map[string]string and assigns it to the ClientMetadata field.
 func (o *AccessRequestItem) SetClientMetadata(v map[string]string) {
-	o.ClientMetadata = &v
+	o.ClientMetadata = v
 }
 
-// GetStartDate returns the StartDate field value if set, zero value otherwise.
+// GetStartDate returns the StartDate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccessRequestItem) GetStartDate() SailPointTime {
-	if o == nil || IsNil(o.StartDate) {
+	if o == nil || IsNil(o.StartDate.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.StartDate
+	return *o.StartDate.Get()
 }
 
 // GetStartDateOk returns a tuple with the StartDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessRequestItem) GetStartDateOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.StartDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.StartDate, true
+	return o.StartDate.Get(), o.StartDate.IsSet()
 }
 
 // HasStartDate returns a boolean if a field has been set.
 func (o *AccessRequestItem) HasStartDate() bool {
-	if o != nil && !IsNil(o.StartDate) {
+	if o != nil && o.StartDate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetStartDate gets a reference to the given SailPointTime and assigns it to the StartDate field.
+// SetStartDate gets a reference to the given NullableTime and assigns it to the StartDate field.
 func (o *AccessRequestItem) SetStartDate(v SailPointTime) {
-	o.StartDate = &v
+	o.StartDate.Set(&v)
+}
+// SetStartDateNil sets the value for StartDate to be an explicit nil
+func (o *AccessRequestItem) SetStartDateNil() {
+	o.StartDate.Set(nil)
+}
+
+// UnsetStartDate ensures that no value is present for StartDate, not even an explicit nil
+func (o *AccessRequestItem) UnsetStartDate() {
+	o.StartDate.Unset()
 }
 
 // GetRemoveDate returns the RemoveDate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -434,11 +445,11 @@ func (o AccessRequestItem) ToMap() (map[string]interface{}, error) {
 	if o.Comment.IsSet() {
 		toSerialize["comment"] = o.Comment.Get()
 	}
-	if !IsNil(o.ClientMetadata) {
+	if o.ClientMetadata != nil {
 		toSerialize["clientMetadata"] = o.ClientMetadata
 	}
-	if !IsNil(o.StartDate) {
-		toSerialize["startDate"] = o.StartDate
+	if o.StartDate.IsSet() {
+		toSerialize["startDate"] = o.StartDate.Get()
 	}
 	if o.RemoveDate.IsSet() {
 		toSerialize["removeDate"] = o.RemoveDate.Get()

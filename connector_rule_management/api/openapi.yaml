@@ -166,7 +166,10 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
     post:
-      description: Create a connector rule from the available types.
+      description: |-
+        Create a connector rule from the available types.
+
+        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
       operationId: createConnectorRuleV1
       requestBody:
         content:
@@ -244,11 +247,17 @@ paths:
       summary: Create connector rule
       tags:
       - Connector Rule Management
+      x-sailpoint-lint-ignore:
+        path-201-responses-must-define-location-header: Pre-existing endpoint returns
+          the created resource in the response body without a Location header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
   /connector-rules/v1/{id}:
     delete:
-      description: Delete the connector rule for the given ID.
+      description: |-
+        Delete the connector rule for the given ID.
+
+        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
       operationId: deleteConnectorRuleV1
       parameters:
       - description: ID of the connector rule to delete.
@@ -452,8 +461,10 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
     put:
-      description: "Update an existing connector rule with the one provided in the\
-        \ request body. These fields are immutable: `id`, `name`, `type`"
+      description: |-
+        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+
+        **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
       operationId: putConnectorRuleV1
       parameters:
       - description: ID of the connector rule to update.

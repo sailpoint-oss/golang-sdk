@@ -540,7 +540,10 @@ paths:
       - ORG_ADMIN
   /connector-customizers/v1/{id}/versions:
     post:
-      description: Creates a new version for the customizer.
+      description: |-
+        Creates a new version for the customizer.
+
+        **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
       operationId: createConnectorCustomizerVersionV1
       parameters:
       - description: The id of the connector customizer.
@@ -640,6 +643,9 @@ paths:
       summary: Creates a connector customizer version
       tags:
       - Connector Customizers
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: Pre-existing endpoint returns 200
+          rather than 201; changing the status code would be a breaking API change.
       x-sailpoint-userLevels:
       - ORG_ADMIN
 components:

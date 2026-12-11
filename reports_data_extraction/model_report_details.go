@@ -12,6 +12,7 @@ package reports_data_extraction
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the ReportDetails type satisfies the MappedNullable interface at compile time
@@ -19,8 +20,8 @@ var _ MappedNullable = &ReportDetails{}
 
 // ReportDetails Details about report to be processed.
 type ReportDetails struct {
-	// Use this property to define what report should be processed in the RDE service.
-	ReportType *string `json:"reportType,omitempty"`
+	// Use this property to define what report should be processed in the RDE service. The enum includes every ReportType constant and the task definition name that constant maps to. RDE accepts either form. API Shield rejects any value that is not listed here.
+	ReportType string `json:"reportType"`
 	Arguments *ReportDetailsArguments `json:"arguments,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -31,8 +32,9 @@ type _ReportDetails ReportDetails
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewReportDetails() *ReportDetails {
+func NewReportDetails(reportType string) *ReportDetails {
 	this := ReportDetails{}
+	this.ReportType = reportType
 	return &this
 }
 
@@ -44,36 +46,28 @@ func NewReportDetailsWithDefaults() *ReportDetails {
 	return &this
 }
 
-// GetReportType returns the ReportType field value if set, zero value otherwise.
+// GetReportType returns the ReportType field value
 func (o *ReportDetails) GetReportType() string {
-	if o == nil || IsNil(o.ReportType) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.ReportType
+
+	return o.ReportType
 }
 
-// GetReportTypeOk returns a tuple with the ReportType field value if set, nil otherwise
+// GetReportTypeOk returns a tuple with the ReportType field value
 // and a boolean to check if the value has been set.
 func (o *ReportDetails) GetReportTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.ReportType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ReportType, true
+	return &o.ReportType, true
 }
 
-// HasReportType returns a boolean if a field has been set.
-func (o *ReportDetails) HasReportType() bool {
-	if o != nil && !IsNil(o.ReportType) {
-		return true
-	}
-
-	return false
-}
-
-// SetReportType gets a reference to the given string and assigns it to the ReportType field.
+// SetReportType sets field value
 func (o *ReportDetails) SetReportType(v string) {
-	o.ReportType = &v
+	o.ReportType = v
 }
 
 // GetArguments returns the Arguments field value if set, zero value otherwise.
@@ -118,9 +112,7 @@ func (o ReportDetails) MarshalJSON() ([]byte, error) {
 
 func (o ReportDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ReportType) {
-		toSerialize["reportType"] = o.ReportType
-	}
+	toSerialize["reportType"] = o.ReportType
 	if !IsNil(o.Arguments) {
 		toSerialize["arguments"] = o.Arguments
 	}
@@ -133,6 +125,27 @@ func (o ReportDetails) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *ReportDetails) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"reportType",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varReportDetails := _ReportDetails{}
 
 	err = json.Unmarshal(data, &varReportDetails)

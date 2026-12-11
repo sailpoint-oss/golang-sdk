@@ -1530,7 +1530,8 @@ paths:
   /machine-identities/v1/counts/daily:
     get:
       description: |
-        This API returns daily counts of machine identities, machine accounts, capabilities, and credentials for the tenant.
+        This API returns daily counts of machine identities, machine accounts, capabilities, credentials, and browser profiles
+        for the tenant.
         The window ends on the day before the current UTC date and covers the number of days set by `days`. The response
         contains one entry per day. Days with no recorded counts have an empty `metrics` array.
       operationId: getMachineIdentityDailyCountsV1
@@ -1561,8 +1562,16 @@ paths:
           - machine_account
           - capability
           - credential
+          - browser_profile
           type: string
+          x-sailpoint-lint-ignore:
+            schema-enum-values-must-be-upper-snake-case: "These are the stored entity\
+              \ type values. Clients send these exact lowercase values, so they cannot\
+              \ be converted to UPPER_SNAKE_CASE."
         style: form
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: "There is no default entity\
+            \ type. When entityType is omitted, counts for every entity type are returned."
       - description: Return counts for this subtype only. The value must exactly match
           a recorded subtype.
         example: AI Agent
@@ -1573,8 +1582,11 @@ paths:
         schema:
           type: string
         style: form
+        x-sailpoint-lint-ignore:
+          schema-optional-properties-must-have-default: "There is no default subtype.\
+            \ When subType is omitted, counts for every subtype are returned."
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -5914,8 +5926,13 @@ components:
           - machine_account
           - capability
           - credential
+          - browser_profile
           example: machine_identity
           type: string
+          x-sailpoint-lint-ignore:
+            schema-enum-values-must-be-upper-snake-case: "These are the stored entity\
+              \ type values that the service returns, so they cannot be converted\
+              \ to UPPER_SNAKE_CASE."
         subType:
           description: Subtype the counts apply to. `UNKNOWN` is used for entities
             that have no subtype.

@@ -7290,8 +7290,10 @@ paths:
       - Sources
   /sources/v1/{sourceId}/upload-connector-file:
     post:
-      description: This uploads a supplemental source connector file (like jdbc driver
-        jars) to a source's S3 bucket. This also sends ETS and Audit events.
+      description: |-
+        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
+
+        **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
       operationId: importConnectorFileV1
       parameters:
       - description: The Source id.

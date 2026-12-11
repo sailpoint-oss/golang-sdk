@@ -44,6 +44,8 @@ CreateConnectorRuleV1 Create connector rule
 
 Create a connector rule from the available types.
 
+**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateConnectorRuleV1Request
 */
@@ -202,6 +204,8 @@ func (r ApiDeleteConnectorRuleV1Request) Execute() (*http.Response, error) {
 DeleteConnectorRuleV1 Delete connector rule
 
 Delete the connector rule for the given ID.
+
+**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the connector rule to delete.
@@ -726,6 +730,8 @@ func (r ApiPutConnectorRuleV1Request) Execute() (*ConnectorRuleResponse, *http.R
 PutConnectorRuleV1 Update connector rule
 
 Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+
+**This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the connector rule to update.

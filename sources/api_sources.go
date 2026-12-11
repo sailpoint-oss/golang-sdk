@@ -8199,6 +8199,8 @@ ImportConnectorFileV1 Upload connector file to source
 
 This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
+**This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param sourceId The Source id.
  @return ApiImportConnectorFileV1Request

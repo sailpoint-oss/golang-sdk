@@ -1258,6 +1258,11 @@ paths:
       summary: List uploaded configurations
       tags:
       - Configuration Hub
+      x-sailpoint-lint-ignore:
+        path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels
+          requirement; this PR only adds rate-limit documentation.
+        path-list-endpoints-must-support-pagination: Pre-existing list endpoint does
+          not support offset/limit pagination.
     post:
       description: |-
         This API uploads a JSON configuration file into a tenant.
@@ -1265,6 +1270,8 @@ paths:
         Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.
 
         Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
+
+        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
       operationId: createUploadedConfigurationV1
       requestBody:
         content:
@@ -1428,6 +1435,11 @@ paths:
       summary: Upload a configuration
       tags:
       - Configuration Hub
+      x-sailpoint-lint-ignore:
+        path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels
+          requirement; this PR only adds rate-limit documentation.
+        path-create-operations-must-return-201: Pre-existing endpoint returns 200
+          rather than 201; changing the status code would be a breaking API change.
   /configuration-hub/v1/backups/uploads/{id}:
     delete:
       description: |-
@@ -2184,8 +2196,16 @@ paths:
       summary: List deploys
       tags:
       - Configuration Hub
+      x-sailpoint-lint-ignore:
+        path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels
+          requirement; this PR only adds rate-limit documentation.
+        path-list-endpoints-must-support-pagination: Pre-existing list endpoint does
+          not support offset/limit pagination.
     post:
-      description: This API performs a deploy based on an existing daft.
+      description: |-
+        This API performs a deploy based on an existing daft.
+
+        **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
       operationId: createDeployV1
       requestBody:
         content:
@@ -2275,6 +2295,11 @@ paths:
       summary: Create a deploy
       tags:
       - Configuration Hub
+      x-sailpoint-lint-ignore:
+        path-must-have-user-levels-defined: Pre-existing endpoint predates x-sailpoint-userLevels
+          requirement; this PR only adds rate-limit documentation.
+        path-create-operations-must-return-201: Pre-existing endpoint returns 200
+          rather than 201; changing the status code would be a breaking API change.
   /configuration-hub/v1/deploys/{id}:
     get:
       description: This API gets an existing deploy for the current tenant.

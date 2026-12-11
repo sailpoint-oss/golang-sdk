@@ -63,6 +63,8 @@ Requirements:
 
 Creates a new immutable bundle record; previous active bundles are tombstoned via `cleanupAfter`. Emits the `UI_PLUGIN_ASSET_BUNDLE_CREATED` audit event.
 
+**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param pluginInstanceId UUID of the plugin instance
  @return ApiCreateUiPluginAssetBundleV1Request

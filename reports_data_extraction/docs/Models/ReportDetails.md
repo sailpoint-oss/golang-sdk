@@ -15,14 +15,14 @@ tags: ['SDK', 'Software Development Kit', 'ReportDetails', 'V1ReportDetails']
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ReportType** | Pointer to **string** | Use this property to define what report should be processed in the RDE service. | [optional] 
+**ReportType** | **string** | Use this property to define what report should be processed in the RDE service. The enum includes every ReportType constant and the task definition name that constant maps to. RDE accepts either form. API Shield rejects any value that is not listed here. | 
 **Arguments** | Pointer to [**ReportDetailsArguments**](report-details-arguments) |  | [optional] 
 
 ## Methods
 
 ### NewReportDetails
 
-`func NewReportDetails() *ReportDetails`
+`func NewReportDetails(reportType string, ) *ReportDetails`
 
 NewReportDetails instantiates a new ReportDetails object
 This constructor will assign default values to properties that have it defined,
@@ -56,11 +56,6 @@ and a boolean to check if the value has been set.
 
 SetReportType sets ReportType field to given value.
 
-### HasReportType
-
-`func (o *ReportDetails) HasReportType() bool`
-
-HasReportType returns a boolean if a field has been set.
 
 ### GetArguments
 
