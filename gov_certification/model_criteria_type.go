@@ -14,7 +14,7 @@ import (
 	"encoding/json"
 )
 
-// CriteriaType Type of the criteria in the filter.
+// CriteriaType Type of the criteria in the filter. For the Access Model Metadata types (`ENTITLEMENT_METADATA`, `ACCESS_PROFILE_METADATA`, `ROLE_METADATA`, `ACCESS_METADATA`), `criteriaProperty` is the attribute display name and `criteriaValue` is the value display name.
 type CriteriaType string
 
 // List of CriteriaType
@@ -31,6 +31,10 @@ const (
 	CRITERIATYPE_IDENTITY_PROFILE CriteriaType = "IDENTITY_PROFILE"
 	CRITERIATYPE_APP CriteriaType = "APP"
 	CRITERIATYPE_ACCESS CriteriaType = "ACCESS"
+	CRITERIATYPE_ENTITLEMENT_METADATA CriteriaType = "ENTITLEMENT_METADATA"
+	CRITERIATYPE_ACCESS_PROFILE_METADATA CriteriaType = "ACCESS_PROFILE_METADATA"
+	CRITERIATYPE_ROLE_METADATA CriteriaType = "ROLE_METADATA"
+	CRITERIATYPE_ACCESS_METADATA CriteriaType = "ACCESS_METADATA"
 )
 
 // All allowed values of CriteriaType enum
@@ -47,6 +51,10 @@ var AllowedCriteriaTypeEnumValues = []CriteriaType{
 	"IDENTITY_PROFILE",
 	"APP",
 	"ACCESS",
+	"ENTITLEMENT_METADATA",
+	"ACCESS_PROFILE_METADATA",
+	"ROLE_METADATA",
+	"ACCESS_METADATA",
 }
 
 func (v *CriteriaType) UnmarshalJSON(src []byte) error {
