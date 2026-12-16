@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The id for the entitlement | [optional] 
 **Name** | Pointer to **string** | The name of the entitlement | [optional] 
-**Description** | Pointer to **string** | Information about the entitlement | [optional] 
+**Description** | Pointer to **NullableString** | Information about the entitlement | [optional] 
 
 ## Methods
 
@@ -113,4 +113,14 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *EntitlementReference) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *EntitlementReference) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 

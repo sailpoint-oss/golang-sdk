@@ -20,13 +20,15 @@ var _ MappedNullable = &MachineClassificationConfig{}
 
 // MachineClassificationConfig struct for MachineClassificationConfig
 type MachineClassificationConfig struct {
+	// ID of the source the config belongs to. Null when no config is saved for the source yet and the API returns the default config.
+	SourceId NullableString `json:"sourceId,omitempty"`
 	// Indicates whether Classification is enabled for a Source
 	Enabled *bool `json:"enabled,omitempty"`
 	// Classification Method
 	ClassificationMethod *string `json:"classificationMethod,omitempty"`
-	Criteria *MachineClassificationCriteriaLevel1 `json:"criteria,omitempty"`
-	// Date the config was created
-	Created *SailPointTime `json:"created,omitempty"`
+	Criteria NullableMachineClassificationCriteriaLevel1 `json:"criteria,omitempty"`
+	// Date the config was created. Null when no config is saved for the source yet.
+	Created NullableTime `json:"created,omitempty"`
 	// Date the config was last updated
 	Modified NullableTime `json:"modified,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -53,6 +55,48 @@ func NewMachineClassificationConfigWithDefaults() *MachineClassificationConfig {
 	var enabled bool = false
 	this.Enabled = &enabled
 	return &this
+}
+
+// GetSourceId returns the SourceId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineClassificationConfig) GetSourceId() string {
+	if o == nil || IsNil(o.SourceId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SourceId.Get()
+}
+
+// GetSourceIdOk returns a tuple with the SourceId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineClassificationConfig) GetSourceIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SourceId.Get(), o.SourceId.IsSet()
+}
+
+// HasSourceId returns a boolean if a field has been set.
+func (o *MachineClassificationConfig) HasSourceId() bool {
+	if o != nil && o.SourceId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceId gets a reference to the given NullableString and assigns it to the SourceId field.
+func (o *MachineClassificationConfig) SetSourceId(v string) {
+	o.SourceId.Set(&v)
+}
+// SetSourceIdNil sets the value for SourceId to be an explicit nil
+func (o *MachineClassificationConfig) SetSourceIdNil() {
+	o.SourceId.Set(nil)
+}
+
+// UnsetSourceId ensures that no value is present for SourceId, not even an explicit nil
+func (o *MachineClassificationConfig) UnsetSourceId() {
+	o.SourceId.Unset()
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
@@ -119,68 +163,88 @@ func (o *MachineClassificationConfig) SetClassificationMethod(v string) {
 	o.ClassificationMethod = &v
 }
 
-// GetCriteria returns the Criteria field value if set, zero value otherwise.
+// GetCriteria returns the Criteria field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineClassificationConfig) GetCriteria() MachineClassificationCriteriaLevel1 {
-	if o == nil || IsNil(o.Criteria) {
+	if o == nil || IsNil(o.Criteria.Get()) {
 		var ret MachineClassificationCriteriaLevel1
 		return ret
 	}
-	return *o.Criteria
+	return *o.Criteria.Get()
 }
 
 // GetCriteriaOk returns a tuple with the Criteria field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineClassificationConfig) GetCriteriaOk() (*MachineClassificationCriteriaLevel1, bool) {
-	if o == nil || IsNil(o.Criteria) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Criteria, true
+	return o.Criteria.Get(), o.Criteria.IsSet()
 }
 
 // HasCriteria returns a boolean if a field has been set.
 func (o *MachineClassificationConfig) HasCriteria() bool {
-	if o != nil && !IsNil(o.Criteria) {
+	if o != nil && o.Criteria.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCriteria gets a reference to the given MachineClassificationCriteriaLevel1 and assigns it to the Criteria field.
+// SetCriteria gets a reference to the given NullableMachineClassificationCriteriaLevel1 and assigns it to the Criteria field.
 func (o *MachineClassificationConfig) SetCriteria(v MachineClassificationCriteriaLevel1) {
-	o.Criteria = &v
+	o.Criteria.Set(&v)
+}
+// SetCriteriaNil sets the value for Criteria to be an explicit nil
+func (o *MachineClassificationConfig) SetCriteriaNil() {
+	o.Criteria.Set(nil)
 }
 
-// GetCreated returns the Created field value if set, zero value otherwise.
+// UnsetCriteria ensures that no value is present for Criteria, not even an explicit nil
+func (o *MachineClassificationConfig) UnsetCriteria() {
+	o.Criteria.Unset()
+}
+
+// GetCreated returns the Created field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineClassificationConfig) GetCreated() SailPointTime {
-	if o == nil || IsNil(o.Created) {
+	if o == nil || IsNil(o.Created.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Created
+	return *o.Created.Get()
 }
 
 // GetCreatedOk returns a tuple with the Created field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineClassificationConfig) GetCreatedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Created) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Created, true
+	return o.Created.Get(), o.Created.IsSet()
 }
 
 // HasCreated returns a boolean if a field has been set.
 func (o *MachineClassificationConfig) HasCreated() bool {
-	if o != nil && !IsNil(o.Created) {
+	if o != nil && o.Created.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCreated gets a reference to the given SailPointTime and assigns it to the Created field.
+// SetCreated gets a reference to the given NullableTime and assigns it to the Created field.
 func (o *MachineClassificationConfig) SetCreated(v SailPointTime) {
-	o.Created = &v
+	o.Created.Set(&v)
+}
+// SetCreatedNil sets the value for Created to be an explicit nil
+func (o *MachineClassificationConfig) SetCreatedNil() {
+	o.Created.Set(nil)
+}
+
+// UnsetCreated ensures that no value is present for Created, not even an explicit nil
+func (o *MachineClassificationConfig) UnsetCreated() {
+	o.Created.Unset()
 }
 
 // GetModified returns the Modified field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -235,17 +299,20 @@ func (o MachineClassificationConfig) MarshalJSON() ([]byte, error) {
 
 func (o MachineClassificationConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.SourceId.IsSet() {
+		toSerialize["sourceId"] = o.SourceId.Get()
+	}
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
 	}
 	if !IsNil(o.ClassificationMethod) {
 		toSerialize["classificationMethod"] = o.ClassificationMethod
 	}
-	if !IsNil(o.Criteria) {
-		toSerialize["criteria"] = o.Criteria
+	if o.Criteria.IsSet() {
+		toSerialize["criteria"] = o.Criteria.Get()
 	}
-	if !IsNil(o.Created) {
-		toSerialize["created"] = o.Created
+	if o.Created.IsSet() {
+		toSerialize["created"] = o.Created.Get()
 	}
 	if o.Modified.IsSet() {
 		toSerialize["modified"] = o.Modified.Get()
@@ -272,6 +339,7 @@ func (o *MachineClassificationConfig) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "sourceId")
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "classificationMethod")
 		delete(additionalProperties, "criteria")

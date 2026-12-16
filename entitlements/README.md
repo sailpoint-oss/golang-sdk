@@ -116,7 +116,6 @@ Class | Method | HTTP request | Description
  - [EntitlementV2](docs/EntitlementV2.md)
  - [EntitlementV2AccessModelMetadata](docs/EntitlementV2AccessModelMetadata.md)
  - [EntitlementV2Owner](docs/EntitlementV2Owner.md)
- - [EntitlementV2PrivilegeLevel](docs/EntitlementV2PrivilegeLevel.md)
  - [EntitlementV2Source](docs/EntitlementV2Source.md)
  - [Entitlementmetadatabulkupdatebyfilterrequest](docs/Entitlementmetadatabulkupdatebyfilterrequest.md)
  - [Entitlementmetadatabulkupdatebyidrequest](docs/Entitlementmetadatabulkupdatebyidrequest.md)

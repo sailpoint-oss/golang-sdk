@@ -16,38 +16,38 @@ tags: ['SDK', 'Software Development Kit', 'ManagedClientHealthIndicatorsBody', '
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AlertKey** | Pointer to **NullableString** | Health indicator alert key | [optional] [readonly] 
-**Id** | **string** | Unique identifier for the health report | 
-**ClusterId** | **string** | Cluster ID the health report belongs to | 
-**ApiUser** | **string** | API user ID sending the health data | 
+**Id** | **NullableString** | Unique identifier for the health report | 
+**ClusterId** | **NullableString** | Cluster ID the health report belongs to | 
+**ApiUser** | **NullableString** | API user ID sending the health data | 
 **CcgEtag** | Pointer to **NullableString** | ETag value for CCG version control | [optional] 
 **CcgPin** | Pointer to **NullableString** | PIN value for CCG validation | [optional] 
 **CookbookEtag** | Pointer to **NullableString** | ETag for cookbook version | [optional] 
-**Hostname** | **string** | Hostname of the Managed Client | 
-**InternalIp** | Pointer to **string** | Internal IP address of the Managed Client | [optional] 
-**LastSeen** | Pointer to **string** | Epoch timestamp (in millis) when last seen | [optional] 
-**SinceSeen** | Pointer to **string** | Seconds since last seen | [optional] 
-**SinceSeenMillis** | Pointer to **string** | Milliseconds since last seen | [optional] 
+**Hostname** | **NullableString** | Hostname of the Managed Client | 
+**InternalIp** | Pointer to **NullableString** | Internal IP address of the Managed Client | [optional] 
+**LastSeen** | Pointer to **NullableString** | Epoch timestamp (in millis) when last seen | [optional] 
+**SinceSeen** | Pointer to **NullableString** | Seconds since last seen | [optional] 
+**SinceSeenMillis** | Pointer to **NullableString** | Milliseconds since last seen | [optional] 
 **LocalDev** | Pointer to **bool** | Indicates if this is a local development instance | [optional] [default to false]
 **Stacktrace** | Pointer to **NullableString** | Stacktrace associated with any error, if available | [optional] 
 **State** | Pointer to **NullableString** | Optional state value from the client | [optional] 
 **Status** | **string** | Status of the client at the time of report | 
 **Uuid** | Pointer to **NullableString** | Optional UUID from the client | [optional] 
-**Product** | **string** | Product type (e.g., idn) | 
+**Product** | **NullableString** | Product type (e.g., idn) | 
 **VaVersion** | Pointer to **NullableString** | VA version installed on the client | [optional] 
-**PlatformVersion** | **string** | Version of the platform on which VA is running | 
-**OsVersion** | **string** | Operating system version | 
-**OsType** | **string** | Operating system type | 
-**Hypervisor** | **string** | Virtualization platform used | 
-**ConsolidatedHealthIndicatorsStatus** | **string** | Consolidated health indicator status | 
-**LastNotifiedCcgVersion** | Pointer to **string** | The last CCG version for which notification was sent | [optional] 
-**DeployedProcesses** | Pointer to **NullableString** | Information about deployed processes | [optional] 
-**HealthIndicators** | [**ManagedClientHealthIndicatorsBodyHealthIndicators**](managed-client-health-indicators-body-health-indicators) |  | 
+**PlatformVersion** | **NullableString** | Version of the platform on which VA is running | 
+**OsVersion** | **NullableString** | Operating system version | 
+**OsType** | **NullableString** | Operating system type | 
+**Hypervisor** | **NullableString** | Virtualization platform used | 
+**ConsolidatedHealthIndicatorsStatus** | **NullableString** | Consolidated health indicator status. Null when the client has reported no health indicators. | 
+**LastNotifiedCcgVersion** | Pointer to **NullableString** | The last CCG version for which notification was sent | [optional] 
+**DeployedProcesses** | Pointer to **[]DeployedProcess** | Information about deployed processes. Null when the client has reported none. | [optional] 
+**HealthIndicators** | **NullableManagedClientHealthIndicatorsBodyHealthIndicators** |  | 
 
 ## Methods
 
 ### NewManagedClientHealthIndicatorsBody
 
-`func NewManagedClientHealthIndicatorsBody(id string, clusterId string, apiUser string, hostname string, status string, product string, platformVersion string, osVersion string, osType string, hypervisor string, consolidatedHealthIndicatorsStatus string, healthIndicators ManagedClientHealthIndicatorsBodyHealthIndicators, ) *ManagedClientHealthIndicatorsBody`
+`func NewManagedClientHealthIndicatorsBody(id NullableString, clusterId NullableString, apiUser NullableString, hostname NullableString, status string, product NullableString, platformVersion NullableString, osVersion NullableString, osType NullableString, hypervisor NullableString, consolidatedHealthIndicatorsStatus NullableString, healthIndicators NullableManagedClientHealthIndicatorsBodyHealthIndicators, ) *ManagedClientHealthIndicatorsBody`
 
 NewManagedClientHealthIndicatorsBody instantiates a new ManagedClientHealthIndicatorsBody object
 This constructor will assign default values to properties that have it defined,
@@ -117,6 +117,16 @@ and a boolean to check if the value has been set.
 SetId sets Id field to given value.
 
 
+### SetIdNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *ManagedClientHealthIndicatorsBody) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetClusterId
 
 `func (o *ManagedClientHealthIndicatorsBody) GetClusterId() string`
@@ -137,6 +147,16 @@ and a boolean to check if the value has been set.
 SetClusterId sets ClusterId field to given value.
 
 
+### SetClusterIdNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetClusterIdNil(b bool)`
+
+ SetClusterIdNil sets the value for ClusterId to be an explicit nil
+
+### UnsetClusterId
+`func (o *ManagedClientHealthIndicatorsBody) UnsetClusterId()`
+
+UnsetClusterId ensures that no value is present for ClusterId, not even an explicit nil
 ### GetApiUser
 
 `func (o *ManagedClientHealthIndicatorsBody) GetApiUser() string`
@@ -157,6 +177,16 @@ and a boolean to check if the value has been set.
 SetApiUser sets ApiUser field to given value.
 
 
+### SetApiUserNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetApiUserNil(b bool)`
+
+ SetApiUserNil sets the value for ApiUser to be an explicit nil
+
+### UnsetApiUser
+`func (o *ManagedClientHealthIndicatorsBody) UnsetApiUser()`
+
+UnsetApiUser ensures that no value is present for ApiUser, not even an explicit nil
 ### GetCcgEtag
 
 `func (o *ManagedClientHealthIndicatorsBody) GetCcgEtag() string`
@@ -282,6 +312,16 @@ and a boolean to check if the value has been set.
 SetHostname sets Hostname field to given value.
 
 
+### SetHostnameNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetHostnameNil(b bool)`
+
+ SetHostnameNil sets the value for Hostname to be an explicit nil
+
+### UnsetHostname
+`func (o *ManagedClientHealthIndicatorsBody) UnsetHostname()`
+
+UnsetHostname ensures that no value is present for Hostname, not even an explicit nil
 ### GetInternalIp
 
 `func (o *ManagedClientHealthIndicatorsBody) GetInternalIp() string`
@@ -307,6 +347,16 @@ SetInternalIp sets InternalIp field to given value.
 
 HasInternalIp returns a boolean if a field has been set.
 
+### SetInternalIpNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetInternalIpNil(b bool)`
+
+ SetInternalIpNil sets the value for InternalIp to be an explicit nil
+
+### UnsetInternalIp
+`func (o *ManagedClientHealthIndicatorsBody) UnsetInternalIp()`
+
+UnsetInternalIp ensures that no value is present for InternalIp, not even an explicit nil
 ### GetLastSeen
 
 `func (o *ManagedClientHealthIndicatorsBody) GetLastSeen() string`
@@ -332,6 +382,16 @@ SetLastSeen sets LastSeen field to given value.
 
 HasLastSeen returns a boolean if a field has been set.
 
+### SetLastSeenNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetLastSeenNil(b bool)`
+
+ SetLastSeenNil sets the value for LastSeen to be an explicit nil
+
+### UnsetLastSeen
+`func (o *ManagedClientHealthIndicatorsBody) UnsetLastSeen()`
+
+UnsetLastSeen ensures that no value is present for LastSeen, not even an explicit nil
 ### GetSinceSeen
 
 `func (o *ManagedClientHealthIndicatorsBody) GetSinceSeen() string`
@@ -357,6 +417,16 @@ SetSinceSeen sets SinceSeen field to given value.
 
 HasSinceSeen returns a boolean if a field has been set.
 
+### SetSinceSeenNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetSinceSeenNil(b bool)`
+
+ SetSinceSeenNil sets the value for SinceSeen to be an explicit nil
+
+### UnsetSinceSeen
+`func (o *ManagedClientHealthIndicatorsBody) UnsetSinceSeen()`
+
+UnsetSinceSeen ensures that no value is present for SinceSeen, not even an explicit nil
 ### GetSinceSeenMillis
 
 `func (o *ManagedClientHealthIndicatorsBody) GetSinceSeenMillis() string`
@@ -382,6 +452,16 @@ SetSinceSeenMillis sets SinceSeenMillis field to given value.
 
 HasSinceSeenMillis returns a boolean if a field has been set.
 
+### SetSinceSeenMillisNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetSinceSeenMillisNil(b bool)`
+
+ SetSinceSeenMillisNil sets the value for SinceSeenMillis to be an explicit nil
+
+### UnsetSinceSeenMillis
+`func (o *ManagedClientHealthIndicatorsBody) UnsetSinceSeenMillis()`
+
+UnsetSinceSeenMillis ensures that no value is present for SinceSeenMillis, not even an explicit nil
 ### GetLocalDev
 
 `func (o *ManagedClientHealthIndicatorsBody) GetLocalDev() bool`
@@ -552,6 +632,16 @@ and a boolean to check if the value has been set.
 SetProduct sets Product field to given value.
 
 
+### SetProductNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetProductNil(b bool)`
+
+ SetProductNil sets the value for Product to be an explicit nil
+
+### UnsetProduct
+`func (o *ManagedClientHealthIndicatorsBody) UnsetProduct()`
+
+UnsetProduct ensures that no value is present for Product, not even an explicit nil
 ### GetVaVersion
 
 `func (o *ManagedClientHealthIndicatorsBody) GetVaVersion() string`
@@ -607,6 +697,16 @@ and a boolean to check if the value has been set.
 SetPlatformVersion sets PlatformVersion field to given value.
 
 
+### SetPlatformVersionNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetPlatformVersionNil(b bool)`
+
+ SetPlatformVersionNil sets the value for PlatformVersion to be an explicit nil
+
+### UnsetPlatformVersion
+`func (o *ManagedClientHealthIndicatorsBody) UnsetPlatformVersion()`
+
+UnsetPlatformVersion ensures that no value is present for PlatformVersion, not even an explicit nil
 ### GetOsVersion
 
 `func (o *ManagedClientHealthIndicatorsBody) GetOsVersion() string`
@@ -627,6 +727,16 @@ and a boolean to check if the value has been set.
 SetOsVersion sets OsVersion field to given value.
 
 
+### SetOsVersionNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetOsVersionNil(b bool)`
+
+ SetOsVersionNil sets the value for OsVersion to be an explicit nil
+
+### UnsetOsVersion
+`func (o *ManagedClientHealthIndicatorsBody) UnsetOsVersion()`
+
+UnsetOsVersion ensures that no value is present for OsVersion, not even an explicit nil
 ### GetOsType
 
 `func (o *ManagedClientHealthIndicatorsBody) GetOsType() string`
@@ -647,6 +757,16 @@ and a boolean to check if the value has been set.
 SetOsType sets OsType field to given value.
 
 
+### SetOsTypeNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetOsTypeNil(b bool)`
+
+ SetOsTypeNil sets the value for OsType to be an explicit nil
+
+### UnsetOsType
+`func (o *ManagedClientHealthIndicatorsBody) UnsetOsType()`
+
+UnsetOsType ensures that no value is present for OsType, not even an explicit nil
 ### GetHypervisor
 
 `func (o *ManagedClientHealthIndicatorsBody) GetHypervisor() string`
@@ -667,6 +787,16 @@ and a boolean to check if the value has been set.
 SetHypervisor sets Hypervisor field to given value.
 
 
+### SetHypervisorNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetHypervisorNil(b bool)`
+
+ SetHypervisorNil sets the value for Hypervisor to be an explicit nil
+
+### UnsetHypervisor
+`func (o *ManagedClientHealthIndicatorsBody) UnsetHypervisor()`
+
+UnsetHypervisor ensures that no value is present for Hypervisor, not even an explicit nil
 ### GetConsolidatedHealthIndicatorsStatus
 
 `func (o *ManagedClientHealthIndicatorsBody) GetConsolidatedHealthIndicatorsStatus() string`
@@ -687,6 +817,16 @@ and a boolean to check if the value has been set.
 SetConsolidatedHealthIndicatorsStatus sets ConsolidatedHealthIndicatorsStatus field to given value.
 
 
+### SetConsolidatedHealthIndicatorsStatusNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetConsolidatedHealthIndicatorsStatusNil(b bool)`
+
+ SetConsolidatedHealthIndicatorsStatusNil sets the value for ConsolidatedHealthIndicatorsStatus to be an explicit nil
+
+### UnsetConsolidatedHealthIndicatorsStatus
+`func (o *ManagedClientHealthIndicatorsBody) UnsetConsolidatedHealthIndicatorsStatus()`
+
+UnsetConsolidatedHealthIndicatorsStatus ensures that no value is present for ConsolidatedHealthIndicatorsStatus, not even an explicit nil
 ### GetLastNotifiedCcgVersion
 
 `func (o *ManagedClientHealthIndicatorsBody) GetLastNotifiedCcgVersion() string`
@@ -712,22 +852,32 @@ SetLastNotifiedCcgVersion sets LastNotifiedCcgVersion field to given value.
 
 HasLastNotifiedCcgVersion returns a boolean if a field has been set.
 
+### SetLastNotifiedCcgVersionNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetLastNotifiedCcgVersionNil(b bool)`
+
+ SetLastNotifiedCcgVersionNil sets the value for LastNotifiedCcgVersion to be an explicit nil
+
+### UnsetLastNotifiedCcgVersion
+`func (o *ManagedClientHealthIndicatorsBody) UnsetLastNotifiedCcgVersion()`
+
+UnsetLastNotifiedCcgVersion ensures that no value is present for LastNotifiedCcgVersion, not even an explicit nil
 ### GetDeployedProcesses
 
-`func (o *ManagedClientHealthIndicatorsBody) GetDeployedProcesses() string`
+`func (o *ManagedClientHealthIndicatorsBody) GetDeployedProcesses() []DeployedProcess`
 
 GetDeployedProcesses returns the DeployedProcesses field if non-nil, zero value otherwise.
 
 ### GetDeployedProcessesOk
 
-`func (o *ManagedClientHealthIndicatorsBody) GetDeployedProcessesOk() (*string, bool)`
+`func (o *ManagedClientHealthIndicatorsBody) GetDeployedProcessesOk() (*[]DeployedProcess, bool)`
 
 GetDeployedProcessesOk returns a tuple with the DeployedProcesses field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeployedProcesses
 
-`func (o *ManagedClientHealthIndicatorsBody) SetDeployedProcesses(v string)`
+`func (o *ManagedClientHealthIndicatorsBody) SetDeployedProcesses(v []DeployedProcess)`
 
 SetDeployedProcesses sets DeployedProcesses field to given value.
 
@@ -767,4 +917,14 @@ and a boolean to check if the value has been set.
 SetHealthIndicators sets HealthIndicators field to given value.
 
 
+### SetHealthIndicatorsNil
+
+`func (o *ManagedClientHealthIndicatorsBody) SetHealthIndicatorsNil(b bool)`
+
+ SetHealthIndicatorsNil sets the value for HealthIndicators to be an explicit nil
+
+### UnsetHealthIndicators
+`func (o *ManagedClientHealthIndicatorsBody) UnsetHealthIndicators()`
+
+UnsetHealthIndicators ensures that no value is present for HealthIndicators, not even an explicit nil
 

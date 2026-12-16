@@ -27,7 +27,7 @@ type PublicMachineIdentity struct {
 	Description NullableString `json:"description,omitempty"`
 	// Machine identity subtype. Present when your tenant returns enriched public machine identity data; otherwise omitted or null.
 	Subtype NullableString `json:"subtype,omitempty"`
-	Owner *PublicMachineIdentityOwner `json:"owner,omitempty"`
+	Owner NullablePublicMachineIdentityOwner `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -198,36 +198,46 @@ func (o *PublicMachineIdentity) UnsetSubtype() {
 	o.Subtype.Unset()
 }
 
-// GetOwner returns the Owner field value if set, zero value otherwise.
+// GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PublicMachineIdentity) GetOwner() PublicMachineIdentityOwner {
-	if o == nil || IsNil(o.Owner) {
+	if o == nil || IsNil(o.Owner.Get()) {
 		var ret PublicMachineIdentityOwner
 		return ret
 	}
-	return *o.Owner
+	return *o.Owner.Get()
 }
 
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PublicMachineIdentity) GetOwnerOk() (*PublicMachineIdentityOwner, bool) {
-	if o == nil || IsNil(o.Owner) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Owner, true
+	return o.Owner.Get(), o.Owner.IsSet()
 }
 
 // HasOwner returns a boolean if a field has been set.
 func (o *PublicMachineIdentity) HasOwner() bool {
-	if o != nil && !IsNil(o.Owner) {
+	if o != nil && o.Owner.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOwner gets a reference to the given PublicMachineIdentityOwner and assigns it to the Owner field.
+// SetOwner gets a reference to the given NullablePublicMachineIdentityOwner and assigns it to the Owner field.
 func (o *PublicMachineIdentity) SetOwner(v PublicMachineIdentityOwner) {
-	o.Owner = &v
+	o.Owner.Set(&v)
+}
+// SetOwnerNil sets the value for Owner to be an explicit nil
+func (o *PublicMachineIdentity) SetOwnerNil() {
+	o.Owner.Set(nil)
+}
+
+// UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+func (o *PublicMachineIdentity) UnsetOwner() {
+	o.Owner.Unset()
 }
 
 func (o PublicMachineIdentity) MarshalJSON() ([]byte, error) {
@@ -252,8 +262,8 @@ func (o PublicMachineIdentity) ToMap() (map[string]interface{}, error) {
 	if o.Subtype.IsSet() {
 		toSerialize["subtype"] = o.Subtype.Get()
 	}
-	if !IsNil(o.Owner) {
-		toSerialize["owner"] = o.Owner
+	if o.Owner.IsSet() {
+		toSerialize["owner"] = o.Owner.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

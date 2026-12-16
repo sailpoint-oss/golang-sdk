@@ -154,7 +154,7 @@ paths:
         description: Connector customizer to create.
         required: true
       responses:
-        "201":
+        "200":
           content:
             application/json:
               schema:
@@ -222,6 +222,9 @@ paths:
       summary: Create connector customizer
       tags:
       - Connector Customizers
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: The endpoint returns 200 rather than
+          201; changing the status code would be a breaking API change.
       x-sailpoint-userLevels:
       - ORG_ADMIN
   /connector-customizers/v1/{id}:
@@ -540,10 +543,7 @@ paths:
       - ORG_ADMIN
   /connector-customizers/v1/{id}/versions:
     post:
-      description: |-
-        Creates a new version for the customizer.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
+      description: Creates a new version for the customizer.
       operationId: createConnectorCustomizerVersionV1
       parameters:
       - description: The id of the connector customizer.
@@ -556,6 +556,15 @@ paths:
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listConnectorCustomizersV1
+      requestBody:
+        content:
+          application/zip:
+            schema:
+              format: binary
+              type: string
+        description: A ZIP file with the connector customizer code. The service forwards
+          the request body as it is to the connector runtime.
+        required: true
       responses:
         "200":
           content:
@@ -648,6 +657,12 @@ paths:
           rather than 201; changing the status code would be a breaking API change.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per
+          20 minutes.
 components:
   parameters:
     offset:
@@ -762,10 +777,10 @@ components:
     ConnectorCustomizersResponse:
       example:
         imageVersion: 1
-        imageID: 2c91808568c529c60168cca6f90c1324
-        created: 2000-01-23T04:56:07.000+00:00
+        imageId: 2c91808568c529c60168cca6f90c1324
+        created: 2024-11-10T23:00:00.123Z
         name: connector-customizer-name
-        tenantID: 2c91808568c529c60168cca6f90c1324
+        tenantId: 2c91808568c529c60168cca6f90c1324
         id: b07dc46a-1498-4de8-bfbb-259a68e70c8a
       properties:
         id:
@@ -778,20 +793,23 @@ components:
           example: connector-customizer-name
           type: string
         imageVersion:
-          description: Connector customizer image version.
+          description: Connector customizer image version. Omitted when the customizer
+            has no version yet.
           example: 1
           format: int64
           type: integer
-        imageID:
-          description: Connector customizer image id.
+        imageId:
+          description: Connector customizer image ID. Omitted when the customizer
+            has no version yet.
           example: 2c91808568c529c60168cca6f90c1324
           type: string
-        tenantID:
+        tenantId:
           description: Connector customizer tenant id.
           example: 2c91808568c529c60168cca6f90c1324
           type: string
         created:
           description: Date-time when the connector customizer was created
+          example: 2024-11-10T23:00:00.123Z
           format: date-time
           type: string
       title: Connector Customizers Response
@@ -886,9 +904,9 @@ components:
     ConnectorCustomizerCreateResponse:
       description: ConnectorCustomizerResponse
       example:
-        created: 2000-01-23T04:56:07.000+00:00
+        created: 2024-11-10T23:00:00.123Z
         name: connector-customizer-name
-        tenantID: 2c91808568c529c60168cca6f90c1324
+        tenantId: 2c91808568c529c60168cca6f90c1324
         id: b07dc46a-1498-4de8-bfbb-259a68e70c8a
       properties:
         id:
@@ -899,12 +917,13 @@ components:
           description: name of the connector customizer.
           example: connector-customizer-name
           type: string
-        tenantID:
+        tenantId:
           description: Connector customizer tenant id.
           example: 2c91808568c529c60168cca6f90c1324
           type: string
         created:
           description: Date-time when the connector customizer was created.
+          example: 2024-11-10T23:00:00.123Z
           format: date-time
           type: string
       title: Connector Customizer Create Response
@@ -921,12 +940,14 @@ components:
       allOf:
       - properties:
           imageVersion:
-            description: Connector customizer image version.
+            description: Connector customizer image version. Omitted when the customizer
+              has no version yet.
             example: 1
             format: int64
             type: integer
-          imageID:
-            description: Connector customizer image id.
+          imageId:
+            description: Connector customizer image ID. Omitted when the customizer
+              has no version yet.
             example: 2c91808568c529c60168cca6f90c1324
             type: string
         type: object
@@ -934,26 +955,26 @@ components:
       description: ConnectorCustomizerUpdateResponse
       example:
         imageVersion: 1
-        imageID: 2c91808568c529c60168cca6f90c1324
-        created: 2000-01-23T04:56:07.000+00:00
+        imageId: 2c91808568c529c60168cca6f90c1324
+        created: 2024-11-10T23:00:00.123Z
         name: connector-customizer-name
-        tenantID: 2c91808568c529c60168cca6f90c1324
+        tenantId: 2c91808568c529c60168cca6f90c1324
         id: b07dc46a-1498-4de8-bfbb-259a68e70c8a
     ConnectorCustomizerVersionCreateResponse:
       description: ConnectorCustomizerVersionCreateResponse
       example:
-        imageID: 2c91808568c529c60168cca6f90c1324
+        connectorCustomizerId: b07dc46a-1498-4de8-bfbb-259a68e70c8a
+        imageId: 2c91808568c529c60168cca6f90c1324
         created: 2022-02-08T14:50:03.827Z
-        customizerID: b07dc46a-1498-4de8-bfbb-259a68e70c8a
         version: 1
       nullable: true
       properties:
-        customizerID:
+        connectorCustomizerId:
           description: ID of connector customizer.
           example: b07dc46a-1498-4de8-bfbb-259a68e70c8a
           type: string
-        imageID:
-          description: ImageID of the connector customizer.
+        imageId:
+          description: Image ID of the connector customizer version.
           example: 2c91808568c529c60168cca6f90c1324
           type: string
         version:
@@ -970,11 +991,16 @@ components:
       type: object
     listConnectorCustomizersV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listConnectorCustomizersV1_429_response:
       example:

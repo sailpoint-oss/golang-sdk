@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to **string** | Type of object being referenced. | [optional] 
 **Id** | Pointer to **string** | Task result ID. | [optional] 
-**Name** | Pointer to **string** | Task result's human-readable display name (this should be null/empty). | [optional] 
+**Name** | Pointer to **NullableString** | Task result's human-readable display name. This is null for a source delete task. | [optional] 
 
 ## Methods
 
@@ -113,4 +113,14 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
+### SetNameNil
+
+`func (o *DeleteSourceV1202Response) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *DeleteSourceV1202Response) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 

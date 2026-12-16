@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to **string** | The type of a schedule selector - list or range. | [optional] 
 **Values** | Pointer to **[]string** | A list of a selector values. | [optional] 
-**Interval** | Pointer to **int32** | Interval of the schedule selector | [optional] 
+**Interval** | Pointer to **NullableInt32** | Interval of the schedule selector | [optional] 
 
 ## Methods
 
@@ -113,4 +113,14 @@ SetInterval sets Interval field to given value.
 
 HasInterval returns a boolean if a field has been set.
 
+### SetIntervalNil
+
+`func (o *Selector) SetIntervalNil(b bool)`
+
+ SetIntervalNil sets the value for Interval to be an explicit nil
+
+### UnsetInterval
+`func (o *Selector) UnsetInterval()`
+
+UnsetInterval ensures that no value is present for Interval, not even an explicit nil
 

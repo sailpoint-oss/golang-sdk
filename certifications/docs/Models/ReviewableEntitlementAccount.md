@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **NullableString** | The account name | [optional] 
 **Created** | Pointer to **NullableTime** | When the account was created | [optional] 
 **Modified** | Pointer to **NullableTime** | When the account was last modified | [optional] 
-**ActivityInsights** | Pointer to [**ActivityInsights**](activity-insights) |  | [optional] 
+**ActivityInsights** | Pointer to [**NullableActivityInsights**](activity-insights) |  | [optional] 
 **Description** | Pointer to **NullableString** | Information about the account | [optional] 
 **GovernanceGroupId** | Pointer to **NullableString** | The id associated with the machine Account Governance Group | [optional] 
 **Owner** | Pointer to [**NullableReviewableEntitlementAccountOwner**](reviewable-entitlement-account-owner) |  | [optional] 
@@ -312,6 +312,16 @@ SetActivityInsights sets ActivityInsights field to given value.
 
 HasActivityInsights returns a boolean if a field has been set.
 
+### SetActivityInsightsNil
+
+`func (o *ReviewableEntitlementAccount) SetActivityInsightsNil(b bool)`
+
+ SetActivityInsightsNil sets the value for ActivityInsights to be an explicit nil
+
+### UnsetActivityInsights
+`func (o *ReviewableEntitlementAccount) UnsetActivityInsights()`
+
+UnsetActivityInsights ensures that no value is present for ActivityInsights, not even an explicit nil
 ### GetDescription
 
 `func (o *ReviewableEntitlementAccount) GetDescription() string`

@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'RecommendationResponseDto', 'V1Recomm
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Response** | Pointer to [**[]RecommendationResponse**](recommendation-response) |  | [optional] 
+**Responses** | Pointer to [**[]RecommendationResponse**](recommendation-response) | The recommendations, one for each item of the request. | [optional] 
 
 ## Methods
 
@@ -36,29 +36,29 @@ NewRecommendationResponseDtoWithDefaults instantiates a new RecommendationRespon
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetResponse
+### GetResponses
 
-`func (o *RecommendationResponseDto) GetResponse() []RecommendationResponse`
+`func (o *RecommendationResponseDto) GetResponses() []RecommendationResponse`
 
-GetResponse returns the Response field if non-nil, zero value otherwise.
+GetResponses returns the Responses field if non-nil, zero value otherwise.
 
-### GetResponseOk
+### GetResponsesOk
 
-`func (o *RecommendationResponseDto) GetResponseOk() (*[]RecommendationResponse, bool)`
+`func (o *RecommendationResponseDto) GetResponsesOk() (*[]RecommendationResponse, bool)`
 
-GetResponseOk returns a tuple with the Response field if it's non-nil, zero value otherwise
+GetResponsesOk returns a tuple with the Responses field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetResponse
+### SetResponses
 
-`func (o *RecommendationResponseDto) SetResponse(v []RecommendationResponse)`
+`func (o *RecommendationResponseDto) SetResponses(v []RecommendationResponse)`
 
-SetResponse sets Response field to given value.
+SetResponses sets Responses field to given value.
 
-### HasResponse
+### HasResponses
 
-`func (o *RecommendationResponseDto) HasResponse() bool`
+`func (o *RecommendationResponseDto) HasResponses() bool`
 
-HasResponse returns a boolean if a field has been set.
+HasResponses returns a boolean if a field has been set.
 
 

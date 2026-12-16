@@ -35,9 +35,9 @@ Name | Type | Description | Notes
 **RemoveDate** | Pointer to **SailPointTime** | The date the role or access profile or entitlement is no longer assigned to the specified identity. | [optional] 
 **RemoveDateUpdateRequested** | Pointer to **bool** | If true, then the request is to change the remove date or sunset date. | [optional] [default to false]
 **CurrentRemoveDate** | Pointer to **SailPointTime** | The remove date or sunset date that was assigned at the time of the request. | [optional] 
-**StartDate** | Pointer to **SailPointTime** | The date the role or access profile or entitlement is/will assigned to the specified identity. | [optional] 
-**StartUpdateRequested** | Pointer to **bool** | If true, then the request is to change the start date or sunrise date. | [optional] [default to false]
-**CurrentStartDate** | Pointer to **SailPointTime** | The start date or sunrise date that was assigned at the time of the request. | [optional] 
+**StartDate** | Pointer to **NullableTime** | The date the role or access profile or entitlement is/will assigned to the specified identity. | [optional] 
+**StartDateUpdateRequested** | Pointer to **bool** | If true, then the request is to change the start date or sunrise date. | [optional] [default to false]
+**CurrentStartDate** | Pointer to **NullableTime** | The start date or sunrise date that was assigned at the time of the request. | [optional] 
 **SodViolationContext** | Pointer to [**NullableSodViolationContextCheckCompleted**](sod-violation-context-check-completed) |  | [optional] 
 **ClientMetadata** | Pointer to **map[string]string** | Arbitrary key-value pairs, if any were included in the corresponding access request item | [optional] 
 **RequestedAccounts** | Pointer to [**[]RequestedAccountRef**](requested-account-ref) | The accounts selected by the user for the access to be provisioned on, in case they have multiple accounts on one or more sources. | [optional] 
@@ -45,6 +45,8 @@ Name | Type | Description | Notes
 **MaxPermittedAccessDuration** | Pointer to [**NullablePendingApprovalMaxPermittedAccessDuration**](pending-approval-max-permitted-access-duration) |  | [optional] 
 **JitDetails** | Pointer to **[]EntitlementStateSnapshotJitDetail** | JIT (Just-In-Time) details for the requested access item, if applicable. | [optional] 
 **Form** | Pointer to [**PendingApprovalForm**](pending-approval-form) |  | [optional] 
+**Privileged** | Pointer to **NullableString** | Indicates whether the requested access item is privileged, if known. | [optional] 
+**AssignmentContext** | Pointer to [**NullablePendingApprovalAssignmentContext**](pending-approval-assignment-context) |  | [optional] 
 
 ## Methods
 
@@ -600,30 +602,40 @@ SetStartDate sets StartDate field to given value.
 
 HasStartDate returns a boolean if a field has been set.
 
-### GetStartUpdateRequested
+### SetStartDateNil
 
-`func (o *PendingApproval) GetStartUpdateRequested() bool`
+`func (o *PendingApproval) SetStartDateNil(b bool)`
 
-GetStartUpdateRequested returns the StartUpdateRequested field if non-nil, zero value otherwise.
+ SetStartDateNil sets the value for StartDate to be an explicit nil
 
-### GetStartUpdateRequestedOk
+### UnsetStartDate
+`func (o *PendingApproval) UnsetStartDate()`
 
-`func (o *PendingApproval) GetStartUpdateRequestedOk() (*bool, bool)`
+UnsetStartDate ensures that no value is present for StartDate, not even an explicit nil
+### GetStartDateUpdateRequested
 
-GetStartUpdateRequestedOk returns a tuple with the StartUpdateRequested field if it's non-nil, zero value otherwise
+`func (o *PendingApproval) GetStartDateUpdateRequested() bool`
+
+GetStartDateUpdateRequested returns the StartDateUpdateRequested field if non-nil, zero value otherwise.
+
+### GetStartDateUpdateRequestedOk
+
+`func (o *PendingApproval) GetStartDateUpdateRequestedOk() (*bool, bool)`
+
+GetStartDateUpdateRequestedOk returns a tuple with the StartDateUpdateRequested field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetStartUpdateRequested
+### SetStartDateUpdateRequested
 
-`func (o *PendingApproval) SetStartUpdateRequested(v bool)`
+`func (o *PendingApproval) SetStartDateUpdateRequested(v bool)`
 
-SetStartUpdateRequested sets StartUpdateRequested field to given value.
+SetStartDateUpdateRequested sets StartDateUpdateRequested field to given value.
 
-### HasStartUpdateRequested
+### HasStartDateUpdateRequested
 
-`func (o *PendingApproval) HasStartUpdateRequested() bool`
+`func (o *PendingApproval) HasStartDateUpdateRequested() bool`
 
-HasStartUpdateRequested returns a boolean if a field has been set.
+HasStartDateUpdateRequested returns a boolean if a field has been set.
 
 ### GetCurrentStartDate
 
@@ -650,6 +662,16 @@ SetCurrentStartDate sets CurrentStartDate field to given value.
 
 HasCurrentStartDate returns a boolean if a field has been set.
 
+### SetCurrentStartDateNil
+
+`func (o *PendingApproval) SetCurrentStartDateNil(b bool)`
+
+ SetCurrentStartDateNil sets the value for CurrentStartDate to be an explicit nil
+
+### UnsetCurrentStartDate
+`func (o *PendingApproval) UnsetCurrentStartDate()`
+
+UnsetCurrentStartDate ensures that no value is present for CurrentStartDate, not even an explicit nil
 ### GetSodViolationContext
 
 `func (o *PendingApproval) GetSodViolationContext() SodViolationContextCheckCompleted`
@@ -885,4 +907,74 @@ SetForm sets Form field to given value.
 
 HasForm returns a boolean if a field has been set.
 
+### GetPrivileged
+
+`func (o *PendingApproval) GetPrivileged() string`
+
+GetPrivileged returns the Privileged field if non-nil, zero value otherwise.
+
+### GetPrivilegedOk
+
+`func (o *PendingApproval) GetPrivilegedOk() (*string, bool)`
+
+GetPrivilegedOk returns a tuple with the Privileged field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivileged
+
+`func (o *PendingApproval) SetPrivileged(v string)`
+
+SetPrivileged sets Privileged field to given value.
+
+### HasPrivileged
+
+`func (o *PendingApproval) HasPrivileged() bool`
+
+HasPrivileged returns a boolean if a field has been set.
+
+### SetPrivilegedNil
+
+`func (o *PendingApproval) SetPrivilegedNil(b bool)`
+
+ SetPrivilegedNil sets the value for Privileged to be an explicit nil
+
+### UnsetPrivileged
+`func (o *PendingApproval) UnsetPrivileged()`
+
+UnsetPrivileged ensures that no value is present for Privileged, not even an explicit nil
+### GetAssignmentContext
+
+`func (o *PendingApproval) GetAssignmentContext() PendingApprovalAssignmentContext`
+
+GetAssignmentContext returns the AssignmentContext field if non-nil, zero value otherwise.
+
+### GetAssignmentContextOk
+
+`func (o *PendingApproval) GetAssignmentContextOk() (*PendingApprovalAssignmentContext, bool)`
+
+GetAssignmentContextOk returns a tuple with the AssignmentContext field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAssignmentContext
+
+`func (o *PendingApproval) SetAssignmentContext(v PendingApprovalAssignmentContext)`
+
+SetAssignmentContext sets AssignmentContext field to given value.
+
+### HasAssignmentContext
+
+`func (o *PendingApproval) HasAssignmentContext() bool`
+
+HasAssignmentContext returns a boolean if a field has been set.
+
+### SetAssignmentContextNil
+
+`func (o *PendingApproval) SetAssignmentContextNil(b bool)`
+
+ SetAssignmentContextNil sets the value for AssignmentContext to be an explicit nil
+
+### UnsetAssignmentContext
+`func (o *PendingApproval) UnsetAssignmentContext()`
+
+UnsetAssignmentContext ensures that no value is present for AssignmentContext, not even an explicit nil
 

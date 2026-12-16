@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | The type of search campaign represented. | 
 **Description** | Pointer to **string** | Describes this search campaign. Intended for storing the query used, and possibly the number of identities selected/available. | [optional] 
+**ReviewerId** | Pointer to **NullableString** | The ID of the reviewer identity. Deprecated: use `reviewer` instead. Returned for campaigns and templates that were created with this legacy field, otherwise null. | [optional] 
 **Reviewer** | Pointer to [**NullableCampaign2AllOfSearchCampaignInfoReviewer**](campaign2-all-of-search-campaign-info-reviewer) |  | [optional] 
 **Query** | Pointer to **NullableString** | The scope for the campaign. The campaign will cover identities returned by the query and identities that have access items returned by the query. One of `query` or `identityIds` must be set. | [optional] 
 **IdentityIds** | Pointer to **[]string** | A direct list of identities to include in this campaign. One of `identityIds` or `query` must be set. | [optional] 
@@ -86,6 +87,41 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetReviewerId
+
+`func (o *Campaign2AllOfSearchCampaignInfo) GetReviewerId() string`
+
+GetReviewerId returns the ReviewerId field if non-nil, zero value otherwise.
+
+### GetReviewerIdOk
+
+`func (o *Campaign2AllOfSearchCampaignInfo) GetReviewerIdOk() (*string, bool)`
+
+GetReviewerIdOk returns a tuple with the ReviewerId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReviewerId
+
+`func (o *Campaign2AllOfSearchCampaignInfo) SetReviewerId(v string)`
+
+SetReviewerId sets ReviewerId field to given value.
+
+### HasReviewerId
+
+`func (o *Campaign2AllOfSearchCampaignInfo) HasReviewerId() bool`
+
+HasReviewerId returns a boolean if a field has been set.
+
+### SetReviewerIdNil
+
+`func (o *Campaign2AllOfSearchCampaignInfo) SetReviewerIdNil(b bool)`
+
+ SetReviewerIdNil sets the value for ReviewerId to be an explicit nil
+
+### UnsetReviewerId
+`func (o *Campaign2AllOfSearchCampaignInfo) UnsetReviewerId()`
+
+UnsetReviewerId ensures that no value is present for ReviewerId, not even an explicit nil
 ### GetReviewer
 
 `func (o *Campaign2AllOfSearchCampaignInfo) GetReviewer() Campaign2AllOfSearchCampaignInfoReviewer`

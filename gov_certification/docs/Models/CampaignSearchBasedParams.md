@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'CampaignSearchBasedParams', 'V1Campai
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **SearchType** | Pointer to **string** | If the campaign type is `Identity`, then the searchType must be set. | [optional] 
-**Query** | Pointer to **string** | The scope for the campaign. If the searchType is `Identity`, then one of `query` or `identityIds` must be set. | [optional] 
+**Query** | Pointer to **NullableString** | The scope for the campaign. If the searchType is `Identity`, then one of `query` or `identityIds` must be set. | [optional] 
 **IdentityIds** | Pointer to **[]string** | A direct list of identities to include in this campaign. If the searchType is `Identity`, then one of `query` or `identityIds` must be set. | [optional] 
 **AccessConstraints** | Pointer to [**[]AccessConstraint**](access-constraint) | Further reduces the scope of the campaign by excluding identities (from `query` or `identityIds`) that do not have this access. | [optional] 
 
@@ -89,6 +89,16 @@ SetQuery sets Query field to given value.
 
 HasQuery returns a boolean if a field has been set.
 
+### SetQueryNil
+
+`func (o *CampaignSearchBasedParams) SetQueryNil(b bool)`
+
+ SetQueryNil sets the value for Query to be an explicit nil
+
+### UnsetQuery
+`func (o *CampaignSearchBasedParams) UnsetQuery()`
+
+UnsetQuery ensures that no value is present for Query, not even an explicit nil
 ### GetIdentityIds
 
 `func (o *CampaignSearchBasedParams) GetIdentityIds() []string`

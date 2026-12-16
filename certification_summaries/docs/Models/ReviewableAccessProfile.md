@@ -15,16 +15,16 @@ tags: ['SDK', 'Software Development Kit', 'ReviewableAccessProfile', 'V1Reviewab
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **string** | The id of the Access Profile | [optional] 
+**Id** | Pointer to **NullableString** | The id of the Access Profile | [optional] 
 **Name** | Pointer to **string** | Name of the Access Profile | [optional] 
-**Description** | Pointer to **string** | Information about the Access Profile | [optional] 
+**Description** | Pointer to **NullableString** | Information about the Access Profile | [optional] 
 **Privileged** | Pointer to **bool** | Indicates if the entitlement is a privileged entitlement | [optional] 
 **CloudGoverned** | Pointer to **bool** | True if the entitlement is cloud governed | [optional] 
 **EndDate** | Pointer to **NullableTime** | The date at which a user's access expires | [optional] 
 **Owner** | Pointer to [**NullableIdentityReferenceWithNameAndEmail**](identity-reference-with-name-and-email) |  | [optional] 
 **Entitlements** | Pointer to [**[]ReviewableEntitlement**](reviewable-entitlement) | A list of entitlements associated with this Access Profile | [optional] 
-**Created** | Pointer to **SailPointTime** | Date the Access Profile was created. | [optional] 
-**Modified** | Pointer to **SailPointTime** | Date the Access Profile was last modified. | [optional] 
+**Created** | Pointer to **NullableTime** | Date the Access Profile was created. | [optional] 
+**Modified** | Pointer to **NullableTime** | Date the Access Profile was last modified. | [optional] 
 
 ## Methods
 
@@ -70,6 +70,16 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### SetIdNil
+
+`func (o *ReviewableAccessProfile) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *ReviewableAccessProfile) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetName
 
 `func (o *ReviewableAccessProfile) GetName() string`
@@ -120,6 +130,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *ReviewableAccessProfile) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *ReviewableAccessProfile) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetPrivileged
 
 `func (o *ReviewableAccessProfile) GetPrivileged() bool`
@@ -265,6 +285,16 @@ SetEntitlements sets Entitlements field to given value.
 
 HasEntitlements returns a boolean if a field has been set.
 
+### SetEntitlementsNil
+
+`func (o *ReviewableAccessProfile) SetEntitlementsNil(b bool)`
+
+ SetEntitlementsNil sets the value for Entitlements to be an explicit nil
+
+### UnsetEntitlements
+`func (o *ReviewableAccessProfile) UnsetEntitlements()`
+
+UnsetEntitlements ensures that no value is present for Entitlements, not even an explicit nil
 ### GetCreated
 
 `func (o *ReviewableAccessProfile) GetCreated() SailPointTime`
@@ -290,6 +320,16 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### SetCreatedNil
+
+`func (o *ReviewableAccessProfile) SetCreatedNil(b bool)`
+
+ SetCreatedNil sets the value for Created to be an explicit nil
+
+### UnsetCreated
+`func (o *ReviewableAccessProfile) UnsetCreated()`
+
+UnsetCreated ensures that no value is present for Created, not even an explicit nil
 ### GetModified
 
 `func (o *ReviewableAccessProfile) GetModified() SailPointTime`
@@ -315,4 +355,14 @@ SetModified sets Modified field to given value.
 
 HasModified returns a boolean if a field has been set.
 
+### SetModifiedNil
+
+`func (o *ReviewableAccessProfile) SetModifiedNil(b bool)`
+
+ SetModifiedNil sets the value for Modified to be an explicit nil
+
+### UnsetModified
+`func (o *ReviewableAccessProfile) UnsetModified()`
+
+UnsetModified ensures that no value is present for Modified, not even an explicit nil
 

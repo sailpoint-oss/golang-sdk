@@ -15,14 +15,14 @@ tags: ['SDK', 'Software Development Kit', 'RoleMetadataBulkUpdateByQueryRequestV
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**AttributeKey** | Pointer to **string** | the key of metadata attribute | [optional] 
-**AttributeValue** | Pointer to **[]string** | the values of attribute to be updated | [optional] 
+**Attribute** | **string** | the key of metadata attribute | 
+**Values** | **[]string** | the values of attribute to be updated | 
 
 ## Methods
 
 ### NewRoleMetadataBulkUpdateByQueryRequestValuesInner
 
-`func NewRoleMetadataBulkUpdateByQueryRequestValuesInner() *RoleMetadataBulkUpdateByQueryRequestValuesInner`
+`func NewRoleMetadataBulkUpdateByQueryRequestValuesInner(attribute string, values []string, ) *RoleMetadataBulkUpdateByQueryRequestValuesInner`
 
 NewRoleMetadataBulkUpdateByQueryRequestValuesInner instantiates a new RoleMetadataBulkUpdateByQueryRequestValuesInner object
 This constructor will assign default values to properties that have it defined,
@@ -37,54 +37,54 @@ NewRoleMetadataBulkUpdateByQueryRequestValuesInnerWithDefaults instantiates a ne
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetAttributeKey
+### GetAttribute
 
-`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeKey() string`
+`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttribute() string`
 
-GetAttributeKey returns the AttributeKey field if non-nil, zero value otherwise.
+GetAttribute returns the Attribute field if non-nil, zero value otherwise.
 
-### GetAttributeKeyOk
+### GetAttributeOk
 
-`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeKeyOk() (*string, bool)`
+`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeOk() (*string, bool)`
 
-GetAttributeKeyOk returns a tuple with the AttributeKey field if it's non-nil, zero value otherwise
+GetAttributeOk returns a tuple with the Attribute field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAttributeKey
+### SetAttribute
 
-`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetAttributeKey(v string)`
+`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetAttribute(v string)`
 
-SetAttributeKey sets AttributeKey field to given value.
+SetAttribute sets Attribute field to given value.
 
-### HasAttributeKey
 
-`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) HasAttributeKey() bool`
+### GetValues
 
-HasAttributeKey returns a boolean if a field has been set.
+`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetValues() []string`
 
-### GetAttributeValue
+GetValues returns the Values field if non-nil, zero value otherwise.
 
-`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeValue() []string`
+### GetValuesOk
 
-GetAttributeValue returns the AttributeValue field if non-nil, zero value otherwise.
+`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetValuesOk() (*[]string, bool)`
 
-### GetAttributeValueOk
-
-`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeValueOk() (*[]string, bool)`
-
-GetAttributeValueOk returns a tuple with the AttributeValue field if it's non-nil, zero value otherwise
+GetValuesOk returns a tuple with the Values field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAttributeValue
+### SetValues
 
-`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetAttributeValue(v []string)`
+`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetValues(v []string)`
 
-SetAttributeValue sets AttributeValue field to given value.
+SetValues sets Values field to given value.
 
-### HasAttributeValue
 
-`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) HasAttributeValue() bool`
+### SetValuesNil
 
-HasAttributeValue returns a boolean if a field has been set.
+`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetValuesNil(b bool)`
 
+ SetValuesNil sets the value for Values to be an explicit nil
+
+### UnsetValues
+`func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) UnsetValues()`
+
+UnsetValues ensures that no value is present for Values, not even an explicit nil
 

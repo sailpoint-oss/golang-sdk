@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to **string** | SOD policy recipient DTO type. | [optional] 
 **Id** | Pointer to **string** | SOD policy recipient's identity ID. | [optional] 
-**Name** | Pointer to **string** | SOD policy recipient's display name. | [optional] 
+**Name** | Pointer to **NullableString** | SOD policy recipient's display name. Can be `null` in schedule responses, because the schedule endpoints do not always resolve the display name. | [optional] 
 
 ## Methods
 
@@ -113,4 +113,14 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
+### SetNameNil
+
+`func (o *SodRecipient) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *SodRecipient) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 

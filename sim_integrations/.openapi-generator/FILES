@@ -15,7 +15,6 @@ docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/GetSIMIntegrationV1401Response.md
 docs/GetSIMIntegrationV1429Response.md
-docs/JsonPatch.md
 docs/JsonPatchOperation.md
 docs/JsonPatchOperationValue.md
 docs/LocaleOrigin.md
@@ -41,7 +40,6 @@ model_error_message_dto.go
 model_error_response_dto.go
 model_get_sim_integration_v1_401_response.go
 model_get_sim_integration_v1_429_response.go
-model_json_patch.go
 model_json_patch_operation.go
 model_json_patch_operation_value.go
 model_locale_origin.go

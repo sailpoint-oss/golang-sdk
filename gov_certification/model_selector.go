@@ -24,7 +24,7 @@ type Selector struct {
 	// A list of a selector values.
 	Values []string `json:"values,omitempty"`
 	// Interval of the schedule selector
-	Interval *int32 `json:"interval,omitempty"`
+	Interval NullableInt32 `json:"interval,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -111,36 +111,46 @@ func (o *Selector) SetValues(v []string) {
 	o.Values = v
 }
 
-// GetInterval returns the Interval field value if set, zero value otherwise.
+// GetInterval returns the Interval field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Selector) GetInterval() int32 {
-	if o == nil || IsNil(o.Interval) {
+	if o == nil || IsNil(o.Interval.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.Interval
+	return *o.Interval.Get()
 }
 
 // GetIntervalOk returns a tuple with the Interval field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Selector) GetIntervalOk() (*int32, bool) {
-	if o == nil || IsNil(o.Interval) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Interval, true
+	return o.Interval.Get(), o.Interval.IsSet()
 }
 
 // HasInterval returns a boolean if a field has been set.
 func (o *Selector) HasInterval() bool {
-	if o != nil && !IsNil(o.Interval) {
+	if o != nil && o.Interval.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetInterval gets a reference to the given int32 and assigns it to the Interval field.
+// SetInterval gets a reference to the given NullableInt32 and assigns it to the Interval field.
 func (o *Selector) SetInterval(v int32) {
-	o.Interval = &v
+	o.Interval.Set(&v)
+}
+// SetIntervalNil sets the value for Interval to be an explicit nil
+func (o *Selector) SetIntervalNil() {
+	o.Interval.Set(nil)
+}
+
+// UnsetInterval ensures that no value is present for Interval, not even an explicit nil
+func (o *Selector) UnsetInterval() {
+	o.Interval.Unset()
 }
 
 func (o Selector) MarshalJSON() ([]byte, error) {
@@ -159,8 +169,8 @@ func (o Selector) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Values) {
 		toSerialize["values"] = o.Values
 	}
-	if !IsNil(o.Interval) {
-		toSerialize["interval"] = o.Interval
+	if o.Interval.IsSet() {
+		toSerialize["interval"] = o.Interval.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

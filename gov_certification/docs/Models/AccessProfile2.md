@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | ID of the Access Profile | [optional] 
 **Name** | Pointer to **string** | Name of the Access Profile | [optional] 
-**Description** | Pointer to **string** | Information about the Access Profile | [optional] 
+**Description** | Pointer to **NullableString** | Information about the Access Profile | [optional] 
 **Created** | Pointer to **SailPointTime** | Date the Access Profile was created | [optional] 
 **Modified** | Pointer to **SailPointTime** | Date the Access Profile was last modified. | [optional] 
 **Enabled** | Pointer to **bool** | Whether the Access Profile is enabled. If the Access Profile is enabled then you must include at least one Entitlement. | [optional] [default to true]
@@ -124,6 +124,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *AccessProfile2) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *AccessProfile2) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetCreated
 
 `func (o *AccessProfile2) GetCreated() SailPointTime`

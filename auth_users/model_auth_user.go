@@ -56,6 +56,10 @@ type AuthUser struct {
 	LastUnlockTimestamp NullableTime `json:"lastUnlockTimestamp,omitempty"`
 	// Array of the auth user's capabilities.
 	Capabilities []string `json:"capabilities,omitempty"`
+	// Details of the auth user's capabilities, sorted by capability ID. The API returns this list only when the request has the query parameter `detailLevel=full` and the feature is enabled for the tenant. Otherwise it is null.
+	CapabilityDetails []AuthUserCapabilityDetailsInner `json:"capabilityDetails,omitempty"`
+	// Indicates whether the auth user is enabled.
+	Enabled *bool `json:"enabled,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -67,6 +71,8 @@ type _AuthUser AuthUser
 // will change when the set of required properties is changed
 func NewAuthUser() *AuthUser {
 	this := AuthUser{}
+	var enabled bool = false
+	this.Enabled = &enabled
 	return &this
 }
 
@@ -75,6 +81,8 @@ func NewAuthUser() *AuthUser {
 // but it doesn't guarantee that properties required by API are set
 func NewAuthUserWithDefaults() *AuthUser {
 	this := AuthUser{}
+	var enabled bool = false
+	this.Enabled = &enabled
 	return &this
 }
 
@@ -745,6 +753,71 @@ func (o *AuthUser) SetCapabilities(v []string) {
 	o.Capabilities = v
 }
 
+// GetCapabilityDetails returns the CapabilityDetails field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AuthUser) GetCapabilityDetails() []AuthUserCapabilityDetailsInner {
+	if o == nil {
+		var ret []AuthUserCapabilityDetailsInner
+		return ret
+	}
+	return o.CapabilityDetails
+}
+
+// GetCapabilityDetailsOk returns a tuple with the CapabilityDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AuthUser) GetCapabilityDetailsOk() ([]AuthUserCapabilityDetailsInner, bool) {
+	if o == nil || IsNil(o.CapabilityDetails) {
+		return nil, false
+	}
+	return o.CapabilityDetails, true
+}
+
+// HasCapabilityDetails returns a boolean if a field has been set.
+func (o *AuthUser) HasCapabilityDetails() bool {
+	if o != nil && !IsNil(o.CapabilityDetails) {
+		return true
+	}
+
+	return false
+}
+
+// SetCapabilityDetails gets a reference to the given []AuthUserCapabilityDetailsInner and assigns it to the CapabilityDetails field.
+func (o *AuthUser) SetCapabilityDetails(v []AuthUserCapabilityDetailsInner) {
+	o.CapabilityDetails = v
+}
+
+// GetEnabled returns the Enabled field value if set, zero value otherwise.
+func (o *AuthUser) GetEnabled() bool {
+	if o == nil || IsNil(o.Enabled) {
+		var ret bool
+		return ret
+	}
+	return *o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AuthUser) GetEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.Enabled) {
+		return nil, false
+	}
+	return o.Enabled, true
+}
+
+// HasEnabled returns a boolean if a field has been set.
+func (o *AuthUser) HasEnabled() bool {
+	if o != nil && !IsNil(o.Enabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+func (o *AuthUser) SetEnabled(v bool) {
+	o.Enabled = &v
+}
+
 func (o AuthUser) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -809,6 +882,12 @@ func (o AuthUser) ToMap() (map[string]interface{}, error) {
 	if o.Capabilities != nil {
 		toSerialize["capabilities"] = o.Capabilities
 	}
+	if o.CapabilityDetails != nil {
+		toSerialize["capabilityDetails"] = o.CapabilityDetails
+	}
+	if !IsNil(o.Enabled) {
+		toSerialize["enabled"] = o.Enabled
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -849,6 +928,8 @@ func (o *AuthUser) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "currentLoginTimestamp")
 		delete(additionalProperties, "lastUnlockTimestamp")
 		delete(additionalProperties, "capabilities")
+		delete(additionalProperties, "capabilityDetails")
+		delete(additionalProperties, "enabled")
 		o.AdditionalProperties = additionalProperties
 	}
 

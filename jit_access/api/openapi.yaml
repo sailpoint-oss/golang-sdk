@@ -104,23 +104,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -419,23 +404,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -539,23 +509,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -669,23 +624,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -777,23 +717,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -894,23 +819,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -1309,23 +1219,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -1445,23 +1340,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -1562,23 +1442,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -1689,23 +1554,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found. The configuration does not exist. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -1775,24 +1625,6 @@ components:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: "Forbidden - Returned if the user you are running as, doesn't have\
         \ access to this end-point."
-    "404":
-      content:
-        application/json:
-          examples:
-            "404":
-              summary: An example of a 404 response object
-              value:
-                detailCode: 404 Not found
-                trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                messages:
-                - locale: en-US
-                  localeOrigin: DEFAULT
-                  text: The server did not find a current representation for the target
-                    resource.
-          schema:
-            $ref: '#/components/schemas/ErrorResponseDto'
-      description: Not Found - returned if the request URL refers to a resource or
-        object that does not exist
     "429":
       content:
         application/json:
@@ -1829,7 +1661,7 @@ components:
         applyToFutureAssignments: true
         maxActivationPeriodExtensionMins: 30
         notificationRecipients:
-        - owner@example.com
+        - ADMIN
         id: 6d38a587-302a-41d1-a3b1-ffae2c25c960
         notificationTemplate: jit-activation-default
       properties:
@@ -1879,11 +1711,11 @@ components:
           type: integer
         notificationRecipients:
           description: |
-            Email addresses notified for JIT activation events (for example policy owners or a shared mailbox).
+            Recipients notified for JIT activation events. A value can be a recipient role, such as `ADMIN`, or an email
+            address (for example a shared mailbox).
           example:
-          - owner@example.com
+          - ADMIN
           items:
-            format: email
             type: string
           type: array
         notificationTemplate:
@@ -2703,11 +2535,16 @@ components:
       type: object
     getJitActivationConfigsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getJitActivationConfigsV1_429_response:
       example:

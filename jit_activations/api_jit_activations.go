@@ -1372,6 +1372,7 @@ Starts a JIT Privileged (JIT P) activation workflow for the given entitlement co
 The service performs quick validation; the workflow performs additional validation.
 
 The response is returned with HTTP 202 Accepted while the workflow initializes.
+The service returns 404 when the entitlement connection does not exist.
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -1488,6 +1489,17 @@ func (a *JITActivationsAPIService) StartActivateWorkflowV1Execute(r ApiStartActi
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

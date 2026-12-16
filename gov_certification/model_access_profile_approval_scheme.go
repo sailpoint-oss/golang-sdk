@@ -21,8 +21,8 @@ var _ MappedNullable = &AccessProfileApprovalScheme{}
 type AccessProfileApprovalScheme struct {
 	// Describes the individual or group that is responsible for an approval step. Values are as follows. **APP_OWNER**: The owner of the Application  **OWNER**: Owner of the associated Access Profile or Role  **SOURCE_OWNER**: Owner of the Source associated with an Access Profile  **MANAGER**: Manager of the Identity making the request  **GOVERNANCE_GROUP**: A Governance Group, the ID of which is specified by the **approverId** field
 	ApproverType *string `json:"approverType,omitempty"`
-	// ID of the specific approver, used only when approverType is GOVERNANCE_GROUP
-	ApproverId *string `json:"approverId,omitempty"`
+	// ID of the specific approver, used only when approverType is GOVERNANCE_GROUP. Null for the other approver types.
+	ApproverId NullableString `json:"approverId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -77,36 +77,46 @@ func (o *AccessProfileApprovalScheme) SetApproverType(v string) {
 	o.ApproverType = &v
 }
 
-// GetApproverId returns the ApproverId field value if set, zero value otherwise.
+// GetApproverId returns the ApproverId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccessProfileApprovalScheme) GetApproverId() string {
-	if o == nil || IsNil(o.ApproverId) {
+	if o == nil || IsNil(o.ApproverId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ApproverId
+	return *o.ApproverId.Get()
 }
 
 // GetApproverIdOk returns a tuple with the ApproverId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessProfileApprovalScheme) GetApproverIdOk() (*string, bool) {
-	if o == nil || IsNil(o.ApproverId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ApproverId, true
+	return o.ApproverId.Get(), o.ApproverId.IsSet()
 }
 
 // HasApproverId returns a boolean if a field has been set.
 func (o *AccessProfileApprovalScheme) HasApproverId() bool {
-	if o != nil && !IsNil(o.ApproverId) {
+	if o != nil && o.ApproverId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetApproverId gets a reference to the given string and assigns it to the ApproverId field.
+// SetApproverId gets a reference to the given NullableString and assigns it to the ApproverId field.
 func (o *AccessProfileApprovalScheme) SetApproverId(v string) {
-	o.ApproverId = &v
+	o.ApproverId.Set(&v)
+}
+// SetApproverIdNil sets the value for ApproverId to be an explicit nil
+func (o *AccessProfileApprovalScheme) SetApproverIdNil() {
+	o.ApproverId.Set(nil)
+}
+
+// UnsetApproverId ensures that no value is present for ApproverId, not even an explicit nil
+func (o *AccessProfileApprovalScheme) UnsetApproverId() {
+	o.ApproverId.Unset()
 }
 
 func (o AccessProfileApprovalScheme) MarshalJSON() ([]byte, error) {
@@ -122,8 +132,8 @@ func (o AccessProfileApprovalScheme) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ApproverType) {
 		toSerialize["approverType"] = o.ApproverType
 	}
-	if !IsNil(o.ApproverId) {
-		toSerialize["approverId"] = o.ApproverId
+	if o.ApproverId.IsSet() {
+		toSerialize["approverId"] = o.ApproverId.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

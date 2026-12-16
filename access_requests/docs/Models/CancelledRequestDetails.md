@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'CancelledRequestDetails', 'V1Cancelle
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Comment** | Pointer to **string** | Comment made by the owner when cancelling the associated request. | [optional] 
-**Owner** | Pointer to [**OwnerDto**](owner-dto) |  | [optional] 
+**Owner** | Pointer to [**IdentityReferenceWithEmail**](identity-reference-with-email) |  | [optional] 
 **Modified** | Pointer to **SailPointTime** | Date comment was added by the owner when cancelling the associated request. | [optional] 
 
 ## Methods
@@ -65,20 +65,20 @@ HasComment returns a boolean if a field has been set.
 
 ### GetOwner
 
-`func (o *CancelledRequestDetails) GetOwner() OwnerDto`
+`func (o *CancelledRequestDetails) GetOwner() IdentityReferenceWithEmail`
 
 GetOwner returns the Owner field if non-nil, zero value otherwise.
 
 ### GetOwnerOk
 
-`func (o *CancelledRequestDetails) GetOwnerOk() (*OwnerDto, bool)`
+`func (o *CancelledRequestDetails) GetOwnerOk() (*IdentityReferenceWithEmail, bool)`
 
 GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOwner
 
-`func (o *CancelledRequestDetails) SetOwner(v OwnerDto)`
+`func (o *CancelledRequestDetails) SetOwner(v IdentityReferenceWithEmail)`
 
 SetOwner sets Owner field to given value.
 

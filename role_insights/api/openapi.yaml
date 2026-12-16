@@ -61,7 +61,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -158,7 +158,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -245,7 +245,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -400,7 +400,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -489,7 +489,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -516,6 +516,9 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          description: Not Found - Returned if the role insight does not exist. The
+            response has no body.
         "500":
           content:
             application/json:
@@ -607,7 +610,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -726,7 +729,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -834,7 +837,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -1017,7 +1020,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -1123,7 +1126,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponseDto'
+            $ref: '#/components/schemas/IAIErrorResponseDto'
       description: Client Error - Returned if the request body is invalid.
     "401":
       content:
@@ -1298,6 +1301,40 @@ components:
           type: array
       title: Error Response Dto
       type: object
+    IAIErrorResponseDto:
+      allOf:
+      - $ref: '#/components/schemas/ErrorResponseDto'
+      - properties:
+          message:
+            allOf:
+            - $ref: '#/components/schemas/ErrorMessageDto'
+            description: The localized message that describes the error.
+        type: object
+      description: "The standard error response, with the extra `message` field that\
+        \ the IAI services add to their error bodies."
+      example:
+        causes:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        messages:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        message: ""
+        detailCode: 400.1 Bad Request Content
+        trackingId: e7eab60924f64aa284175b9fa3309599
+      title: IAI Error Response Dto
     RoleInsightsSummary:
       example:
         totalNumberOfEntitlements: 250
@@ -1337,6 +1374,7 @@ components:
     RoleInsightsRole:
       example:
         ownerName: Bob
+        privilegeLevel: HIGH
         name: Software Engineer
         description: Person who develops software
         id: 1467e61e-f284-439c-ba2d-c6cc11cf0941
@@ -1353,6 +1391,7 @@ components:
         description:
           description: Role description
           example: Person who develops software
+          nullable: true
           type: string
         ownerName:
           description: Role owner name
@@ -1361,6 +1400,11 @@ components:
         ownerId:
           description: Role owner id
           example: 1467e61e-f284-439c-ba2d-c6cc11cf0941
+          type: string
+        privilegeLevel:
+          description: The privilege level of the role.
+          example: HIGH
+          nullable: true
           type: string
       title: Role Insights Role
       type: object
@@ -1405,6 +1449,7 @@ components:
         createdDate: 2000-01-23T04:56:07.000+00:00
         role:
           ownerName: Bob
+          privilegeLevel: HIGH
           name: Software Engineer
           description: Person who develops software
           id: 1467e61e-f284-439c-ba2d-c6cc11cf0941
@@ -1445,6 +1490,7 @@ components:
           impactedIdentityNames: impactedIdentityNames
           identitiesImpacted: 150
           type: ADD
+        privilegeLevel: HIGH
         name: Administrator
         description: Full administrative access to IdentityNow
         id: 8c190e67-87aa-4ed9-a90b-d9d5344523fb
@@ -1473,6 +1519,11 @@ components:
           description: Attribute value for the entitlement
           example: ORG_ADMIN
           type: string
+        privilegeLevel:
+          description: The privilege level of the entitlement.
+          example: HIGH
+          nullable: true
+          type: string
         source:
           description: Source or the application for the entitlement
           example: IdentityNow
@@ -1483,6 +1534,7 @@ components:
       type: object
     RoleInsightsEntitlement:
       example:
+        privilegeLevel: HIGH
         name: Administrator
         description: Full administrative access to IdentityNow
         id: 8c190e67-87aa-4ed9-a90b-d9d5344523fb
@@ -1501,6 +1553,11 @@ components:
         description:
           description: Description for the entitlement
           example: Full administrative access to IdentityNow
+          nullable: true
+          type: string
+        privilegeLevel:
+          description: The privilege level of the entitlement.
+          example: HIGH
           nullable: true
           type: string
         source:
@@ -1541,11 +1598,16 @@ components:
       type: object
     createRoleInsightRequestsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     createRoleInsightRequestsV1_429_response:
       example:

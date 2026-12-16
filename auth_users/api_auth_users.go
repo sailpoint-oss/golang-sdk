@@ -27,6 +27,13 @@ type ApiGetAuthUserV1Request struct {
 	ctx context.Context
 	ApiService *AuthUsersAPIService
 	id string
+	detailLevel *string
+}
+
+// Use &#x60;full&#x60; to also get &#x60;capabilityDetails&#x60; in the response. This works only when the feature is enabled for the tenant. Other values are ignored.
+func (r ApiGetAuthUserV1Request) DetailLevel(detailLevel string) ApiGetAuthUserV1Request {
+	r.detailLevel = &detailLevel
+	return r
 }
 
 func (r ApiGetAuthUserV1Request) Execute() (*AuthUser, *http.Response, error) {
@@ -72,6 +79,9 @@ func (a *AuthUsersAPIService) GetAuthUserV1Execute(r ApiGetAuthUserV1Request) (*
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.detailLevel != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "detailLevel", r.detailLevel, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 

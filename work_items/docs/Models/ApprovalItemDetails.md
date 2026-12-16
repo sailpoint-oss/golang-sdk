@@ -22,6 +22,8 @@ Name | Type | Description | Notes
 **Operation** | Pointer to **string** | The attribute's operation | [optional] 
 **Value** | Pointer to **NullableString** | The attribute's value | [optional] 
 **State** | Pointer to [**WorkItemState**](work-item-state) |  | [optional] 
+**ReviewerComment** | Pointer to **NullableString** | Comment that the reviewer added when deciding this approval item. Null when there is no comment. | [optional] 
+**ReviewerCommentDate** | Pointer to **NullableTime** | When the reviewer added the comment. Null when there is no comment. | [optional] 
 
 ## Methods
 
@@ -247,4 +249,74 @@ SetState sets State field to given value.
 
 HasState returns a boolean if a field has been set.
 
+### GetReviewerComment
+
+`func (o *ApprovalItemDetails) GetReviewerComment() string`
+
+GetReviewerComment returns the ReviewerComment field if non-nil, zero value otherwise.
+
+### GetReviewerCommentOk
+
+`func (o *ApprovalItemDetails) GetReviewerCommentOk() (*string, bool)`
+
+GetReviewerCommentOk returns a tuple with the ReviewerComment field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReviewerComment
+
+`func (o *ApprovalItemDetails) SetReviewerComment(v string)`
+
+SetReviewerComment sets ReviewerComment field to given value.
+
+### HasReviewerComment
+
+`func (o *ApprovalItemDetails) HasReviewerComment() bool`
+
+HasReviewerComment returns a boolean if a field has been set.
+
+### SetReviewerCommentNil
+
+`func (o *ApprovalItemDetails) SetReviewerCommentNil(b bool)`
+
+ SetReviewerCommentNil sets the value for ReviewerComment to be an explicit nil
+
+### UnsetReviewerComment
+`func (o *ApprovalItemDetails) UnsetReviewerComment()`
+
+UnsetReviewerComment ensures that no value is present for ReviewerComment, not even an explicit nil
+### GetReviewerCommentDate
+
+`func (o *ApprovalItemDetails) GetReviewerCommentDate() SailPointTime`
+
+GetReviewerCommentDate returns the ReviewerCommentDate field if non-nil, zero value otherwise.
+
+### GetReviewerCommentDateOk
+
+`func (o *ApprovalItemDetails) GetReviewerCommentDateOk() (*SailPointTime, bool)`
+
+GetReviewerCommentDateOk returns a tuple with the ReviewerCommentDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReviewerCommentDate
+
+`func (o *ApprovalItemDetails) SetReviewerCommentDate(v SailPointTime)`
+
+SetReviewerCommentDate sets ReviewerCommentDate field to given value.
+
+### HasReviewerCommentDate
+
+`func (o *ApprovalItemDetails) HasReviewerCommentDate() bool`
+
+HasReviewerCommentDate returns a boolean if a field has been set.
+
+### SetReviewerCommentDateNil
+
+`func (o *ApprovalItemDetails) SetReviewerCommentDateNil(b bool)`
+
+ SetReviewerCommentDateNil sets the value for ReviewerCommentDate to be an explicit nil
+
+### UnsetReviewerCommentDate
+`func (o *ApprovalItemDetails) UnsetReviewerCommentDate()`
+
+UnsetReviewerCommentDate ensures that no value is present for ReviewerCommentDate, not even an explicit nil
 

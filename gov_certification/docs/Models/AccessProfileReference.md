@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The id of the Access Profile | [optional] 
 **Name** | Pointer to **string** | Name of the Access Profile | [optional] 
-**Description** | Pointer to **string** | Information about the Access Profile | [optional] 
+**Description** | Pointer to **NullableString** | Information about the Access Profile. It is null when the Access Profile has no description. | [optional] 
 
 ## Methods
 
@@ -113,4 +113,14 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *AccessProfileReference) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *AccessProfileReference) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 

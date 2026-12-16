@@ -1679,7 +1679,8 @@ This API updates a trigger subscription in IdentityNow, using a full object repr
   * triggerId
 
 
-  Attempts to modify these fields result in 400.
+  The request body must include the subscription's current `triggerId` and its `type`. If the `triggerId` is
+  missing, or it differs from the trigger ID of the existing subscription, the request fails with 400.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id Subscription ID

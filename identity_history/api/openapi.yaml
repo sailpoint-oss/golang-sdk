@@ -247,6 +247,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -1195,11 +1213,13 @@ paths:
         schema:
           type: string
         style: form
-      - description: "An optional list of event types to return.  If null or empty,\
-          \ all events are returned"
+      - description: "An optional list of event types to return. If null or empty,\
+          \ all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved,\
+          \ AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged,\
+          \ AccountStatusChanged, IdentityStatusChanged."
         example:
-        - AccessAddedEvent
-        - AccessRemovedEvent
+        - AccessItemAssociated
+        - AccessItemRemoved
         explode: true
         in: query
         name: eventTypes
@@ -1707,9 +1727,7 @@ paths:
           content:
             application/json:
               schema:
-                items:
-                  $ref: '#/components/schemas/IdentityCompareResponse'
-                type: array
+                $ref: '#/components/schemas/IdentityCompareResponse'
           description: A IdentityCompare object with difference details for each access
             item type
         "400":
@@ -1789,6 +1807,9 @@ paths:
         identity between 2 snapshots
       tags:
       - Identity History
+      x-sailpoint-lint-ignore:
+        path-operation-check: "The response is a single comparison object, not a list.\
+          \ Renaming the existing operationId would be a breaking SDK change."
   /historical-identities/v1/{id}/compare/{access-type}:
     get:
       description: 'This method gets a list of differences of specific accessType
@@ -1810,7 +1831,7 @@ paths:
         example: role
         explode: false
         in: path
-        name: accessType
+        name: access-type
         required: true
         schema:
           enum:
@@ -2231,6 +2252,7 @@ components:
       type: object
     IdentityHistoryResponse:
       example:
+        latestEventSnapshotDate: 2007-03-01T13:00:00.000Z
         accessItemCount:
           app: 0
           role: 2
@@ -2261,8 +2283,16 @@ components:
           example: 2007-03-01T13:00:00.000Z
           type: string
         deletedDate:
-          description: the date when the identity was deleted
+          description: the date when the identity was deleted. Null when the identity
+            is not deleted.
           example: 2007-03-01T13:00:00.000Z
+          nullable: true
+          type: string
+        latestEventSnapshotDate:
+          description: "The date of the latest event of the identity. Null when the\
+            \ identity has no events, or when this date is not enabled for the tenant."
+          example: 2007-03-01T13:00:00.000Z
+          nullable: true
           type: string
         accessItemCount:
           additionalProperties:
@@ -2934,7 +2964,7 @@ components:
       type: object
     IdentityCompareResponse:
       example:
-        accessItemDiff:
+        accessItemsDiff:
           role:
             accessAdded: 2
             accessRemoved: 3
@@ -2945,12 +2975,22 @@ components:
             accessAdded: 0
             accessRemoved: 1
       properties:
-        accessItemDiff:
+        accessItemsDiff:
           additionalProperties:
-            type: object
-          description: Arbitrary key-value pairs. They will never be processed by
-            the IdentityNow system but will be returned on completion of the violation
-            check.
+            $ref: '#/components/schemas/IdentityCompareResponse_accessItemsDiff_value'
+          description: "A map with the number of added and removed access items between\
+            \ the two snapshots, for each access item type (for example app, role,\
+            \ accessProfile, entitlement, account)."
+          example:
+            role:
+              accessAdded: 2
+              accessRemoved: 3
+            entitlement:
+              accessAdded: 4
+              accessRemoved: 0
+            accessProfile:
+              accessAdded: 0
+              accessRemoved: 1
           type: object
       title: Identity Compare Response
       type: object
@@ -2979,11 +3019,16 @@ components:
       type: object
     listHistoricalIdentitiesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listHistoricalIdentitiesV1_429_response:
       example:
@@ -3091,4 +3136,19 @@ components:
           - locked
           example: disabled
           type: string
+      type: object
+    IdentityCompareResponse_accessItemsDiff_value:
+      properties:
+        accessAdded:
+          description: Number of access items of this type that were added.
+          example: 2
+          format: int32
+          nullable: true
+          type: integer
+        accessRemoved:
+          description: Number of access items of this type that were removed.
+          example: 3
+          format: int32
+          nullable: true
+          type: integer
       type: object

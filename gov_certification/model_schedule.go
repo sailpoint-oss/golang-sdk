@@ -23,13 +23,13 @@ var _ MappedNullable = &Schedule{}
 type Schedule struct {
 	// Determines the overall schedule cadence. In general, all time period fields smaller than the chosen type can be configured. For example, a DAILY schedule can have 'hours' set, but not 'days'; a WEEKLY schedule can have both 'hours' and 'days' set.
 	Type string `json:"type"`
-	Months *Selector `json:"months,omitempty"`
+	Months NullableSelector `json:"months,omitempty"`
 	Days *Selector `json:"days,omitempty"`
 	Hours *Selector `json:"hours,omitempty"`
 	// Specifies the time after which this schedule will no longer occur.
-	Expiration *SailPointTime `json:"expiration,omitempty"`
+	Expiration NullableTime `json:"expiration,omitempty"`
 	// The time zone to use when running the schedule. For instance, if the schedule is scheduled to run at 1AM, and this field is set to \"CST\", the schedule will run at 1AM CST.
-	TimeZoneId *string `json:"timeZoneId,omitempty"`
+	TimeZoneId NullableString `json:"timeZoneId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -77,36 +77,46 @@ func (o *Schedule) SetType(v string) {
 	o.Type = v
 }
 
-// GetMonths returns the Months field value if set, zero value otherwise.
+// GetMonths returns the Months field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Schedule) GetMonths() Selector {
-	if o == nil || IsNil(o.Months) {
+	if o == nil || IsNil(o.Months.Get()) {
 		var ret Selector
 		return ret
 	}
-	return *o.Months
+	return *o.Months.Get()
 }
 
 // GetMonthsOk returns a tuple with the Months field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Schedule) GetMonthsOk() (*Selector, bool) {
-	if o == nil || IsNil(o.Months) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Months, true
+	return o.Months.Get(), o.Months.IsSet()
 }
 
 // HasMonths returns a boolean if a field has been set.
 func (o *Schedule) HasMonths() bool {
-	if o != nil && !IsNil(o.Months) {
+	if o != nil && o.Months.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMonths gets a reference to the given Selector and assigns it to the Months field.
+// SetMonths gets a reference to the given NullableSelector and assigns it to the Months field.
 func (o *Schedule) SetMonths(v Selector) {
-	o.Months = &v
+	o.Months.Set(&v)
+}
+// SetMonthsNil sets the value for Months to be an explicit nil
+func (o *Schedule) SetMonthsNil() {
+	o.Months.Set(nil)
+}
+
+// UnsetMonths ensures that no value is present for Months, not even an explicit nil
+func (o *Schedule) UnsetMonths() {
+	o.Months.Unset()
 }
 
 // GetDays returns the Days field value if set, zero value otherwise.
@@ -173,68 +183,88 @@ func (o *Schedule) SetHours(v Selector) {
 	o.Hours = &v
 }
 
-// GetExpiration returns the Expiration field value if set, zero value otherwise.
+// GetExpiration returns the Expiration field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Schedule) GetExpiration() SailPointTime {
-	if o == nil || IsNil(o.Expiration) {
+	if o == nil || IsNil(o.Expiration.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Expiration
+	return *o.Expiration.Get()
 }
 
 // GetExpirationOk returns a tuple with the Expiration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Schedule) GetExpirationOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Expiration) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Expiration, true
+	return o.Expiration.Get(), o.Expiration.IsSet()
 }
 
 // HasExpiration returns a boolean if a field has been set.
 func (o *Schedule) HasExpiration() bool {
-	if o != nil && !IsNil(o.Expiration) {
+	if o != nil && o.Expiration.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetExpiration gets a reference to the given SailPointTime and assigns it to the Expiration field.
+// SetExpiration gets a reference to the given NullableTime and assigns it to the Expiration field.
 func (o *Schedule) SetExpiration(v SailPointTime) {
-	o.Expiration = &v
+	o.Expiration.Set(&v)
+}
+// SetExpirationNil sets the value for Expiration to be an explicit nil
+func (o *Schedule) SetExpirationNil() {
+	o.Expiration.Set(nil)
 }
 
-// GetTimeZoneId returns the TimeZoneId field value if set, zero value otherwise.
+// UnsetExpiration ensures that no value is present for Expiration, not even an explicit nil
+func (o *Schedule) UnsetExpiration() {
+	o.Expiration.Unset()
+}
+
+// GetTimeZoneId returns the TimeZoneId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Schedule) GetTimeZoneId() string {
-	if o == nil || IsNil(o.TimeZoneId) {
+	if o == nil || IsNil(o.TimeZoneId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.TimeZoneId
+	return *o.TimeZoneId.Get()
 }
 
 // GetTimeZoneIdOk returns a tuple with the TimeZoneId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Schedule) GetTimeZoneIdOk() (*string, bool) {
-	if o == nil || IsNil(o.TimeZoneId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TimeZoneId, true
+	return o.TimeZoneId.Get(), o.TimeZoneId.IsSet()
 }
 
 // HasTimeZoneId returns a boolean if a field has been set.
 func (o *Schedule) HasTimeZoneId() bool {
-	if o != nil && !IsNil(o.TimeZoneId) {
+	if o != nil && o.TimeZoneId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTimeZoneId gets a reference to the given string and assigns it to the TimeZoneId field.
+// SetTimeZoneId gets a reference to the given NullableString and assigns it to the TimeZoneId field.
 func (o *Schedule) SetTimeZoneId(v string) {
-	o.TimeZoneId = &v
+	o.TimeZoneId.Set(&v)
+}
+// SetTimeZoneIdNil sets the value for TimeZoneId to be an explicit nil
+func (o *Schedule) SetTimeZoneIdNil() {
+	o.TimeZoneId.Set(nil)
+}
+
+// UnsetTimeZoneId ensures that no value is present for TimeZoneId, not even an explicit nil
+func (o *Schedule) UnsetTimeZoneId() {
+	o.TimeZoneId.Unset()
 }
 
 func (o Schedule) MarshalJSON() ([]byte, error) {
@@ -248,8 +278,8 @@ func (o Schedule) MarshalJSON() ([]byte, error) {
 func (o Schedule) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
-	if !IsNil(o.Months) {
-		toSerialize["months"] = o.Months
+	if o.Months.IsSet() {
+		toSerialize["months"] = o.Months.Get()
 	}
 	if !IsNil(o.Days) {
 		toSerialize["days"] = o.Days
@@ -257,11 +287,11 @@ func (o Schedule) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Hours) {
 		toSerialize["hours"] = o.Hours
 	}
-	if !IsNil(o.Expiration) {
-		toSerialize["expiration"] = o.Expiration
+	if o.Expiration.IsSet() {
+		toSerialize["expiration"] = o.Expiration.Get()
 	}
-	if !IsNil(o.TimeZoneId) {
-		toSerialize["timeZoneId"] = o.TimeZoneId
+	if o.TimeZoneId.IsSet() {
+		toSerialize["timeZoneId"] = o.TimeZoneId.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

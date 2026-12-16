@@ -97,6 +97,7 @@ Class | Method | HTTP request | Description
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [GetCommonAccessV1401Response](docs/GetCommonAccessV1401Response.md)
+ - [IAIErrorResponseDto](docs/IAIErrorResponseDto.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)
 
 

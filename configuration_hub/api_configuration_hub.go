@@ -45,8 +45,6 @@ CreateDeployV1 Create a deploy
 
 This API performs a deploy based on an existing daft.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
-
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateDeployV1Request
 */
@@ -145,6 +143,17 @@ func (a *ConfigurationHubAPIService) CreateDeployV1Execute(r ApiCreateDeployV1Re
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -754,8 +763,6 @@ Configuration files can be managed and deployed via Configuration Hub by uploadi
 
 Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
 
-**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
-
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiCreateUploadedConfigurationV1Request
 */
@@ -1257,6 +1264,9 @@ This deletes an existing object mapping.
 Source org should be "default" when deleting an object mapping that is not associated to any particular org.
 The request will need the following security scope:
 - sp:config-object-mapping:manage
+
+If no object mapping with the given ID exists, the API returns 400 with detail code
+"400.1.409 Reference conflict" (not 404). The API returns 404 when no connection to the source org exists.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param sourceOrg The name of the source org.
@@ -3221,12 +3231,12 @@ type ApiUpdateScheduledActionV1Request struct {
 	ctx context.Context
 	ApiService *ConfigurationHubAPIService
 	id string
-	jsonPatch *JsonPatch
+	jsonPatchOperation *[]JsonPatchOperation
 }
 
 // The JSON Patch document containing the changes to apply to the scheduled action.
-func (r ApiUpdateScheduledActionV1Request) JsonPatch(jsonPatch JsonPatch) ApiUpdateScheduledActionV1Request {
-	r.jsonPatch = &jsonPatch
+func (r ApiUpdateScheduledActionV1Request) JsonPatchOperation(jsonPatchOperation []JsonPatchOperation) ApiUpdateScheduledActionV1Request {
+	r.jsonPatchOperation = &jsonPatchOperation
 	return r
 }
 
@@ -3272,12 +3282,12 @@ func (a *ConfigurationHubAPIService) UpdateScheduledActionV1Execute(r ApiUpdateS
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.jsonPatch == nil {
-		return localVarReturnValue, nil, reportError("jsonPatch is required and must be specified")
+	if r.jsonPatchOperation == nil {
+		return localVarReturnValue, nil, reportError("jsonPatchOperation is required and must be specified")
 	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json-patch+json"}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -3294,7 +3304,7 @@ func (a *ConfigurationHubAPIService) UpdateScheduledActionV1Execute(r ApiUpdateS
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.jsonPatch
+	localVarPostBody = r.jsonPatchOperation
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

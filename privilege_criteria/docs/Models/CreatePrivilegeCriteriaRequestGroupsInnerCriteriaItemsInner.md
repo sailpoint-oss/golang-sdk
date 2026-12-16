@@ -16,7 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'CreatePrivilegeCriteriaRequestGroupsI
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **TargetType** | Pointer to **string** | The target type of the criteria item. | [optional] 
-**Operator** | Pointer to **NullableString** |  | [optional] 
+**Operator** | Pointer to **string** | The operator to apply to the property and values. | [optional] 
+**Property** | Pointer to **NullableString** |  | [optional] 
 **Values** | Pointer to **[]string** | The values to evaluate the property against. | [optional] 
 **IgnoreCase** | Pointer to **bool** | Whether to ignore case when evaluating the property against the values. | [optional] [default to false]
 
@@ -89,16 +90,41 @@ SetOperator sets Operator field to given value.
 
 HasOperator returns a boolean if a field has been set.
 
-### SetOperatorNil
+### GetProperty
 
-`func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) SetOperatorNil(b bool)`
+`func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) GetProperty() string`
 
- SetOperatorNil sets the value for Operator to be an explicit nil
+GetProperty returns the Property field if non-nil, zero value otherwise.
 
-### UnsetOperator
-`func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) UnsetOperator()`
+### GetPropertyOk
 
-UnsetOperator ensures that no value is present for Operator, not even an explicit nil
+`func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) GetPropertyOk() (*string, bool)`
+
+GetPropertyOk returns a tuple with the Property field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProperty
+
+`func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) SetProperty(v string)`
+
+SetProperty sets Property field to given value.
+
+### HasProperty
+
+`func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) HasProperty() bool`
+
+HasProperty returns a boolean if a field has been set.
+
+### SetPropertyNil
+
+`func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) SetPropertyNil(b bool)`
+
+ SetPropertyNil sets the value for Property to be an explicit nil
+
+### UnsetProperty
+`func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) UnsetProperty()`
+
+UnsetProperty ensures that no value is present for Property, not even an explicit nil
 ### GetValues
 
 `func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) GetValues() []string`

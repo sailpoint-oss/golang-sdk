@@ -21,9 +21,9 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Source description associated with this non-employee source. | [optional] 
 **Approvers** | Pointer to [**[]NonEmployeeIdentityReferenceWithId**](non-employee-identity-reference-with-id) | List of approvers | [optional] 
 **AccountManagers** | Pointer to [**[]NonEmployeeIdentityReferenceWithId**](non-employee-identity-reference-with-id) | List of account managers | [optional] 
-**Modified** | Pointer to **SailPointTime** | When the request was last modified. | [optional] 
-**Created** | Pointer to **SailPointTime** | When the request was created. | [optional] 
-**CloudExternalId** | Pointer to **string** | Legacy ID used for sources from the V1 API. This attribute will be removed from a future version of the API and will not be considered a breaking change. No clients should rely on this ID always being present. | [optional] 
+**Modified** | Pointer to **NullableTime** | When the request was last modified. | [optional] 
+**Created** | Pointer to **NullableTime** | When the request was created. | [optional] 
+**CloudExternalId** | Pointer to **NullableString** | Legacy ID used for sources from the V1 API. This attribute will be removed from a future version of the API and will not be considered a breaking change. No clients should rely on this ID always being present. | [optional] 
 
 ## Methods
 
@@ -219,6 +219,16 @@ SetModified sets Modified field to given value.
 
 HasModified returns a boolean if a field has been set.
 
+### SetModifiedNil
+
+`func (o *NonEmployeeSourceWithCloudExternalId) SetModifiedNil(b bool)`
+
+ SetModifiedNil sets the value for Modified to be an explicit nil
+
+### UnsetModified
+`func (o *NonEmployeeSourceWithCloudExternalId) UnsetModified()`
+
+UnsetModified ensures that no value is present for Modified, not even an explicit nil
 ### GetCreated
 
 `func (o *NonEmployeeSourceWithCloudExternalId) GetCreated() SailPointTime`
@@ -244,6 +254,16 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### SetCreatedNil
+
+`func (o *NonEmployeeSourceWithCloudExternalId) SetCreatedNil(b bool)`
+
+ SetCreatedNil sets the value for Created to be an explicit nil
+
+### UnsetCreated
+`func (o *NonEmployeeSourceWithCloudExternalId) UnsetCreated()`
+
+UnsetCreated ensures that no value is present for Created, not even an explicit nil
 ### GetCloudExternalId
 
 `func (o *NonEmployeeSourceWithCloudExternalId) GetCloudExternalId() string`
@@ -269,4 +289,14 @@ SetCloudExternalId sets CloudExternalId field to given value.
 
 HasCloudExternalId returns a boolean if a field has been set.
 
+### SetCloudExternalIdNil
+
+`func (o *NonEmployeeSourceWithCloudExternalId) SetCloudExternalIdNil(b bool)`
+
+ SetCloudExternalIdNil sets the value for CloudExternalId to be an explicit nil
+
+### UnsetCloudExternalId
+`func (o *NonEmployeeSourceWithCloudExternalId) UnsetCloudExternalId()`
+
+UnsetCloudExternalId ensures that no value is present for CloudExternalId, not even an explicit nil
 

@@ -119,6 +119,12 @@ paths:
       - Branding
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: This API endpoint creates a branding item.
       operationId: createBrandingItemV1
@@ -201,6 +207,12 @@ paths:
       - Branding
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /brandings/v1/default:
     delete:
       description: This API endpoint clears the customizable properties of the default
@@ -276,6 +288,12 @@ paths:
       - Branding
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /brandings/v1/{name}:
     delete:
       description: 'This API endpoint delete information for an existing branding
@@ -380,6 +398,12 @@ paths:
       - Branding
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     get:
       description: 'This API endpoint retrieves information for an existing branding
         item by name.    '
@@ -486,6 +510,12 @@ paths:
       - Branding
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     put:
       description: This API endpoint updates information for an existing branding
         item.
@@ -598,6 +628,12 @@ paths:
       - Branding
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
 components:
   responses:
     "204":
@@ -901,11 +937,16 @@ components:
           do not need a default in this context
     getBrandingListV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getBrandingListV1_429_response:
       example:

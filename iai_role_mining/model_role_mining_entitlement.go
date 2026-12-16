@@ -30,6 +30,8 @@ type RoleMiningEntitlement struct {
 	Popularity *float32 `json:"popularity,omitempty"`
 	// The % popularity of this entitlement in the org.
 	PopularityInOrg *float32 `json:"popularityInOrg,omitempty"`
+	// The privilege level of the entitlement.
+	PrivilegeLevel NullableString `json:"privilegeLevel,omitempty"`
 	// The ID of the source/application.
 	SourceId *string `json:"sourceId,omitempty"`
 	// The status of activity data for the source.   Value is complete or notComplete.
@@ -250,6 +252,48 @@ func (o *RoleMiningEntitlement) SetPopularityInOrg(v float32) {
 	o.PopularityInOrg = &v
 }
 
+// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RoleMiningEntitlement) GetPrivilegeLevel() string {
+	if o == nil || IsNil(o.PrivilegeLevel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrivilegeLevel.Get()
+}
+
+// GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RoleMiningEntitlement) GetPrivilegeLevelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrivilegeLevel.Get(), o.PrivilegeLevel.IsSet()
+}
+
+// HasPrivilegeLevel returns a boolean if a field has been set.
+func (o *RoleMiningEntitlement) HasPrivilegeLevel() bool {
+	if o != nil && o.PrivilegeLevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivilegeLevel gets a reference to the given NullableString and assigns it to the PrivilegeLevel field.
+func (o *RoleMiningEntitlement) SetPrivilegeLevel(v string) {
+	o.PrivilegeLevel.Set(&v)
+}
+// SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+func (o *RoleMiningEntitlement) SetPrivilegeLevelNil() {
+	o.PrivilegeLevel.Set(nil)
+}
+
+// UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+func (o *RoleMiningEntitlement) UnsetPrivilegeLevel() {
+	o.PrivilegeLevel.Unset()
+}
+
 // GetSourceId returns the SourceId field value if set, zero value otherwise.
 func (o *RoleMiningEntitlement) GetSourceId() string {
 	if o == nil || IsNil(o.SourceId) {
@@ -394,6 +438,9 @@ func (o RoleMiningEntitlement) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PopularityInOrg) {
 		toSerialize["popularityInOrg"] = o.PopularityInOrg
 	}
+	if o.PrivilegeLevel.IsSet() {
+		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
+	}
 	if !IsNil(o.SourceId) {
 		toSerialize["sourceId"] = o.SourceId
 	}
@@ -431,6 +478,7 @@ func (o *RoleMiningEntitlement) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "identityCount")
 		delete(additionalProperties, "popularity")
 		delete(additionalProperties, "popularityInOrg")
+		delete(additionalProperties, "privilegeLevel")
 		delete(additionalProperties, "sourceId")
 		delete(additionalProperties, "activitySourceState")
 		delete(additionalProperties, "sourceUsagePercent")

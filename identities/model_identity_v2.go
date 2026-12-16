@@ -47,7 +47,8 @@ type IdentityV2 struct {
 	// Whether the identity is disabled.
 	Disabled *bool `json:"disabled,omitempty"`
 	Manager NullableIdentityV2Manager `json:"manager,omitempty"`
-	LifecycleState *IdentityV2LifecycleState `json:"lifecycleState,omitempty"`
+	// Lifecycle state name and whether that state was set manually.
+	LifecycleState NullableLifecycleStateDto `json:"lifecycleState,omitempty"`
 	// Creation date of the identity.
 	Created NullableTime `json:"created,omitempty"`
 	// Last modification date of the identity.
@@ -57,6 +58,52 @@ type IdentityV2 struct {
 	// The last time the identity was refreshed by the system.
 	LastRefresh NullableTime `json:"lastRefresh,omitempty"`
 	PrivilegeLevel NullableIdentityV2PrivilegeLevel `json:"privilegeLevel,omitempty"`
+	// First name of the identity.
+	FirstName NullableString `json:"firstName,omitempty"`
+	// Last name of the identity.
+	LastName NullableString `json:"lastName,omitempty"`
+	// Display name of the identity.
+	DisplayName NullableString `json:"displayName,omitempty"`
+	// Primary email address of the identity.
+	Email NullableString `json:"email,omitempty"`
+	// Phone number of the identity.
+	Phone NullableString `json:"phone,omitempty"`
+	// Status of the identity in SailPoint.
+	Status NullableString `json:"status,omitempty"`
+	// Employee number of the identity.
+	EmployeeNumber NullableString `json:"employeeNumber,omitempty"`
+	// Number of access items assigned to the identity.
+	AccessCount NullableInt32 `json:"accessCount,omitempty"`
+	// Number of entitlements assigned to the identity.
+	EntitlementCount NullableInt32 `json:"entitlementCount,omitempty"`
+	// Number of tags on the identity.
+	TagsCount NullableInt32 `json:"tagsCount,omitempty"`
+	// Number of roles assigned to the identity.
+	RoleCount NullableInt32 `json:"roleCount,omitempty"`
+	// Number of accounts of the identity.
+	AccountCount NullableInt32 `json:"accountCount,omitempty"`
+	// Number of access profiles assigned to the identity.
+	AccessProfileCount NullableInt32 `json:"accessProfileCount,omitempty"`
+	IdentityProfile NullableIdentityV2IdentityProfile `json:"identityProfile,omitempty"`
+	Source NullableIdentityV2Source `json:"source,omitempty"`
+	// Objects that the identity owns, grouped by object type (for example sources, entitlements, accessProfiles, roles, apps, governanceGroups). Each group is a list of references.
+	Owns map[string]interface{} `json:"owns,omitempty"`
+	// Map of the identity attributes of the identity.
+	Attributes map[string]interface{} `json:"attributes,omitempty"`
+	// Tags on the identity.
+	Tags []string `json:"tags,omitempty"`
+	// Name of the pod of the tenant.
+	Pod NullableString `json:"pod,omitempty"`
+	// Name of the tenant.
+	Org NullableString `json:"org,omitempty"`
+	// IDs of the segments that the identity is in.
+	VisibleSegments []string `json:"visibleSegments,omitempty"`
+	// Access items (roles, access profiles, entitlements) assigned to the identity.
+	Access []map[string]interface{} `json:"access,omitempty"`
+	// Accounts of the identity.
+	Accounts []map[string]interface{} `json:"accounts,omitempty"`
+	// Applications that the identity has access to.
+	Apps []map[string]interface{} `json:"apps,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -631,36 +678,46 @@ func (o *IdentityV2) UnsetManager() {
 	o.Manager.Unset()
 }
 
-// GetLifecycleState returns the LifecycleState field value if set, zero value otherwise.
-func (o *IdentityV2) GetLifecycleState() IdentityV2LifecycleState {
-	if o == nil || IsNil(o.LifecycleState) {
-		var ret IdentityV2LifecycleState
+// GetLifecycleState returns the LifecycleState field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetLifecycleState() LifecycleStateDto {
+	if o == nil || IsNil(o.LifecycleState.Get()) {
+		var ret LifecycleStateDto
 		return ret
 	}
-	return *o.LifecycleState
+	return *o.LifecycleState.Get()
 }
 
 // GetLifecycleStateOk returns a tuple with the LifecycleState field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IdentityV2) GetLifecycleStateOk() (*IdentityV2LifecycleState, bool) {
-	if o == nil || IsNil(o.LifecycleState) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetLifecycleStateOk() (*LifecycleStateDto, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.LifecycleState, true
+	return o.LifecycleState.Get(), o.LifecycleState.IsSet()
 }
 
 // HasLifecycleState returns a boolean if a field has been set.
 func (o *IdentityV2) HasLifecycleState() bool {
-	if o != nil && !IsNil(o.LifecycleState) {
+	if o != nil && o.LifecycleState.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetLifecycleState gets a reference to the given IdentityV2LifecycleState and assigns it to the LifecycleState field.
-func (o *IdentityV2) SetLifecycleState(v IdentityV2LifecycleState) {
-	o.LifecycleState = &v
+// SetLifecycleState gets a reference to the given NullableLifecycleStateDto and assigns it to the LifecycleState field.
+func (o *IdentityV2) SetLifecycleState(v LifecycleStateDto) {
+	o.LifecycleState.Set(&v)
+}
+// SetLifecycleStateNil sets the value for LifecycleState to be an explicit nil
+func (o *IdentityV2) SetLifecycleStateNil() {
+	o.LifecycleState.Set(nil)
+}
+
+// UnsetLifecycleState ensures that no value is present for LifecycleState, not even an explicit nil
+func (o *IdentityV2) UnsetLifecycleState() {
+	o.LifecycleState.Unset()
 }
 
 // GetCreated returns the Created field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -873,6 +930,951 @@ func (o *IdentityV2) UnsetPrivilegeLevel() {
 	o.PrivilegeLevel.Unset()
 }
 
+// GetFirstName returns the FirstName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetFirstName() string {
+	if o == nil || IsNil(o.FirstName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FirstName.Get()
+}
+
+// GetFirstNameOk returns a tuple with the FirstName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetFirstNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FirstName.Get(), o.FirstName.IsSet()
+}
+
+// HasFirstName returns a boolean if a field has been set.
+func (o *IdentityV2) HasFirstName() bool {
+	if o != nil && o.FirstName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFirstName gets a reference to the given NullableString and assigns it to the FirstName field.
+func (o *IdentityV2) SetFirstName(v string) {
+	o.FirstName.Set(&v)
+}
+// SetFirstNameNil sets the value for FirstName to be an explicit nil
+func (o *IdentityV2) SetFirstNameNil() {
+	o.FirstName.Set(nil)
+}
+
+// UnsetFirstName ensures that no value is present for FirstName, not even an explicit nil
+func (o *IdentityV2) UnsetFirstName() {
+	o.FirstName.Unset()
+}
+
+// GetLastName returns the LastName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetLastName() string {
+	if o == nil || IsNil(o.LastName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LastName.Get()
+}
+
+// GetLastNameOk returns a tuple with the LastName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetLastNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastName.Get(), o.LastName.IsSet()
+}
+
+// HasLastName returns a boolean if a field has been set.
+func (o *IdentityV2) HasLastName() bool {
+	if o != nil && o.LastName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastName gets a reference to the given NullableString and assigns it to the LastName field.
+func (o *IdentityV2) SetLastName(v string) {
+	o.LastName.Set(&v)
+}
+// SetLastNameNil sets the value for LastName to be an explicit nil
+func (o *IdentityV2) SetLastNameNil() {
+	o.LastName.Set(nil)
+}
+
+// UnsetLastName ensures that no value is present for LastName, not even an explicit nil
+func (o *IdentityV2) UnsetLastName() {
+	o.LastName.Unset()
+}
+
+// GetDisplayName returns the DisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetDisplayName() string {
+	if o == nil || IsNil(o.DisplayName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DisplayName.Get()
+}
+
+// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetDisplayNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DisplayName.Get(), o.DisplayName.IsSet()
+}
+
+// HasDisplayName returns a boolean if a field has been set.
+func (o *IdentityV2) HasDisplayName() bool {
+	if o != nil && o.DisplayName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDisplayName gets a reference to the given NullableString and assigns it to the DisplayName field.
+func (o *IdentityV2) SetDisplayName(v string) {
+	o.DisplayName.Set(&v)
+}
+// SetDisplayNameNil sets the value for DisplayName to be an explicit nil
+func (o *IdentityV2) SetDisplayNameNil() {
+	o.DisplayName.Set(nil)
+}
+
+// UnsetDisplayName ensures that no value is present for DisplayName, not even an explicit nil
+func (o *IdentityV2) UnsetDisplayName() {
+	o.DisplayName.Unset()
+}
+
+// GetEmail returns the Email field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetEmail() string {
+	if o == nil || IsNil(o.Email.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Email.Get()
+}
+
+// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetEmailOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Email.Get(), o.Email.IsSet()
+}
+
+// HasEmail returns a boolean if a field has been set.
+func (o *IdentityV2) HasEmail() bool {
+	if o != nil && o.Email.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmail gets a reference to the given NullableString and assigns it to the Email field.
+func (o *IdentityV2) SetEmail(v string) {
+	o.Email.Set(&v)
+}
+// SetEmailNil sets the value for Email to be an explicit nil
+func (o *IdentityV2) SetEmailNil() {
+	o.Email.Set(nil)
+}
+
+// UnsetEmail ensures that no value is present for Email, not even an explicit nil
+func (o *IdentityV2) UnsetEmail() {
+	o.Email.Unset()
+}
+
+// GetPhone returns the Phone field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetPhone() string {
+	if o == nil || IsNil(o.Phone.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Phone.Get()
+}
+
+// GetPhoneOk returns a tuple with the Phone field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetPhoneOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Phone.Get(), o.Phone.IsSet()
+}
+
+// HasPhone returns a boolean if a field has been set.
+func (o *IdentityV2) HasPhone() bool {
+	if o != nil && o.Phone.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPhone gets a reference to the given NullableString and assigns it to the Phone field.
+func (o *IdentityV2) SetPhone(v string) {
+	o.Phone.Set(&v)
+}
+// SetPhoneNil sets the value for Phone to be an explicit nil
+func (o *IdentityV2) SetPhoneNil() {
+	o.Phone.Set(nil)
+}
+
+// UnsetPhone ensures that no value is present for Phone, not even an explicit nil
+func (o *IdentityV2) UnsetPhone() {
+	o.Phone.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetStatus() string {
+	if o == nil || IsNil(o.Status.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Status.Get()
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Status.Get(), o.Status.IsSet()
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *IdentityV2) HasStatus() bool {
+	if o != nil && o.Status.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStatus gets a reference to the given NullableString and assigns it to the Status field.
+func (o *IdentityV2) SetStatus(v string) {
+	o.Status.Set(&v)
+}
+// SetStatusNil sets the value for Status to be an explicit nil
+func (o *IdentityV2) SetStatusNil() {
+	o.Status.Set(nil)
+}
+
+// UnsetStatus ensures that no value is present for Status, not even an explicit nil
+func (o *IdentityV2) UnsetStatus() {
+	o.Status.Unset()
+}
+
+// GetEmployeeNumber returns the EmployeeNumber field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetEmployeeNumber() string {
+	if o == nil || IsNil(o.EmployeeNumber.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EmployeeNumber.Get()
+}
+
+// GetEmployeeNumberOk returns a tuple with the EmployeeNumber field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetEmployeeNumberOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EmployeeNumber.Get(), o.EmployeeNumber.IsSet()
+}
+
+// HasEmployeeNumber returns a boolean if a field has been set.
+func (o *IdentityV2) HasEmployeeNumber() bool {
+	if o != nil && o.EmployeeNumber.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmployeeNumber gets a reference to the given NullableString and assigns it to the EmployeeNumber field.
+func (o *IdentityV2) SetEmployeeNumber(v string) {
+	o.EmployeeNumber.Set(&v)
+}
+// SetEmployeeNumberNil sets the value for EmployeeNumber to be an explicit nil
+func (o *IdentityV2) SetEmployeeNumberNil() {
+	o.EmployeeNumber.Set(nil)
+}
+
+// UnsetEmployeeNumber ensures that no value is present for EmployeeNumber, not even an explicit nil
+func (o *IdentityV2) UnsetEmployeeNumber() {
+	o.EmployeeNumber.Unset()
+}
+
+// GetAccessCount returns the AccessCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetAccessCount() int32 {
+	if o == nil || IsNil(o.AccessCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.AccessCount.Get()
+}
+
+// GetAccessCountOk returns a tuple with the AccessCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetAccessCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccessCount.Get(), o.AccessCount.IsSet()
+}
+
+// HasAccessCount returns a boolean if a field has been set.
+func (o *IdentityV2) HasAccessCount() bool {
+	if o != nil && o.AccessCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessCount gets a reference to the given NullableInt32 and assigns it to the AccessCount field.
+func (o *IdentityV2) SetAccessCount(v int32) {
+	o.AccessCount.Set(&v)
+}
+// SetAccessCountNil sets the value for AccessCount to be an explicit nil
+func (o *IdentityV2) SetAccessCountNil() {
+	o.AccessCount.Set(nil)
+}
+
+// UnsetAccessCount ensures that no value is present for AccessCount, not even an explicit nil
+func (o *IdentityV2) UnsetAccessCount() {
+	o.AccessCount.Unset()
+}
+
+// GetEntitlementCount returns the EntitlementCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetEntitlementCount() int32 {
+	if o == nil || IsNil(o.EntitlementCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.EntitlementCount.Get()
+}
+
+// GetEntitlementCountOk returns a tuple with the EntitlementCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetEntitlementCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EntitlementCount.Get(), o.EntitlementCount.IsSet()
+}
+
+// HasEntitlementCount returns a boolean if a field has been set.
+func (o *IdentityV2) HasEntitlementCount() bool {
+	if o != nil && o.EntitlementCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEntitlementCount gets a reference to the given NullableInt32 and assigns it to the EntitlementCount field.
+func (o *IdentityV2) SetEntitlementCount(v int32) {
+	o.EntitlementCount.Set(&v)
+}
+// SetEntitlementCountNil sets the value for EntitlementCount to be an explicit nil
+func (o *IdentityV2) SetEntitlementCountNil() {
+	o.EntitlementCount.Set(nil)
+}
+
+// UnsetEntitlementCount ensures that no value is present for EntitlementCount, not even an explicit nil
+func (o *IdentityV2) UnsetEntitlementCount() {
+	o.EntitlementCount.Unset()
+}
+
+// GetTagsCount returns the TagsCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetTagsCount() int32 {
+	if o == nil || IsNil(o.TagsCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.TagsCount.Get()
+}
+
+// GetTagsCountOk returns a tuple with the TagsCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetTagsCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TagsCount.Get(), o.TagsCount.IsSet()
+}
+
+// HasTagsCount returns a boolean if a field has been set.
+func (o *IdentityV2) HasTagsCount() bool {
+	if o != nil && o.TagsCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTagsCount gets a reference to the given NullableInt32 and assigns it to the TagsCount field.
+func (o *IdentityV2) SetTagsCount(v int32) {
+	o.TagsCount.Set(&v)
+}
+// SetTagsCountNil sets the value for TagsCount to be an explicit nil
+func (o *IdentityV2) SetTagsCountNil() {
+	o.TagsCount.Set(nil)
+}
+
+// UnsetTagsCount ensures that no value is present for TagsCount, not even an explicit nil
+func (o *IdentityV2) UnsetTagsCount() {
+	o.TagsCount.Unset()
+}
+
+// GetRoleCount returns the RoleCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetRoleCount() int32 {
+	if o == nil || IsNil(o.RoleCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.RoleCount.Get()
+}
+
+// GetRoleCountOk returns a tuple with the RoleCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetRoleCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RoleCount.Get(), o.RoleCount.IsSet()
+}
+
+// HasRoleCount returns a boolean if a field has been set.
+func (o *IdentityV2) HasRoleCount() bool {
+	if o != nil && o.RoleCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRoleCount gets a reference to the given NullableInt32 and assigns it to the RoleCount field.
+func (o *IdentityV2) SetRoleCount(v int32) {
+	o.RoleCount.Set(&v)
+}
+// SetRoleCountNil sets the value for RoleCount to be an explicit nil
+func (o *IdentityV2) SetRoleCountNil() {
+	o.RoleCount.Set(nil)
+}
+
+// UnsetRoleCount ensures that no value is present for RoleCount, not even an explicit nil
+func (o *IdentityV2) UnsetRoleCount() {
+	o.RoleCount.Unset()
+}
+
+// GetAccountCount returns the AccountCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetAccountCount() int32 {
+	if o == nil || IsNil(o.AccountCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.AccountCount.Get()
+}
+
+// GetAccountCountOk returns a tuple with the AccountCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetAccountCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccountCount.Get(), o.AccountCount.IsSet()
+}
+
+// HasAccountCount returns a boolean if a field has been set.
+func (o *IdentityV2) HasAccountCount() bool {
+	if o != nil && o.AccountCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountCount gets a reference to the given NullableInt32 and assigns it to the AccountCount field.
+func (o *IdentityV2) SetAccountCount(v int32) {
+	o.AccountCount.Set(&v)
+}
+// SetAccountCountNil sets the value for AccountCount to be an explicit nil
+func (o *IdentityV2) SetAccountCountNil() {
+	o.AccountCount.Set(nil)
+}
+
+// UnsetAccountCount ensures that no value is present for AccountCount, not even an explicit nil
+func (o *IdentityV2) UnsetAccountCount() {
+	o.AccountCount.Unset()
+}
+
+// GetAccessProfileCount returns the AccessProfileCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetAccessProfileCount() int32 {
+	if o == nil || IsNil(o.AccessProfileCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.AccessProfileCount.Get()
+}
+
+// GetAccessProfileCountOk returns a tuple with the AccessProfileCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetAccessProfileCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccessProfileCount.Get(), o.AccessProfileCount.IsSet()
+}
+
+// HasAccessProfileCount returns a boolean if a field has been set.
+func (o *IdentityV2) HasAccessProfileCount() bool {
+	if o != nil && o.AccessProfileCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessProfileCount gets a reference to the given NullableInt32 and assigns it to the AccessProfileCount field.
+func (o *IdentityV2) SetAccessProfileCount(v int32) {
+	o.AccessProfileCount.Set(&v)
+}
+// SetAccessProfileCountNil sets the value for AccessProfileCount to be an explicit nil
+func (o *IdentityV2) SetAccessProfileCountNil() {
+	o.AccessProfileCount.Set(nil)
+}
+
+// UnsetAccessProfileCount ensures that no value is present for AccessProfileCount, not even an explicit nil
+func (o *IdentityV2) UnsetAccessProfileCount() {
+	o.AccessProfileCount.Unset()
+}
+
+// GetIdentityProfile returns the IdentityProfile field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetIdentityProfile() IdentityV2IdentityProfile {
+	if o == nil || IsNil(o.IdentityProfile.Get()) {
+		var ret IdentityV2IdentityProfile
+		return ret
+	}
+	return *o.IdentityProfile.Get()
+}
+
+// GetIdentityProfileOk returns a tuple with the IdentityProfile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetIdentityProfileOk() (*IdentityV2IdentityProfile, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentityProfile.Get(), o.IdentityProfile.IsSet()
+}
+
+// HasIdentityProfile returns a boolean if a field has been set.
+func (o *IdentityV2) HasIdentityProfile() bool {
+	if o != nil && o.IdentityProfile.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentityProfile gets a reference to the given NullableIdentityV2IdentityProfile and assigns it to the IdentityProfile field.
+func (o *IdentityV2) SetIdentityProfile(v IdentityV2IdentityProfile) {
+	o.IdentityProfile.Set(&v)
+}
+// SetIdentityProfileNil sets the value for IdentityProfile to be an explicit nil
+func (o *IdentityV2) SetIdentityProfileNil() {
+	o.IdentityProfile.Set(nil)
+}
+
+// UnsetIdentityProfile ensures that no value is present for IdentityProfile, not even an explicit nil
+func (o *IdentityV2) UnsetIdentityProfile() {
+	o.IdentityProfile.Unset()
+}
+
+// GetSource returns the Source field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetSource() IdentityV2Source {
+	if o == nil || IsNil(o.Source.Get()) {
+		var ret IdentityV2Source
+		return ret
+	}
+	return *o.Source.Get()
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetSourceOk() (*IdentityV2Source, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Source.Get(), o.Source.IsSet()
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *IdentityV2) HasSource() bool {
+	if o != nil && o.Source.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSource gets a reference to the given NullableIdentityV2Source and assigns it to the Source field.
+func (o *IdentityV2) SetSource(v IdentityV2Source) {
+	o.Source.Set(&v)
+}
+// SetSourceNil sets the value for Source to be an explicit nil
+func (o *IdentityV2) SetSourceNil() {
+	o.Source.Set(nil)
+}
+
+// UnsetSource ensures that no value is present for Source, not even an explicit nil
+func (o *IdentityV2) UnsetSource() {
+	o.Source.Unset()
+}
+
+// GetOwns returns the Owns field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetOwns() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Owns
+}
+
+// GetOwnsOk returns a tuple with the Owns field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetOwnsOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Owns) {
+		return map[string]interface{}{}, false
+	}
+	return o.Owns, true
+}
+
+// HasOwns returns a boolean if a field has been set.
+func (o *IdentityV2) HasOwns() bool {
+	if o != nil && !IsNil(o.Owns) {
+		return true
+	}
+
+	return false
+}
+
+// SetOwns gets a reference to the given map[string]interface{} and assigns it to the Owns field.
+func (o *IdentityV2) SetOwns(v map[string]interface{}) {
+	o.Owns = v
+}
+
+// GetAttributes returns the Attributes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetAttributes() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetAttributesOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Attributes) {
+		return map[string]interface{}{}, false
+	}
+	return o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *IdentityV2) HasAttributes() bool {
+	if o != nil && !IsNil(o.Attributes) {
+		return true
+	}
+
+	return false
+}
+
+// SetAttributes gets a reference to the given map[string]interface{} and assigns it to the Attributes field.
+func (o *IdentityV2) SetAttributes(v map[string]interface{}) {
+	o.Attributes = v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetTags() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetTagsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Tags) {
+		return nil, false
+	}
+	return o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *IdentityV2) HasTags() bool {
+	if o != nil && !IsNil(o.Tags) {
+		return true
+	}
+
+	return false
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *IdentityV2) SetTags(v []string) {
+	o.Tags = v
+}
+
+// GetPod returns the Pod field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetPod() string {
+	if o == nil || IsNil(o.Pod.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Pod.Get()
+}
+
+// GetPodOk returns a tuple with the Pod field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetPodOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Pod.Get(), o.Pod.IsSet()
+}
+
+// HasPod returns a boolean if a field has been set.
+func (o *IdentityV2) HasPod() bool {
+	if o != nil && o.Pod.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPod gets a reference to the given NullableString and assigns it to the Pod field.
+func (o *IdentityV2) SetPod(v string) {
+	o.Pod.Set(&v)
+}
+// SetPodNil sets the value for Pod to be an explicit nil
+func (o *IdentityV2) SetPodNil() {
+	o.Pod.Set(nil)
+}
+
+// UnsetPod ensures that no value is present for Pod, not even an explicit nil
+func (o *IdentityV2) UnsetPod() {
+	o.Pod.Unset()
+}
+
+// GetOrg returns the Org field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetOrg() string {
+	if o == nil || IsNil(o.Org.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Org.Get()
+}
+
+// GetOrgOk returns a tuple with the Org field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetOrgOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Org.Get(), o.Org.IsSet()
+}
+
+// HasOrg returns a boolean if a field has been set.
+func (o *IdentityV2) HasOrg() bool {
+	if o != nil && o.Org.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrg gets a reference to the given NullableString and assigns it to the Org field.
+func (o *IdentityV2) SetOrg(v string) {
+	o.Org.Set(&v)
+}
+// SetOrgNil sets the value for Org to be an explicit nil
+func (o *IdentityV2) SetOrgNil() {
+	o.Org.Set(nil)
+}
+
+// UnsetOrg ensures that no value is present for Org, not even an explicit nil
+func (o *IdentityV2) UnsetOrg() {
+	o.Org.Unset()
+}
+
+// GetVisibleSegments returns the VisibleSegments field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetVisibleSegments() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.VisibleSegments
+}
+
+// GetVisibleSegmentsOk returns a tuple with the VisibleSegments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetVisibleSegmentsOk() ([]string, bool) {
+	if o == nil || IsNil(o.VisibleSegments) {
+		return nil, false
+	}
+	return o.VisibleSegments, true
+}
+
+// HasVisibleSegments returns a boolean if a field has been set.
+func (o *IdentityV2) HasVisibleSegments() bool {
+	if o != nil && !IsNil(o.VisibleSegments) {
+		return true
+	}
+
+	return false
+}
+
+// SetVisibleSegments gets a reference to the given []string and assigns it to the VisibleSegments field.
+func (o *IdentityV2) SetVisibleSegments(v []string) {
+	o.VisibleSegments = v
+}
+
+// GetAccess returns the Access field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetAccess() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Access
+}
+
+// GetAccessOk returns a tuple with the Access field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetAccessOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Access) {
+		return nil, false
+	}
+	return o.Access, true
+}
+
+// HasAccess returns a boolean if a field has been set.
+func (o *IdentityV2) HasAccess() bool {
+	if o != nil && !IsNil(o.Access) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccess gets a reference to the given []map[string]interface{} and assigns it to the Access field.
+func (o *IdentityV2) SetAccess(v []map[string]interface{}) {
+	o.Access = v
+}
+
+// GetAccounts returns the Accounts field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetAccounts() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Accounts
+}
+
+// GetAccountsOk returns a tuple with the Accounts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetAccountsOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Accounts) {
+		return nil, false
+	}
+	return o.Accounts, true
+}
+
+// HasAccounts returns a boolean if a field has been set.
+func (o *IdentityV2) HasAccounts() bool {
+	if o != nil && !IsNil(o.Accounts) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccounts gets a reference to the given []map[string]interface{} and assigns it to the Accounts field.
+func (o *IdentityV2) SetAccounts(v []map[string]interface{}) {
+	o.Accounts = v
+}
+
+// GetApps returns the Apps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityV2) GetApps() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Apps
+}
+
+// GetAppsOk returns a tuple with the Apps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityV2) GetAppsOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Apps) {
+		return nil, false
+	}
+	return o.Apps, true
+}
+
+// HasApps returns a boolean if a field has been set.
+func (o *IdentityV2) HasApps() bool {
+	if o != nil && !IsNil(o.Apps) {
+		return true
+	}
+
+	return false
+}
+
+// SetApps gets a reference to the given []map[string]interface{} and assigns it to the Apps field.
+func (o *IdentityV2) SetApps(v []map[string]interface{}) {
+	o.Apps = v
+}
+
 func (o IdentityV2) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -925,8 +1927,8 @@ func (o IdentityV2) ToMap() (map[string]interface{}, error) {
 	if o.Manager.IsSet() {
 		toSerialize["manager"] = o.Manager.Get()
 	}
-	if !IsNil(o.LifecycleState) {
-		toSerialize["lifecycleState"] = o.LifecycleState
+	if o.LifecycleState.IsSet() {
+		toSerialize["lifecycleState"] = o.LifecycleState.Get()
 	}
 	if o.Created.IsSet() {
 		toSerialize["created"] = o.Created.Get()
@@ -942,6 +1944,78 @@ func (o IdentityV2) ToMap() (map[string]interface{}, error) {
 	}
 	if o.PrivilegeLevel.IsSet() {
 		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
+	}
+	if o.FirstName.IsSet() {
+		toSerialize["firstName"] = o.FirstName.Get()
+	}
+	if o.LastName.IsSet() {
+		toSerialize["lastName"] = o.LastName.Get()
+	}
+	if o.DisplayName.IsSet() {
+		toSerialize["displayName"] = o.DisplayName.Get()
+	}
+	if o.Email.IsSet() {
+		toSerialize["email"] = o.Email.Get()
+	}
+	if o.Phone.IsSet() {
+		toSerialize["phone"] = o.Phone.Get()
+	}
+	if o.Status.IsSet() {
+		toSerialize["status"] = o.Status.Get()
+	}
+	if o.EmployeeNumber.IsSet() {
+		toSerialize["employeeNumber"] = o.EmployeeNumber.Get()
+	}
+	if o.AccessCount.IsSet() {
+		toSerialize["accessCount"] = o.AccessCount.Get()
+	}
+	if o.EntitlementCount.IsSet() {
+		toSerialize["entitlementCount"] = o.EntitlementCount.Get()
+	}
+	if o.TagsCount.IsSet() {
+		toSerialize["tagsCount"] = o.TagsCount.Get()
+	}
+	if o.RoleCount.IsSet() {
+		toSerialize["roleCount"] = o.RoleCount.Get()
+	}
+	if o.AccountCount.IsSet() {
+		toSerialize["accountCount"] = o.AccountCount.Get()
+	}
+	if o.AccessProfileCount.IsSet() {
+		toSerialize["accessProfileCount"] = o.AccessProfileCount.Get()
+	}
+	if o.IdentityProfile.IsSet() {
+		toSerialize["identityProfile"] = o.IdentityProfile.Get()
+	}
+	if o.Source.IsSet() {
+		toSerialize["source"] = o.Source.Get()
+	}
+	if o.Owns != nil {
+		toSerialize["owns"] = o.Owns
+	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+	if o.Pod.IsSet() {
+		toSerialize["pod"] = o.Pod.Get()
+	}
+	if o.Org.IsSet() {
+		toSerialize["org"] = o.Org.Get()
+	}
+	if o.VisibleSegments != nil {
+		toSerialize["visibleSegments"] = o.VisibleSegments
+	}
+	if o.Access != nil {
+		toSerialize["access"] = o.Access
+	}
+	if o.Accounts != nil {
+		toSerialize["accounts"] = o.Accounts
+	}
+	if o.Apps != nil {
+		toSerialize["apps"] = o.Apps
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -985,6 +2059,30 @@ func (o *IdentityV2) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "synced")
 		delete(additionalProperties, "lastRefresh")
 		delete(additionalProperties, "privilegeLevel")
+		delete(additionalProperties, "firstName")
+		delete(additionalProperties, "lastName")
+		delete(additionalProperties, "displayName")
+		delete(additionalProperties, "email")
+		delete(additionalProperties, "phone")
+		delete(additionalProperties, "status")
+		delete(additionalProperties, "employeeNumber")
+		delete(additionalProperties, "accessCount")
+		delete(additionalProperties, "entitlementCount")
+		delete(additionalProperties, "tagsCount")
+		delete(additionalProperties, "roleCount")
+		delete(additionalProperties, "accountCount")
+		delete(additionalProperties, "accessProfileCount")
+		delete(additionalProperties, "identityProfile")
+		delete(additionalProperties, "source")
+		delete(additionalProperties, "owns")
+		delete(additionalProperties, "attributes")
+		delete(additionalProperties, "tags")
+		delete(additionalProperties, "pod")
+		delete(additionalProperties, "org")
+		delete(additionalProperties, "visibleSegments")
+		delete(additionalProperties, "access")
+		delete(additionalProperties, "accounts")
+		delete(additionalProperties, "apps")
 		o.AdditionalProperties = additionalProperties
 	}
 

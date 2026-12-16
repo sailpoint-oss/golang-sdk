@@ -18,9 +18,9 @@ Name | Type | Description | Notes
 **Name** | **string** | The name of the workflow | 
 **Owner** | Pointer to [**WorkflowBodyOwner**](workflow-body-owner) |  | [optional] 
 **Description** | Pointer to **string** | Description of what the workflow accomplishes | [optional] 
-**Definition** | Pointer to [**WorkflowDefinition**](workflow-definition) |  | [optional] 
+**Definition** | Pointer to [**NullableWorkflowDefinition**](workflow-definition) |  | [optional] 
 **Enabled** | Pointer to **bool** | Enable or disable the workflow.  Workflows cannot be created in an enabled state. | [optional] [default to false]
-**Trigger** | Pointer to [**WorkflowTrigger**](workflow-trigger) |  | [optional] 
+**Trigger** | Pointer to [**NullableWorkflowTrigger**](workflow-trigger) |  | [optional] 
 
 ## Methods
 
@@ -136,6 +136,16 @@ SetDefinition sets Definition field to given value.
 
 HasDefinition returns a boolean if a field has been set.
 
+### SetDefinitionNil
+
+`func (o *CreateWorkflowV1Request) SetDefinitionNil(b bool)`
+
+ SetDefinitionNil sets the value for Definition to be an explicit nil
+
+### UnsetDefinition
+`func (o *CreateWorkflowV1Request) UnsetDefinition()`
+
+UnsetDefinition ensures that no value is present for Definition, not even an explicit nil
 ### GetEnabled
 
 `func (o *CreateWorkflowV1Request) GetEnabled() bool`
@@ -186,4 +196,14 @@ SetTrigger sets Trigger field to given value.
 
 HasTrigger returns a boolean if a field has been set.
 
+### SetTriggerNil
+
+`func (o *CreateWorkflowV1Request) SetTriggerNil(b bool)`
+
+ SetTriggerNil sets the value for Trigger to be an explicit nil
+
+### UnsetTrigger
+`func (o *CreateWorkflowV1Request) UnsetTrigger()`
+
+UnsetTrigger ensures that no value is present for Trigger, not even an explicit nil
 

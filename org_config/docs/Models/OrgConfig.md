@@ -24,6 +24,18 @@ Name | Type | Description | Notes
 **ArmDb** | Pointer to **NullableString** | ARM database name | [optional] 
 **ArmSsoUrl** | Pointer to **NullableString** | ARM SSO URL | [optional] 
 **IaiEnableCertificationRecommendations** | Pointer to **bool** | Flag to determine whether IAI Certification Recommendations are enabled for the current org | [optional] [default to true]
+**IaiEnableAccessRequestRecommendations** | Pointer to **bool** | Flag to determine whether IAI Access Request Recommendations are enabled for the current org. | [optional] [default to false]
+**SegmentationEnabled** | Pointer to **bool** | Flag to determine whether segmentation is enabled for the current org. | [optional] [default to false]
+**SegmentationScopes** | Pointer to [**[]OrgConfigSegmentationScopesInner**](org-config-segmentation-scopes-inner) | The object types that segmentation can apply to, and whether segmentation is enabled for each type. | [optional] 
+**HarborPilotEnabled** | Pointer to **bool** | Flag to determine whether Harbor Pilot is enabled for the current org. | [optional] [default to false]
+**NaturalLanguageSearchEnabled** | Pointer to **bool** | Flag to determine whether natural language search is enabled for the current org. | [optional] [default to false]
+**EntitlementStickinessDisabled** | Pointer to **bool** | Flag to determine whether entitlement stickiness is disabled for the current org. | [optional] [default to false]
+**NonOrgAdminsCanManageIscEntitlements** | Pointer to **bool** | Flag to determine whether users who are not org admins can manage Identity Security Cloud entitlements. | [optional] [default to false]
+**MachineAccountDiscoveryEnabled** | Pointer to **bool** | Flag to determine whether machine account discovery is enabled for the current org. | [optional] [default to false]
+**SafActivated** | Pointer to **bool** | Flag to determine whether SAF is activated for the current org. | [optional] [default to false]
+**RequestableAccessDefaultFilterConfig** | Pointer to [**OrgConfigRequestableAccessDefaultFilterConfig**](org-config-requestable-access-default-filter-config) |  | [optional] 
+**RevokeRequestRemovesDirectEntitlementAssignments** | Pointer to **bool** | Flag to determine whether a revoke access request also removes direct entitlement assignments. | [optional] [default to false]
+**CertificationRevokeRemovesDirectEntitlementAssignments** | Pointer to **bool** | Flag to determine whether a certification revocation also removes direct entitlement assignments. | [optional] [default to false]
 **AiAgentDeleteRequestEnabled** | Pointer to **bool** | Org opt-in flag that enables AI Agent delete-at-source lifecycle requests for the current org. | [optional] [default to false]
 **ProvisioningMaxRetries** | Pointer to **NullableInt32** | The number of times a provisioning request is retried. | [optional] 
 **ProvisioningRetryThreshold** | Pointer to **NullableInt32** | The number of minutes between provisioning retries. | [optional] 
@@ -324,6 +336,306 @@ SetIaiEnableCertificationRecommendations sets IaiEnableCertificationRecommendati
 `func (o *OrgConfig) HasIaiEnableCertificationRecommendations() bool`
 
 HasIaiEnableCertificationRecommendations returns a boolean if a field has been set.
+
+### GetIaiEnableAccessRequestRecommendations
+
+`func (o *OrgConfig) GetIaiEnableAccessRequestRecommendations() bool`
+
+GetIaiEnableAccessRequestRecommendations returns the IaiEnableAccessRequestRecommendations field if non-nil, zero value otherwise.
+
+### GetIaiEnableAccessRequestRecommendationsOk
+
+`func (o *OrgConfig) GetIaiEnableAccessRequestRecommendationsOk() (*bool, bool)`
+
+GetIaiEnableAccessRequestRecommendationsOk returns a tuple with the IaiEnableAccessRequestRecommendations field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIaiEnableAccessRequestRecommendations
+
+`func (o *OrgConfig) SetIaiEnableAccessRequestRecommendations(v bool)`
+
+SetIaiEnableAccessRequestRecommendations sets IaiEnableAccessRequestRecommendations field to given value.
+
+### HasIaiEnableAccessRequestRecommendations
+
+`func (o *OrgConfig) HasIaiEnableAccessRequestRecommendations() bool`
+
+HasIaiEnableAccessRequestRecommendations returns a boolean if a field has been set.
+
+### GetSegmentationEnabled
+
+`func (o *OrgConfig) GetSegmentationEnabled() bool`
+
+GetSegmentationEnabled returns the SegmentationEnabled field if non-nil, zero value otherwise.
+
+### GetSegmentationEnabledOk
+
+`func (o *OrgConfig) GetSegmentationEnabledOk() (*bool, bool)`
+
+GetSegmentationEnabledOk returns a tuple with the SegmentationEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSegmentationEnabled
+
+`func (o *OrgConfig) SetSegmentationEnabled(v bool)`
+
+SetSegmentationEnabled sets SegmentationEnabled field to given value.
+
+### HasSegmentationEnabled
+
+`func (o *OrgConfig) HasSegmentationEnabled() bool`
+
+HasSegmentationEnabled returns a boolean if a field has been set.
+
+### GetSegmentationScopes
+
+`func (o *OrgConfig) GetSegmentationScopes() []OrgConfigSegmentationScopesInner`
+
+GetSegmentationScopes returns the SegmentationScopes field if non-nil, zero value otherwise.
+
+### GetSegmentationScopesOk
+
+`func (o *OrgConfig) GetSegmentationScopesOk() (*[]OrgConfigSegmentationScopesInner, bool)`
+
+GetSegmentationScopesOk returns a tuple with the SegmentationScopes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSegmentationScopes
+
+`func (o *OrgConfig) SetSegmentationScopes(v []OrgConfigSegmentationScopesInner)`
+
+SetSegmentationScopes sets SegmentationScopes field to given value.
+
+### HasSegmentationScopes
+
+`func (o *OrgConfig) HasSegmentationScopes() bool`
+
+HasSegmentationScopes returns a boolean if a field has been set.
+
+### GetHarborPilotEnabled
+
+`func (o *OrgConfig) GetHarborPilotEnabled() bool`
+
+GetHarborPilotEnabled returns the HarborPilotEnabled field if non-nil, zero value otherwise.
+
+### GetHarborPilotEnabledOk
+
+`func (o *OrgConfig) GetHarborPilotEnabledOk() (*bool, bool)`
+
+GetHarborPilotEnabledOk returns a tuple with the HarborPilotEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHarborPilotEnabled
+
+`func (o *OrgConfig) SetHarborPilotEnabled(v bool)`
+
+SetHarborPilotEnabled sets HarborPilotEnabled field to given value.
+
+### HasHarborPilotEnabled
+
+`func (o *OrgConfig) HasHarborPilotEnabled() bool`
+
+HasHarborPilotEnabled returns a boolean if a field has been set.
+
+### GetNaturalLanguageSearchEnabled
+
+`func (o *OrgConfig) GetNaturalLanguageSearchEnabled() bool`
+
+GetNaturalLanguageSearchEnabled returns the NaturalLanguageSearchEnabled field if non-nil, zero value otherwise.
+
+### GetNaturalLanguageSearchEnabledOk
+
+`func (o *OrgConfig) GetNaturalLanguageSearchEnabledOk() (*bool, bool)`
+
+GetNaturalLanguageSearchEnabledOk returns a tuple with the NaturalLanguageSearchEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNaturalLanguageSearchEnabled
+
+`func (o *OrgConfig) SetNaturalLanguageSearchEnabled(v bool)`
+
+SetNaturalLanguageSearchEnabled sets NaturalLanguageSearchEnabled field to given value.
+
+### HasNaturalLanguageSearchEnabled
+
+`func (o *OrgConfig) HasNaturalLanguageSearchEnabled() bool`
+
+HasNaturalLanguageSearchEnabled returns a boolean if a field has been set.
+
+### GetEntitlementStickinessDisabled
+
+`func (o *OrgConfig) GetEntitlementStickinessDisabled() bool`
+
+GetEntitlementStickinessDisabled returns the EntitlementStickinessDisabled field if non-nil, zero value otherwise.
+
+### GetEntitlementStickinessDisabledOk
+
+`func (o *OrgConfig) GetEntitlementStickinessDisabledOk() (*bool, bool)`
+
+GetEntitlementStickinessDisabledOk returns a tuple with the EntitlementStickinessDisabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEntitlementStickinessDisabled
+
+`func (o *OrgConfig) SetEntitlementStickinessDisabled(v bool)`
+
+SetEntitlementStickinessDisabled sets EntitlementStickinessDisabled field to given value.
+
+### HasEntitlementStickinessDisabled
+
+`func (o *OrgConfig) HasEntitlementStickinessDisabled() bool`
+
+HasEntitlementStickinessDisabled returns a boolean if a field has been set.
+
+### GetNonOrgAdminsCanManageIscEntitlements
+
+`func (o *OrgConfig) GetNonOrgAdminsCanManageIscEntitlements() bool`
+
+GetNonOrgAdminsCanManageIscEntitlements returns the NonOrgAdminsCanManageIscEntitlements field if non-nil, zero value otherwise.
+
+### GetNonOrgAdminsCanManageIscEntitlementsOk
+
+`func (o *OrgConfig) GetNonOrgAdminsCanManageIscEntitlementsOk() (*bool, bool)`
+
+GetNonOrgAdminsCanManageIscEntitlementsOk returns a tuple with the NonOrgAdminsCanManageIscEntitlements field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNonOrgAdminsCanManageIscEntitlements
+
+`func (o *OrgConfig) SetNonOrgAdminsCanManageIscEntitlements(v bool)`
+
+SetNonOrgAdminsCanManageIscEntitlements sets NonOrgAdminsCanManageIscEntitlements field to given value.
+
+### HasNonOrgAdminsCanManageIscEntitlements
+
+`func (o *OrgConfig) HasNonOrgAdminsCanManageIscEntitlements() bool`
+
+HasNonOrgAdminsCanManageIscEntitlements returns a boolean if a field has been set.
+
+### GetMachineAccountDiscoveryEnabled
+
+`func (o *OrgConfig) GetMachineAccountDiscoveryEnabled() bool`
+
+GetMachineAccountDiscoveryEnabled returns the MachineAccountDiscoveryEnabled field if non-nil, zero value otherwise.
+
+### GetMachineAccountDiscoveryEnabledOk
+
+`func (o *OrgConfig) GetMachineAccountDiscoveryEnabledOk() (*bool, bool)`
+
+GetMachineAccountDiscoveryEnabledOk returns a tuple with the MachineAccountDiscoveryEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMachineAccountDiscoveryEnabled
+
+`func (o *OrgConfig) SetMachineAccountDiscoveryEnabled(v bool)`
+
+SetMachineAccountDiscoveryEnabled sets MachineAccountDiscoveryEnabled field to given value.
+
+### HasMachineAccountDiscoveryEnabled
+
+`func (o *OrgConfig) HasMachineAccountDiscoveryEnabled() bool`
+
+HasMachineAccountDiscoveryEnabled returns a boolean if a field has been set.
+
+### GetSafActivated
+
+`func (o *OrgConfig) GetSafActivated() bool`
+
+GetSafActivated returns the SafActivated field if non-nil, zero value otherwise.
+
+### GetSafActivatedOk
+
+`func (o *OrgConfig) GetSafActivatedOk() (*bool, bool)`
+
+GetSafActivatedOk returns a tuple with the SafActivated field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSafActivated
+
+`func (o *OrgConfig) SetSafActivated(v bool)`
+
+SetSafActivated sets SafActivated field to given value.
+
+### HasSafActivated
+
+`func (o *OrgConfig) HasSafActivated() bool`
+
+HasSafActivated returns a boolean if a field has been set.
+
+### GetRequestableAccessDefaultFilterConfig
+
+`func (o *OrgConfig) GetRequestableAccessDefaultFilterConfig() OrgConfigRequestableAccessDefaultFilterConfig`
+
+GetRequestableAccessDefaultFilterConfig returns the RequestableAccessDefaultFilterConfig field if non-nil, zero value otherwise.
+
+### GetRequestableAccessDefaultFilterConfigOk
+
+`func (o *OrgConfig) GetRequestableAccessDefaultFilterConfigOk() (*OrgConfigRequestableAccessDefaultFilterConfig, bool)`
+
+GetRequestableAccessDefaultFilterConfigOk returns a tuple with the RequestableAccessDefaultFilterConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRequestableAccessDefaultFilterConfig
+
+`func (o *OrgConfig) SetRequestableAccessDefaultFilterConfig(v OrgConfigRequestableAccessDefaultFilterConfig)`
+
+SetRequestableAccessDefaultFilterConfig sets RequestableAccessDefaultFilterConfig field to given value.
+
+### HasRequestableAccessDefaultFilterConfig
+
+`func (o *OrgConfig) HasRequestableAccessDefaultFilterConfig() bool`
+
+HasRequestableAccessDefaultFilterConfig returns a boolean if a field has been set.
+
+### GetRevokeRequestRemovesDirectEntitlementAssignments
+
+`func (o *OrgConfig) GetRevokeRequestRemovesDirectEntitlementAssignments() bool`
+
+GetRevokeRequestRemovesDirectEntitlementAssignments returns the RevokeRequestRemovesDirectEntitlementAssignments field if non-nil, zero value otherwise.
+
+### GetRevokeRequestRemovesDirectEntitlementAssignmentsOk
+
+`func (o *OrgConfig) GetRevokeRequestRemovesDirectEntitlementAssignmentsOk() (*bool, bool)`
+
+GetRevokeRequestRemovesDirectEntitlementAssignmentsOk returns a tuple with the RevokeRequestRemovesDirectEntitlementAssignments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRevokeRequestRemovesDirectEntitlementAssignments
+
+`func (o *OrgConfig) SetRevokeRequestRemovesDirectEntitlementAssignments(v bool)`
+
+SetRevokeRequestRemovesDirectEntitlementAssignments sets RevokeRequestRemovesDirectEntitlementAssignments field to given value.
+
+### HasRevokeRequestRemovesDirectEntitlementAssignments
+
+`func (o *OrgConfig) HasRevokeRequestRemovesDirectEntitlementAssignments() bool`
+
+HasRevokeRequestRemovesDirectEntitlementAssignments returns a boolean if a field has been set.
+
+### GetCertificationRevokeRemovesDirectEntitlementAssignments
+
+`func (o *OrgConfig) GetCertificationRevokeRemovesDirectEntitlementAssignments() bool`
+
+GetCertificationRevokeRemovesDirectEntitlementAssignments returns the CertificationRevokeRemovesDirectEntitlementAssignments field if non-nil, zero value otherwise.
+
+### GetCertificationRevokeRemovesDirectEntitlementAssignmentsOk
+
+`func (o *OrgConfig) GetCertificationRevokeRemovesDirectEntitlementAssignmentsOk() (*bool, bool)`
+
+GetCertificationRevokeRemovesDirectEntitlementAssignmentsOk returns a tuple with the CertificationRevokeRemovesDirectEntitlementAssignments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCertificationRevokeRemovesDirectEntitlementAssignments
+
+`func (o *OrgConfig) SetCertificationRevokeRemovesDirectEntitlementAssignments(v bool)`
+
+SetCertificationRevokeRemovesDirectEntitlementAssignments sets CertificationRevokeRemovesDirectEntitlementAssignments field to given value.
+
+### HasCertificationRevokeRemovesDirectEntitlementAssignments
+
+`func (o *OrgConfig) HasCertificationRevokeRemovesDirectEntitlementAssignments() bool`
+
+HasCertificationRevokeRemovesDirectEntitlementAssignments returns a boolean if a field has been set.
 
 ### GetAiAgentDeleteRequestEnabled
 

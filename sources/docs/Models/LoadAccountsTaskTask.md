@@ -20,9 +20,9 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | The name of the aggregation process | [optional] 
 **Description** | Pointer to **string** | The description of the task | [optional] 
 **Launcher** | Pointer to **string** | The user who initiated the task | [optional] 
-**Created** | Pointer to **SailPointTime** | The Task creation date | [optional] 
-**Launched** | Pointer to **NullableTime** | The task start date | [optional] 
-**Completed** | Pointer to **NullableTime** | The task completion date | [optional] 
+**Created** | Pointer to **int64** | The task creation date, in milliseconds since the Unix epoch. | [optional] 
+**Launched** | Pointer to **NullableInt64** | The task start date, in milliseconds since the Unix epoch. This is null when the task has not started. | [optional] 
+**Completed** | Pointer to **NullableInt64** | The task completion date, in milliseconds since the Unix epoch. This is null when the task has not completed. | [optional] 
 **CompletionStatus** | Pointer to **NullableString** | Task completion status. | [optional] 
 **ParentName** | Pointer to **NullableString** | Name of the parent task if exists. | [optional] 
 **Messages** | Pointer to [**[]LoadAccountsTaskTaskMessagesInner**](load-accounts-task-task-messages-inner) | List of the messages dedicated to the report.  From task definition perspective here usually should be warnings or errors. | [optional] 
@@ -176,20 +176,20 @@ HasLauncher returns a boolean if a field has been set.
 
 ### GetCreated
 
-`func (o *LoadAccountsTaskTask) GetCreated() SailPointTime`
+`func (o *LoadAccountsTaskTask) GetCreated() int64`
 
 GetCreated returns the Created field if non-nil, zero value otherwise.
 
 ### GetCreatedOk
 
-`func (o *LoadAccountsTaskTask) GetCreatedOk() (*SailPointTime, bool)`
+`func (o *LoadAccountsTaskTask) GetCreatedOk() (*int64, bool)`
 
 GetCreatedOk returns a tuple with the Created field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCreated
 
-`func (o *LoadAccountsTaskTask) SetCreated(v SailPointTime)`
+`func (o *LoadAccountsTaskTask) SetCreated(v int64)`
 
 SetCreated sets Created field to given value.
 
@@ -201,20 +201,20 @@ HasCreated returns a boolean if a field has been set.
 
 ### GetLaunched
 
-`func (o *LoadAccountsTaskTask) GetLaunched() SailPointTime`
+`func (o *LoadAccountsTaskTask) GetLaunched() int64`
 
 GetLaunched returns the Launched field if non-nil, zero value otherwise.
 
 ### GetLaunchedOk
 
-`func (o *LoadAccountsTaskTask) GetLaunchedOk() (*SailPointTime, bool)`
+`func (o *LoadAccountsTaskTask) GetLaunchedOk() (*int64, bool)`
 
 GetLaunchedOk returns a tuple with the Launched field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLaunched
 
-`func (o *LoadAccountsTaskTask) SetLaunched(v SailPointTime)`
+`func (o *LoadAccountsTaskTask) SetLaunched(v int64)`
 
 SetLaunched sets Launched field to given value.
 
@@ -236,20 +236,20 @@ HasLaunched returns a boolean if a field has been set.
 UnsetLaunched ensures that no value is present for Launched, not even an explicit nil
 ### GetCompleted
 
-`func (o *LoadAccountsTaskTask) GetCompleted() SailPointTime`
+`func (o *LoadAccountsTaskTask) GetCompleted() int64`
 
 GetCompleted returns the Completed field if non-nil, zero value otherwise.
 
 ### GetCompletedOk
 
-`func (o *LoadAccountsTaskTask) GetCompletedOk() (*SailPointTime, bool)`
+`func (o *LoadAccountsTaskTask) GetCompletedOk() (*int64, bool)`
 
 GetCompletedOk returns a tuple with the Completed field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCompleted
 
-`func (o *LoadAccountsTaskTask) SetCompleted(v SailPointTime)`
+`func (o *LoadAccountsTaskTask) SetCompleted(v int64)`
 
 SetCompleted sets Completed field to given value.
 

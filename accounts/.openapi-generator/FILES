@@ -11,6 +11,7 @@ docs/AccessModelMetadata.md
 docs/AccessModelMetadataValuesInner.md
 docs/Account.md
 docs/AccountAllOfIdentity.md
+docs/AccountAllOfOwnerGroup.md
 docs/AccountAllOfOwnerIdentity.md
 docs/AccountAllOfRecommendation.md
 docs/AccountAllOfSourceOwner.md
@@ -56,6 +57,7 @@ model_access_model_metadata.go
 model_access_model_metadata_values_inner.go
 model_account.go
 model_account_all_of_identity.go
+model_account_all_of_owner_group.go
 model_account_all_of_owner_identity.go
 model_account_all_of_recommendation.go
 model_account_all_of_source_owner.go

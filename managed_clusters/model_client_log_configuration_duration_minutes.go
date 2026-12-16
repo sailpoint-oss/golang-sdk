@@ -20,8 +20,8 @@ var _ MappedNullable = &ClientLogConfigurationDurationMinutes{}
 
 // ClientLogConfigurationDurationMinutes Client Runtime Logging Configuration
 type ClientLogConfigurationDurationMinutes struct {
-	// Log configuration's client ID
-	ClientId *string `json:"clientId,omitempty"`
+	// Log configuration's client ID. Null when the log configuration applies to all clients of the cluster.
+	ClientId NullableString `json:"clientId,omitempty"`
 	// Duration in minutes for log configuration to remain in effect before resetting to defaults.
 	DurationMinutes *int32 `json:"durationMinutes,omitempty"`
 	RootLevel StandardLevel `json:"rootLevel"`
@@ -54,36 +54,46 @@ func NewClientLogConfigurationDurationMinutesWithDefaults() *ClientLogConfigurat
 	return &this
 }
 
-// GetClientId returns the ClientId field value if set, zero value otherwise.
+// GetClientId returns the ClientId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ClientLogConfigurationDurationMinutes) GetClientId() string {
-	if o == nil || IsNil(o.ClientId) {
+	if o == nil || IsNil(o.ClientId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ClientId
+	return *o.ClientId.Get()
 }
 
 // GetClientIdOk returns a tuple with the ClientId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ClientLogConfigurationDurationMinutes) GetClientIdOk() (*string, bool) {
-	if o == nil || IsNil(o.ClientId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ClientId, true
+	return o.ClientId.Get(), o.ClientId.IsSet()
 }
 
 // HasClientId returns a boolean if a field has been set.
 func (o *ClientLogConfigurationDurationMinutes) HasClientId() bool {
-	if o != nil && !IsNil(o.ClientId) {
+	if o != nil && o.ClientId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetClientId gets a reference to the given string and assigns it to the ClientId field.
+// SetClientId gets a reference to the given NullableString and assigns it to the ClientId field.
 func (o *ClientLogConfigurationDurationMinutes) SetClientId(v string) {
-	o.ClientId = &v
+	o.ClientId.Set(&v)
+}
+// SetClientIdNil sets the value for ClientId to be an explicit nil
+func (o *ClientLogConfigurationDurationMinutes) SetClientIdNil() {
+	o.ClientId.Set(nil)
+}
+
+// UnsetClientId ensures that no value is present for ClientId, not even an explicit nil
+func (o *ClientLogConfigurationDurationMinutes) UnsetClientId() {
+	o.ClientId.Unset()
 }
 
 // GetDurationMinutes returns the DurationMinutes field value if set, zero value otherwise.
@@ -184,8 +194,8 @@ func (o ClientLogConfigurationDurationMinutes) MarshalJSON() ([]byte, error) {
 
 func (o ClientLogConfigurationDurationMinutes) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ClientId) {
-		toSerialize["clientId"] = o.ClientId
+	if o.ClientId.IsSet() {
+		toSerialize["clientId"] = o.ClientId.Get()
 	}
 	if !IsNil(o.DurationMinutes) {
 		toSerialize["durationMinutes"] = o.DurationMinutes

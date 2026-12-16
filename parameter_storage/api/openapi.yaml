@@ -171,7 +171,7 @@ paths:
       - description: |-
           Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
-          Sorting is supported for the following fields: **id, name, ownerId, type, description, lastModifiedAt, lastModifiedBy, privateFieldsLastModifiedAt, privateFieldsLastModifiedAt**
+          Sorting is supported for the following fields: **id, name, ownerId, type**
         example: "type,name"
         explode: true
         in: query
@@ -732,8 +732,8 @@ paths:
       - description: |-
           Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
-          Sorting is supported for the following fields: **id, consumerId, parameterId, name, usageHint**
-        example: "consumerId,name"
+          Sorting is supported for the following fields: **id, name**
+        example: "id,name"
         explode: true
         in: query
         name: sorters
@@ -884,6 +884,13 @@ paths:
         style: simple
       responses:
         "200":
+          content:
+            application/json:
+              schema:
+                description: The parameter type groups.
+                items:
+                  $ref: '#/components/schemas/Parameterstoragetypegroup'
+                type: array
           description: Returns the JSON spec in the language chosen.
         "400":
           content:
@@ -948,6 +955,9 @@ paths:
       summary: Get specifications for parameter types.
       tags:
       - Parameter Storage
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The endpoint returns the fixed
+          list of parameter type groups and does not support offset/limit pagination.
       x-sailpoint-userLevels:
       - ORG_ADMIN
       x-audience:
@@ -1160,17 +1170,24 @@ components:
     ParameterStorageParameter:
       description: A parameter that has been retrieved from the store.
       example:
-        privateFieldsLastModifiedBy: c0b4568a4fe7458c434ee77d1fbt156b
+        owner:
+          deleted: false
+          name: john.doe
+          id: c0b4568a4fe7458c434ee77d1fbt156b
+          type: IDENTITY
         lastModifiedAt: 2025-09-16T12:47:08Z
         lastModifiedBy: c0b4568a4fe7458c434ee77d1fbt156b
-        name: Credentials for server
+        hasReferences: false
         primaryField: username
         description: Credentials for server.
         publicFields: "{\"username\": \"username\"}"
-        id: 58de858b-83d9-4563-9e15-7393594c684a
         ownerId: c0b4568a4fe7458c434ee77d1fbt156b
         type: "1.1"
         privateFieldsLastModifiedAt: 2025-09-16T12:47:08Z
+        enabled: true
+        privateFieldsLastModifiedBy: c0b4568a4fe7458c434ee77d1fbt156b
+        name: Credentials for server
+        id: 58de858b-83d9-4563-9e15-7393594c684a
       properties:
         id:
           description: The ID of the reference
@@ -1206,7 +1223,7 @@ components:
           description: ISO8606 format datetime of the last time any field of the parameter
             was changed.
           example: 2025-09-16T12:47:08Z
-          format: datetime
+          format: date-time
           type: string
         lastModifiedBy:
           description: The ID of the user who last modified the parameter. Empty when
@@ -1217,13 +1234,26 @@ components:
           description: ISO8606 format datetime of the time the secret fields were
             changed on the parameter.
           example: 2025-09-16T12:47:08Z
-          format: datetime
+          format: date-time
           type: string
         privateFieldsLastModifiedBy:
           description: The ID of the user who last modified the private fields. Empty
             when identity is not known.
           example: c0b4568a4fe7458c434ee77d1fbt156b
           type: string
+        enabled:
+          default: false
+          description: Whether the parameter is enabled and can be used by consumers.
+          example: true
+          type: boolean
+        hasReferences:
+          default: false
+          description: "Whether one or more consumers (for example, sources) reference\
+            \ the parameter."
+          example: false
+          type: boolean
+        owner:
+          $ref: '#/components/schemas/ParameterStorageParameter_owner'
       required:
       - id
       - name
@@ -1370,13 +1400,258 @@ components:
       - name
       - parameterId
       type: object
+    Parameterstoragefieldspecification:
+      description: The specification of one field of a parameter type.
+      example:
+        private: true
+        default: 389
+        updateLabel: Update Password
+        newLabel: New Password
+        name: password
+        options:
+        - label: Header
+          value: HEADER
+        - label: Header
+          value: HEADER
+        updatedAtLabel: Password last updated
+        label: Password
+        type: string
+      properties:
+        name:
+          description: The name of the field in `publicFields` or `privateFields`.
+          example: password
+          type: string
+        label:
+          description: "The display name of the field, in the language of the request."
+          example: Password
+          type: string
+        type:
+          description: The value type of the field.
+          enum:
+          - string
+          - "string[]"
+          - int
+          - enum
+          example: string
+          type: string
+        private:
+          description: "True when the field is stored in the encrypted `privateFields`,\
+            \ false when it is in `publicFields`."
+          example: true
+          type: boolean
+        newLabel:
+          description: The display label for entering a new value of a private field.
+            Present only for private fields.
+          example: New Password
+          type: string
+        updateLabel:
+          description: The display label for the action that updates a private field.
+            Present only for private fields.
+          example: Update Password
+          type: string
+        updatedAtLabel:
+          description: The display label for the time a private field was last updated.
+            Present only for private fields.
+          example: Password last updated
+          type: string
+        options:
+          description: The allowed values of an `enum` field.
+          items:
+            $ref: '#/components/schemas/Parameterstoragefieldspecification_options_inner'
+          type: array
+        default:
+          description: "The default value of the field, when it has one."
+          example: 389
+          format: int32
+          type: integer
+      required:
+      - label
+      - name
+      - private
+      - type
+      type: object
+    Parameterstoragetypespecification:
+      description: The specification of one parameter type. A parameter's `type` is
+        the `id` of its specification.
+      example:
+        needsLicense: idn:machine-identity-security
+        needsFeatureFlag: PRVLGPAM-2117_PARAMETER_STORAGE_ENABLE_MIS_EXTENSION
+        primaryField: username
+        id: "1.1"
+        label: Credential
+        managedByConsumer: provisioner
+        fields:
+        - private: true
+          default: 389
+          updateLabel: Update Password
+          newLabel: New Password
+          name: password
+          options:
+          - label: Header
+            value: HEADER
+          - label: Header
+            value: HEADER
+          updatedAtLabel: Password last updated
+          label: Password
+          type: string
+        - private: true
+          default: 389
+          updateLabel: Update Password
+          newLabel: New Password
+          name: password
+          options:
+          - label: Header
+            value: HEADER
+          - label: Header
+            value: HEADER
+          updatedAtLabel: Password last updated
+          label: Password
+          type: string
+      properties:
+        id:
+          description: The ID of the parameter type.
+          example: "1.1"
+          type: string
+        label:
+          description: "The display name of the parameter type, in the language of\
+            \ the request."
+          example: Credential
+          type: string
+        primaryField:
+          description: The name of the public field that identifies a parameter of
+            this type.
+          example: username
+          type: string
+        fields:
+          description: The fields that a parameter of this type stores.
+          items:
+            $ref: '#/components/schemas/Parameterstoragefieldspecification'
+          type: array
+        needsLicense:
+          description: The license that the tenant needs to use this parameter type.
+            Not present when no license is needed.
+          example: idn:machine-identity-security
+          type: string
+        needsFeatureFlag:
+          description: The feature flag that must be on to use this parameter type.
+            Not present when no feature flag is needed.
+          example: PRVLGPAM-2117_PARAMETER_STORAGE_ENABLE_MIS_EXTENSION
+          type: string
+        managedByConsumer:
+          description: The consumer that manages parameters of this type. Not present
+            when users manage the parameters.
+          example: provisioner
+          type: string
+      required:
+      - fields
+      - id
+      - label
+      - primaryField
+      type: object
+    Parameterstoragetypegroup:
+      description: "A group of parameter types, for example the authentication types."
+      example:
+        id: "1."
+        label: Authentication
+        parameters:
+        - needsLicense: idn:machine-identity-security
+          needsFeatureFlag: PRVLGPAM-2117_PARAMETER_STORAGE_ENABLE_MIS_EXTENSION
+          primaryField: username
+          id: "1.1"
+          label: Credential
+          managedByConsumer: provisioner
+          fields:
+          - private: true
+            default: 389
+            updateLabel: Update Password
+            newLabel: New Password
+            name: password
+            options:
+            - label: Header
+              value: HEADER
+            - label: Header
+              value: HEADER
+            updatedAtLabel: Password last updated
+            label: Password
+            type: string
+          - private: true
+            default: 389
+            updateLabel: Update Password
+            newLabel: New Password
+            name: password
+            options:
+            - label: Header
+              value: HEADER
+            - label: Header
+              value: HEADER
+            updatedAtLabel: Password last updated
+            label: Password
+            type: string
+        - needsLicense: idn:machine-identity-security
+          needsFeatureFlag: PRVLGPAM-2117_PARAMETER_STORAGE_ENABLE_MIS_EXTENSION
+          primaryField: username
+          id: "1.1"
+          label: Credential
+          managedByConsumer: provisioner
+          fields:
+          - private: true
+            default: 389
+            updateLabel: Update Password
+            newLabel: New Password
+            name: password
+            options:
+            - label: Header
+              value: HEADER
+            - label: Header
+              value: HEADER
+            updatedAtLabel: Password last updated
+            label: Password
+            type: string
+          - private: true
+            default: 389
+            updateLabel: Update Password
+            newLabel: New Password
+            name: password
+            options:
+            - label: Header
+              value: HEADER
+            - label: Header
+              value: HEADER
+            updatedAtLabel: Password last updated
+            label: Password
+            type: string
+      properties:
+        id:
+          description: The ID of the group. The IDs of the parameter types in the
+            group start with it.
+          example: "1."
+          type: string
+        label:
+          description: "The display name of the group, in the language of the request."
+          example: Authentication
+          type: string
+        parameters:
+          description: The parameter types in the group.
+          items:
+            $ref: '#/components/schemas/Parameterstoragetypespecification'
+          type: array
+      required:
+      - id
+      - label
+      - parameters
+      type: object
     getAttestationDocumentV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getAttestationDocumentV1_429_response:
       example:
@@ -1401,5 +1676,46 @@ components:
         trackingId:
           description: Unique tracking id for the error.
           example: e7eab60924f64aa284175b9fa3309599
+          type: string
+      type: object
+    ParameterStorageParameter_owner:
+      description: "The identity that owns the parameter. The same identity as `ownerId`,\
+        \ with its display name."
+      example:
+        deleted: false
+        name: john.doe
+        id: c0b4568a4fe7458c434ee77d1fbt156b
+        type: IDENTITY
+      properties:
+        id:
+          description: The ID of the owner identity.
+          example: c0b4568a4fe7458c434ee77d1fbt156b
+          type: string
+        type:
+          description: The type of the owner object.
+          example: IDENTITY
+          type: string
+        name:
+          description: The name of the owner identity.
+          example: john.doe
+          type: string
+        deleted:
+          default: false
+          description: Whether the owner identity was deleted.
+          example: false
+          type: boolean
+      type: object
+    Parameterstoragefieldspecification_options_inner:
+      example:
+        label: Header
+        value: HEADER
+      properties:
+        label:
+          description: "The display name of the option, in the language of the request."
+          example: Header
+          type: string
+        value:
+          description: The value to store in the field.
+          example: HEADER
           type: string
       type: object

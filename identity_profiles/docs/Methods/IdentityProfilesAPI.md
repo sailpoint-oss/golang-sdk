@@ -158,6 +158,9 @@ Delete identity profile
 Delete an identity profile by ID.
 On success, this endpoint will return a reference to the bulk delete task result.
 
+The request does not check that the identity profile exists. An unknown ID also returns 202 with a task
+reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
+
 [API Spec](https://developer.sailpoint.com/docs/api/delete-identity-profile-v-1)
 
 ### Path Parameters
@@ -179,7 +182,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**TaskResultSimplified**](../models/task-result-simplified)
+[**TaskResultReference**](../models/task-result-reference)
 
 ### HTTP request headers
 
@@ -213,7 +216,7 @@ func main() {
 	    fmt.Fprintf(os.Stderr, "Error when calling `IdentityProfilesAPI.DeleteIdentityProfileV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteIdentityProfileV1`: TaskResultSimplified
+    // response from `DeleteIdentityProfileV1`: TaskResultReference
     fmt.Fprintf(os.Stdout, "Response from `IdentityProfilesAPI.DeleteIdentityProfileV1`: %v\n", resp)
 }
 ```
@@ -245,7 +248,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**TaskResultSimplified**](../models/task-result-simplified)
+[**TaskResultReference**](../models/task-result-reference)
 
 ### HTTP request headers
 
@@ -284,7 +287,7 @@ func main() {
 	    fmt.Fprintf(os.Stderr, "Error when calling `IdentityProfilesAPI.DeleteIdentityProfilesV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteIdentityProfilesV1`: TaskResultSimplified
+    // response from `DeleteIdentityProfilesV1`: TaskResultReference
     fmt.Fprintf(os.Stdout, "Response from `IdentityProfilesAPI.DeleteIdentityProfilesV1`: %v\n", resp)
 }
 ```
@@ -752,7 +755,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -780,14 +783,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
-	  //resp, r, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
+    r, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
+	  //r, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `IdentityProfilesAPI.SyncIdentityProfileV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `SyncIdentityProfileV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `IdentityProfilesAPI.SyncIdentityProfileV1`: %v\n", resp)
+    
 }
 ```
 

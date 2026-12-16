@@ -17,7 +17,7 @@ import (
 // checks if the ResourceV2 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ResourceV2{}
 
-// ResourceV2 The source resource a machine identity is derived from.
+// ResourceV2 The source resource a machine identity is derived from. Null when the machine identity is not derived from a source resource, for example when it was created manually.
 type ResourceV2 struct {
 	// The source resource identifier.
 	Id *string `json:"id,omitempty"`

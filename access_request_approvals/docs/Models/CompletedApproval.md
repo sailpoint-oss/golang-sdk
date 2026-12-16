@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 **Owner** | Pointer to [**OwnerDto**](owner-dto) |  | [optional] 
 **RequestedObject** | Pointer to [**RequestableObjectReference**](requestable-object-reference) |  | [optional] 
 **RequesterComment** | Pointer to [**CompletedApprovalRequesterComment**](completed-approval-requester-comment) |  | [optional] 
-**ReviewerComment** | Pointer to [**CompletedApprovalReviewerComment**](completed-approval-reviewer-comment) |  | [optional] 
+**ReviewerComment** | Pointer to [**NullableCommentDto**](comment-dto) |  | [optional] 
 **PreviousReviewersComments** | Pointer to [**[]CommentDto**](comment-dto) | The history of the previous reviewers comments. | [optional] 
 **ForwardHistory** | Pointer to [**[]ApprovalForwardHistory**](approval-forward-history) | The history of approval forward action. | [optional] 
 **CommentRequiredWhenRejected** | Pointer to **bool** | When true the rejector has to provide comments when rejecting | [optional] [default to false]
@@ -36,9 +36,9 @@ Name | Type | Description | Notes
 **RemoveDate** | Pointer to **NullableTime** | The date the role or access profile or entitlement is no longer assigned to the specified identity. | [optional] 
 **RemoveDateUpdateRequested** | Pointer to **bool** | If true, then the request was to change the remove date or sunset date. | [optional] [default to false]
 **CurrentRemoveDate** | Pointer to **NullableTime** | The remove date or sunset date that was assigned at the time of the request. | [optional] 
-**StartDate** | Pointer to **SailPointTime** | The date the role or access profile or entitlement is/will assigned to the specified identity. | [optional] 
-**StartUpdateRequested** | Pointer to **bool** | If true, then the request is to change the start date or sunrise date. | [optional] [default to false]
-**CurrentStartDate** | Pointer to **SailPointTime** | The start date or sunrise date that was assigned at the time of the request. | [optional] 
+**StartDate** | Pointer to **NullableTime** | The date the role or access profile or entitlement is/will assigned to the specified identity. | [optional] 
+**StartDateUpdateRequested** | Pointer to **bool** | If true, then the request is to change the start date or sunrise date. | [optional] [default to false]
+**CurrentStartDate** | Pointer to **NullableTime** | The start date or sunrise date that was assigned at the time of the request. | [optional] 
 **SodViolationContext** | Pointer to [**NullableSodViolationContextCheckCompleted**](sod-violation-context-check-completed) |  | [optional] 
 **PreApprovalTriggerResult** | Pointer to [**NullableCompletedApprovalPreApprovalTriggerResult**](completed-approval-pre-approval-trigger-result) |  | [optional] 
 **ClientMetadata** | Pointer to **map[string]string** | Arbitrary key-value pairs provided during the request. | [optional] 
@@ -47,6 +47,8 @@ Name | Type | Description | Notes
 **MaxPermittedAccessDuration** | Pointer to [**NullablePendingApprovalMaxPermittedAccessDuration**](pending-approval-max-permitted-access-duration) |  | [optional] 
 **JitDetails** | Pointer to **[]EntitlementStateSnapshotJitDetail** | JIT (Just-In-Time) details for the requested access item, if applicable. | [optional] 
 **Form** | Pointer to [**PendingApprovalForm**](pending-approval-form) |  | [optional] 
+**Privileged** | Pointer to **NullableString** | Indicates whether the requested access item is privileged, if known. | [optional] 
+**AssignmentContext** | Pointer to [**NullablePendingApprovalAssignmentContext**](pending-approval-assignment-context) |  | [optional] 
 
 ## Methods
 
@@ -404,20 +406,20 @@ HasRequesterComment returns a boolean if a field has been set.
 
 ### GetReviewerComment
 
-`func (o *CompletedApproval) GetReviewerComment() CompletedApprovalReviewerComment`
+`func (o *CompletedApproval) GetReviewerComment() CommentDto`
 
 GetReviewerComment returns the ReviewerComment field if non-nil, zero value otherwise.
 
 ### GetReviewerCommentOk
 
-`func (o *CompletedApproval) GetReviewerCommentOk() (*CompletedApprovalReviewerComment, bool)`
+`func (o *CompletedApproval) GetReviewerCommentOk() (*CommentDto, bool)`
 
 GetReviewerCommentOk returns a tuple with the ReviewerComment field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetReviewerComment
 
-`func (o *CompletedApproval) SetReviewerComment(v CompletedApprovalReviewerComment)`
+`func (o *CompletedApproval) SetReviewerComment(v CommentDto)`
 
 SetReviewerComment sets ReviewerComment field to given value.
 
@@ -427,6 +429,16 @@ SetReviewerComment sets ReviewerComment field to given value.
 
 HasReviewerComment returns a boolean if a field has been set.
 
+### SetReviewerCommentNil
+
+`func (o *CompletedApproval) SetReviewerCommentNil(b bool)`
+
+ SetReviewerCommentNil sets the value for ReviewerComment to be an explicit nil
+
+### UnsetReviewerComment
+`func (o *CompletedApproval) UnsetReviewerComment()`
+
+UnsetReviewerComment ensures that no value is present for ReviewerComment, not even an explicit nil
 ### GetPreviousReviewersComments
 
 `func (o *CompletedApproval) GetPreviousReviewersComments() []CommentDto`
@@ -647,30 +659,40 @@ SetStartDate sets StartDate field to given value.
 
 HasStartDate returns a boolean if a field has been set.
 
-### GetStartUpdateRequested
+### SetStartDateNil
 
-`func (o *CompletedApproval) GetStartUpdateRequested() bool`
+`func (o *CompletedApproval) SetStartDateNil(b bool)`
 
-GetStartUpdateRequested returns the StartUpdateRequested field if non-nil, zero value otherwise.
+ SetStartDateNil sets the value for StartDate to be an explicit nil
 
-### GetStartUpdateRequestedOk
+### UnsetStartDate
+`func (o *CompletedApproval) UnsetStartDate()`
 
-`func (o *CompletedApproval) GetStartUpdateRequestedOk() (*bool, bool)`
+UnsetStartDate ensures that no value is present for StartDate, not even an explicit nil
+### GetStartDateUpdateRequested
 
-GetStartUpdateRequestedOk returns a tuple with the StartUpdateRequested field if it's non-nil, zero value otherwise
+`func (o *CompletedApproval) GetStartDateUpdateRequested() bool`
+
+GetStartDateUpdateRequested returns the StartDateUpdateRequested field if non-nil, zero value otherwise.
+
+### GetStartDateUpdateRequestedOk
+
+`func (o *CompletedApproval) GetStartDateUpdateRequestedOk() (*bool, bool)`
+
+GetStartDateUpdateRequestedOk returns a tuple with the StartDateUpdateRequested field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetStartUpdateRequested
+### SetStartDateUpdateRequested
 
-`func (o *CompletedApproval) SetStartUpdateRequested(v bool)`
+`func (o *CompletedApproval) SetStartDateUpdateRequested(v bool)`
 
-SetStartUpdateRequested sets StartUpdateRequested field to given value.
+SetStartDateUpdateRequested sets StartDateUpdateRequested field to given value.
 
-### HasStartUpdateRequested
+### HasStartDateUpdateRequested
 
-`func (o *CompletedApproval) HasStartUpdateRequested() bool`
+`func (o *CompletedApproval) HasStartDateUpdateRequested() bool`
 
-HasStartUpdateRequested returns a boolean if a field has been set.
+HasStartDateUpdateRequested returns a boolean if a field has been set.
 
 ### GetCurrentStartDate
 
@@ -697,6 +719,16 @@ SetCurrentStartDate sets CurrentStartDate field to given value.
 
 HasCurrentStartDate returns a boolean if a field has been set.
 
+### SetCurrentStartDateNil
+
+`func (o *CompletedApproval) SetCurrentStartDateNil(b bool)`
+
+ SetCurrentStartDateNil sets the value for CurrentStartDate to be an explicit nil
+
+### UnsetCurrentStartDate
+`func (o *CompletedApproval) UnsetCurrentStartDate()`
+
+UnsetCurrentStartDate ensures that no value is present for CurrentStartDate, not even an explicit nil
 ### GetSodViolationContext
 
 `func (o *CompletedApproval) GetSodViolationContext() SodViolationContextCheckCompleted`
@@ -957,4 +989,74 @@ SetForm sets Form field to given value.
 
 HasForm returns a boolean if a field has been set.
 
+### GetPrivileged
+
+`func (o *CompletedApproval) GetPrivileged() string`
+
+GetPrivileged returns the Privileged field if non-nil, zero value otherwise.
+
+### GetPrivilegedOk
+
+`func (o *CompletedApproval) GetPrivilegedOk() (*string, bool)`
+
+GetPrivilegedOk returns a tuple with the Privileged field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivileged
+
+`func (o *CompletedApproval) SetPrivileged(v string)`
+
+SetPrivileged sets Privileged field to given value.
+
+### HasPrivileged
+
+`func (o *CompletedApproval) HasPrivileged() bool`
+
+HasPrivileged returns a boolean if a field has been set.
+
+### SetPrivilegedNil
+
+`func (o *CompletedApproval) SetPrivilegedNil(b bool)`
+
+ SetPrivilegedNil sets the value for Privileged to be an explicit nil
+
+### UnsetPrivileged
+`func (o *CompletedApproval) UnsetPrivileged()`
+
+UnsetPrivileged ensures that no value is present for Privileged, not even an explicit nil
+### GetAssignmentContext
+
+`func (o *CompletedApproval) GetAssignmentContext() PendingApprovalAssignmentContext`
+
+GetAssignmentContext returns the AssignmentContext field if non-nil, zero value otherwise.
+
+### GetAssignmentContextOk
+
+`func (o *CompletedApproval) GetAssignmentContextOk() (*PendingApprovalAssignmentContext, bool)`
+
+GetAssignmentContextOk returns a tuple with the AssignmentContext field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAssignmentContext
+
+`func (o *CompletedApproval) SetAssignmentContext(v PendingApprovalAssignmentContext)`
+
+SetAssignmentContext sets AssignmentContext field to given value.
+
+### HasAssignmentContext
+
+`func (o *CompletedApproval) HasAssignmentContext() bool`
+
+HasAssignmentContext returns a boolean if a field has been set.
+
+### SetAssignmentContextNil
+
+`func (o *CompletedApproval) SetAssignmentContextNil(b bool)`
+
+ SetAssignmentContextNil sets the value for AssignmentContext to be an explicit nil
+
+### UnsetAssignmentContext
+`func (o *CompletedApproval) UnsetAssignmentContext()`
+
+UnsetAssignmentContext ensures that no value is present for AssignmentContext, not even an explicit nil
 

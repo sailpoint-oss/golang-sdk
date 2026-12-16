@@ -35,7 +35,7 @@ type AccountDetailsDto struct {
 	// Indicates if this account is from an authoritative source
 	Authoritative *bool `json:"authoritative,omitempty"`
 	// A description of the account
-	Description *string `json:"description,omitempty"`
+	Description NullableString `json:"description,omitempty"`
 	// Indicates if the account is currently disabled
 	Disabled *bool `json:"disabled,omitempty"`
 	// Indicates if the account is currently locked
@@ -47,15 +47,15 @@ type AccountDetailsDto struct {
 	// Indicates if this account is not correlated to an identity
 	Uncorrelated *bool `json:"uncorrelated,omitempty"`
 	// The unique ID of the account as determined by the account schema
-	Uuid *string `json:"uuid,omitempty"`
+	Uuid NullableString `json:"uuid,omitempty"`
 	// Indicates if the account has been manually correlated to an identity
 	ManuallyCorrelated *bool `json:"manuallyCorrelated,omitempty"`
 	// Indicates if the account has entitlements
 	HasEntitlements *bool `json:"hasEntitlements,omitempty"`
 	Identity *BaseReferenceDto `json:"identity,omitempty"`
-	SourceOwner *BaseReferenceDto `json:"sourceOwner,omitempty"`
-	// A string list containing the owning source's features
-	Features *string `json:"features,omitempty"`
+	SourceOwner NullableBaseReferenceDto `json:"sourceOwner,omitempty"`
+	// A comma-separated list of the features of the owning source. It is null when the source has no features.
+	Features NullableString `json:"features,omitempty"`
 	// Creation date of the Object
 	Created *SailPointTime `json:"created,omitempty"`
 	// Last modification date of the Object
@@ -334,36 +334,46 @@ func (o *AccountDetailsDto) SetAuthoritative(v bool) {
 	o.Authoritative = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccountDetailsDto) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccountDetailsDto) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *AccountDetailsDto) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *AccountDetailsDto) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *AccountDetailsDto) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *AccountDetailsDto) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetDisabled returns the Disabled field value if set, zero value otherwise.
@@ -526,36 +536,46 @@ func (o *AccountDetailsDto) SetUncorrelated(v bool) {
 	o.Uncorrelated = &v
 }
 
-// GetUuid returns the Uuid field value if set, zero value otherwise.
+// GetUuid returns the Uuid field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccountDetailsDto) GetUuid() string {
-	if o == nil || IsNil(o.Uuid) {
+	if o == nil || IsNil(o.Uuid.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Uuid
+	return *o.Uuid.Get()
 }
 
 // GetUuidOk returns a tuple with the Uuid field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccountDetailsDto) GetUuidOk() (*string, bool) {
-	if o == nil || IsNil(o.Uuid) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Uuid, true
+	return o.Uuid.Get(), o.Uuid.IsSet()
 }
 
 // HasUuid returns a boolean if a field has been set.
 func (o *AccountDetailsDto) HasUuid() bool {
-	if o != nil && !IsNil(o.Uuid) {
+	if o != nil && o.Uuid.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetUuid gets a reference to the given string and assigns it to the Uuid field.
+// SetUuid gets a reference to the given NullableString and assigns it to the Uuid field.
 func (o *AccountDetailsDto) SetUuid(v string) {
-	o.Uuid = &v
+	o.Uuid.Set(&v)
+}
+// SetUuidNil sets the value for Uuid to be an explicit nil
+func (o *AccountDetailsDto) SetUuidNil() {
+	o.Uuid.Set(nil)
+}
+
+// UnsetUuid ensures that no value is present for Uuid, not even an explicit nil
+func (o *AccountDetailsDto) UnsetUuid() {
+	o.Uuid.Unset()
 }
 
 // GetManuallyCorrelated returns the ManuallyCorrelated field value if set, zero value otherwise.
@@ -654,68 +674,88 @@ func (o *AccountDetailsDto) SetIdentity(v BaseReferenceDto) {
 	o.Identity = &v
 }
 
-// GetSourceOwner returns the SourceOwner field value if set, zero value otherwise.
+// GetSourceOwner returns the SourceOwner field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccountDetailsDto) GetSourceOwner() BaseReferenceDto {
-	if o == nil || IsNil(o.SourceOwner) {
+	if o == nil || IsNil(o.SourceOwner.Get()) {
 		var ret BaseReferenceDto
 		return ret
 	}
-	return *o.SourceOwner
+	return *o.SourceOwner.Get()
 }
 
 // GetSourceOwnerOk returns a tuple with the SourceOwner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccountDetailsDto) GetSourceOwnerOk() (*BaseReferenceDto, bool) {
-	if o == nil || IsNil(o.SourceOwner) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SourceOwner, true
+	return o.SourceOwner.Get(), o.SourceOwner.IsSet()
 }
 
 // HasSourceOwner returns a boolean if a field has been set.
 func (o *AccountDetailsDto) HasSourceOwner() bool {
-	if o != nil && !IsNil(o.SourceOwner) {
+	if o != nil && o.SourceOwner.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSourceOwner gets a reference to the given BaseReferenceDto and assigns it to the SourceOwner field.
+// SetSourceOwner gets a reference to the given NullableBaseReferenceDto and assigns it to the SourceOwner field.
 func (o *AccountDetailsDto) SetSourceOwner(v BaseReferenceDto) {
-	o.SourceOwner = &v
+	o.SourceOwner.Set(&v)
+}
+// SetSourceOwnerNil sets the value for SourceOwner to be an explicit nil
+func (o *AccountDetailsDto) SetSourceOwnerNil() {
+	o.SourceOwner.Set(nil)
 }
 
-// GetFeatures returns the Features field value if set, zero value otherwise.
+// UnsetSourceOwner ensures that no value is present for SourceOwner, not even an explicit nil
+func (o *AccountDetailsDto) UnsetSourceOwner() {
+	o.SourceOwner.Unset()
+}
+
+// GetFeatures returns the Features field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccountDetailsDto) GetFeatures() string {
-	if o == nil || IsNil(o.Features) {
+	if o == nil || IsNil(o.Features.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Features
+	return *o.Features.Get()
 }
 
 // GetFeaturesOk returns a tuple with the Features field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccountDetailsDto) GetFeaturesOk() (*string, bool) {
-	if o == nil || IsNil(o.Features) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Features, true
+	return o.Features.Get(), o.Features.IsSet()
 }
 
 // HasFeatures returns a boolean if a field has been set.
 func (o *AccountDetailsDto) HasFeatures() bool {
-	if o != nil && !IsNil(o.Features) {
+	if o != nil && o.Features.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetFeatures gets a reference to the given string and assigns it to the Features field.
+// SetFeatures gets a reference to the given NullableString and assigns it to the Features field.
 func (o *AccountDetailsDto) SetFeatures(v string) {
-	o.Features = &v
+	o.Features.Set(&v)
+}
+// SetFeaturesNil sets the value for Features to be an explicit nil
+func (o *AccountDetailsDto) SetFeaturesNil() {
+	o.Features.Set(nil)
+}
+
+// UnsetFeatures ensures that no value is present for Features, not even an explicit nil
+func (o *AccountDetailsDto) UnsetFeatures() {
+	o.Features.Unset()
 }
 
 // GetCreated returns the Created field value if set, zero value otherwise.
@@ -813,8 +853,8 @@ func (o AccountDetailsDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Authoritative) {
 		toSerialize["authoritative"] = o.Authoritative
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
 	if !IsNil(o.Disabled) {
 		toSerialize["disabled"] = o.Disabled
@@ -831,8 +871,8 @@ func (o AccountDetailsDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Uncorrelated) {
 		toSerialize["uncorrelated"] = o.Uncorrelated
 	}
-	if !IsNil(o.Uuid) {
-		toSerialize["uuid"] = o.Uuid
+	if o.Uuid.IsSet() {
+		toSerialize["uuid"] = o.Uuid.Get()
 	}
 	if !IsNil(o.ManuallyCorrelated) {
 		toSerialize["manuallyCorrelated"] = o.ManuallyCorrelated
@@ -843,11 +883,11 @@ func (o AccountDetailsDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Identity) {
 		toSerialize["identity"] = o.Identity
 	}
-	if !IsNil(o.SourceOwner) {
-		toSerialize["sourceOwner"] = o.SourceOwner
+	if o.SourceOwner.IsSet() {
+		toSerialize["sourceOwner"] = o.SourceOwner.Get()
 	}
-	if !IsNil(o.Features) {
-		toSerialize["features"] = o.Features
+	if o.Features.IsSet() {
+		toSerialize["features"] = o.Features.Get()
 	}
 	if !IsNil(o.Created) {
 		toSerialize["created"] = o.Created

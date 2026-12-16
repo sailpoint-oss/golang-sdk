@@ -96,6 +96,7 @@ Class | Method | HTTP request | Description
  - [CreateRoleInsightRequestsV1429Response](docs/CreateRoleInsightRequestsV1429Response.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
+ - [IAIErrorResponseDto](docs/IAIErrorResponseDto.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)
  - [RoleInsight](docs/RoleInsight.md)
  - [RoleInsightsEntitlement](docs/RoleInsightsEntitlement.md)

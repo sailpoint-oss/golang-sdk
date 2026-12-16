@@ -55,8 +55,6 @@ Requirements:
 
 Creates a new immutable bundle record; previous active bundles are tombstoned via `cleanupAfter`. Emits the `UI_PLUGIN_ASSET_BUNDLE_CREATED` audit event.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-ui-plugin-asset-bundle-v-1)
 
 ### Path Parameters
@@ -233,7 +231,7 @@ Registers a new tenant-scoped plugin installation.
 Enforces:
 - Max **20** plugin instances per tenant
 - Slot registry rules (`slotId` must exist; per-slot `maxPlugins`; no duplicate slotIds)
-- Alias uniqueness within the tenant (normalized lowercase)
+- Alias format (lowercase letters, numbers, dashes; uppercase is rejected with 400) and uniqueness within the tenant
 - CSP / Permissions-Policy / iframe-allow / iframe-sandbox allowlists
 - Product license `idn:ui-plugins-author` (404 if missing)
 - Caller tenant id is present (400 `User context is invalid` otherwise).
@@ -310,7 +308,7 @@ func main() {
             "requiredCapabilities" : [ "ORG_ADMIN" ]
           } ],
           "iframeAllow" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           },
           "name" : {
             "en" : "Example text",
@@ -322,10 +320,10 @@ func main() {
             "fr" : "Texte d'exemple"
           },
           "permissionPolicy" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           },
           "contentSecurityPolicies" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           }
         }`) // CreateUIPluginRequest | 
 
@@ -1085,7 +1083,7 @@ func main() {
             "requiredCapabilities" : [ "ORG_ADMIN" ]
           } ],
           "iframeAllow" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           },
           "name" : {
             "en" : "Example text",
@@ -1097,11 +1095,11 @@ func main() {
             "fr" : "Texte d'exemple"
           },
           "permissionPolicy" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           },
           "state" : "ENABLED",
           "contentSecurityPolicies" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           }
         }`) // UpdateUIPluginRequest | 
 

@@ -199,6 +199,12 @@ type ApiApproveApprovalItemsInBulkV1Request struct {
 	ctx context.Context
 	ApiService *WorkItemsAPIService
 	id string
+	approvalItemsPayload *ApprovalItemsPayload
+}
+
+func (r ApiApproveApprovalItemsInBulkV1Request) ApprovalItemsPayload(approvalItemsPayload ApprovalItemsPayload) ApiApproveApprovalItemsInBulkV1Request {
+	r.approvalItemsPayload = &approvalItemsPayload
+	return r
 }
 
 func (r ApiApproveApprovalItemsInBulkV1Request) Execute() (*WorkItems, *http.Response, error) {
@@ -243,9 +249,12 @@ func (a *WorkItemsAPIService) ApproveApprovalItemsInBulkV1Execute(r ApiApproveAp
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.approvalItemsPayload == nil {
+		return localVarReturnValue, nil, reportError("approvalItemsPayload is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -261,6 +270,8 @@ func (a *WorkItemsAPIService) ApproveApprovalItemsInBulkV1Execute(r ApiApproveAp
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.approvalItemsPayload
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -660,6 +671,17 @@ func (a *WorkItemsAPIService) ForwardWorkItemV1Execute(r ApiForwardWorkItemV1Req
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1901,6 +1923,12 @@ type ApiRejectApprovalItemsInBulkV1Request struct {
 	ctx context.Context
 	ApiService *WorkItemsAPIService
 	id string
+	approvalItemsPayload *ApprovalItemsPayload
+}
+
+func (r ApiRejectApprovalItemsInBulkV1Request) ApprovalItemsPayload(approvalItemsPayload ApprovalItemsPayload) ApiRejectApprovalItemsInBulkV1Request {
+	r.approvalItemsPayload = &approvalItemsPayload
+	return r
 }
 
 func (r ApiRejectApprovalItemsInBulkV1Request) Execute() (*WorkItems, *http.Response, error) {
@@ -1945,9 +1973,12 @@ func (a *WorkItemsAPIService) RejectApprovalItemsInBulkV1Execute(r ApiRejectAppr
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.approvalItemsPayload == nil {
+		return localVarReturnValue, nil, reportError("approvalItemsPayload is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -1963,6 +1994,8 @@ func (a *WorkItemsAPIService) RejectApprovalItemsInBulkV1Execute(r ApiRejectAppr
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.approvalItemsPayload
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

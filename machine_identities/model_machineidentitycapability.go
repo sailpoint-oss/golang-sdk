@@ -40,10 +40,10 @@ type Machineidentitycapability struct {
 	// Environment the capability runs in.
 	Environment *string `json:"environment,omitempty"`
 	Source *MachineIdentityCapabilitySource `json:"source,omitempty"`
-	Resource *ResourceV2 `json:"resource,omitempty"`
+	Resource NullableResourceV2 `json:"resource,omitempty"`
 	// ID of the source dataset the capability was aggregated from.
 	DatasetId *string `json:"datasetId,omitempty"`
-	Owners *MachineIdentityOwnersV2 `json:"owners,omitempty"`
+	Owners NullableMachineIdentityOwnersV2 `json:"owners,omitempty"`
 	// A map of curated capability attributes.
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
 	// A map of attributes sourced from the connector during aggregation.
@@ -401,36 +401,46 @@ func (o *Machineidentitycapability) SetSource(v MachineIdentityCapabilitySource)
 	o.Source = &v
 }
 
-// GetResource returns the Resource field value if set, zero value otherwise.
+// GetResource returns the Resource field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentitycapability) GetResource() ResourceV2 {
-	if o == nil || IsNil(o.Resource) {
+	if o == nil || IsNil(o.Resource.Get()) {
 		var ret ResourceV2
 		return ret
 	}
-	return *o.Resource
+	return *o.Resource.Get()
 }
 
 // GetResourceOk returns a tuple with the Resource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentitycapability) GetResourceOk() (*ResourceV2, bool) {
-	if o == nil || IsNil(o.Resource) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Resource, true
+	return o.Resource.Get(), o.Resource.IsSet()
 }
 
 // HasResource returns a boolean if a field has been set.
 func (o *Machineidentitycapability) HasResource() bool {
-	if o != nil && !IsNil(o.Resource) {
+	if o != nil && o.Resource.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetResource gets a reference to the given ResourceV2 and assigns it to the Resource field.
+// SetResource gets a reference to the given NullableResourceV2 and assigns it to the Resource field.
 func (o *Machineidentitycapability) SetResource(v ResourceV2) {
-	o.Resource = &v
+	o.Resource.Set(&v)
+}
+// SetResourceNil sets the value for Resource to be an explicit nil
+func (o *Machineidentitycapability) SetResourceNil() {
+	o.Resource.Set(nil)
+}
+
+// UnsetResource ensures that no value is present for Resource, not even an explicit nil
+func (o *Machineidentitycapability) UnsetResource() {
+	o.Resource.Unset()
 }
 
 // GetDatasetId returns the DatasetId field value if set, zero value otherwise.
@@ -465,36 +475,46 @@ func (o *Machineidentitycapability) SetDatasetId(v string) {
 	o.DatasetId = &v
 }
 
-// GetOwners returns the Owners field value if set, zero value otherwise.
+// GetOwners returns the Owners field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentitycapability) GetOwners() MachineIdentityOwnersV2 {
-	if o == nil || IsNil(o.Owners) {
+	if o == nil || IsNil(o.Owners.Get()) {
 		var ret MachineIdentityOwnersV2
 		return ret
 	}
-	return *o.Owners
+	return *o.Owners.Get()
 }
 
 // GetOwnersOk returns a tuple with the Owners field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentitycapability) GetOwnersOk() (*MachineIdentityOwnersV2, bool) {
-	if o == nil || IsNil(o.Owners) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Owners, true
+	return o.Owners.Get(), o.Owners.IsSet()
 }
 
 // HasOwners returns a boolean if a field has been set.
 func (o *Machineidentitycapability) HasOwners() bool {
-	if o != nil && !IsNil(o.Owners) {
+	if o != nil && o.Owners.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOwners gets a reference to the given MachineIdentityOwnersV2 and assigns it to the Owners field.
+// SetOwners gets a reference to the given NullableMachineIdentityOwnersV2 and assigns it to the Owners field.
 func (o *Machineidentitycapability) SetOwners(v MachineIdentityOwnersV2) {
-	o.Owners = &v
+	o.Owners.Set(&v)
+}
+// SetOwnersNil sets the value for Owners to be an explicit nil
+func (o *Machineidentitycapability) SetOwnersNil() {
+	o.Owners.Set(nil)
+}
+
+// UnsetOwners ensures that no value is present for Owners, not even an explicit nil
+func (o *Machineidentitycapability) UnsetOwners() {
+	o.Owners.Unset()
 }
 
 // GetAttributes returns the Attributes field value if set, zero value otherwise.
@@ -631,14 +651,14 @@ func (o Machineidentitycapability) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Source) {
 		toSerialize["source"] = o.Source
 	}
-	if !IsNil(o.Resource) {
-		toSerialize["resource"] = o.Resource
+	if o.Resource.IsSet() {
+		toSerialize["resource"] = o.Resource.Get()
 	}
 	if !IsNil(o.DatasetId) {
 		toSerialize["datasetId"] = o.DatasetId
 	}
-	if !IsNil(o.Owners) {
-		toSerialize["owners"] = o.Owners
+	if o.Owners.IsSet() {
+		toSerialize["owners"] = o.Owners.Get()
 	}
 	if !IsNil(o.Attributes) {
 		toSerialize["attributes"] = o.Attributes

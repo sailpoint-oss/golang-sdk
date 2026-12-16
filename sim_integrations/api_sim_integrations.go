@@ -767,7 +767,7 @@ type ApiPatchBeforeProvisioningRuleV1Request struct {
 	ApiService *SIMIntegrationsAPIService
 	id string
 	xSailPointExperimental *string
-	jsonPatch *JsonPatch
+	jsonPatchOperation *[]JsonPatchOperation
 }
 
 // Use this header to enable this experimental API.
@@ -777,8 +777,8 @@ func (r ApiPatchBeforeProvisioningRuleV1Request) XSailPointExperimental(xSailPoi
 }
 
 // The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
-func (r ApiPatchBeforeProvisioningRuleV1Request) JsonPatch(jsonPatch JsonPatch) ApiPatchBeforeProvisioningRuleV1Request {
-	r.jsonPatch = &jsonPatch
+func (r ApiPatchBeforeProvisioningRuleV1Request) JsonPatchOperation(jsonPatchOperation []JsonPatchOperation) ApiPatchBeforeProvisioningRuleV1Request {
+	r.jsonPatchOperation = &jsonPatchOperation
 	return r
 }
 
@@ -839,8 +839,8 @@ func (a *SIMIntegrationsAPIService) PatchBeforeProvisioningRuleV1Execute(r ApiPa
 		r.xSailPointExperimental = &headerxSailPointExperimental
 	}
 	
-	if r.jsonPatch == nil {
-		return localVarReturnValue, nil, reportError("jsonPatch is required and must be specified")
+	if r.jsonPatchOperation == nil {
+		return localVarReturnValue, nil, reportError("jsonPatchOperation is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -862,7 +862,7 @@ func (a *SIMIntegrationsAPIService) PatchBeforeProvisioningRuleV1Execute(r ApiPa
 	}
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "X-SailPoint-Experimental", r.xSailPointExperimental, "simple", "")
 	// body params
-	localVarPostBody = r.jsonPatch
+	localVarPostBody = r.jsonPatchOperation
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -970,7 +970,7 @@ type ApiPatchSIMAttributesV1Request struct {
 	ApiService *SIMIntegrationsAPIService
 	id string
 	xSailPointExperimental *string
-	jsonPatch *JsonPatch
+	jsonPatchOperation *[]JsonPatchOperation
 }
 
 // Use this header to enable this experimental API.
@@ -980,8 +980,8 @@ func (r ApiPatchSIMAttributesV1Request) XSailPointExperimental(xSailPointExperim
 }
 
 // The JsonPatch object that describes the changes of SIM
-func (r ApiPatchSIMAttributesV1Request) JsonPatch(jsonPatch JsonPatch) ApiPatchSIMAttributesV1Request {
-	r.jsonPatch = &jsonPatch
+func (r ApiPatchSIMAttributesV1Request) JsonPatchOperation(jsonPatchOperation []JsonPatchOperation) ApiPatchSIMAttributesV1Request {
+	r.jsonPatchOperation = &jsonPatchOperation
 	return r
 }
 
@@ -1042,8 +1042,8 @@ func (a *SIMIntegrationsAPIService) PatchSIMAttributesV1Execute(r ApiPatchSIMAtt
 		r.xSailPointExperimental = &headerxSailPointExperimental
 	}
 	
-	if r.jsonPatch == nil {
-		return localVarReturnValue, nil, reportError("jsonPatch is required and must be specified")
+	if r.jsonPatchOperation == nil {
+		return localVarReturnValue, nil, reportError("jsonPatchOperation is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1065,7 +1065,7 @@ func (a *SIMIntegrationsAPIService) PatchSIMAttributesV1Execute(r ApiPatchSIMAtt
 	}
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "X-SailPoint-Experimental", r.xSailPointExperimental, "simple", "")
 	// body params
-	localVarPostBody = r.jsonPatch
+	localVarPostBody = r.jsonPatchOperation
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

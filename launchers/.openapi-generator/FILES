@@ -13,6 +13,7 @@ docs/GetLaunchersV1200Response.md
 docs/GetLaunchersV1401Response.md
 docs/GetLaunchersV1429Response.md
 docs/Launcher.md
+docs/LauncherError.md
 docs/LauncherOwner.md
 docs/LauncherReference.md
 docs/LauncherRequest.md
@@ -22,6 +23,7 @@ docs/LaunchersAPIdeveloperSite_code_examples.yaml
 docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/StartLauncherV1200Response.md
+docs/StartLauncherV1401Response.md
 git_push.sh
 go.mod
 go.sum
@@ -31,12 +33,14 @@ model_get_launchers_v1_200_response.go
 model_get_launchers_v1_401_response.go
 model_get_launchers_v1_429_response.go
 model_launcher.go
+model_launcher_error.go
 model_launcher_owner.go
 model_launcher_reference.go
 model_launcher_request.go
 model_launcher_request_reference.go
 model_locale_origin.go
 model_start_launcher_v1_200_response.go
+model_start_launcher_v1_401_response.go
 response.go
 test/api_launchers_test.go
 utils.go

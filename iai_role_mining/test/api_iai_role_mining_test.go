@@ -342,10 +342,9 @@ func Test_iai_role_mining_IAIRoleMiningAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var sessionId string
 		var potentialRoleId string
 
-		resp, httpRes, err := apiClient.IAIRoleMiningAPI.PatchPotentialRoleV1(context.Background(), sessionId, potentialRoleId).Execute()
+		resp, httpRes, err := apiClient.IAIRoleMiningAPI.PatchPotentialRoleV1(context.Background(), potentialRoleId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

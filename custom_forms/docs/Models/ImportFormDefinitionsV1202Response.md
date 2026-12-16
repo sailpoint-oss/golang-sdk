@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'ImportFormDefinitionsV1202Response', 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Errors** | Pointer to [**[]ImportFormDefinitionsV1202ResponseErrorsInner**](import-form-definitions-v1202-response-errors-inner) |  | [optional] 
-**ImportedObjects** | Pointer to [**[]ImportFormDefinitionsV1RequestInner**](import-form-definitions-v1-request-inner) |  | [optional] 
+**ImportedObjects** | Pointer to [**[]FormDefinitionSelfImportExportDto**](form-definition-self-import-export-dto) | References to the form definitions that were imported. | [optional] 
 **Infos** | Pointer to [**[]ImportFormDefinitionsV1202ResponseErrorsInner**](import-form-definitions-v1202-response-errors-inner) |  | [optional] 
 **Warnings** | Pointer to [**[]ImportFormDefinitionsV1202ResponseErrorsInner**](import-form-definitions-v1202-response-errors-inner) |  | [optional] 
 
@@ -66,20 +66,20 @@ HasErrors returns a boolean if a field has been set.
 
 ### GetImportedObjects
 
-`func (o *ImportFormDefinitionsV1202Response) GetImportedObjects() []ImportFormDefinitionsV1RequestInner`
+`func (o *ImportFormDefinitionsV1202Response) GetImportedObjects() []FormDefinitionSelfImportExportDto`
 
 GetImportedObjects returns the ImportedObjects field if non-nil, zero value otherwise.
 
 ### GetImportedObjectsOk
 
-`func (o *ImportFormDefinitionsV1202Response) GetImportedObjectsOk() (*[]ImportFormDefinitionsV1RequestInner, bool)`
+`func (o *ImportFormDefinitionsV1202Response) GetImportedObjectsOk() (*[]FormDefinitionSelfImportExportDto, bool)`
 
 GetImportedObjectsOk returns a tuple with the ImportedObjects field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetImportedObjects
 
-`func (o *ImportFormDefinitionsV1202Response) SetImportedObjects(v []ImportFormDefinitionsV1RequestInner)`
+`func (o *ImportFormDefinitionsV1202Response) SetImportedObjects(v []FormDefinitionSelfImportExportDto)`
 
 SetImportedObjects sets ImportedObjects field to given value.
 

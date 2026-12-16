@@ -222,9 +222,8 @@ paths:
                 host: www.example.com
                 accessKey: d******Y
                 identityAttribute: email
-                configProperties:
-                  skey: 6******B
-                  ikey: Q123WE45R6TY7890ZXCV
+                secretKey: 6******B
+                integrationKey: DI1234567890ABCDEFGH
               schema:
                 $ref: '#/components/schemas/MfaDuoConfig'
           description: The configuration of an Duo MFA method.
@@ -303,11 +302,10 @@ paths:
               mfaMethod: duo-web
               enabled: true
               host: www.example.com
-              accessKey: qw123Y3QlA5UqocYpdU3rEkzrK2D497y
+              accessKey: q******y
               identityAttribute: email
-              configProperties:
-                skey: 12q3WERlcUHWJmiMqyCXI3uOF7EaDJTbdeOp6E2B
-                ikey: Q123WE45R6TY7890ZXCV
+              secretKey: 1******B
+              integrationKey: DI1234567890ABCDEFGH
             schema:
               $ref: '#/components/schemas/MfaDuoConfig'
         required: true
@@ -321,9 +319,8 @@ paths:
                 host: www.example.com
                 accessKey: q******y
                 identityAttribute: email
-                configProperties:
-                  skey: 1******B
-                  ikey: Q123WE45R6TY7890ZXCV
+                secretKey: 1******B
+                integrationKey: DI1234567890ABCDEFGH
               schema:
                 $ref: '#/components/schemas/MfaDuoConfig'
           description: MFA configuration of an Duo MFA method.
@@ -407,7 +404,7 @@ paths:
                   enabled: true
                   projectId: known-user-key-project-id
                   identityAttribute: clearUserId
-                establishedIdentityFlowConfig:
+                establishIdentityFlowConfig:
                   enabled: true
                   projectId: established-identity-project-id
                   userProfileMatchingAttributes:
@@ -504,7 +501,7 @@ paths:
                 enabled: true
                 projectId: known-user-key-project-id
                 identityAttribute: clearUserId
-              establishedIdentityFlowConfig:
+              establishIdentityFlowConfig:
                 enabled: true
                 projectId: established-identity-project-id
                 userProfileMatchingAttributes:
@@ -534,7 +531,7 @@ paths:
                   enabled: true
                   projectId: known-user-key-project-id
                   identityAttribute: clearUserId
-                establishedIdentityFlowConfig:
+                establishIdentityFlowConfig:
                   enabled: true
                   projectId: established-identity-project-id
                   userProfileMatchingAttributes:
@@ -1135,14 +1132,13 @@ components:
       type: object
     MfaDuoConfig:
       example:
-        accessKey: qw123Y3QlA5UqocYpdU3rEkzrK2D497y
+        secretKey: 1******B
+        accessKey: q******y
         host: example.com
-        configProperties:
-          skey: qwERttyZx1CdlQye2Vwtbsjr3HKddy4BAiCXjc5x
-          ikey: Q123WE45R6TY7890ZXCV
         mfaMethod: duo-web
         enabled: true
         identityAttribute: email
+        integrationKey: DI1234567890ABCDEFGH
       properties:
         mfaMethod:
           description: Mfa method name
@@ -1160,8 +1156,13 @@ components:
           nullable: true
           type: string
         accessKey:
-          description: The secret key for authenticating requests to the MFA provider.
-          example: qw123Y3QlA5UqocYpdU3rEkzrK2D497y
+          description: "**Secret.** The secret key for authenticating requests to\
+            \ the MFA provider. Responses always mask this value: they show only its\
+            \ first and last character, for example `q******y`. In a PUT request,\
+            \ a masked value keeps the access key that is stored already. If the value\
+            \ is missing, the service generates one."
+          example: q******y
+          format: password
           nullable: true
           type: string
         identityAttribute:
@@ -1170,15 +1171,21 @@ components:
           example: email
           nullable: true
           type: string
-        configProperties:
-          additionalProperties: true
-          description: A map with additional config properties for the given MFA method
-            - duo-web.
-          example:
-            skey: qwERttyZx1CdlQye2Vwtbsjr3HKddy4BAiCXjc5x
-            ikey: Q123WE45R6TY7890ZXCV
+        secretKey:
+          description: "**Secret.** The Duo secret key (skey) of the Duo Web SDK application.\
+            \ Required in a PUT request. Responses always mask this value: they show\
+            \ only its first and last character, for example `1******B`. In a PUT\
+            \ request, a masked value keeps the secret key that is stored already."
+          example: 1******B
+          format: password
           nullable: true
-          type: object
+          type: string
+        integrationKey:
+          description: The Duo integration key (ikey) of the Duo Web SDK application.
+            Required in a PUT request.
+          example: DI1234567890ABCDEFGH
+          nullable: true
+          type: string
       title: Mfa Duo Config
       type: object
     Mfaclear1knownuserkeyflowconfig:
@@ -1318,16 +1325,14 @@ components:
       type: object
     MfaClear1Config:
       description: Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig`
-        or `establishedIdentityFlowConfig` must be configured.
+        or `establishIdentityFlowConfig` must be configured.
       example:
         knownUserKeyFlowConfig:
           projectId: projectId
           enabled: true
           identityAttribute: identityAttribute
-        apiKey: sk123Y3QlA5UqocYpdU3rEkzrK2D497O
-        mfaMethod: clear1
-        enabled: true
-        establishedIdentityFlowConfig:
+        apiKey: s******O
+        establishIdentityFlowConfig:
           projectId: projectId
           enabled: true
           userProfileMatchingAttributes:
@@ -1342,10 +1347,13 @@ components:
             line2: line2
             email: email
             line1: line1
+        mfaMethod: clear1
+        enabled: true
       properties:
         mfaMethod:
-          description: Mfa method name
+          description: Mfa method name. Null when the CLEAR1 method was never configured.
           example: clear1
+          nullable: true
           type: string
         enabled:
           default: false
@@ -1353,14 +1361,17 @@ components:
           example: true
           type: boolean
         apiKey:
-          description: "The API key for authenticating requests to the CLEAR1 provider.\
-            \ This field is always required, regardless of whether the MFA method\
-            \ is enabled. This value is masked in responses."
-          example: sk123Y3QlA5UqocYpdU3rEkzrK2D497O
+          description: "**Secret.** The API key for authenticating requests to the\
+            \ CLEAR1 provider. This field is always required in a PUT request, regardless\
+            \ of whether the MFA method is enabled. Responses mask this value. A GET\
+            \ response contains null when the CLEAR1 method was never configured."
+          example: s******O
+          format: password
+          nullable: true
           type: string
         knownUserKeyFlowConfig:
           $ref: '#/components/schemas/Mfaclear1knownuserkeyflowconfig'
-        establishedIdentityFlowConfig:
+        establishIdentityFlowConfig:
           $ref: '#/components/schemas/Mfaclear1establishedidentityflowconfig'
       required:
       - apiKey
@@ -1480,11 +1491,16 @@ components:
       type: object
     getMFAOktaConfigV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getMFAOktaConfigV1_429_response:
       example:

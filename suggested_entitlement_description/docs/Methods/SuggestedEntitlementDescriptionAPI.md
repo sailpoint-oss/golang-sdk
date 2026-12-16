@@ -27,7 +27,7 @@ Method | HTTP request | Description
 [**list-privileged-entitlement-recommendations-v1**](#list-privileged-entitlement-recommendations-v1) | **Get** `/privileged-recommendations/v1` | List privileged entitlement recommendations
 [**list-seds-v1**](#list-seds-v1) | **Get** `/suggested-entitlement-descriptions/v1` | List suggested entitlement descriptions
 [**patch-entitlement-recommendation-v1**](#patch-entitlement-recommendation-v1) | **Patch** `/entitlement-recommendations/v1/{id}` | Update an entitlement recommendation
-[**patch-sed-v1**](#patch-sed-v1) | **Patch** `/suggested-entitlement-descriptions/v1` | Patch suggested entitlement description
+[**patch-sed-v1**](#patch-sed-v1) | **Patch** `/suggested-entitlement-descriptions/v1/{id}` | Patch suggested entitlement description
 [**submit-entitlement-recommendations-assignment-v1**](#submit-entitlement-recommendations-assignment-v1) | **Post** `/entitlement-recommendations/v1/assign` | Assign entitlement recommendations for review
 [**submit-sed-approval-v1**](#submit-sed-approval-v1) | **Post** `/suggested-entitlement-description-approvals/v1` | Submit bulk approval request
 [**submit-sed-assignment-v1**](#submit-sed-assignment-v1) | **Post** `/suggested-entitlement-description-assignments/v1` | Submit sed assignment request
@@ -68,7 +68,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]BulkApproveEntitlementRecommendationResult**](../models/bulk-approve-entitlement-recommendation-result)
+[**BulkApproveEntitlementRecommendationResponse**](../models/bulk-approve-entitlement-recommendation-response)
 
 ### HTTP request headers
 
@@ -118,7 +118,7 @@ func main() {
 	    fmt.Fprintf(os.Stderr, "Error when calling `SuggestedEntitlementDescriptionAPI.ApproveBulkEntitlementRecommendationsV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `ApproveBulkEntitlementRecommendationsV1`: []BulkApproveEntitlementRecommendationResult
+    // response from `ApproveBulkEntitlementRecommendationsV1`: BulkApproveEntitlementRecommendationResponse
     fmt.Fprintf(os.Stdout, "Response from `SuggestedEntitlementDescriptionAPI.ApproveBulkEntitlementRecommendationsV1`: %v\n", resp)
 }
 ```
@@ -901,7 +901,7 @@ Other parameters are passed through a pointer to a apiSubmitSedApprovalV1Request
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **sedApproval** | [**[]SedApproval**](../models/sed-approval) | Sed Approval | 
+ **sedApproval** | [**SedApproval**](../models/sed-approval) | Sed Approval | 
 
 ### Return type
 
@@ -909,7 +909,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json-patch+json
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
@@ -927,9 +927,11 @@ import (
 )
 
 func main() {
-    sedapprovalJson := []byte(``) // []SedApproval | Sed Approval
+    sedapprovalJson := []byte(`{
+          "items" : [ "016629d1-1d25-463f-97f3-c66868466502" ]
+        }`) // SedApproval | Sed Approval
 
-    var sedApproval []suggested_entitlement_description.SedApproval
+    var sedApproval suggested_entitlement_description.SedApproval
     if err := json.Unmarshal(sedapprovalJson, &sedApproval); err != nil {
       fmt.Println("Error:", err)
       return

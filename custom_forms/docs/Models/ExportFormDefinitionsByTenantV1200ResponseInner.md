@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'ExportFormDefinitionsByTenantV1200Res
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Object** | Pointer to [**FormDefinitionResponse**](form-definition-response) |  | [optional] 
-**Self** | Pointer to [**ExportFormDefinitionsByTenantV1200ResponseInnerSelf**](export-form-definitions-by-tenant-v1200-response-inner-self) |  | [optional] 
+**Self** | Pointer to [**FormDefinitionSelfImportExportDto**](form-definition-self-import-export-dto) |  | [optional] 
 **Version** | Pointer to **int32** |  | [optional] 
 
 ## Methods
@@ -65,20 +65,20 @@ HasObject returns a boolean if a field has been set.
 
 ### GetSelf
 
-`func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelf() ExportFormDefinitionsByTenantV1200ResponseInnerSelf`
+`func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelf() FormDefinitionSelfImportExportDto`
 
 GetSelf returns the Self field if non-nil, zero value otherwise.
 
 ### GetSelfOk
 
-`func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelfOk() (*ExportFormDefinitionsByTenantV1200ResponseInnerSelf, bool)`
+`func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelfOk() (*FormDefinitionSelfImportExportDto, bool)`
 
 GetSelfOk returns a tuple with the Self field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSelf
 
-`func (o *ExportFormDefinitionsByTenantV1200ResponseInner) SetSelf(v ExportFormDefinitionsByTenantV1200ResponseInnerSelf)`
+`func (o *ExportFormDefinitionsByTenantV1200ResponseInner) SetSelf(v FormDefinitionSelfImportExportDto)`
 
 SetSelf sets Self field to given value.
 

@@ -17,6 +17,7 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
+	"os"
 )
 
 
@@ -192,6 +193,13 @@ type ApiCreateConnectorCustomizerVersionV1Request struct {
 	ctx context.Context
 	ApiService *ConnectorCustomizersAPIService
 	id string
+	body *os.File
+}
+
+// A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
+func (r ApiCreateConnectorCustomizerVersionV1Request) Body(body *os.File) ApiCreateConnectorCustomizerVersionV1Request {
+	r.body = body
+	return r
 }
 
 func (r ApiCreateConnectorCustomizerVersionV1Request) Execute() (*ConnectorCustomizerVersionCreateResponse, *http.Response, error) {
@@ -202,8 +210,6 @@ func (r ApiCreateConnectorCustomizerVersionV1Request) Execute() (*ConnectorCusto
 CreateConnectorCustomizerVersionV1 Creates a connector customizer version
 
 Creates a new version for the customizer.
-
-**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id The id of the connector customizer.
@@ -238,9 +244,12 @@ func (a *ConnectorCustomizersAPIService) CreateConnectorCustomizerVersionV1Execu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.body == nil {
+		return localVarReturnValue, nil, reportError("body is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/zip"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -256,6 +265,8 @@ func (a *ConnectorCustomizersAPIService) CreateConnectorCustomizerVersionV1Execu
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.body
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -133,7 +133,7 @@ paths:
                 status: ACTIVE
                 created: 2023-01-01T12:00:00Z
                 modified: 2023-01-02T12:00:00Z
-                associatedIdentitiesCount: 10
+                identityCount: 10
                 id: beb02a57-010f-4c29-a6d2-fae9628bda73
                 name: Identity And Detail Management
                 description: This is a description of the custom user level.
@@ -333,7 +333,7 @@ paths:
                 status: DRAFT
                 created: 2023-01-01T12:00:00Z
                 modified: 2023-01-02T12:00:00Z
-                associatedIdentitiesCount: 0
+                identityCount: 0
                 id: beb02a57-010f-4c29-a6d2-fae9628bda73
                 name: Identity And Detail Management
                 description: This is a description of the custom user level.
@@ -531,21 +531,13 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                errorName: NotFoundException
+                errorMessage: "Could not find user level [6e110911-5984-491b-be74-2707980a46a7]"
+                trackingId: c41fcb8b9e8b40bcb30e9e61d49cad0d
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/publishCustomUserLevelV1_404_response'
+          description: Not Found - the user level with the given ID does not exist.
         "429":
           content:
             application/json:
@@ -642,21 +634,13 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                errorName: NotFoundException
+                errorMessage: "Could not find user level [6e110911-5984-491b-be74-2707980a46a7]"
+                trackingId: c41fcb8b9e8b40bcb30e9e61d49cad0d
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/publishCustomUserLevelV1_404_response'
+          description: Not Found - the user level with the given ID does not exist.
         "429":
           content:
             application/json:
@@ -726,7 +710,7 @@ paths:
                 status: ACTIVE
                 created: 2023-01-01T12:00:00Z
                 modified: 2023-01-02T12:00:00Z
-                associatedIdentitiesCount: 10
+                identityCount: 10
                 id: beb02a57-010f-4c29-a6d2-fae9628bda73
                 name: Identity And Detail Management
                 description: This is a description of the custom user level.
@@ -809,21 +793,13 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                errorName: NotFoundException
+                errorMessage: "Could not find user level [6e110911-5984-491b-be74-2707980a46a7]"
+                trackingId: c41fcb8b9e8b40bcb30e9e61d49cad0d
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/publishCustomUserLevelV1_404_response'
+          description: Not Found - the user level with the given ID does not exist.
         "429":
           content:
             application/json:
@@ -900,7 +876,9 @@ paths:
                   value:
                   - idn:ui-workgroup-management
             schema:
-              $ref: '#/components/schemas/JsonPatch'
+              items:
+                $ref: '#/components/schemas/JsonPatchOperation'
+              type: array
         description: |
           JSON Patch payload for updating the user level.
             - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.
@@ -918,7 +896,7 @@ paths:
                 status: ACTIVE
                 created: 2023-01-01T12:00:00Z
                 modified: 2023-01-02T12:00:00Z
-                associatedIdentitiesCount: 10
+                identityCount: 10
                 id: beb02a57-010f-4c29-a6d2-fae9628bda73
                 name: Identity And Detail Management
                 description: This is a description of the custom user level.
@@ -1013,21 +991,13 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                errorName: NotFoundException
+                errorMessage: "Could not find user level [6e110911-5984-491b-be74-2707980a46a7]"
+                trackingId: c41fcb8b9e8b40bcb30e9e61d49cad0d
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/publishCustomUserLevelV1_404_response'
+          description: Not Found - the user level with the given ID does not exist.
         "429":
           content:
             application/json:
@@ -1724,12 +1694,23 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: Internal Server Error - Returned if there is an unexpected error.
+    "404-2":
+      content:
+        application/json:
+          example:
+            errorName: NotFoundException
+            errorMessage: "Could not find user level [6e110911-5984-491b-be74-2707980a46a7]"
+            trackingId: c41fcb8b9e8b40bcb30e9e61d49cad0d
+          schema:
+            $ref: '#/components/schemas/publishCustomUserLevelV1_404_response'
+      description: Not Found - the user level with the given ID does not exist.
   schemas:
     RightSetDTO:
       description: "A RightSetDTO represents a collection of rights that assigned\
         \ to capability or scope, enabling them to possess specific rights to access\
         \ corresponding APIs."
       example:
+        deprecate: false
         rightSetIds:
         - idn:ui-right-set-example-update
         - idn:ui-right-set-example-delete
@@ -1796,6 +1777,12 @@ components:
           description: Indicates whether the RightSet is UI-assignable.
           example: true
           type: boolean
+        deprecate:
+          default: false
+          description: Indicates whether the RightSet is deprecated. A deprecated
+            RightSet should not be assigned to new user levels.
+          example: false
+          type: boolean
         translatedName:
           description: The translated name of the RightSet.
           example: Translated Right Set Name
@@ -1811,6 +1798,249 @@ components:
           example: idn:ui-parent-example
           nullable: true
           type: string
+      type: object
+    OwnerReference:
+      description: Owner of the object.
+      example:
+        name: support
+        id: 2c9180a46faadee4016fb4e018c20639
+        type: IDENTITY
+      nullable: true
+      properties:
+        type:
+          description: "Owner type. This field must be either left null or set to\
+            \ 'IDENTITY' on input, otherwise a 400 Bad Request error will result."
+          enum:
+          - IDENTITY
+          example: IDENTITY
+          type: string
+        id:
+          description: Owner's identity ID.
+          example: 2c9180a46faadee4016fb4e018c20639
+          type: string
+        name:
+          description: "Owner's name. It may be left null or omitted in a POST or\
+            \ PATCH. If set, it must match the current value of the owner's display\
+            \ name, otherwise a 400 Bad Request error will result."
+          example: support
+          type: string
+      type: object
+    UserLevelSummaryDTO:
+      description: "It represents a summary of a user level, including its metadata,\
+        \ attributes, and associated properties."
+      example:
+        owner:
+          name: support
+          id: 2c9180a46faadee4016fb4e018c20639
+          type: IDENTITY
+        translatedRemove: Remove Message
+        created: 2023-01-01T12:00:00Z
+        legacyGroup: ORG_ADMIN
+        custom: true
+        description: This is a description of the CustomUserLevel.
+        translatedDescription: Translated description of the custom user level.
+        identityCount: 10
+        translatedName: Translated Custom User Level Name
+        adminAssignable: true
+        rightSets:
+        - deprecate: false
+          rightSetIds:
+          - idn:ui-right-set-example-update
+          - idn:ui-right-set-example-delete
+          rights:
+          - idn:ui-right-set-example:read
+          - idn:ui-right-set-example:write
+          name: Right Set Name
+          uiAssignable: true
+          description: This is a description of the RightSet.
+          translatedDescription: This is a translated description of the RightSet.
+          id: idn:ui-right-set-example
+          uiAssignableChildRightSetIds:
+          - idn:ui-right-set-example-detail
+          - idn:ui-right-set-example-management
+          category: identity
+          translatedName: Translated Right Set Name
+          parentId: idn:ui-parent-example
+        - deprecate: false
+          rightSetIds:
+          - idn:ui-right-set-example-update
+          - idn:ui-right-set-example-delete
+          rights:
+          - idn:ui-right-set-example:read
+          - idn:ui-right-set-example:write
+          name: Right Set Name
+          uiAssignable: true
+          description: This is a description of the RightSet.
+          translatedDescription: This is a translated description of the RightSet.
+          id: idn:ui-right-set-example
+          uiAssignableChildRightSetIds:
+          - idn:ui-right-set-example-detail
+          - idn:ui-right-set-example-management
+          category: identity
+          translatedName: Translated Right Set Name
+          parentId: idn:ui-parent-example
+        translatedGrant: Grant Message
+        name: Custom User Level Name
+        modified: 2023-01-02T12:00:00Z
+        id: beb02a57-010f-4c29-a6d2-fae9628bda73
+        status: Active
+      properties:
+        id:
+          description: The unique identifier of the UserLevel.
+          example: beb02a57-010f-4c29-a6d2-fae9628bda73
+          type: string
+        name:
+          description: The human-readable name of the UserLevel.
+          example: Custom User Level Name
+          type: string
+        description:
+          description: A human-readable description of the UserLevel.
+          example: This is a description of the CustomUserLevel.
+          nullable: true
+          type: string
+        legacyGroup:
+          description: "The legacy group associated with the UserLevel, used for backward\
+            \ compatibility for the UserLevel id."
+          example: ORG_ADMIN
+          nullable: true
+          type: string
+        rightSets:
+          description: List of RightSets associated with the UserLevel.
+          items:
+            $ref: '#/components/schemas/RightSetDTO'
+          type: array
+        custom:
+          default: true
+          description: Indicates whether the UserLevel is custom.
+          example: true
+          type: boolean
+        adminAssignable:
+          default: true
+          description: Indicates whether the UserLevel is admin-assignable.
+          example: true
+          type: boolean
+        translatedName:
+          description: The translated name of the UserLevel.
+          example: Translated Custom User Level Name
+          nullable: true
+          type: string
+        translatedGrant:
+          description: The translated grant message for the UserLevel.
+          example: Grant Message
+          nullable: true
+          type: string
+        translatedRemove:
+          description: The translated remove message for the UserLevel.
+          example: Remove Message
+          nullable: true
+          type: string
+        owner:
+          $ref: '#/components/schemas/OwnerReference'
+        status:
+          description: The status of the UserLevel.
+          enum:
+          - ACTIVE
+          - DRAFT
+          example: Active
+          type: string
+        created:
+          description: The creation timestamp of the UserLevel.
+          example: 2023-01-01T12:00:00Z
+          format: date-time
+          type: string
+        modified:
+          description: The last modification timestamp of the UserLevel.
+          example: 2023-01-02T12:00:00Z
+          format: date-time
+          type: string
+        identityCount:
+          description: The number of identities that have the UserLevel.
+          example: 10
+          format: int32
+          nullable: true
+          type: integer
+        translatedDescription:
+          description: The translated description of the UserLevel.
+          example: Translated description of the custom user level.
+          nullable: true
+          type: string
+      type: object
+    LocaleOrigin:
+      description: "An indicator of how the locale was selected. *DEFAULT* means the\
+        \ locale is the system default. *REQUEST* means the locale was selected from\
+        \ the request context (i.e., best match based on the *Accept-Language* header).\
+        \ Additional values may be added in the future without notice."
+      enum:
+      - DEFAULT
+      - REQUEST
+      - null
+      example: DEFAULT
+      nullable: true
+      type: string
+    ErrorMessageDto:
+      example:
+        localeOrigin: DEFAULT
+        text: The request was syntactically correct but its content is semantically
+          invalid.
+        locale: en-US
+      properties:
+        locale:
+          description: "The locale for the message text, a BCP 47 language tag."
+          example: en-US
+          nullable: true
+          type: string
+        localeOrigin:
+          $ref: '#/components/schemas/LocaleOrigin'
+        text:
+          description: Actual text of the error message in the indicated locale.
+          example: The request was syntactically correct but its content is semantically
+            invalid.
+          type: string
+      title: Error Message Dto
+      type: object
+    ErrorResponseDto:
+      example:
+        causes:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        messages:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        detailCode: 400.1 Bad Request Content
+        trackingId: e7eab60924f64aa284175b9fa3309599
+      properties:
+        detailCode:
+          description: Fine-grained error code providing more detail of the error.
+          example: 400.1 Bad Request Content
+          type: string
+        trackingId:
+          description: Unique tracking id for the error.
+          example: e7eab60924f64aa284175b9fa3309599
+          type: string
+        messages:
+          description: Generic localized reason for error
+          items:
+            $ref: '#/components/schemas/ErrorMessageDto'
+          type: array
+        causes:
+          description: Plain-text descriptive reasons to provide additional detail
+            to the text provided in the messages field
+          items:
+            $ref: '#/components/schemas/ErrorMessageDto'
+          type: array
+      title: Error Response Dto
       type: object
     DtoType:
       description: An enumeration of the types of DTOs supported within the IdentityNow
@@ -1932,229 +2162,6 @@ components:
           type: array
       title: Public Identity
       type: object
-    UserLevelSummaryDTO:
-      description: "It represents a summary of a user level, including its metadata,\
-        \ attributes, and associated properties."
-      example:
-        owner:
-          manager:
-            name: Thomas Edison
-            id: 2c9180a46faadee4016fb4e018c20639
-            type: IDENTITY
-          name: Alison Ferguso
-          alias: alison.ferguso
-          attributes:
-          - name: Country
-            value: US
-            key: country
-          - name: Country
-            value: US
-            key: country
-          id: 2c9180857182305e0171993735622948
-          identityState: ACTIVE
-          email: alison.ferguso@acme-solar.com
-          status: Active
-        translatedRemove: Remove Message
-        created: 2023-01-01T12:00:00Z
-        legacyGroup: ORG_ADMIN
-        custom: true
-        description: This is a description of the CustomUserLevel.
-        associatedIdentitiesCount: 10
-        translatedName: Translated Custom User Level Name
-        adminAssignable: true
-        rightSets:
-        - rightSetIds:
-          - idn:ui-right-set-example-update
-          - idn:ui-right-set-example-delete
-          rights:
-          - idn:ui-right-set-example:read
-          - idn:ui-right-set-example:write
-          name: Right Set Name
-          uiAssignable: true
-          description: This is a description of the RightSet.
-          translatedDescription: This is a translated description of the RightSet.
-          id: idn:ui-right-set-example
-          uiAssignableChildRightSetIds:
-          - idn:ui-right-set-example-detail
-          - idn:ui-right-set-example-management
-          category: identity
-          translatedName: Translated Right Set Name
-          parentId: idn:ui-parent-example
-        - rightSetIds:
-          - idn:ui-right-set-example-update
-          - idn:ui-right-set-example-delete
-          rights:
-          - idn:ui-right-set-example:read
-          - idn:ui-right-set-example:write
-          name: Right Set Name
-          uiAssignable: true
-          description: This is a description of the RightSet.
-          translatedDescription: This is a translated description of the RightSet.
-          id: idn:ui-right-set-example
-          uiAssignableChildRightSetIds:
-          - idn:ui-right-set-example-detail
-          - idn:ui-right-set-example-management
-          category: identity
-          translatedName: Translated Right Set Name
-          parentId: idn:ui-parent-example
-        translatedGrant: Grant Message
-        name: Custom User Level Name
-        modified: 2023-01-02T12:00:00Z
-        id: beb02a57-010f-4c29-a6d2-fae9628bda73
-        status: Active
-      properties:
-        id:
-          description: The unique identifier of the UserLevel.
-          example: beb02a57-010f-4c29-a6d2-fae9628bda73
-          type: string
-        name:
-          description: The human-readable name of the UserLevel.
-          example: Custom User Level Name
-          type: string
-        description:
-          description: A human-readable description of the UserLevel.
-          example: This is a description of the CustomUserLevel.
-          nullable: true
-          type: string
-        legacyGroup:
-          description: "The legacy group associated with the UserLevel, used for backward\
-            \ compatibility for the UserLevel id."
-          example: ORG_ADMIN
-          nullable: true
-          type: string
-        rightSets:
-          description: List of RightSets associated with the UserLevel.
-          items:
-            $ref: '#/components/schemas/RightSetDTO'
-          type: array
-        custom:
-          default: true
-          description: Indicates whether the UserLevel is custom.
-          example: true
-          type: boolean
-        adminAssignable:
-          default: true
-          description: Indicates whether the UserLevel is admin-assignable.
-          example: true
-          type: boolean
-        translatedName:
-          description: The translated name of the UserLevel.
-          example: Translated Custom User Level Name
-          nullable: true
-          type: string
-        translatedGrant:
-          description: The translated grant message for the UserLevel.
-          example: Grant Message
-          nullable: true
-          type: string
-        translatedRemove:
-          description: The translated remove message for the UserLevel.
-          example: Remove Message
-          nullable: true
-          type: string
-        owner:
-          $ref: '#/components/schemas/PublicIdentity'
-        status:
-          description: The status of the UserLevel.
-          enum:
-          - ACTIVE
-          - DRAFT
-          example: Active
-          type: string
-        created:
-          description: The creation timestamp of the UserLevel.
-          example: 2023-01-01T12:00:00Z
-          format: date-time
-          type: string
-        modified:
-          description: The last modification timestamp of the UserLevel.
-          example: 2023-01-02T12:00:00Z
-          format: date-time
-          type: string
-        associatedIdentitiesCount:
-          description: The count of associated identities for the UserLevel.
-          example: 10
-          format: int32
-          nullable: true
-          type: integer
-      type: object
-    LocaleOrigin:
-      description: "An indicator of how the locale was selected. *DEFAULT* means the\
-        \ locale is the system default. *REQUEST* means the locale was selected from\
-        \ the request context (i.e., best match based on the *Accept-Language* header).\
-        \ Additional values may be added in the future without notice."
-      enum:
-      - DEFAULT
-      - REQUEST
-      - null
-      example: DEFAULT
-      nullable: true
-      type: string
-    ErrorMessageDto:
-      example:
-        localeOrigin: DEFAULT
-        text: The request was syntactically correct but its content is semantically
-          invalid.
-        locale: en-US
-      properties:
-        locale:
-          description: "The locale for the message text, a BCP 47 language tag."
-          example: en-US
-          nullable: true
-          type: string
-        localeOrigin:
-          $ref: '#/components/schemas/LocaleOrigin'
-        text:
-          description: Actual text of the error message in the indicated locale.
-          example: The request was syntactically correct but its content is semantically
-            invalid.
-          type: string
-      title: Error Message Dto
-      type: object
-    ErrorResponseDto:
-      example:
-        causes:
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        messages:
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        detailCode: 400.1 Bad Request Content
-        trackingId: e7eab60924f64aa284175b9fa3309599
-      properties:
-        detailCode:
-          description: Fine-grained error code providing more detail of the error.
-          example: 400.1 Bad Request Content
-          type: string
-        trackingId:
-          description: Unique tracking id for the error.
-          example: e7eab60924f64aa284175b9fa3309599
-          type: string
-        messages:
-          description: Generic localized reason for error
-          items:
-            $ref: '#/components/schemas/ErrorMessageDto'
-          type: array
-        causes:
-          description: Plain-text descriptive reasons to provide additional detail
-            to the text provided in the messages field
-          items:
-            $ref: '#/components/schemas/ErrorMessageDto'
-          type: array
-      title: Error Response Dto
-      type: object
     UserLevelRequest:
       description: Payload containing details for creating a custom user level.
       example:
@@ -2263,24 +2270,6 @@ components:
       - path
       title: Json Patch Operation
       type: object
-    JsonPatch:
-      description: "A JSONPatch document as defined by [RFC 6902 - JSON Patch](https://tools.ietf.org/html/rfc6902)"
-      example:
-        operations:
-        - op: replace
-          path: /description
-          value: New description
-        - op: replace
-          path: /description
-          value: New description
-      properties:
-        operations:
-          description: Operations to be applied
-          items:
-            $ref: '#/components/schemas/JsonPatchOperation'
-          type: array
-      title: Json Patch
-      type: object
     NestedConfig:
       description: A NestedConfig
       example:
@@ -2324,6 +2313,7 @@ components:
           - idn:ui-child-one-example
           - idn:ui-child-two-example
           parentId: idn:ui-parent-example
+        totalChildrenCount: 2
         children:
           id: idn:ui-identity-details-example
           name: Identity Details
@@ -2354,11 +2344,18 @@ components:
           nullable: true
           type: string
         category:
-          description: The category of the RightSet.
+          description: The category of the RightSet. Null when the RightSet has no
+            category.
           example: identity
+          nullable: true
           type: string
         nestedConfig:
           $ref: '#/components/schemas/NestedConfig'
+        totalChildrenCount:
+          description: The total number of descendant RightSets of this RightSet.
+          example: 2
+          format: int32
+          type: integer
         children:
           description: List of child HierarchicalRightSets.
           example:
@@ -2419,11 +2416,16 @@ components:
       type: object
     listUserLevelsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listUserLevelsV1_429_response:
       example:
@@ -2432,6 +2434,27 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
+      type: object
+    publishCustomUserLevelV1_404_response:
+      description: The error body that the user level service returns when the user
+        level does not exist.
+      example:
+        errorName: NotFoundException
+        errorMessage: "Could not find user level [6e110911-5984-491b-be74-2707980a46a7]"
+        trackingId: c41fcb8b9e8b40bcb30e9e61d49cad0d
+      properties:
+        errorName:
+          description: The name of the error.
+          example: NotFoundException
+          type: string
+        errorMessage:
+          description: A description of the error.
+          example: "Could not find user level [6e110911-5984-491b-be74-2707980a46a7]"
+          type: string
+        trackingId:
+          description: Unique tracking id for the error.
+          example: c41fcb8b9e8b40bcb30e9e61d49cad0d
+          type: string
       type: object
     PublicIdentity_attributes_inner:
       example:
@@ -2466,6 +2489,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

@@ -15,10 +15,10 @@ tags: ['SDK', 'Software Development Kit', 'MultiHostIntegrationsConnectorAttribu
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Password** | Pointer to **string** | Password. | [optional] 
-**ConnectorFiles** | Pointer to **string** | Connector file. | [optional] 
+**Password** | Pointer to **NullableString** | Password. | [optional] 
+**ConnectorFiles** | Pointer to **NullableString** | Connector file. | [optional] 
 **AuthType** | Pointer to **string** | Authentication type. | [optional] 
-**User** | Pointer to **string** | Username. | [optional] 
+**User** | Pointer to **NullableString** | Username. | [optional] 
 
 ## Methods
 
@@ -64,6 +64,16 @@ SetPassword sets Password field to given value.
 
 HasPassword returns a boolean if a field has been set.
 
+### SetPasswordNil
+
+`func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetPasswordNil(b bool)`
+
+ SetPasswordNil sets the value for Password to be an explicit nil
+
+### UnsetPassword
+`func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) UnsetPassword()`
+
+UnsetPassword ensures that no value is present for Password, not even an explicit nil
 ### GetConnectorFiles
 
 `func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) GetConnectorFiles() string`
@@ -89,6 +99,16 @@ SetConnectorFiles sets ConnectorFiles field to given value.
 
 HasConnectorFiles returns a boolean if a field has been set.
 
+### SetConnectorFilesNil
+
+`func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetConnectorFilesNil(b bool)`
+
+ SetConnectorFilesNil sets the value for ConnectorFiles to be an explicit nil
+
+### UnsetConnectorFiles
+`func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) UnsetConnectorFiles()`
+
+UnsetConnectorFiles ensures that no value is present for ConnectorFiles, not even an explicit nil
 ### GetAuthType
 
 `func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) GetAuthType() string`
@@ -139,4 +159,14 @@ SetUser sets User field to given value.
 
 HasUser returns a boolean if a field has been set.
 
+### SetUserNil
+
+`func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetUserNil(b bool)`
+
+ SetUserNil sets the value for User to be an explicit nil
+
+### UnsetUser
+`func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) UnsetUser()`
+
+UnsetUser ensures that no value is present for User, not even an explicit nil
 

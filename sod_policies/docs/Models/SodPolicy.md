@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **Modified** | Pointer to **SailPointTime** | The time when this SOD policy is modified. | [optional] [readonly] 
 **Description** | Pointer to **NullableString** | Optional description of the SOD policy | [optional] 
 **OwnerRef** | Pointer to [**SodPolicyOwnerRef**](sod-policy-owner-ref) |  | [optional] 
+**CreatorRef** | Pointer to [**NullableSodPolicyCreatorRef**](sod-policy-creator-ref) |  | [optional] 
 **SecondaryOwnerRefs** | Pointer to [**[]SodPolicySecondaryOwnerRefsInner**](sod-policy-secondary-owner-refs-inner) | Additional owners of the SOD policy.(Max 10). Applicable only to Conflicting Access Based policies. | [optional] 
 **AllowedControls** | Pointer to [**[]SodPolicyAllowedControlsInner**](sod-policy-allowed-controls-inner) | Compensating or other controls allowed for this policy.(Max 10). Applicable only to Conflicting Access Based policies. | [optional] 
 **Level** | Pointer to **NullableString** | Policy severity or priority level. Applicable only to Conflicting Access Based policies. If not specified, default will be HIGH. | [optional] 
@@ -36,6 +37,8 @@ Name | Type | Description | Notes
 **Scheduled** | Pointer to **bool** | defines whether a policy has been scheduled or not | [optional] [default to false]
 **Type** | Pointer to **string** | whether a policy is query based or conflicting access based | [optional] [default to "GENERAL"]
 **ConflictingAccessCriteria** | Pointer to [**NullableConflictingAccessCriteria**](conflicting-access-criteria) |  | [optional] 
+**PreventSetting** | Pointer to **NullableString** | Preventive setting of the policy. It controls what happens to an access request that would cause a violation of this policy, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. `null` when no preventive setting is configured for the policy. | [optional] 
+**ApprovalGuidance** | Pointer to **NullableString** | Guidance text that is shown to approvers of an access request that would cause a violation of this policy. `null` when no guidance is configured. | [optional] 
 
 ## Methods
 
@@ -216,6 +219,41 @@ SetOwnerRef sets OwnerRef field to given value.
 
 HasOwnerRef returns a boolean if a field has been set.
 
+### GetCreatorRef
+
+`func (o *SodPolicy) GetCreatorRef() SodPolicyCreatorRef`
+
+GetCreatorRef returns the CreatorRef field if non-nil, zero value otherwise.
+
+### GetCreatorRefOk
+
+`func (o *SodPolicy) GetCreatorRefOk() (*SodPolicyCreatorRef, bool)`
+
+GetCreatorRefOk returns a tuple with the CreatorRef field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCreatorRef
+
+`func (o *SodPolicy) SetCreatorRef(v SodPolicyCreatorRef)`
+
+SetCreatorRef sets CreatorRef field to given value.
+
+### HasCreatorRef
+
+`func (o *SodPolicy) HasCreatorRef() bool`
+
+HasCreatorRef returns a boolean if a field has been set.
+
+### SetCreatorRefNil
+
+`func (o *SodPolicy) SetCreatorRefNil(b bool)`
+
+ SetCreatorRefNil sets the value for CreatorRef to be an explicit nil
+
+### UnsetCreatorRef
+`func (o *SodPolicy) UnsetCreatorRef()`
+
+UnsetCreatorRef ensures that no value is present for CreatorRef, not even an explicit nil
 ### GetSecondaryOwnerRefs
 
 `func (o *SodPolicy) GetSecondaryOwnerRefs() []SodPolicySecondaryOwnerRefsInner`
@@ -661,4 +699,74 @@ HasConflictingAccessCriteria returns a boolean if a field has been set.
 `func (o *SodPolicy) UnsetConflictingAccessCriteria()`
 
 UnsetConflictingAccessCriteria ensures that no value is present for ConflictingAccessCriteria, not even an explicit nil
+### GetPreventSetting
+
+`func (o *SodPolicy) GetPreventSetting() string`
+
+GetPreventSetting returns the PreventSetting field if non-nil, zero value otherwise.
+
+### GetPreventSettingOk
+
+`func (o *SodPolicy) GetPreventSettingOk() (*string, bool)`
+
+GetPreventSettingOk returns a tuple with the PreventSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreventSetting
+
+`func (o *SodPolicy) SetPreventSetting(v string)`
+
+SetPreventSetting sets PreventSetting field to given value.
+
+### HasPreventSetting
+
+`func (o *SodPolicy) HasPreventSetting() bool`
+
+HasPreventSetting returns a boolean if a field has been set.
+
+### SetPreventSettingNil
+
+`func (o *SodPolicy) SetPreventSettingNil(b bool)`
+
+ SetPreventSettingNil sets the value for PreventSetting to be an explicit nil
+
+### UnsetPreventSetting
+`func (o *SodPolicy) UnsetPreventSetting()`
+
+UnsetPreventSetting ensures that no value is present for PreventSetting, not even an explicit nil
+### GetApprovalGuidance
+
+`func (o *SodPolicy) GetApprovalGuidance() string`
+
+GetApprovalGuidance returns the ApprovalGuidance field if non-nil, zero value otherwise.
+
+### GetApprovalGuidanceOk
+
+`func (o *SodPolicy) GetApprovalGuidanceOk() (*string, bool)`
+
+GetApprovalGuidanceOk returns a tuple with the ApprovalGuidance field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApprovalGuidance
+
+`func (o *SodPolicy) SetApprovalGuidance(v string)`
+
+SetApprovalGuidance sets ApprovalGuidance field to given value.
+
+### HasApprovalGuidance
+
+`func (o *SodPolicy) HasApprovalGuidance() bool`
+
+HasApprovalGuidance returns a boolean if a field has been set.
+
+### SetApprovalGuidanceNil
+
+`func (o *SodPolicy) SetApprovalGuidanceNil(b bool)`
+
+ SetApprovalGuidanceNil sets the value for ApprovalGuidance to be an explicit nil
+
+### UnsetApprovalGuidance
+`func (o *SodPolicy) UnsetApprovalGuidance()`
+
+UnsetApprovalGuidance ensures that no value is present for ApprovalGuidance, not even an explicit nil
 

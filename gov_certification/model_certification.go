@@ -25,11 +25,11 @@ type Certification struct {
 	Phase CertificationPhase `json:"phase"`
 	ReviewProgress *CertificationReviewProgress `json:"reviewProgress,omitempty"`
 	// The due date of the certification.
-	DueDate SailPointTime `json:"dueDate"`
+	DueDate NullableTime `json:"dueDate"`
 	// The date the reviewer signed off on the certification. Omitted until the certification is signed off.
-	DateSigned *SailPointTime `json:"dateSigned,omitempty"`
+	DateSigned NullableTime `json:"dateSigned,omitempty"`
 	// The date the certification was finished.
-	DateFinished *SailPointTime `json:"dateFinished,omitempty"`
+	DateFinished NullableTime `json:"dateFinished,omitempty"`
 	Reviewer CertificationReviewer `json:"reviewer"`
 	Reassignment *Reassignment `json:"reassignment,omitempty"`
 	// Indicates if all certification decisions have been made.
@@ -61,7 +61,7 @@ type _Certification Certification
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCertification(campaignRef CampaignReference, phase CertificationPhase, dueDate SailPointTime, reviewer CertificationReviewer, completed bool, decisionsMade int32, decisionsTotal int32, completedSubjects int32, totalSubjects int32) *Certification {
+func NewCertification(campaignRef CampaignReference, phase CertificationPhase, dueDate NullableTime, reviewer CertificationReviewer, completed bool, decisionsMade int32, decisionsTotal int32, completedSubjects int32, totalSubjects int32) *Certification {
 	this := Certification{}
 	this.CampaignRef = campaignRef
 	this.Phase = phase
@@ -168,91 +168,113 @@ func (o *Certification) SetReviewProgress(v CertificationReviewProgress) {
 }
 
 // GetDueDate returns the DueDate field value
+// If the value is explicit nil, the zero value for SailPointTime will be returned
 func (o *Certification) GetDueDate() SailPointTime {
-	if o == nil {
+	if o == nil || o.DueDate.Get() == nil {
 		var ret SailPointTime
 		return ret
 	}
 
-	return o.DueDate
+	return *o.DueDate.Get()
 }
 
 // GetDueDateOk returns a tuple with the DueDate field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Certification) GetDueDateOk() (*SailPointTime, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DueDate, true
+	return o.DueDate.Get(), o.DueDate.IsSet()
 }
 
 // SetDueDate sets field value
 func (o *Certification) SetDueDate(v SailPointTime) {
-	o.DueDate = v
+	o.DueDate.Set(&v)
 }
 
-// GetDateSigned returns the DateSigned field value if set, zero value otherwise.
+// GetDateSigned returns the DateSigned field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Certification) GetDateSigned() SailPointTime {
-	if o == nil || IsNil(o.DateSigned) {
+	if o == nil || IsNil(o.DateSigned.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.DateSigned
+	return *o.DateSigned.Get()
 }
 
 // GetDateSignedOk returns a tuple with the DateSigned field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Certification) GetDateSignedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.DateSigned) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DateSigned, true
+	return o.DateSigned.Get(), o.DateSigned.IsSet()
 }
 
 // HasDateSigned returns a boolean if a field has been set.
 func (o *Certification) HasDateSigned() bool {
-	if o != nil && !IsNil(o.DateSigned) {
+	if o != nil && o.DateSigned.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDateSigned gets a reference to the given SailPointTime and assigns it to the DateSigned field.
+// SetDateSigned gets a reference to the given NullableTime and assigns it to the DateSigned field.
 func (o *Certification) SetDateSigned(v SailPointTime) {
-	o.DateSigned = &v
+	o.DateSigned.Set(&v)
+}
+// SetDateSignedNil sets the value for DateSigned to be an explicit nil
+func (o *Certification) SetDateSignedNil() {
+	o.DateSigned.Set(nil)
 }
 
-// GetDateFinished returns the DateFinished field value if set, zero value otherwise.
+// UnsetDateSigned ensures that no value is present for DateSigned, not even an explicit nil
+func (o *Certification) UnsetDateSigned() {
+	o.DateSigned.Unset()
+}
+
+// GetDateFinished returns the DateFinished field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Certification) GetDateFinished() SailPointTime {
-	if o == nil || IsNil(o.DateFinished) {
+	if o == nil || IsNil(o.DateFinished.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.DateFinished
+	return *o.DateFinished.Get()
 }
 
 // GetDateFinishedOk returns a tuple with the DateFinished field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Certification) GetDateFinishedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.DateFinished) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DateFinished, true
+	return o.DateFinished.Get(), o.DateFinished.IsSet()
 }
 
 // HasDateFinished returns a boolean if a field has been set.
 func (o *Certification) HasDateFinished() bool {
-	if o != nil && !IsNil(o.DateFinished) {
+	if o != nil && o.DateFinished.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDateFinished gets a reference to the given SailPointTime and assigns it to the DateFinished field.
+// SetDateFinished gets a reference to the given NullableTime and assigns it to the DateFinished field.
 func (o *Certification) SetDateFinished(v SailPointTime) {
-	o.DateFinished = &v
+	o.DateFinished.Set(&v)
+}
+// SetDateFinishedNil sets the value for DateFinished to be an explicit nil
+func (o *Certification) SetDateFinishedNil() {
+	o.DateFinished.Set(nil)
+}
+
+// UnsetDateFinished ensures that no value is present for DateFinished, not even an explicit nil
+func (o *Certification) UnsetDateFinished() {
+	o.DateFinished.Unset()
 }
 
 // GetReviewer returns the Reviewer field value
@@ -606,12 +628,12 @@ func (o Certification) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReviewProgress) {
 		toSerialize["reviewProgress"] = o.ReviewProgress
 	}
-	toSerialize["dueDate"] = o.DueDate
-	if !IsNil(o.DateSigned) {
-		toSerialize["dateSigned"] = o.DateSigned
+	toSerialize["dueDate"] = o.DueDate.Get()
+	if o.DateSigned.IsSet() {
+		toSerialize["dateSigned"] = o.DateSigned.Get()
 	}
-	if !IsNil(o.DateFinished) {
-		toSerialize["dateFinished"] = o.DateFinished
+	if o.DateFinished.IsSet() {
+		toSerialize["dateFinished"] = o.DateFinished.Get()
 	}
 	toSerialize["reviewer"] = o.Reviewer
 	if !IsNil(o.Reassignment) {

@@ -16,6 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'ViolationPrediction', 'V1ViolationPre
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ViolationContexts** | Pointer to [**[]ViolationContext**](violation-context) | List of Violation Contexts | [optional] 
+**PreventSetting** | Pointer to **string** | The preventive setting that applies to the predicted violations. It tells the caller how to handle the access request, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. The value is `NONE` when no preventive setting applies, for example when no violation is predicted. | [optional] 
 
 ## Methods
 
@@ -60,5 +61,30 @@ SetViolationContexts sets ViolationContexts field to given value.
 `func (o *ViolationPrediction) HasViolationContexts() bool`
 
 HasViolationContexts returns a boolean if a field has been set.
+
+### GetPreventSetting
+
+`func (o *ViolationPrediction) GetPreventSetting() string`
+
+GetPreventSetting returns the PreventSetting field if non-nil, zero value otherwise.
+
+### GetPreventSettingOk
+
+`func (o *ViolationPrediction) GetPreventSettingOk() (*string, bool)`
+
+GetPreventSettingOk returns a tuple with the PreventSetting field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPreventSetting
+
+`func (o *ViolationPrediction) SetPreventSetting(v string)`
+
+SetPreventSetting sets PreventSetting field to given value.
+
+### HasPreventSetting
+
+`func (o *ViolationPrediction) HasPreventSetting() bool`
+
+HasPreventSetting returns a boolean if a field has been set.
 
 

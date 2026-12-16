@@ -28,6 +28,10 @@ Name | Type | Description | Notes
 **IsDynamicSchema** | Pointer to **bool** | Determines whether the dynamic output schema is returned in place of the action's output schema. The dynamic schema lists non-static properties, like properties of a workflow form where each form has different fields. These will be provided dynamically based on available form fields. | [optional] 
 **OutputSchema** | Pointer to **map[string]interface{}** | Example output schema | [optional] 
 **InputExample** | Pointer to **map[string]interface{}** | Example trigger payload if applicable | [optional] 
+**InputSchema** | Pointer to **map[string]interface{}** | JSON schema of the trigger payload, if the trigger defines one. | [optional] 
+**OutputExample** | Pointer to **map[string]interface{}** | Example of the output that an `INTERNAL` trigger expects from the workflow, if applicable. | [optional] 
+**OutputTranslationRules** | Pointer to [**map[string]WorkflowLibraryTriggerOutputTranslationRulesValue**](workflow-library-trigger-output-translation-rules-value) | For `INTERNAL` triggers, maps each output field of the trigger to the action and the path in the action's output that it is taken from. | [optional] 
+**RequiredActions** | Pointer to [**[]WorkflowLibraryTriggerRequiredActionsInner**](workflow-library-trigger-required-actions-inner) | For `INTERNAL` triggers, the actions that the workflow must contain. | [optional] 
 **FilterMode** | Pointer to **[]string** | Modes that the trigger uses, however no filterMode means the trigger is not filtered | [optional] 
 
 ## Methods
@@ -394,6 +398,106 @@ HasInputExample returns a boolean if a field has been set.
 `func (o *ListCompleteWorkflowLibraryV1200ResponseInner) UnsetInputExample()`
 
 UnsetInputExample ensures that no value is present for InputExample, not even an explicit nil
+### GetInputSchema
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetInputSchema() map[string]interface{}`
+
+GetInputSchema returns the InputSchema field if non-nil, zero value otherwise.
+
+### GetInputSchemaOk
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetInputSchemaOk() (*map[string]interface{}, bool)`
+
+GetInputSchemaOk returns a tuple with the InputSchema field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInputSchema
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) SetInputSchema(v map[string]interface{})`
+
+SetInputSchema sets InputSchema field to given value.
+
+### HasInputSchema
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) HasInputSchema() bool`
+
+HasInputSchema returns a boolean if a field has been set.
+
+### GetOutputExample
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetOutputExample() map[string]interface{}`
+
+GetOutputExample returns the OutputExample field if non-nil, zero value otherwise.
+
+### GetOutputExampleOk
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetOutputExampleOk() (*map[string]interface{}, bool)`
+
+GetOutputExampleOk returns a tuple with the OutputExample field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOutputExample
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) SetOutputExample(v map[string]interface{})`
+
+SetOutputExample sets OutputExample field to given value.
+
+### HasOutputExample
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) HasOutputExample() bool`
+
+HasOutputExample returns a boolean if a field has been set.
+
+### GetOutputTranslationRules
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetOutputTranslationRules() map[string]WorkflowLibraryTriggerOutputTranslationRulesValue`
+
+GetOutputTranslationRules returns the OutputTranslationRules field if non-nil, zero value otherwise.
+
+### GetOutputTranslationRulesOk
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetOutputTranslationRulesOk() (*map[string]WorkflowLibraryTriggerOutputTranslationRulesValue, bool)`
+
+GetOutputTranslationRulesOk returns a tuple with the OutputTranslationRules field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOutputTranslationRules
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) SetOutputTranslationRules(v map[string]WorkflowLibraryTriggerOutputTranslationRulesValue)`
+
+SetOutputTranslationRules sets OutputTranslationRules field to given value.
+
+### HasOutputTranslationRules
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) HasOutputTranslationRules() bool`
+
+HasOutputTranslationRules returns a boolean if a field has been set.
+
+### GetRequiredActions
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetRequiredActions() []WorkflowLibraryTriggerRequiredActionsInner`
+
+GetRequiredActions returns the RequiredActions field if non-nil, zero value otherwise.
+
+### GetRequiredActionsOk
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetRequiredActionsOk() (*[]WorkflowLibraryTriggerRequiredActionsInner, bool)`
+
+GetRequiredActionsOk returns a tuple with the RequiredActions field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRequiredActions
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) SetRequiredActions(v []WorkflowLibraryTriggerRequiredActionsInner)`
+
+SetRequiredActions sets RequiredActions field to given value.
+
+### HasRequiredActions
+
+`func (o *ListCompleteWorkflowLibraryV1200ResponseInner) HasRequiredActions() bool`
+
+HasRequiredActions returns a boolean if a field has been set.
+
 ### GetFilterMode
 
 `func (o *ListCompleteWorkflowLibraryV1200ResponseInner) GetFilterMode() []string`

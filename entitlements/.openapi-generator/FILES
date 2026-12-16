@@ -24,7 +24,6 @@ docs/EntitlementSourceResetBaseReferenceDto.md
 docs/EntitlementV2.md
 docs/EntitlementV2AccessModelMetadata.md
 docs/EntitlementV2Owner.md
-docs/EntitlementV2PrivilegeLevel.md
 docs/EntitlementV2Source.md
 docs/Entitlementmetadatabulkupdatebyfilterrequest.md
 docs/Entitlementmetadatabulkupdatebyidrequest.md
@@ -65,7 +64,6 @@ model_entitlement_source_reset_base_reference_dto.go
 model_entitlement_v2.go
 model_entitlement_v2_access_model_metadata.go
 model_entitlement_v2_owner.go
-model_entitlement_v2_privilege_level.go
 model_entitlement_v2_source.go
 model_entitlementmetadatabulkupdatebyfilterrequest.go
 model_entitlementmetadatabulkupdatebyidrequest.go

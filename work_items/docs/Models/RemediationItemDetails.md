@@ -16,9 +16,9 @@ tags: ['SDK', 'Software Development Kit', 'RemediationItemDetails', 'V1Remediati
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The ID of the certification | [optional] 
-**TargetId** | Pointer to **string** | The ID of the certification target | [optional] 
-**TargetName** | Pointer to **string** | The name of the certification target | [optional] 
-**TargetDisplayName** | Pointer to **string** | The display name of the certification target | [optional] 
+**TargetId** | Pointer to **NullableString** | The ID of the certification target | [optional] 
+**TargetName** | Pointer to **NullableString** | The name of the certification target | [optional] 
+**TargetDisplayName** | Pointer to **NullableString** | The display name of the certification target | [optional] 
 **ApplicationName** | Pointer to **string** | The name of the application/source | [optional] 
 **AttributeName** | Pointer to **string** | The name of the attribute being certified | [optional] 
 **AttributeOperation** | Pointer to **string** | The operation of the certification on the attribute | [optional] 
@@ -94,6 +94,16 @@ SetTargetId sets TargetId field to given value.
 
 HasTargetId returns a boolean if a field has been set.
 
+### SetTargetIdNil
+
+`func (o *RemediationItemDetails) SetTargetIdNil(b bool)`
+
+ SetTargetIdNil sets the value for TargetId to be an explicit nil
+
+### UnsetTargetId
+`func (o *RemediationItemDetails) UnsetTargetId()`
+
+UnsetTargetId ensures that no value is present for TargetId, not even an explicit nil
 ### GetTargetName
 
 `func (o *RemediationItemDetails) GetTargetName() string`
@@ -119,6 +129,16 @@ SetTargetName sets TargetName field to given value.
 
 HasTargetName returns a boolean if a field has been set.
 
+### SetTargetNameNil
+
+`func (o *RemediationItemDetails) SetTargetNameNil(b bool)`
+
+ SetTargetNameNil sets the value for TargetName to be an explicit nil
+
+### UnsetTargetName
+`func (o *RemediationItemDetails) UnsetTargetName()`
+
+UnsetTargetName ensures that no value is present for TargetName, not even an explicit nil
 ### GetTargetDisplayName
 
 `func (o *RemediationItemDetails) GetTargetDisplayName() string`
@@ -144,6 +164,16 @@ SetTargetDisplayName sets TargetDisplayName field to given value.
 
 HasTargetDisplayName returns a boolean if a field has been set.
 
+### SetTargetDisplayNameNil
+
+`func (o *RemediationItemDetails) SetTargetDisplayNameNil(b bool)`
+
+ SetTargetDisplayNameNil sets the value for TargetDisplayName to be an explicit nil
+
+### UnsetTargetDisplayName
+`func (o *RemediationItemDetails) UnsetTargetDisplayName()`
+
+UnsetTargetDisplayName ensures that no value is present for TargetDisplayName, not even an explicit nil
 ### GetApplicationName
 
 `func (o *RemediationItemDetails) GetApplicationName() string`

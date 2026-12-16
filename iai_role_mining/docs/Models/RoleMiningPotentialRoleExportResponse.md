@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **MinEntitlementPopularity** | Pointer to **int32** | The minimum popularity among identities in the role which an entitlement must have to be included in the report | [optional] 
 **IncludeCommonAccess** | Pointer to **bool** | If false, do not include entitlements that are highly popular among the entire orginization | [optional] 
 **ExportId** | Pointer to **string** | ID used to reference this export | [optional] 
+**Progress** | Pointer to **int32** | The progress of this export, in percent. | [optional] 
 **Status** | Pointer to **RoleMiningPotentialRoleExportState** |  | [optional] 
 
 ## Methods
@@ -113,6 +114,31 @@ SetExportId sets ExportId field to given value.
 `func (o *RoleMiningPotentialRoleExportResponse) HasExportId() bool`
 
 HasExportId returns a boolean if a field has been set.
+
+### GetProgress
+
+`func (o *RoleMiningPotentialRoleExportResponse) GetProgress() int32`
+
+GetProgress returns the Progress field if non-nil, zero value otherwise.
+
+### GetProgressOk
+
+`func (o *RoleMiningPotentialRoleExportResponse) GetProgressOk() (*int32, bool)`
+
+GetProgressOk returns a tuple with the Progress field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProgress
+
+`func (o *RoleMiningPotentialRoleExportResponse) SetProgress(v int32)`
+
+SetProgress sets Progress field to given value.
+
+### HasProgress
+
+`func (o *RoleMiningPotentialRoleExportResponse) HasProgress() bool`
+
+HasProgress returns a boolean if a field has been set.
 
 ### GetStatus
 

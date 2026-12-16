@@ -39,7 +39,7 @@ type CompletedApproval struct {
 	Owner *OwnerDto `json:"owner,omitempty"`
 	RequestedObject *RequestableObjectReference `json:"requestedObject,omitempty"`
 	RequesterComment *CompletedApprovalRequesterComment `json:"requesterComment,omitempty"`
-	ReviewerComment *CompletedApprovalReviewerComment `json:"reviewerComment,omitempty"`
+	ReviewerComment NullableCommentDto `json:"reviewerComment,omitempty"`
 	// The history of the previous reviewers comments.
 	PreviousReviewersComments []CommentDto `json:"previousReviewersComments,omitempty"`
 	// The history of approval forward action.
@@ -54,11 +54,11 @@ type CompletedApproval struct {
 	// The remove date or sunset date that was assigned at the time of the request.
 	CurrentRemoveDate NullableTime `json:"currentRemoveDate,omitempty"`
 	// The date the role or access profile or entitlement is/will assigned to the specified identity.
-	StartDate *SailPointTime `json:"startDate,omitempty"`
+	StartDate NullableTime `json:"startDate,omitempty"`
 	// If true, then the request is to change the start date or sunrise date.
-	StartUpdateRequested *bool `json:"startUpdateRequested,omitempty"`
+	StartDateUpdateRequested *bool `json:"startDateUpdateRequested,omitempty"`
 	// The start date or sunrise date that was assigned at the time of the request.
-	CurrentStartDate *SailPointTime `json:"currentStartDate,omitempty"`
+	CurrentStartDate NullableTime `json:"currentStartDate,omitempty"`
 	SodViolationContext NullableSodViolationContextCheckCompleted `json:"sodViolationContext,omitempty"`
 	PreApprovalTriggerResult NullableCompletedApprovalPreApprovalTriggerResult `json:"preApprovalTriggerResult,omitempty"`
 	// Arbitrary key-value pairs provided during the request.
@@ -71,6 +71,9 @@ type CompletedApproval struct {
 	// JIT (Just-In-Time) details for the requested access item, if applicable.
 	JitDetails []EntitlementStateSnapshotJitDetail `json:"jitDetails,omitempty"`
 	Form *PendingApprovalForm `json:"form,omitempty"`
+	// Indicates whether the requested access item is privileged, if known.
+	Privileged NullableString `json:"privileged,omitempty"`
+	AssignmentContext NullablePendingApprovalAssignmentContext `json:"assignmentContext,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -86,8 +89,8 @@ func NewCompletedApproval() *CompletedApproval {
 	this.CommentRequiredWhenRejected = &commentRequiredWhenRejected
 	var removeDateUpdateRequested bool = false
 	this.RemoveDateUpdateRequested = &removeDateUpdateRequested
-	var startUpdateRequested bool = false
-	this.StartUpdateRequested = &startUpdateRequested
+	var startDateUpdateRequested bool = false
+	this.StartDateUpdateRequested = &startDateUpdateRequested
 	return &this
 }
 
@@ -100,8 +103,8 @@ func NewCompletedApprovalWithDefaults() *CompletedApproval {
 	this.CommentRequiredWhenRejected = &commentRequiredWhenRejected
 	var removeDateUpdateRequested bool = false
 	this.RemoveDateUpdateRequested = &removeDateUpdateRequested
-	var startUpdateRequested bool = false
-	this.StartUpdateRequested = &startUpdateRequested
+	var startDateUpdateRequested bool = false
+	this.StartDateUpdateRequested = &startDateUpdateRequested
 	return &this
 }
 
@@ -531,36 +534,46 @@ func (o *CompletedApproval) SetRequesterComment(v CompletedApprovalRequesterComm
 	o.RequesterComment = &v
 }
 
-// GetReviewerComment returns the ReviewerComment field value if set, zero value otherwise.
-func (o *CompletedApproval) GetReviewerComment() CompletedApprovalReviewerComment {
-	if o == nil || IsNil(o.ReviewerComment) {
-		var ret CompletedApprovalReviewerComment
+// GetReviewerComment returns the ReviewerComment field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CompletedApproval) GetReviewerComment() CommentDto {
+	if o == nil || IsNil(o.ReviewerComment.Get()) {
+		var ret CommentDto
 		return ret
 	}
-	return *o.ReviewerComment
+	return *o.ReviewerComment.Get()
 }
 
 // GetReviewerCommentOk returns a tuple with the ReviewerComment field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CompletedApproval) GetReviewerCommentOk() (*CompletedApprovalReviewerComment, bool) {
-	if o == nil || IsNil(o.ReviewerComment) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CompletedApproval) GetReviewerCommentOk() (*CommentDto, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ReviewerComment, true
+	return o.ReviewerComment.Get(), o.ReviewerComment.IsSet()
 }
 
 // HasReviewerComment returns a boolean if a field has been set.
 func (o *CompletedApproval) HasReviewerComment() bool {
-	if o != nil && !IsNil(o.ReviewerComment) {
+	if o != nil && o.ReviewerComment.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetReviewerComment gets a reference to the given CompletedApprovalReviewerComment and assigns it to the ReviewerComment field.
-func (o *CompletedApproval) SetReviewerComment(v CompletedApprovalReviewerComment) {
-	o.ReviewerComment = &v
+// SetReviewerComment gets a reference to the given NullableCommentDto and assigns it to the ReviewerComment field.
+func (o *CompletedApproval) SetReviewerComment(v CommentDto) {
+	o.ReviewerComment.Set(&v)
+}
+// SetReviewerCommentNil sets the value for ReviewerComment to be an explicit nil
+func (o *CompletedApproval) SetReviewerCommentNil() {
+	o.ReviewerComment.Set(nil)
+}
+
+// UnsetReviewerComment ensures that no value is present for ReviewerComment, not even an explicit nil
+func (o *CompletedApproval) UnsetReviewerComment() {
+	o.ReviewerComment.Unset()
 }
 
 // GetPreviousReviewersComments returns the PreviousReviewersComments field value if set, zero value otherwise.
@@ -807,100 +820,120 @@ func (o *CompletedApproval) UnsetCurrentRemoveDate() {
 	o.CurrentRemoveDate.Unset()
 }
 
-// GetStartDate returns the StartDate field value if set, zero value otherwise.
+// GetStartDate returns the StartDate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CompletedApproval) GetStartDate() SailPointTime {
-	if o == nil || IsNil(o.StartDate) {
+	if o == nil || IsNil(o.StartDate.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.StartDate
+	return *o.StartDate.Get()
 }
 
 // GetStartDateOk returns a tuple with the StartDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CompletedApproval) GetStartDateOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.StartDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.StartDate, true
+	return o.StartDate.Get(), o.StartDate.IsSet()
 }
 
 // HasStartDate returns a boolean if a field has been set.
 func (o *CompletedApproval) HasStartDate() bool {
-	if o != nil && !IsNil(o.StartDate) {
+	if o != nil && o.StartDate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetStartDate gets a reference to the given SailPointTime and assigns it to the StartDate field.
+// SetStartDate gets a reference to the given NullableTime and assigns it to the StartDate field.
 func (o *CompletedApproval) SetStartDate(v SailPointTime) {
-	o.StartDate = &v
+	o.StartDate.Set(&v)
+}
+// SetStartDateNil sets the value for StartDate to be an explicit nil
+func (o *CompletedApproval) SetStartDateNil() {
+	o.StartDate.Set(nil)
 }
 
-// GetStartUpdateRequested returns the StartUpdateRequested field value if set, zero value otherwise.
-func (o *CompletedApproval) GetStartUpdateRequested() bool {
-	if o == nil || IsNil(o.StartUpdateRequested) {
+// UnsetStartDate ensures that no value is present for StartDate, not even an explicit nil
+func (o *CompletedApproval) UnsetStartDate() {
+	o.StartDate.Unset()
+}
+
+// GetStartDateUpdateRequested returns the StartDateUpdateRequested field value if set, zero value otherwise.
+func (o *CompletedApproval) GetStartDateUpdateRequested() bool {
+	if o == nil || IsNil(o.StartDateUpdateRequested) {
 		var ret bool
 		return ret
 	}
-	return *o.StartUpdateRequested
+	return *o.StartDateUpdateRequested
 }
 
-// GetStartUpdateRequestedOk returns a tuple with the StartUpdateRequested field value if set, nil otherwise
+// GetStartDateUpdateRequestedOk returns a tuple with the StartDateUpdateRequested field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CompletedApproval) GetStartUpdateRequestedOk() (*bool, bool) {
-	if o == nil || IsNil(o.StartUpdateRequested) {
+func (o *CompletedApproval) GetStartDateUpdateRequestedOk() (*bool, bool) {
+	if o == nil || IsNil(o.StartDateUpdateRequested) {
 		return nil, false
 	}
-	return o.StartUpdateRequested, true
+	return o.StartDateUpdateRequested, true
 }
 
-// HasStartUpdateRequested returns a boolean if a field has been set.
-func (o *CompletedApproval) HasStartUpdateRequested() bool {
-	if o != nil && !IsNil(o.StartUpdateRequested) {
+// HasStartDateUpdateRequested returns a boolean if a field has been set.
+func (o *CompletedApproval) HasStartDateUpdateRequested() bool {
+	if o != nil && !IsNil(o.StartDateUpdateRequested) {
 		return true
 	}
 
 	return false
 }
 
-// SetStartUpdateRequested gets a reference to the given bool and assigns it to the StartUpdateRequested field.
-func (o *CompletedApproval) SetStartUpdateRequested(v bool) {
-	o.StartUpdateRequested = &v
+// SetStartDateUpdateRequested gets a reference to the given bool and assigns it to the StartDateUpdateRequested field.
+func (o *CompletedApproval) SetStartDateUpdateRequested(v bool) {
+	o.StartDateUpdateRequested = &v
 }
 
-// GetCurrentStartDate returns the CurrentStartDate field value if set, zero value otherwise.
+// GetCurrentStartDate returns the CurrentStartDate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CompletedApproval) GetCurrentStartDate() SailPointTime {
-	if o == nil || IsNil(o.CurrentStartDate) {
+	if o == nil || IsNil(o.CurrentStartDate.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.CurrentStartDate
+	return *o.CurrentStartDate.Get()
 }
 
 // GetCurrentStartDateOk returns a tuple with the CurrentStartDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CompletedApproval) GetCurrentStartDateOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.CurrentStartDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CurrentStartDate, true
+	return o.CurrentStartDate.Get(), o.CurrentStartDate.IsSet()
 }
 
 // HasCurrentStartDate returns a boolean if a field has been set.
 func (o *CompletedApproval) HasCurrentStartDate() bool {
-	if o != nil && !IsNil(o.CurrentStartDate) {
+	if o != nil && o.CurrentStartDate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCurrentStartDate gets a reference to the given SailPointTime and assigns it to the CurrentStartDate field.
+// SetCurrentStartDate gets a reference to the given NullableTime and assigns it to the CurrentStartDate field.
 func (o *CompletedApproval) SetCurrentStartDate(v SailPointTime) {
-	o.CurrentStartDate = &v
+	o.CurrentStartDate.Set(&v)
+}
+// SetCurrentStartDateNil sets the value for CurrentStartDate to be an explicit nil
+func (o *CompletedApproval) SetCurrentStartDateNil() {
+	o.CurrentStartDate.Set(nil)
+}
+
+// UnsetCurrentStartDate ensures that no value is present for CurrentStartDate, not even an explicit nil
+func (o *CompletedApproval) UnsetCurrentStartDate() {
+	o.CurrentStartDate.Unset()
 }
 
 // GetSodViolationContext returns the SodViolationContext field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1201,6 +1234,90 @@ func (o *CompletedApproval) SetForm(v PendingApprovalForm) {
 	o.Form = &v
 }
 
+// GetPrivileged returns the Privileged field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CompletedApproval) GetPrivileged() string {
+	if o == nil || IsNil(o.Privileged.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Privileged.Get()
+}
+
+// GetPrivilegedOk returns a tuple with the Privileged field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CompletedApproval) GetPrivilegedOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Privileged.Get(), o.Privileged.IsSet()
+}
+
+// HasPrivileged returns a boolean if a field has been set.
+func (o *CompletedApproval) HasPrivileged() bool {
+	if o != nil && o.Privileged.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivileged gets a reference to the given NullableString and assigns it to the Privileged field.
+func (o *CompletedApproval) SetPrivileged(v string) {
+	o.Privileged.Set(&v)
+}
+// SetPrivilegedNil sets the value for Privileged to be an explicit nil
+func (o *CompletedApproval) SetPrivilegedNil() {
+	o.Privileged.Set(nil)
+}
+
+// UnsetPrivileged ensures that no value is present for Privileged, not even an explicit nil
+func (o *CompletedApproval) UnsetPrivileged() {
+	o.Privileged.Unset()
+}
+
+// GetAssignmentContext returns the AssignmentContext field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CompletedApproval) GetAssignmentContext() PendingApprovalAssignmentContext {
+	if o == nil || IsNil(o.AssignmentContext.Get()) {
+		var ret PendingApprovalAssignmentContext
+		return ret
+	}
+	return *o.AssignmentContext.Get()
+}
+
+// GetAssignmentContextOk returns a tuple with the AssignmentContext field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CompletedApproval) GetAssignmentContextOk() (*PendingApprovalAssignmentContext, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AssignmentContext.Get(), o.AssignmentContext.IsSet()
+}
+
+// HasAssignmentContext returns a boolean if a field has been set.
+func (o *CompletedApproval) HasAssignmentContext() bool {
+	if o != nil && o.AssignmentContext.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAssignmentContext gets a reference to the given NullablePendingApprovalAssignmentContext and assigns it to the AssignmentContext field.
+func (o *CompletedApproval) SetAssignmentContext(v PendingApprovalAssignmentContext) {
+	o.AssignmentContext.Set(&v)
+}
+// SetAssignmentContextNil sets the value for AssignmentContext to be an explicit nil
+func (o *CompletedApproval) SetAssignmentContextNil() {
+	o.AssignmentContext.Set(nil)
+}
+
+// UnsetAssignmentContext ensures that no value is present for AssignmentContext, not even an explicit nil
+func (o *CompletedApproval) UnsetAssignmentContext() {
+	o.AssignmentContext.Unset()
+}
+
 func (o CompletedApproval) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1250,8 +1367,8 @@ func (o CompletedApproval) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RequesterComment) {
 		toSerialize["requesterComment"] = o.RequesterComment
 	}
-	if !IsNil(o.ReviewerComment) {
-		toSerialize["reviewerComment"] = o.ReviewerComment
+	if o.ReviewerComment.IsSet() {
+		toSerialize["reviewerComment"] = o.ReviewerComment.Get()
 	}
 	if !IsNil(o.PreviousReviewersComments) {
 		toSerialize["previousReviewersComments"] = o.PreviousReviewersComments
@@ -1274,14 +1391,14 @@ func (o CompletedApproval) ToMap() (map[string]interface{}, error) {
 	if o.CurrentRemoveDate.IsSet() {
 		toSerialize["currentRemoveDate"] = o.CurrentRemoveDate.Get()
 	}
-	if !IsNil(o.StartDate) {
-		toSerialize["startDate"] = o.StartDate
+	if o.StartDate.IsSet() {
+		toSerialize["startDate"] = o.StartDate.Get()
 	}
-	if !IsNil(o.StartUpdateRequested) {
-		toSerialize["startUpdateRequested"] = o.StartUpdateRequested
+	if !IsNil(o.StartDateUpdateRequested) {
+		toSerialize["startDateUpdateRequested"] = o.StartDateUpdateRequested
 	}
-	if !IsNil(o.CurrentStartDate) {
-		toSerialize["currentStartDate"] = o.CurrentStartDate
+	if o.CurrentStartDate.IsSet() {
+		toSerialize["currentStartDate"] = o.CurrentStartDate.Get()
 	}
 	if o.SodViolationContext.IsSet() {
 		toSerialize["sodViolationContext"] = o.SodViolationContext.Get()
@@ -1306,6 +1423,12 @@ func (o CompletedApproval) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Form) {
 		toSerialize["form"] = o.Form
+	}
+	if o.Privileged.IsSet() {
+		toSerialize["privileged"] = o.Privileged.Get()
+	}
+	if o.AssignmentContext.IsSet() {
+		toSerialize["assignmentContext"] = o.AssignmentContext.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -1351,7 +1474,7 @@ func (o *CompletedApproval) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "removeDateUpdateRequested")
 		delete(additionalProperties, "currentRemoveDate")
 		delete(additionalProperties, "startDate")
-		delete(additionalProperties, "startUpdateRequested")
+		delete(additionalProperties, "startDateUpdateRequested")
 		delete(additionalProperties, "currentStartDate")
 		delete(additionalProperties, "sodViolationContext")
 		delete(additionalProperties, "preApprovalTriggerResult")
@@ -1361,6 +1484,8 @@ func (o *CompletedApproval) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "maxPermittedAccessDuration")
 		delete(additionalProperties, "jitDetails")
 		delete(additionalProperties, "form")
+		delete(additionalProperties, "privileged")
+		delete(additionalProperties, "assignmentContext")
 		o.AdditionalProperties = additionalProperties
 	}
 

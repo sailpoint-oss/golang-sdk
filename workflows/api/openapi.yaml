@@ -68,6 +68,18 @@ paths:
           minimum: 0
           type: integer
         style: form
+      - description: "Whether to return the daily execution counters of each workflow\
+          \ (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`).\
+          \ Any value other than `false` returns them."
+        example: false
+        explode: true
+        in: query
+        name: includeExecCount
+        required: false
+        schema:
+          default: true
+          type: boolean
+        style: form
       responses:
         "200":
           content:
@@ -142,6 +154,12 @@ paths:
       - Workflows
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds
+          for each client ID.
     post:
       description: Create a new workflow with the desired trigger and steps specified
         in the request body.
@@ -284,7 +302,9 @@ paths:
                   trigger:
                     type: SCHEDULED
                     attributes:
-                      cronString: 0 * */3 */5 *
+                      frequency: cronSchedule
+                      cronString: 0 9 * * 1
+                      timeZone: America/Chicago
               External Trigger:
                 description: Workflow initiated by an external trigger
                 value:
@@ -329,8 +349,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+                $ref: '#/components/schemas/createWorkflowV1_400_response'
+          description: Client Error - Returned if the request body is invalid. Workflow
+            validation errors (for example a duplicate name or an invalid trigger
+            or step) use the workflow validation error body; other errors use the
+            standard error body.
         "401":
           content:
             application/json:
@@ -389,6 +412,12 @@ paths:
       - Workflows
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds
+          for each client ID.
   /workflows/v1/{id}:
     delete:
       description: Delete a workflow.  **Enabled workflows cannot be deleted**.  They
@@ -440,6 +469,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -471,6 +518,12 @@ paths:
       summary: Delete workflow by id
       tags:
       - Workflows
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds
+          for each client ID.
     get:
       description: Get a single workflow by id.
       operationId: getWorkflowV1
@@ -573,6 +626,12 @@ paths:
       summary: Get workflow by id
       tags:
       - Workflows
+      x-sailpoint-rate-limit:
+        limit: 10
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10 requests per 10 seconds
+          for each client ID.
     patch:
       description: "Partially update an existing Workflow using [JSON Patch](https://tools.ietf.org/html/rfc6902)\
         \ syntax."
@@ -650,8 +709,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+                $ref: '#/components/schemas/createWorkflowV1_400_response'
+          description: Client Error - Returned if the request body is invalid. Workflow
+            validation errors (for example a duplicate name or an invalid trigger
+            or step) use the workflow validation error body; other errors use the
+            standard error body.
         "401":
           content:
             application/json:
@@ -677,6 +739,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -708,6 +788,12 @@ paths:
       summary: Patch workflow
       tags:
       - Workflows
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds
+          for each client ID.
     put:
       description: Perform a full update of a workflow.  The updated workflow object
         is returned in the response.
@@ -740,8 +826,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+                $ref: '#/components/schemas/createWorkflowV1_400_response'
+          description: Client Error - Returned if the request body is invalid. Workflow
+            validation errors (for example a duplicate name or an invalid trigger
+            or step) use the workflow validation error body; other errors use the
+            standard error body.
         "401":
           content:
             application/json:
@@ -767,6 +856,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -798,6 +905,12 @@ paths:
       summary: Update workflow
       tags:
       - Workflows
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds
+          for each client ID.
   /workflows/v1/{id}/test:
     post:
       description: |
@@ -926,6 +1039,12 @@ paths:
       - Workflows
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 5 requests per 10 seconds for
+          each client ID.
   /workflows/v1/{id}/executions:
     get:
       deprecated: true
@@ -2036,6 +2155,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -2067,6 +2204,12 @@ paths:
       summary: Generate external trigger oauth client
       tags:
       - Workflows
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds
+          for each client ID.
   /workflows/v1/execute/external/{id}:
     post:
       description: This endpoint allows a service outside of IdentityNow to initiate
@@ -2107,9 +2250,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/listWorkflowsV1_401_response'
-          description: "Unauthorized - Returned if there is no authorization header,\
-            \ or if the JWT token is expired."
+                $ref: '#/components/schemas/createExternalExecuteWorkflowV1_401_response'
+          description: "Unauthorized - Returned if there is no authorization header\
+            \ or the JWT token is expired (gateway error body), or if the client ID\
+            \ of the token is not the OAuth client of the workflow's external trigger\
+            \ (standard error body)."
         "403":
           content:
             application/json:
@@ -2161,6 +2306,12 @@ paths:
       summary: Execute workflow via external trigger
       tags:
       - Workflows
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds
+          for each client ID.
   /workflows/v1/execute/external/{id}/test:
     post:
       description: "Validate a workflow with an \"External Trigger\" can receive input.\
@@ -2200,9 +2351,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/listWorkflowsV1_401_response'
-          description: "Unauthorized - Returned if there is no authorization header,\
-            \ or if the JWT token is expired."
+                $ref: '#/components/schemas/createExternalExecuteWorkflowV1_401_response'
+          description: "Unauthorized - Returned if there is no authorization header\
+            \ or the JWT token is expired (gateway error body), or if the client ID\
+            \ of the token is not the OAuth client of the workflow's external trigger\
+            \ (standard error body)."
         "403":
           content:
             application/json:
@@ -2254,6 +2407,12 @@ paths:
       summary: Test workflow via external trigger
       tags:
       - Workflows
+      x-sailpoint-rate-limit:
+        limit: 2000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 2000 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     limit:
@@ -2386,7 +2545,8 @@ components:
           type: string
       type: object
     WorkflowDefinition:
-      description: The map of steps that the workflow will execute.
+      description: The map of steps that the workflow will execute. It can be null
+        in responses for a workflow that has no definition yet.
       example:
         start: Send Email Test
         steps:
@@ -2402,6 +2562,7 @@ components:
             type: ACTION
           success:
             type: success
+      nullable: true
       properties:
         start:
           description: The name of the starting step.
@@ -2427,19 +2588,23 @@ components:
           type: object
       type: object
     WorkflowTrigger:
-      description: The trigger that starts the workflow
+      description: The trigger that starts the workflow. It is null in list responses
+        for a workflow that has no trigger.
       example:
         mode: advanced
         displayName: displayName
         attributes: "{}"
         type: EVENT
+      nullable: true
       properties:
         type:
-          description: The trigger type
+          description: The trigger type. `AccessRequestTrigger` is used by workflows
+            that are attached to access requests.
           enum:
           - EVENT
           - EXTERNAL
           - SCHEDULED
+          - AccessRequestTrigger
           - ""
           example: EVENT
           type: string
@@ -2542,6 +2707,25 @@ components:
             type: string
           modifiedBy:
             $ref: '#/components/schemas/WorkflowModifiedBy'
+          dailyExecutionCount:
+            description: "The number of times this workflow has been executed today.\
+              \ Only returned by the list endpoint, unless `includeExecCount` is `false`."
+            example: 12
+            format: int64
+            type: integer
+          dailyExecutionCountWarningThreshold:
+            description: "The daily execution count at which a runaway-workflow warning\
+              \ is raised. Only returned by the list endpoint, unless `includeExecCount`\
+              \ is `false`."
+            example: 5000
+            format: int64
+            type: integer
+          dailyExecutionCountLimitThreshold:
+            description: "The daily execution count at which the workflow is stopped.\
+              \ Only returned by the list endpoint, unless `includeExecCount` is `false`."
+            example: 10000
+            format: int64
+            type: integer
           creator:
             $ref: '#/components/schemas/Workflow_allOf_creator'
         type: object
@@ -2551,12 +2735,15 @@ components:
           name: William Wilson
           id: 2c91808568c529c60168cca6f90c1313
           type: IDENTITY
+        dailyExecutionCountLimitThreshold: 10000
         creator:
           name: Michael Michaels
           id: 2c7180a46faadee4016fb4e018c20642
           type: IDENTITY
+        dailyExecutionCount: 12
         created: 2022-01-10T16:06:16.636381447Z
         description: Send an email to the identity who's attributes changed.
+        dailyExecutionCountWarningThreshold: 5000
         trigger:
           mode: advanced
           displayName: displayName
@@ -2663,6 +2850,29 @@ components:
             $ref: '#/components/schemas/ErrorMessageDto'
           type: array
       title: Error Response Dto
+      type: object
+    WorkflowValidationError:
+      description: "Error body that the workflow service returns with status 400 when\
+        \ the workflow (its name, trigger or steps) is not valid. It is different\
+        \ from the standard error body."
+      properties:
+        message:
+          description: Summary of the validation error.
+          example: Workflow name already exists
+          type: string
+        details:
+          additionalProperties: true
+          description: "More information about the error. The keys depend on the error;\
+            \ for errors in steps, each value describes the step and its error."
+          example:
+            name: Send Email
+          type: object
+        step:
+          description: "Name of the workflow step that has the error, if the error\
+            \ is about one step."
+          example: Send Email
+          type: string
+      title: Workflow Validation Error
       type: object
     JsonPatchOperation:
       description: "A JSONPatch Operation as defined by [RFC 6902 - JSON Patch](https://tools.ietf.org/html/rfc6902)"
@@ -2778,24 +2988,73 @@ components:
       allOf:
       - properties:
           definition:
-            $ref: '#/components/schemas/WorkflowExecutionHistory_allOf_definition'
+            $ref: '#/components/schemas/WorkflowDefinition'
           history:
-            $ref: '#/components/schemas/WorkflowExecutionHistory_allOf_definition'
+            description: List of workflow execution events for the given workflow
+              execution
+            items:
+              $ref: '#/components/schemas/WorkflowExecutionEvent'
+            type: array
           trigger:
-            $ref: '#/components/schemas/WorkflowExecutionHistory_allOf_definition'
+            $ref: '#/components/schemas/WorkflowTrigger'
         type: object
       example:
-        definition: null
-        history: null
-        trigger: null
+        definition:
+          start: Send Email Test
+          steps:
+            Send Email:
+              actionId: sp:send-email
+              attributes:
+                body: This is a test
+                from: sailpoint@sailpoint.com
+                recipientId.$: $.identity.id
+                subject: test
+              nextStep: success
+              selectResult: null
+              type: ACTION
+            success:
+              type: success
+        history:
+        - attributes: {}
+          type: WorkflowTaskScheduled
+          timestamp: 2022-02-07T20:13:31.640618296Z
+        - attributes: {}
+          type: WorkflowTaskScheduled
+          timestamp: 2022-02-07T20:13:31.640618296Z
+        trigger:
+          mode: advanced
+          displayName: displayName
+          attributes: "{}"
+          type: EVENT
     WorkflowLibraryFormFields:
       example:
         helpText: The name to give to this certification campaign.
-        name: name
+        valueOnly: true
         description: First value to compare
+        checkboxLabel: Send to all recipients
         label: Campaign Name
+        dynamicConfig:
+          method: GET
+          path: connector-instances
+          service: sp-connect
         type: text
         required: false
+        default: false
+        name: name
+        options:
+        - label: Low
+          value: LOW
+        - label: High
+          value: HIGH
+        placeholder: Enter a value
+        config:
+          advancedSubfields:
+          - helpText: A JSONPath expression to limit the conditions under which this
+              trigger starts the workflow.
+            label: Filter
+            name: filter
+            required: false
+            type: jsonpath
       properties:
         description:
           description: Description of the form field
@@ -2819,36 +3078,72 @@ components:
           example: false
           type: boolean
         type:
-          description: The type of the form field
-          enum:
-          - text
-          - textarea
-          - boolean
-          - email
-          - url
-          - number
-          - json
-          - checkbox
-          - jsonpath
-          - select
-          - multiType
-          - duration
-          - toggle
-          - formPicker
-          - identityPicker
-          - governanceGroupPicker
-          - string
-          - object
-          - array
-          - secret
-          - keyValuePairs
-          - emailPicker
-          - advancedToggle
-          - variableCreator
-          - htmlEditor
+          description: "The type of the form field. The list of types is defined by\
+            \ the workflow library data and grows over time. Known values include\
+            \ `text`, `textarea`, `boolean`, `email`, `url`, `number`, `json`, `checkbox`,\
+            \ `jsonpath`, `select`, `multiType`, `duration`, `toggle`, `formPicker`,\
+            \ `identityPicker`, `governanceGroupPicker`, `string`, `object`, `array`,\
+            \ `secret`, `keyValuePairs`, `sensitiveKeyValuePairs`, `emailPicker`,\
+            \ `advancedToggle`, `variableCreator`, `variableUpdater`, `htmlEditor`,\
+            \ `conditionBuilder`, `resultSelector`, `date`, `pagInstancePicker` and\
+            \ `pagCommandPicker`."
           example: text
           nullable: true
           type: string
+        placeholder:
+          description: Placeholder text that the UI shows in the empty form field.
+          example: Enter a value
+          type: string
+        default:
+          description: Default value of the form field. Its type depends on the form
+            field type.
+          example: false
+          nullable: true
+        valueOnly:
+          default: false
+          description: Whether the field only accepts a literal value (and not a JSONPath
+            expression).
+          example: true
+          type: boolean
+        checkboxLabel:
+          description: Label that the UI shows next to a `checkbox` form field.
+          example: Send to all recipients
+          type: string
+        options:
+          description: The choices of a `select` or `multiType` form field. Each choice
+            has a `label` and a `value` (or a `name` and `subfields` for `multiType`).
+          example:
+          - label: Low
+            value: LOW
+          - label: High
+            value: HIGH
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+        config:
+          additionalProperties: true
+          description: "Extra UI configuration of the form field, such as the subfields\
+            \ of an `advancedToggle` field."
+          example:
+            advancedSubfields:
+            - helpText: A JSONPath expression to limit the conditions under which
+                this trigger starts the workflow.
+              label: Filter
+              name: filter
+              required: false
+              type: jsonpath
+          type: object
+        dynamicConfig:
+          additionalProperties: true
+          description: "Configuration that the UI uses to load the choices of the\
+            \ form field from an API, such as the service, method and path of the\
+            \ request."
+          example:
+            method: GET
+            path: connector-instances
+            service: sp-connect
+          type: object
       type: object
     WorkflowLibraryAction:
       example:
@@ -2948,17 +3243,59 @@ components:
         id: sp:create-campaign
         formFields:
         - helpText: The name to give to this certification campaign.
-          name: name
+          valueOnly: true
           description: First value to compare
+          checkboxLabel: Send to all recipients
           label: Campaign Name
+          dynamicConfig:
+            method: GET
+            path: connector-instances
+            service: sp-connect
           type: text
           required: false
+          default: false
+          name: name
+          options:
+          - label: Low
+            value: LOW
+          - label: High
+            value: HIGH
+          placeholder: Enter a value
+          config:
+            advancedSubfields:
+            - helpText: A JSONPath expression to limit the conditions under which
+                this trigger starts the workflow.
+              label: Filter
+              name: filter
+              required: false
+              type: jsonpath
         - helpText: The name to give to this certification campaign.
-          name: name
+          valueOnly: true
           description: First value to compare
+          checkboxLabel: Send to all recipients
           label: Campaign Name
+          dynamicConfig:
+            method: GET
+            path: connector-instances
+            service: sp-connect
           type: text
           required: false
+          default: false
+          name: name
+          options:
+          - label: Low
+            value: LOW
+          - label: High
+            value: HIGH
+          placeholder: Enter a value
+          config:
+            advancedSubfields:
+            - helpText: A JSONPath expression to limit the conditions under which
+                this trigger starts the workflow.
+              label: Filter
+              name: filter
+              required: false
+              type: jsonpath
         deprecatedBy: 2000-01-23T04:56:07.000+00:00
         type: ACTION
         isDynamicSchema: false
@@ -3101,19 +3438,25 @@ components:
       type: object
     WorkflowLibraryTrigger:
       example:
-        filterMode:
-        - basic
-        - advanced
         outputSchema: {}
+        inputSchema:
+          type: object
+          properties:
+            requestId:
+              type: string
+        outputExample:
+          output:
+            approvedBy:
+            - id: 327fc9ce7ae04ce2a306642f4a6cb3c7
+              name: SailPoint Support
+              type: IDENTITY
         deprecated: false
-        isSimulationEnabled: false
-        name: Identity Attributes Changed
         description: One or more identity attributes changed.
-        id: idn:identity-attributes-changed
-        deprecatedBy: 2023-01-01T00:00:00Z
-        formFields: []
+        outputTranslationRules:
+          approvedBy:
+            actionId: sp:generic-approval
+            path: approvedBy
         type: EVENT
-        isDynamicSchema: false
         inputExample:
           changes:
           - attribute: department
@@ -3135,6 +3478,18 @@ components:
             id: ee769173319b41d19ccec6cea52f237b
             name: john.doe
             type: IDENTITY
+        filterMode:
+        - basic
+        - advanced
+        requiredActions:
+        - id: sp:generic-approval
+          version: 1
+        isSimulationEnabled: false
+        name: Identity Attributes Changed
+        id: idn:identity-attributes-changed
+        deprecatedBy: 2023-01-01T00:00:00Z
+        formFields: []
+        isDynamicSchema: false
       properties:
         id:
           description: Trigger ID. This is a static namespaced ID for the trigger.
@@ -3147,6 +3502,7 @@ components:
           - SCHEDULED
           - EXTERNAL
           - AccessRequestTrigger
+          - INTERNAL
           example: EVENT
           type: string
         deprecated:
@@ -3212,6 +3568,46 @@ components:
             url: https://developer.sailpoint.com/docs/extensibility/event-triggers/available
           nullable: true
           type: object
+        inputSchema:
+          additionalProperties: true
+          description: "JSON schema of the trigger payload, if the trigger defines\
+            \ one."
+          example:
+            type: object
+            properties:
+              requestId:
+                type: string
+          type: object
+        outputExample:
+          additionalProperties: true
+          description: "Example of the output that an `INTERNAL` trigger expects from\
+            \ the workflow, if applicable."
+          example:
+            output:
+              approvedBy:
+              - id: 327fc9ce7ae04ce2a306642f4a6cb3c7
+                name: SailPoint Support
+                type: IDENTITY
+          type: object
+        outputTranslationRules:
+          additionalProperties:
+            $ref: '#/components/schemas/WorkflowLibraryTrigger_outputTranslationRules_value'
+          description: "For `INTERNAL` triggers, maps each output field of the trigger\
+            \ to the action and the path in the action's output that it is taken from."
+          example:
+            approvedBy:
+              actionId: sp:generic-approval
+              path: approvedBy
+          type: object
+        requiredActions:
+          description: "For `INTERNAL` triggers, the actions that the workflow must\
+            \ contain."
+          example:
+          - id: sp:generic-approval
+            version: 1
+          items:
+            $ref: '#/components/schemas/WorkflowLibraryTrigger_requiredActions_inner'
+          type: array
         formFields:
           description: One or more inputs that the trigger accepts
           example: []
@@ -3344,6 +3740,7 @@ components:
       type: object
     WorkflowOAuthClient:
       example:
+        integrationId: integrationId
         id: 1a58c03a6bf64dc2876f6988c6e2c7b7
         secret: 00cc24a7fe810fe06a7cb38bc168ae104d703c7abb296f9944dc68e69ddb578b
         url: https://example-tenant.api.identitynow.com/workflows/v1/execute/external/c17bea3a-574d-453c-9e04-4365fbf5af0b
@@ -3357,6 +3754,12 @@ components:
           description: OAuthClient secret.
           example: 00cc24a7fe810fe06a7cb38bc168ae104d703c7abb296f9944dc68e69ddb578b
           type: string
+        integrationId:
+          description: "Vendor integration ID of the OAuth client, or null for a personal\
+            \ client."
+          nullable: true
+          type: string
+          example: null
         url:
           description: URL for the external trigger to invoke
           example: https://example-tenant.api.identitynow.com/workflows/v1/execute/external/c17bea3a-574d-453c-9e04-4365fbf5af0b
@@ -3364,11 +3767,16 @@ components:
       type: object
     listWorkflowsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listWorkflowsV1_429_response:
       example:
@@ -3383,13 +3791,37 @@ components:
       - required:
         - name
       - $ref: '#/components/schemas/WorkflowBody'
+    createWorkflowV1_400_response:
+      anyOf:
+      - $ref: '#/components/schemas/ErrorResponseDto'
+      - $ref: '#/components/schemas/WorkflowValidationError'
+    testWorkflowV1_request_options_simulated_value:
+      properties:
+        output:
+          description: The output that the simulated step returns.
+      type: object
+    testWorkflowV1_request_options:
+      description: "Simulation options. `simulated` maps a step name to the output\
+        \ that the step returns instead of running, for steps that support simulation."
+      example:
+        simulated:
+          Send Email:
+            output: {}
+      properties:
+        simulated:
+          additionalProperties:
+            $ref: '#/components/schemas/testWorkflowV1_request_options_simulated_value'
+          type: object
+      type: object
     testWorkflowV1_request:
       properties:
         input:
-          description: The test input for the workflow.
+          description: "The test input for the workflow. It should resemble the payload\
+            \ that the trigger sends. It is optional; without it, the workflow runs\
+            \ with no trigger input."
           type: object
-      required:
-      - input
+        options:
+          $ref: '#/components/schemas/testWorkflowV1_request_options'
       type: object
     testWorkflowV1_200_response:
       example:
@@ -3430,6 +3862,18 @@ components:
             definition
           type: string
       type: object
+    createExternalExecuteWorkflowV1_401_response_anyOf:
+      example:
+        error: "JWT validation failed: JWT is expired"
+      properties:
+        error:
+          description: A message describing the error
+          example: "JWT validation failed: JWT is expired"
+      type: object
+    createExternalExecuteWorkflowV1_401_response:
+      anyOf:
+      - $ref: '#/components/schemas/createExternalExecuteWorkflowV1_401_response_anyOf'
+      - $ref: '#/components/schemas/ErrorResponseDto'
     testExternalExecuteWorkflowV1_request:
       properties:
         input:
@@ -3508,6 +3952,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -3527,8 +3972,6 @@ components:
           $ref: '#/components/schemas/array_inner'
         title: array
         type: array
-    WorkflowExecutionHistory_allOf_definition:
-      type: object
     WorkflowLibraryAction_exampleOutput:
       oneOf:
       - description: Example output
@@ -3536,3 +3979,25 @@ components:
       - items:
           type: object
         type: array
+    WorkflowLibraryTrigger_outputTranslationRules_value:
+      properties:
+        actionId:
+          description: ID of the action whose output is used.
+          example: sp:generic-approval
+          type: string
+        path:
+          description: Path of the value in the action's output.
+          example: approvedBy
+          type: string
+      type: object
+    WorkflowLibraryTrigger_requiredActions_inner:
+      properties:
+        id:
+          description: Action ID.
+          example: sp:generic-approval
+          type: string
+        version:
+          description: Action version.
+          example: 1
+          type: integer
+      type: object

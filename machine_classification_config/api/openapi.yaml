@@ -652,6 +652,7 @@ components:
         attribute: distinguishedName
         operation: EQUALS
         value: OU=Service Accounts
+      nullable: true
       properties:
         operation:
           $ref: '#/components/schemas/MachineClassificationCriteriaOperation'
@@ -687,6 +688,13 @@ components:
     MachineClassificationConfig:
       allOf:
       - properties:
+          sourceId:
+            description: ID of the source the config belongs to. Null when no config
+              is saved for the source yet and the API returns the default config.
+            example: 2c9180835d191a86015d28455b4a2329
+            nullable: true
+            readOnly: true
+            type: string
           enabled:
             default: false
             description: Indicates whether Classification is enabled for a Source
@@ -702,9 +710,11 @@ components:
           criteria:
             $ref: '#/components/schemas/MachineClassificationCriteriaLevel1'
           created:
-            description: Date the config was created
+            description: Date the config was created. Null when no config is saved
+              for the source yet.
             example: 2017-07-11T18:45:37.098Z
             format: date-time
+            nullable: true
             type: string
           modified:
             description: Date the config was last updated
@@ -714,6 +724,7 @@ components:
             type: string
         type: object
       example:
+        sourceId: 2c9180835d191a86015d28455b4a2329
         criteria:
           children:
           - children:
@@ -848,11 +859,16 @@ components:
       type: object
     getMachineClassificationConfigV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getMachineClassificationConfigV1_429_response:
       example:

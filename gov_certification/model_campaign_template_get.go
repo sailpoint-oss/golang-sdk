@@ -30,7 +30,7 @@ type CampaignTemplateGet struct {
 	Type CampaignType `json:"type"`
 	// The owner of this template, and the owner of campaigns generated from this template via a schedule. This field is automatically populated at creation time with the current user.
 	OwnerId string `json:"ownerId"`
-	RemediatorRef *CampaignRemediatorRef `json:"remediatorRef,omitempty"`
+	RemediatorRef NullableCampaignRemediatorRef `json:"remediatorRef,omitempty"`
 	MandatoryCommentRequirement *CampaignMandatoryCommentRequirement `json:"mandatoryCommentRequirement,omitempty"`
 	// Enables email notification for this campaign
 	EmailNotificationEnabled *bool `json:"emailNotificationEnabled,omitempty"`
@@ -42,20 +42,20 @@ type CampaignTemplateGet struct {
 	SunsetCommentsRequired *bool `json:"sunsetCommentsRequired,omitempty"`
 	Reviewer Reviewer `json:"reviewer"`
 	// The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was \"P2W\" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). When this value is not set, generating a campaign from the template uses a deadline of 14 days after the generation date.
-	DeadlineDuration *string `json:"deadlineDuration,omitempty"`
+	DeadlineDuration NullableString `json:"deadlineDuration,omitempty"`
 	// The campaign name.
 	CampaignName string `json:"campaignName"`
 	// The campaign description.
 	CampaignDescription string `json:"campaignDescription"`
-	FilterRef *CampaignFilterRef `json:"filterRef,omitempty"`
+	FilterRef NullableCampaignFilterRef `json:"filterRef,omitempty"`
 	SearchBasedParams *CampaignSearchBasedParams `json:"searchBasedParams,omitempty"`
 	// A direct list of sourceIds to include in this campaign.
 	SourceIds []string `json:"sourceIds,omitempty"`
-	Schedule *Schedule `json:"schedule,omitempty"`
+	Schedule NullableSchedule `json:"schedule,omitempty"`
 	// Used to determine current status of campaign template schedule
 	ScheduleStatus *string `json:"scheduleStatus,omitempty"`
 	// Details about scheduling error
-	ScheduleError *string `json:"scheduleError,omitempty"`
+	ScheduleError NullableString `json:"scheduleError,omitempty"`
 	// Creation date of Campaign Template
 	Created SailPointTime `json:"created"`
 	// Modification date of Campaign Template
@@ -232,36 +232,46 @@ func (o *CampaignTemplateGet) SetOwnerId(v string) {
 	o.OwnerId = v
 }
 
-// GetRemediatorRef returns the RemediatorRef field value if set, zero value otherwise.
+// GetRemediatorRef returns the RemediatorRef field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignTemplateGet) GetRemediatorRef() CampaignRemediatorRef {
-	if o == nil || IsNil(o.RemediatorRef) {
+	if o == nil || IsNil(o.RemediatorRef.Get()) {
 		var ret CampaignRemediatorRef
 		return ret
 	}
-	return *o.RemediatorRef
+	return *o.RemediatorRef.Get()
 }
 
 // GetRemediatorRefOk returns a tuple with the RemediatorRef field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignTemplateGet) GetRemediatorRefOk() (*CampaignRemediatorRef, bool) {
-	if o == nil || IsNil(o.RemediatorRef) {
+	if o == nil {
 		return nil, false
 	}
-	return o.RemediatorRef, true
+	return o.RemediatorRef.Get(), o.RemediatorRef.IsSet()
 }
 
 // HasRemediatorRef returns a boolean if a field has been set.
 func (o *CampaignTemplateGet) HasRemediatorRef() bool {
-	if o != nil && !IsNil(o.RemediatorRef) {
+	if o != nil && o.RemediatorRef.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRemediatorRef gets a reference to the given CampaignRemediatorRef and assigns it to the RemediatorRef field.
+// SetRemediatorRef gets a reference to the given NullableCampaignRemediatorRef and assigns it to the RemediatorRef field.
 func (o *CampaignTemplateGet) SetRemediatorRef(v CampaignRemediatorRef) {
-	o.RemediatorRef = &v
+	o.RemediatorRef.Set(&v)
+}
+// SetRemediatorRefNil sets the value for RemediatorRef to be an explicit nil
+func (o *CampaignTemplateGet) SetRemediatorRefNil() {
+	o.RemediatorRef.Set(nil)
+}
+
+// UnsetRemediatorRef ensures that no value is present for RemediatorRef, not even an explicit nil
+func (o *CampaignTemplateGet) UnsetRemediatorRef() {
+	o.RemediatorRef.Unset()
 }
 
 // GetMandatoryCommentRequirement returns the MandatoryCommentRequirement field value if set, zero value otherwise.
@@ -448,36 +458,46 @@ func (o *CampaignTemplateGet) SetReviewer(v Reviewer) {
 	o.Reviewer = v
 }
 
-// GetDeadlineDuration returns the DeadlineDuration field value if set, zero value otherwise.
+// GetDeadlineDuration returns the DeadlineDuration field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignTemplateGet) GetDeadlineDuration() string {
-	if o == nil || IsNil(o.DeadlineDuration) {
+	if o == nil || IsNil(o.DeadlineDuration.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.DeadlineDuration
+	return *o.DeadlineDuration.Get()
 }
 
 // GetDeadlineDurationOk returns a tuple with the DeadlineDuration field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignTemplateGet) GetDeadlineDurationOk() (*string, bool) {
-	if o == nil || IsNil(o.DeadlineDuration) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DeadlineDuration, true
+	return o.DeadlineDuration.Get(), o.DeadlineDuration.IsSet()
 }
 
 // HasDeadlineDuration returns a boolean if a field has been set.
 func (o *CampaignTemplateGet) HasDeadlineDuration() bool {
-	if o != nil && !IsNil(o.DeadlineDuration) {
+	if o != nil && o.DeadlineDuration.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDeadlineDuration gets a reference to the given string and assigns it to the DeadlineDuration field.
+// SetDeadlineDuration gets a reference to the given NullableString and assigns it to the DeadlineDuration field.
 func (o *CampaignTemplateGet) SetDeadlineDuration(v string) {
-	o.DeadlineDuration = &v
+	o.DeadlineDuration.Set(&v)
+}
+// SetDeadlineDurationNil sets the value for DeadlineDuration to be an explicit nil
+func (o *CampaignTemplateGet) SetDeadlineDurationNil() {
+	o.DeadlineDuration.Set(nil)
+}
+
+// UnsetDeadlineDuration ensures that no value is present for DeadlineDuration, not even an explicit nil
+func (o *CampaignTemplateGet) UnsetDeadlineDuration() {
+	o.DeadlineDuration.Unset()
 }
 
 // GetCampaignName returns the CampaignName field value
@@ -528,36 +548,46 @@ func (o *CampaignTemplateGet) SetCampaignDescription(v string) {
 	o.CampaignDescription = v
 }
 
-// GetFilterRef returns the FilterRef field value if set, zero value otherwise.
+// GetFilterRef returns the FilterRef field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignTemplateGet) GetFilterRef() CampaignFilterRef {
-	if o == nil || IsNil(o.FilterRef) {
+	if o == nil || IsNil(o.FilterRef.Get()) {
 		var ret CampaignFilterRef
 		return ret
 	}
-	return *o.FilterRef
+	return *o.FilterRef.Get()
 }
 
 // GetFilterRefOk returns a tuple with the FilterRef field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignTemplateGet) GetFilterRefOk() (*CampaignFilterRef, bool) {
-	if o == nil || IsNil(o.FilterRef) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FilterRef, true
+	return o.FilterRef.Get(), o.FilterRef.IsSet()
 }
 
 // HasFilterRef returns a boolean if a field has been set.
 func (o *CampaignTemplateGet) HasFilterRef() bool {
-	if o != nil && !IsNil(o.FilterRef) {
+	if o != nil && o.FilterRef.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetFilterRef gets a reference to the given CampaignFilterRef and assigns it to the FilterRef field.
+// SetFilterRef gets a reference to the given NullableCampaignFilterRef and assigns it to the FilterRef field.
 func (o *CampaignTemplateGet) SetFilterRef(v CampaignFilterRef) {
-	o.FilterRef = &v
+	o.FilterRef.Set(&v)
+}
+// SetFilterRefNil sets the value for FilterRef to be an explicit nil
+func (o *CampaignTemplateGet) SetFilterRefNil() {
+	o.FilterRef.Set(nil)
+}
+
+// UnsetFilterRef ensures that no value is present for FilterRef, not even an explicit nil
+func (o *CampaignTemplateGet) UnsetFilterRef() {
+	o.FilterRef.Unset()
 }
 
 // GetSearchBasedParams returns the SearchBasedParams field value if set, zero value otherwise.
@@ -624,36 +654,46 @@ func (o *CampaignTemplateGet) SetSourceIds(v []string) {
 	o.SourceIds = v
 }
 
-// GetSchedule returns the Schedule field value if set, zero value otherwise.
+// GetSchedule returns the Schedule field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignTemplateGet) GetSchedule() Schedule {
-	if o == nil || IsNil(o.Schedule) {
+	if o == nil || IsNil(o.Schedule.Get()) {
 		var ret Schedule
 		return ret
 	}
-	return *o.Schedule
+	return *o.Schedule.Get()
 }
 
 // GetScheduleOk returns a tuple with the Schedule field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignTemplateGet) GetScheduleOk() (*Schedule, bool) {
-	if o == nil || IsNil(o.Schedule) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Schedule, true
+	return o.Schedule.Get(), o.Schedule.IsSet()
 }
 
 // HasSchedule returns a boolean if a field has been set.
 func (o *CampaignTemplateGet) HasSchedule() bool {
-	if o != nil && !IsNil(o.Schedule) {
+	if o != nil && o.Schedule.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSchedule gets a reference to the given Schedule and assigns it to the Schedule field.
+// SetSchedule gets a reference to the given NullableSchedule and assigns it to the Schedule field.
 func (o *CampaignTemplateGet) SetSchedule(v Schedule) {
-	o.Schedule = &v
+	o.Schedule.Set(&v)
+}
+// SetScheduleNil sets the value for Schedule to be an explicit nil
+func (o *CampaignTemplateGet) SetScheduleNil() {
+	o.Schedule.Set(nil)
+}
+
+// UnsetSchedule ensures that no value is present for Schedule, not even an explicit nil
+func (o *CampaignTemplateGet) UnsetSchedule() {
+	o.Schedule.Unset()
 }
 
 // GetScheduleStatus returns the ScheduleStatus field value if set, zero value otherwise.
@@ -688,36 +728,46 @@ func (o *CampaignTemplateGet) SetScheduleStatus(v string) {
 	o.ScheduleStatus = &v
 }
 
-// GetScheduleError returns the ScheduleError field value if set, zero value otherwise.
+// GetScheduleError returns the ScheduleError field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignTemplateGet) GetScheduleError() string {
-	if o == nil || IsNil(o.ScheduleError) {
+	if o == nil || IsNil(o.ScheduleError.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ScheduleError
+	return *o.ScheduleError.Get()
 }
 
 // GetScheduleErrorOk returns a tuple with the ScheduleError field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignTemplateGet) GetScheduleErrorOk() (*string, bool) {
-	if o == nil || IsNil(o.ScheduleError) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ScheduleError, true
+	return o.ScheduleError.Get(), o.ScheduleError.IsSet()
 }
 
 // HasScheduleError returns a boolean if a field has been set.
 func (o *CampaignTemplateGet) HasScheduleError() bool {
-	if o != nil && !IsNil(o.ScheduleError) {
+	if o != nil && o.ScheduleError.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetScheduleError gets a reference to the given string and assigns it to the ScheduleError field.
+// SetScheduleError gets a reference to the given NullableString and assigns it to the ScheduleError field.
 func (o *CampaignTemplateGet) SetScheduleError(v string) {
-	o.ScheduleError = &v
+	o.ScheduleError.Set(&v)
+}
+// SetScheduleErrorNil sets the value for ScheduleError to be an explicit nil
+func (o *CampaignTemplateGet) SetScheduleErrorNil() {
+	o.ScheduleError.Set(nil)
+}
+
+// UnsetScheduleError ensures that no value is present for ScheduleError, not even an explicit nil
+func (o *CampaignTemplateGet) UnsetScheduleError() {
+	o.ScheduleError.Unset()
 }
 
 // GetCreated returns the Created field value
@@ -783,8 +833,8 @@ func (o CampaignTemplateGet) ToMap() (map[string]interface{}, error) {
 	toSerialize["description"] = o.Description
 	toSerialize["type"] = o.Type
 	toSerialize["ownerId"] = o.OwnerId
-	if !IsNil(o.RemediatorRef) {
-		toSerialize["remediatorRef"] = o.RemediatorRef
+	if o.RemediatorRef.IsSet() {
+		toSerialize["remediatorRef"] = o.RemediatorRef.Get()
 	}
 	if !IsNil(o.MandatoryCommentRequirement) {
 		toSerialize["mandatoryCommentRequirement"] = o.MandatoryCommentRequirement
@@ -802,13 +852,13 @@ func (o CampaignTemplateGet) ToMap() (map[string]interface{}, error) {
 		toSerialize["sunsetCommentsRequired"] = o.SunsetCommentsRequired
 	}
 	toSerialize["reviewer"] = o.Reviewer
-	if !IsNil(o.DeadlineDuration) {
-		toSerialize["deadlineDuration"] = o.DeadlineDuration
+	if o.DeadlineDuration.IsSet() {
+		toSerialize["deadlineDuration"] = o.DeadlineDuration.Get()
 	}
 	toSerialize["campaignName"] = o.CampaignName
 	toSerialize["campaignDescription"] = o.CampaignDescription
-	if !IsNil(o.FilterRef) {
-		toSerialize["filterRef"] = o.FilterRef
+	if o.FilterRef.IsSet() {
+		toSerialize["filterRef"] = o.FilterRef.Get()
 	}
 	if !IsNil(o.SearchBasedParams) {
 		toSerialize["searchBasedParams"] = o.SearchBasedParams
@@ -816,14 +866,14 @@ func (o CampaignTemplateGet) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SourceIds) {
 		toSerialize["sourceIds"] = o.SourceIds
 	}
-	if !IsNil(o.Schedule) {
-		toSerialize["schedule"] = o.Schedule
+	if o.Schedule.IsSet() {
+		toSerialize["schedule"] = o.Schedule.Get()
 	}
 	if !IsNil(o.ScheduleStatus) {
 		toSerialize["scheduleStatus"] = o.ScheduleStatus
 	}
-	if !IsNil(o.ScheduleError) {
-		toSerialize["scheduleError"] = o.ScheduleError
+	if o.ScheduleError.IsSet() {
+		toSerialize["scheduleError"] = o.ScheduleError.Get()
 	}
 	toSerialize["created"] = o.Created
 	toSerialize["modified"] = o.Modified

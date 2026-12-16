@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to **string** | Type of object being referenced. | [optional] 
 **Id** | Pointer to **string** | Schema ID. | [optional] 
 **Name** | Pointer to **string** | Schema's human-readable display name. | [optional] 
+**Configuration** | Pointer to **map[string]interface{}** | Extra configuration of the schema, for example the group member attribute of a group schema or the dataset and resource of a resource schema. This is an empty object when the schema has no extra configuration. | [optional] [readonly] 
 
 ## Methods
 
@@ -112,5 +113,30 @@ SetName sets Name field to given value.
 `func (o *SourceSchemasInner) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetConfiguration
+
+`func (o *SourceSchemasInner) GetConfiguration() map[string]interface{}`
+
+GetConfiguration returns the Configuration field if non-nil, zero value otherwise.
+
+### GetConfigurationOk
+
+`func (o *SourceSchemasInner) GetConfigurationOk() (*map[string]interface{}, bool)`
+
+GetConfigurationOk returns a tuple with the Configuration field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConfiguration
+
+`func (o *SourceSchemasInner) SetConfiguration(v map[string]interface{})`
+
+SetConfiguration sets Configuration field to given value.
+
+### HasConfiguration
+
+`func (o *SourceSchemasInner) HasConfiguration() bool`
+
+HasConfiguration returns a boolean if a field has been set.
 
 

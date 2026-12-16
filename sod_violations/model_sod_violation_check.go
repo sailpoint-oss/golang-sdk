@@ -23,8 +23,8 @@ var _ MappedNullable = &SodViolationCheck{}
 type SodViolationCheck struct {
 	// The id of the original request
 	RequestId string `json:"requestId"`
-	// The date-time when this request was created.
-	Created *SailPointTime `json:"created,omitempty"`
+	// The date-time when the service received this violation check request.
+	Timestamp *SailPointTime `json:"timestamp,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -72,36 +72,36 @@ func (o *SodViolationCheck) SetRequestId(v string) {
 	o.RequestId = v
 }
 
-// GetCreated returns the Created field value if set, zero value otherwise.
-func (o *SodViolationCheck) GetCreated() SailPointTime {
-	if o == nil || IsNil(o.Created) {
+// GetTimestamp returns the Timestamp field value if set, zero value otherwise.
+func (o *SodViolationCheck) GetTimestamp() SailPointTime {
+	if o == nil || IsNil(o.Timestamp) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Created
+	return *o.Timestamp
 }
 
-// GetCreatedOk returns a tuple with the Created field value if set, nil otherwise
+// GetTimestampOk returns a tuple with the Timestamp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SodViolationCheck) GetCreatedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Created) {
+func (o *SodViolationCheck) GetTimestampOk() (*SailPointTime, bool) {
+	if o == nil || IsNil(o.Timestamp) {
 		return nil, false
 	}
-	return o.Created, true
+	return o.Timestamp, true
 }
 
-// HasCreated returns a boolean if a field has been set.
-func (o *SodViolationCheck) HasCreated() bool {
-	if o != nil && !IsNil(o.Created) {
+// HasTimestamp returns a boolean if a field has been set.
+func (o *SodViolationCheck) HasTimestamp() bool {
+	if o != nil && !IsNil(o.Timestamp) {
 		return true
 	}
 
 	return false
 }
 
-// SetCreated gets a reference to the given SailPointTime and assigns it to the Created field.
-func (o *SodViolationCheck) SetCreated(v SailPointTime) {
-	o.Created = &v
+// SetTimestamp gets a reference to the given SailPointTime and assigns it to the Timestamp field.
+func (o *SodViolationCheck) SetTimestamp(v SailPointTime) {
+	o.Timestamp = &v
 }
 
 func (o SodViolationCheck) MarshalJSON() ([]byte, error) {
@@ -115,8 +115,8 @@ func (o SodViolationCheck) MarshalJSON() ([]byte, error) {
 func (o SodViolationCheck) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["requestId"] = o.RequestId
-	if !IsNil(o.Created) {
-		toSerialize["created"] = o.Created
+	if !IsNil(o.Timestamp) {
+		toSerialize["timestamp"] = o.Timestamp
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -162,7 +162,7 @@ func (o *SodViolationCheck) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "requestId")
-		delete(additionalProperties, "created")
+		delete(additionalProperties, "timestamp")
 		o.AdditionalProperties = additionalProperties
 	}
 

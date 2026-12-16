@@ -318,7 +318,7 @@ func (a *IdentityAttributesAPIService) DeleteIdentityAttributeV1Execute(r ApiDel
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v GetIdentityAttributeV1404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -388,7 +388,7 @@ func (a *IdentityAttributesAPIService) DeleteIdentityAttributesInBulkV1(ctx cont
 // Execute executes the request
 func (a *IdentityAttributesAPIService) DeleteIdentityAttributesInBulkV1Execute(r ApiDeleteIdentityAttributesInBulkV1Request) (*http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
+		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
 	)
@@ -641,7 +641,7 @@ func (a *IdentityAttributesAPIService) GetIdentityAttributeV1Execute(r ApiGetIde
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v GetIdentityAttributeV1404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

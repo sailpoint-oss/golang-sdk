@@ -21,11 +21,11 @@ var _ MappedNullable = &ReviewableAccessProfile{}
 // ReviewableAccessProfile struct for ReviewableAccessProfile
 type ReviewableAccessProfile struct {
 	// The id of the Access Profile
-	Id *string `json:"id,omitempty"`
+	Id NullableString `json:"id,omitempty"`
 	// Name of the Access Profile
 	Name *string `json:"name,omitempty"`
 	// Information about the Access Profile
-	Description *string `json:"description,omitempty"`
+	Description NullableString `json:"description,omitempty"`
 	// Indicates if the entitlement is a privileged entitlement
 	Privileged *bool `json:"privileged,omitempty"`
 	// True if the entitlement is cloud governed
@@ -36,9 +36,9 @@ type ReviewableAccessProfile struct {
 	// A list of entitlements associated with this Access Profile
 	Entitlements []ReviewableEntitlement `json:"entitlements,omitempty"`
 	// Date the Access Profile was created.
-	Created *SailPointTime `json:"created,omitempty"`
+	Created NullableTime `json:"created,omitempty"`
 	// Date the Access Profile was last modified.
-	Modified *SailPointTime `json:"modified,omitempty"`
+	Modified NullableTime `json:"modified,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -61,36 +61,46 @@ func NewReviewableAccessProfileWithDefaults() *ReviewableAccessProfile {
 	return &this
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableAccessProfile) GetId() string {
-	if o == nil || IsNil(o.Id) {
+	if o == nil || IsNil(o.Id.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Id
+	return *o.Id.Get()
 }
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableAccessProfile) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return o.Id.Get(), o.Id.IsSet()
 }
 
 // HasId returns a boolean if a field has been set.
 func (o *ReviewableAccessProfile) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
+	if o != nil && o.Id.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
 func (o *ReviewableAccessProfile) SetId(v string) {
-	o.Id = &v
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *ReviewableAccessProfile) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *ReviewableAccessProfile) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -125,36 +135,46 @@ func (o *ReviewableAccessProfile) SetName(v string) {
 	o.Name = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableAccessProfile) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableAccessProfile) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *ReviewableAccessProfile) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *ReviewableAccessProfile) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *ReviewableAccessProfile) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *ReviewableAccessProfile) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetPrivileged returns the Privileged field value if set, zero value otherwise.
@@ -305,9 +325,9 @@ func (o *ReviewableAccessProfile) UnsetOwner() {
 	o.Owner.Unset()
 }
 
-// GetEntitlements returns the Entitlements field value if set, zero value otherwise.
+// GetEntitlements returns the Entitlements field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableAccessProfile) GetEntitlements() []ReviewableEntitlement {
-	if o == nil || IsNil(o.Entitlements) {
+	if o == nil {
 		var ret []ReviewableEntitlement
 		return ret
 	}
@@ -316,6 +336,7 @@ func (o *ReviewableAccessProfile) GetEntitlements() []ReviewableEntitlement {
 
 // GetEntitlementsOk returns a tuple with the Entitlements field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableAccessProfile) GetEntitlementsOk() ([]ReviewableEntitlement, bool) {
 	if o == nil || IsNil(o.Entitlements) {
 		return nil, false
@@ -337,68 +358,88 @@ func (o *ReviewableAccessProfile) SetEntitlements(v []ReviewableEntitlement) {
 	o.Entitlements = v
 }
 
-// GetCreated returns the Created field value if set, zero value otherwise.
+// GetCreated returns the Created field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableAccessProfile) GetCreated() SailPointTime {
-	if o == nil || IsNil(o.Created) {
+	if o == nil || IsNil(o.Created.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Created
+	return *o.Created.Get()
 }
 
 // GetCreatedOk returns a tuple with the Created field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableAccessProfile) GetCreatedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Created) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Created, true
+	return o.Created.Get(), o.Created.IsSet()
 }
 
 // HasCreated returns a boolean if a field has been set.
 func (o *ReviewableAccessProfile) HasCreated() bool {
-	if o != nil && !IsNil(o.Created) {
+	if o != nil && o.Created.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCreated gets a reference to the given SailPointTime and assigns it to the Created field.
+// SetCreated gets a reference to the given NullableTime and assigns it to the Created field.
 func (o *ReviewableAccessProfile) SetCreated(v SailPointTime) {
-	o.Created = &v
+	o.Created.Set(&v)
+}
+// SetCreatedNil sets the value for Created to be an explicit nil
+func (o *ReviewableAccessProfile) SetCreatedNil() {
+	o.Created.Set(nil)
 }
 
-// GetModified returns the Modified field value if set, zero value otherwise.
+// UnsetCreated ensures that no value is present for Created, not even an explicit nil
+func (o *ReviewableAccessProfile) UnsetCreated() {
+	o.Created.Unset()
+}
+
+// GetModified returns the Modified field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableAccessProfile) GetModified() SailPointTime {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil || IsNil(o.Modified.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Modified
+	return *o.Modified.Get()
 }
 
 // GetModifiedOk returns a tuple with the Modified field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableAccessProfile) GetModifiedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Modified, true
+	return o.Modified.Get(), o.Modified.IsSet()
 }
 
 // HasModified returns a boolean if a field has been set.
 func (o *ReviewableAccessProfile) HasModified() bool {
-	if o != nil && !IsNil(o.Modified) {
+	if o != nil && o.Modified.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetModified gets a reference to the given SailPointTime and assigns it to the Modified field.
+// SetModified gets a reference to the given NullableTime and assigns it to the Modified field.
 func (o *ReviewableAccessProfile) SetModified(v SailPointTime) {
-	o.Modified = &v
+	o.Modified.Set(&v)
+}
+// SetModifiedNil sets the value for Modified to be an explicit nil
+func (o *ReviewableAccessProfile) SetModifiedNil() {
+	o.Modified.Set(nil)
+}
+
+// UnsetModified ensures that no value is present for Modified, not even an explicit nil
+func (o *ReviewableAccessProfile) UnsetModified() {
+	o.Modified.Unset()
 }
 
 func (o ReviewableAccessProfile) MarshalJSON() ([]byte, error) {
@@ -411,14 +452,14 @@ func (o ReviewableAccessProfile) MarshalJSON() ([]byte, error) {
 
 func (o ReviewableAccessProfile) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
 	if !IsNil(o.Privileged) {
 		toSerialize["privileged"] = o.Privileged
@@ -432,14 +473,14 @@ func (o ReviewableAccessProfile) ToMap() (map[string]interface{}, error) {
 	if o.Owner.IsSet() {
 		toSerialize["owner"] = o.Owner.Get()
 	}
-	if !IsNil(o.Entitlements) {
+	if o.Entitlements != nil {
 		toSerialize["entitlements"] = o.Entitlements
 	}
-	if !IsNil(o.Created) {
-		toSerialize["created"] = o.Created
+	if o.Created.IsSet() {
+		toSerialize["created"] = o.Created.Get()
 	}
-	if !IsNil(o.Modified) {
-		toSerialize["modified"] = o.Modified
+	if o.Modified.IsSet() {
+		toSerialize["modified"] = o.Modified.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

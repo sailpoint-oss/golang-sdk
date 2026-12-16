@@ -588,11 +588,18 @@ type ApiGetDataSegmentV1Request struct {
 	ApiService *DataSegmentationAPIService
 	segmentId string
 	xSailPointExperimental *string
+	published *bool
 }
 
 // Use this header to enable this experimental API.
 func (r ApiGetDataSegmentV1Request) XSailPointExperimental(xSailPointExperimental string) ApiGetDataSegmentV1Request {
 	r.xSailPointExperimental = &xSailPointExperimental
+	return r
+}
+
+// This determines which version of the segment to return: the published version (&#x60;true&#x60;) or the unpublished draft (&#x60;false&#x60;). A segment that was never published has only a draft, so it returns 404 unless this is &#x60;false&#x60;.
+func (r ApiGetDataSegmentV1Request) Published(published bool) ApiGetDataSegmentV1Request {
+	r.published = &published
 	return r
 }
 
@@ -648,6 +655,12 @@ func (a *DataSegmentationAPIService) GetDataSegmentV1Execute(r ApiGetDataSegment
 		return localVarReturnValue, nil, reportError("xSailPointExperimental is required and must be specified")
 	}
 
+	if r.published != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "published", r.published, "form", "")
+	} else {
+		var defaultValue bool = true
+		r.published = &defaultValue
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -990,7 +1003,7 @@ func (r ApiListDataSegmentsV1Request) Published(published bool) ApiListDataSegme
 	return r
 }
 
-// Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+// Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
 func (r ApiListDataSegmentsV1Request) Limit(limit int32) ApiListDataSegmentsV1Request {
 	r.limit = &limit
 	return r
@@ -1008,7 +1021,7 @@ func (r ApiListDataSegmentsV1Request) Count(count bool) ApiListDataSegmentsV1Req
 	return r
 }
 
-// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*
+// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le*
 func (r ApiListDataSegmentsV1Request) Filters(filters string) ApiListDataSegmentsV1Request {
 	r.filters = &filters
 	return r
@@ -1084,7 +1097,7 @@ func (a *DataSegmentationAPIService) ListDataSegmentsV1Execute(r ApiListDataSegm
 	if r.limit != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "limit", r.limit, "form", "")
 	} else {
-		var defaultValue int32 = 250
+		var defaultValue int32 = 50
 		r.limit = &defaultValue
 	}
 	if r.offset != nil {
@@ -1429,7 +1442,6 @@ type ApiPublishDataSegmentV1Request struct {
 	ctx context.Context
 	ApiService *DataSegmentationAPIService
 	xSailPointExperimental *string
-	segmentId string
 	requestBody *[]string
 	publishAll *bool
 }
@@ -1440,13 +1452,13 @@ func (r ApiPublishDataSegmentV1Request) XSailPointExperimental(xSailPointExperim
 	return r
 }
 
-// A list of segment ids that you wish to publish
+// A list of segment ids that you wish to publish. Send an empty list when &#x60;PublishAll&#x60; is &#x60;true&#x60;.
 func (r ApiPublishDataSegmentV1Request) RequestBody(requestBody []string) ApiPublishDataSegmentV1Request {
 	r.requestBody = &requestBody
 	return r
 }
 
-// This flag decides whether you want to publish all unpublished or a list of specific segment ids
+// This flag decides whether you want to publish all unpublished segments (&#x60;true&#x60;) or only the segment IDs in the request body (&#x60;false&#x60;). When it is &#x60;true&#x60;, the request body must be an empty list. When it is &#x60;false&#x60;, the request body must hold at least one segment ID.
 func (r ApiPublishDataSegmentV1Request) PublishAll(publishAll bool) ApiPublishDataSegmentV1Request {
 	r.publishAll = &publishAll
 	return r
@@ -1457,19 +1469,17 @@ func (r ApiPublishDataSegmentV1Request) Execute() (*http.Response, error) {
 }
 
 /*
-PublishDataSegmentV1 Publish segment by id
+PublishDataSegmentV1 Publish segments
 
 This will publish the segment so that it starts applying the segmentation to the desired users if enabled
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param segmentId The segmentId.
  @return ApiPublishDataSegmentV1Request
 */
-func (a *DataSegmentationAPIService) PublishDataSegmentV1(ctx context.Context, segmentId string) ApiPublishDataSegmentV1Request {
+func (a *DataSegmentationAPIService) PublishDataSegmentV1(ctx context.Context) ApiPublishDataSegmentV1Request {
 	return ApiPublishDataSegmentV1Request{
 		ApiService: a,
 		ctx: ctx,
-		segmentId: segmentId,
 	}
 }
 
@@ -1486,8 +1496,7 @@ func (a *DataSegmentationAPIService) PublishDataSegmentV1Execute(r ApiPublishDat
 		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/data-segments/v1/{segmentId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"segmentId"+"}", url.PathEscape(parameterValueToString(r.segmentId, "segmentId")), -1)
+	localVarPath := localBasePath + "/data-segments/v1/publish"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1512,9 +1521,9 @@ func (a *DataSegmentationAPIService) PublishDataSegmentV1Execute(r ApiPublishDat
 	}
 
 	if r.publishAll != nil {
-		parameterAddToHeaderOrQuery(localVarQueryParams, "publishAll", r.publishAll, "form", "")
+		parameterAddToHeaderOrQuery(localVarQueryParams, "PublishAll", r.publishAll, "form", "")
 	} else {
-		var defaultValue bool = true
+		var defaultValue bool = false
 		r.publishAll = &defaultValue
 	}
 	// to determine the Content-Type header

@@ -149,9 +149,9 @@ func (o *ApprovalConfigEscalationConfig) SetEscalationCronSchedule(v string) {
 	o.EscalationCronSchedule = &v
 }
 
-// GetEscalationChain returns the EscalationChain field value if set, zero value otherwise.
+// GetEscalationChain returns the EscalationChain field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfigEscalationConfig) GetEscalationChain() []ApprovalConfigEscalationConfigEscalationChainInner {
-	if o == nil || IsNil(o.EscalationChain) {
+	if o == nil {
 		var ret []ApprovalConfigEscalationConfigEscalationChainInner
 		return ret
 	}
@@ -160,6 +160,7 @@ func (o *ApprovalConfigEscalationConfig) GetEscalationChain() []ApprovalConfigEs
 
 // GetEscalationChainOk returns a tuple with the EscalationChain field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfigEscalationConfig) GetEscalationChainOk() ([]ApprovalConfigEscalationConfigEscalationChainInner, bool) {
 	if o == nil || IsNil(o.EscalationChain) {
 		return nil, false
@@ -200,7 +201,7 @@ func (o ApprovalConfigEscalationConfig) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.EscalationCronSchedule) {
 		toSerialize["escalationCronSchedule"] = o.EscalationCronSchedule
 	}
-	if !IsNil(o.EscalationChain) {
+	if o.EscalationChain != nil {
 		toSerialize["escalationChain"] = o.EscalationChain
 	}
 

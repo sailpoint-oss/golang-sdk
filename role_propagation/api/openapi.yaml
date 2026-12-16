@@ -963,9 +963,10 @@ components:
           type: boolean
         enabledDate:
           description: The time when Role Change Propagation Process was last enabled
-            on the tenant
+            on the tenant. It is null when the process has never been enabled.
           example: 2026-01-27T08:07:20Z
           format: date-time
+          nullable: true
           type: string
         createdDate:
           description: The time when Role Change Propagation Configuration was first
@@ -994,11 +995,16 @@ components:
       type: object
     startRolePropagationV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     startRolePropagationV1_429_response:
       example:

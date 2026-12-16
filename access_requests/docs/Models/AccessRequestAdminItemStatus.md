@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **NullableString** | ID of the access request. This is a new property as of 2025. Older access requests may not have an ID. | [optional] 
 **Name** | Pointer to **NullableString** | Human-readable display name of the item being requested. | [optional] 
 **Type** | Pointer to **NullableString** | Type of requested object. | [optional] 
-**CancelledRequestDetails** | Pointer to [**RequestedItemStatusCancelledRequestDetails**](requested-item-status-cancelled-request-details) |  | [optional] 
+**CancelledRequestDetails** | Pointer to [**NullableCancelledRequestDetails**](cancelled-request-details) |  | [optional] 
 **ErrorMessages** | Pointer to **[][]ErrorMessageDto** | List of localized error messages, if any, encountered during the approval/provisioning process. | [optional] 
 **State** | Pointer to **RequestedItemStatusRequestState** |  | [optional] 
 **ApprovalDetails** | Pointer to [**[]ApprovalStatusDto**](approval-status-dto) | Approval details for each item. | [optional] 
@@ -31,10 +31,10 @@ Name | Type | Description | Notes
 **Requester** | Pointer to [**AccessItemRequester**](access-item-requester) |  | [optional] 
 **RequestedFor** | Pointer to [**RequestedItemStatusRequestedFor**](requested-item-status-requested-for) |  | [optional] 
 **IdentityType** | Pointer to **string** | Type of identity the access was requested for. Requests without a stored identity type are returned as `HUMAN`.  | [optional] 
-**RequesterComment** | Pointer to [**RequestedItemStatusRequesterComment**](requested-item-status-requester-comment) |  | [optional] 
-**SodViolationContext** | Pointer to [**RequestedItemStatusSodViolationContext**](requested-item-status-sod-violation-context) |  | [optional] 
-**ProvisioningDetails** | Pointer to [**RequestedItemStatusProvisioningDetails**](requested-item-status-provisioning-details) |  | [optional] 
-**PreApprovalTriggerDetails** | Pointer to [**RequestedItemStatusPreApprovalTriggerDetails**](requested-item-status-pre-approval-trigger-details) |  | [optional] 
+**RequesterComment** | Pointer to [**NullableCommentDto**](comment-dto) |  | [optional] 
+**SodViolationContext** | Pointer to [**NullableSodViolationContextCheckCompleted**](sod-violation-context-check-completed) |  | [optional] 
+**ProvisioningDetails** | Pointer to [**NullableProvisioningDetails**](provisioning-details) |  | [optional] 
+**PreApprovalTriggerDetails** | Pointer to [**NullablePreApprovalTriggerDetails**](pre-approval-trigger-details) |  | [optional] 
 **AccessRequestPhases** | Pointer to [**[]AccessRequestPhases**](access-request-phases) | A list of Phases that the Access Request has gone through in order, to help determine the status of the request. | [optional] 
 **Description** | Pointer to **NullableString** | Description associated to the requested object. | [optional] 
 **StartDate** | Pointer to **NullableTime** | When the role access is scheduled for provisioning. | [optional] 
@@ -44,6 +44,14 @@ Name | Type | Description | Notes
 **AccessRequestId** | Pointer to **string** | This is the account activity id. | [optional] 
 **ClientMetadata** | Pointer to **map[string]string** | Arbitrary key-value pairs, if any were included in the corresponding access request | [optional] 
 **Form** | Pointer to [**RequestedItemStatusForm**](requested-item-status-form) |  | [optional] 
+**SodViolationId** | Pointer to **NullableString** | ID of the separation of duties (SoD) violation record of this request item, if any. | [optional] 
+**SodPoliciesViolated** | Pointer to **[]map[string]interface{}** | Separation of duties (SoD) policies that this request item violates, if any. | [optional] 
+**AccessRequestPolicyCheckDetails** | Pointer to [**NullableRequestedItemStatusAccessRequestPolicyCheckDetails**](requested-item-status-access-request-policy-check-details) |  | [optional] 
+**AccessRequestContext** | Pointer to [**NullableAccessRequestContext**](access-request-context) |  | [optional] 
+**Privileged** | Pointer to **NullableString** | Indicates whether the requested access item is privileged, if known. | [optional] 
+**RequestedAccounts** | Pointer to [**[]RequestedAccountRef**](requested-account-ref) | The accounts selected for the access to be provisioned on, in case the requested-for identity has multiple accounts on one or more sources. | [optional] 
+**PrivilegeLevel** | Pointer to **NullableString** | The privilege level of the requested access item, if applicable. | [optional] 
+**JitDetails** | Pointer to **[]EntitlementStateSnapshotJitDetail** | JIT (Just-In-Time) details for the requested access item, if applicable. | [optional] 
 
 ## Methods
 
@@ -171,20 +179,20 @@ HasType returns a boolean if a field has been set.
 UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetCancelledRequestDetails
 
-`func (o *AccessRequestAdminItemStatus) GetCancelledRequestDetails() RequestedItemStatusCancelledRequestDetails`
+`func (o *AccessRequestAdminItemStatus) GetCancelledRequestDetails() CancelledRequestDetails`
 
 GetCancelledRequestDetails returns the CancelledRequestDetails field if non-nil, zero value otherwise.
 
 ### GetCancelledRequestDetailsOk
 
-`func (o *AccessRequestAdminItemStatus) GetCancelledRequestDetailsOk() (*RequestedItemStatusCancelledRequestDetails, bool)`
+`func (o *AccessRequestAdminItemStatus) GetCancelledRequestDetailsOk() (*CancelledRequestDetails, bool)`
 
 GetCancelledRequestDetailsOk returns a tuple with the CancelledRequestDetails field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCancelledRequestDetails
 
-`func (o *AccessRequestAdminItemStatus) SetCancelledRequestDetails(v RequestedItemStatusCancelledRequestDetails)`
+`func (o *AccessRequestAdminItemStatus) SetCancelledRequestDetails(v CancelledRequestDetails)`
 
 SetCancelledRequestDetails sets CancelledRequestDetails field to given value.
 
@@ -194,6 +202,16 @@ SetCancelledRequestDetails sets CancelledRequestDetails field to given value.
 
 HasCancelledRequestDetails returns a boolean if a field has been set.
 
+### SetCancelledRequestDetailsNil
+
+`func (o *AccessRequestAdminItemStatus) SetCancelledRequestDetailsNil(b bool)`
+
+ SetCancelledRequestDetailsNil sets the value for CancelledRequestDetails to be an explicit nil
+
+### UnsetCancelledRequestDetails
+`func (o *AccessRequestAdminItemStatus) UnsetCancelledRequestDetails()`
+
+UnsetCancelledRequestDetails ensures that no value is present for CancelledRequestDetails, not even an explicit nil
 ### GetErrorMessages
 
 `func (o *AccessRequestAdminItemStatus) GetErrorMessages() [][]ErrorMessageDto`
@@ -546,20 +564,20 @@ HasIdentityType returns a boolean if a field has been set.
 
 ### GetRequesterComment
 
-`func (o *AccessRequestAdminItemStatus) GetRequesterComment() RequestedItemStatusRequesterComment`
+`func (o *AccessRequestAdminItemStatus) GetRequesterComment() CommentDto`
 
 GetRequesterComment returns the RequesterComment field if non-nil, zero value otherwise.
 
 ### GetRequesterCommentOk
 
-`func (o *AccessRequestAdminItemStatus) GetRequesterCommentOk() (*RequestedItemStatusRequesterComment, bool)`
+`func (o *AccessRequestAdminItemStatus) GetRequesterCommentOk() (*CommentDto, bool)`
 
 GetRequesterCommentOk returns a tuple with the RequesterComment field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRequesterComment
 
-`func (o *AccessRequestAdminItemStatus) SetRequesterComment(v RequestedItemStatusRequesterComment)`
+`func (o *AccessRequestAdminItemStatus) SetRequesterComment(v CommentDto)`
 
 SetRequesterComment sets RequesterComment field to given value.
 
@@ -569,22 +587,32 @@ SetRequesterComment sets RequesterComment field to given value.
 
 HasRequesterComment returns a boolean if a field has been set.
 
+### SetRequesterCommentNil
+
+`func (o *AccessRequestAdminItemStatus) SetRequesterCommentNil(b bool)`
+
+ SetRequesterCommentNil sets the value for RequesterComment to be an explicit nil
+
+### UnsetRequesterComment
+`func (o *AccessRequestAdminItemStatus) UnsetRequesterComment()`
+
+UnsetRequesterComment ensures that no value is present for RequesterComment, not even an explicit nil
 ### GetSodViolationContext
 
-`func (o *AccessRequestAdminItemStatus) GetSodViolationContext() RequestedItemStatusSodViolationContext`
+`func (o *AccessRequestAdminItemStatus) GetSodViolationContext() SodViolationContextCheckCompleted`
 
 GetSodViolationContext returns the SodViolationContext field if non-nil, zero value otherwise.
 
 ### GetSodViolationContextOk
 
-`func (o *AccessRequestAdminItemStatus) GetSodViolationContextOk() (*RequestedItemStatusSodViolationContext, bool)`
+`func (o *AccessRequestAdminItemStatus) GetSodViolationContextOk() (*SodViolationContextCheckCompleted, bool)`
 
 GetSodViolationContextOk returns a tuple with the SodViolationContext field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSodViolationContext
 
-`func (o *AccessRequestAdminItemStatus) SetSodViolationContext(v RequestedItemStatusSodViolationContext)`
+`func (o *AccessRequestAdminItemStatus) SetSodViolationContext(v SodViolationContextCheckCompleted)`
 
 SetSodViolationContext sets SodViolationContext field to given value.
 
@@ -594,22 +622,32 @@ SetSodViolationContext sets SodViolationContext field to given value.
 
 HasSodViolationContext returns a boolean if a field has been set.
 
+### SetSodViolationContextNil
+
+`func (o *AccessRequestAdminItemStatus) SetSodViolationContextNil(b bool)`
+
+ SetSodViolationContextNil sets the value for SodViolationContext to be an explicit nil
+
+### UnsetSodViolationContext
+`func (o *AccessRequestAdminItemStatus) UnsetSodViolationContext()`
+
+UnsetSodViolationContext ensures that no value is present for SodViolationContext, not even an explicit nil
 ### GetProvisioningDetails
 
-`func (o *AccessRequestAdminItemStatus) GetProvisioningDetails() RequestedItemStatusProvisioningDetails`
+`func (o *AccessRequestAdminItemStatus) GetProvisioningDetails() ProvisioningDetails`
 
 GetProvisioningDetails returns the ProvisioningDetails field if non-nil, zero value otherwise.
 
 ### GetProvisioningDetailsOk
 
-`func (o *AccessRequestAdminItemStatus) GetProvisioningDetailsOk() (*RequestedItemStatusProvisioningDetails, bool)`
+`func (o *AccessRequestAdminItemStatus) GetProvisioningDetailsOk() (*ProvisioningDetails, bool)`
 
 GetProvisioningDetailsOk returns a tuple with the ProvisioningDetails field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetProvisioningDetails
 
-`func (o *AccessRequestAdminItemStatus) SetProvisioningDetails(v RequestedItemStatusProvisioningDetails)`
+`func (o *AccessRequestAdminItemStatus) SetProvisioningDetails(v ProvisioningDetails)`
 
 SetProvisioningDetails sets ProvisioningDetails field to given value.
 
@@ -619,22 +657,32 @@ SetProvisioningDetails sets ProvisioningDetails field to given value.
 
 HasProvisioningDetails returns a boolean if a field has been set.
 
+### SetProvisioningDetailsNil
+
+`func (o *AccessRequestAdminItemStatus) SetProvisioningDetailsNil(b bool)`
+
+ SetProvisioningDetailsNil sets the value for ProvisioningDetails to be an explicit nil
+
+### UnsetProvisioningDetails
+`func (o *AccessRequestAdminItemStatus) UnsetProvisioningDetails()`
+
+UnsetProvisioningDetails ensures that no value is present for ProvisioningDetails, not even an explicit nil
 ### GetPreApprovalTriggerDetails
 
-`func (o *AccessRequestAdminItemStatus) GetPreApprovalTriggerDetails() RequestedItemStatusPreApprovalTriggerDetails`
+`func (o *AccessRequestAdminItemStatus) GetPreApprovalTriggerDetails() PreApprovalTriggerDetails`
 
 GetPreApprovalTriggerDetails returns the PreApprovalTriggerDetails field if non-nil, zero value otherwise.
 
 ### GetPreApprovalTriggerDetailsOk
 
-`func (o *AccessRequestAdminItemStatus) GetPreApprovalTriggerDetailsOk() (*RequestedItemStatusPreApprovalTriggerDetails, bool)`
+`func (o *AccessRequestAdminItemStatus) GetPreApprovalTriggerDetailsOk() (*PreApprovalTriggerDetails, bool)`
 
 GetPreApprovalTriggerDetailsOk returns a tuple with the PreApprovalTriggerDetails field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPreApprovalTriggerDetails
 
-`func (o *AccessRequestAdminItemStatus) SetPreApprovalTriggerDetails(v RequestedItemStatusPreApprovalTriggerDetails)`
+`func (o *AccessRequestAdminItemStatus) SetPreApprovalTriggerDetails(v PreApprovalTriggerDetails)`
 
 SetPreApprovalTriggerDetails sets PreApprovalTriggerDetails field to given value.
 
@@ -644,6 +692,16 @@ SetPreApprovalTriggerDetails sets PreApprovalTriggerDetails field to given value
 
 HasPreApprovalTriggerDetails returns a boolean if a field has been set.
 
+### SetPreApprovalTriggerDetailsNil
+
+`func (o *AccessRequestAdminItemStatus) SetPreApprovalTriggerDetailsNil(b bool)`
+
+ SetPreApprovalTriggerDetailsNil sets the value for PreApprovalTriggerDetails to be an explicit nil
+
+### UnsetPreApprovalTriggerDetails
+`func (o *AccessRequestAdminItemStatus) UnsetPreApprovalTriggerDetails()`
+
+UnsetPreApprovalTriggerDetails ensures that no value is present for PreApprovalTriggerDetails, not even an explicit nil
 ### GetAccessRequestPhases
 
 `func (o *AccessRequestAdminItemStatus) GetAccessRequestPhases() []AccessRequestPhases`
@@ -919,4 +977,284 @@ SetForm sets Form field to given value.
 
 HasForm returns a boolean if a field has been set.
 
+### GetSodViolationId
+
+`func (o *AccessRequestAdminItemStatus) GetSodViolationId() string`
+
+GetSodViolationId returns the SodViolationId field if non-nil, zero value otherwise.
+
+### GetSodViolationIdOk
+
+`func (o *AccessRequestAdminItemStatus) GetSodViolationIdOk() (*string, bool)`
+
+GetSodViolationIdOk returns a tuple with the SodViolationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSodViolationId
+
+`func (o *AccessRequestAdminItemStatus) SetSodViolationId(v string)`
+
+SetSodViolationId sets SodViolationId field to given value.
+
+### HasSodViolationId
+
+`func (o *AccessRequestAdminItemStatus) HasSodViolationId() bool`
+
+HasSodViolationId returns a boolean if a field has been set.
+
+### SetSodViolationIdNil
+
+`func (o *AccessRequestAdminItemStatus) SetSodViolationIdNil(b bool)`
+
+ SetSodViolationIdNil sets the value for SodViolationId to be an explicit nil
+
+### UnsetSodViolationId
+`func (o *AccessRequestAdminItemStatus) UnsetSodViolationId()`
+
+UnsetSodViolationId ensures that no value is present for SodViolationId, not even an explicit nil
+### GetSodPoliciesViolated
+
+`func (o *AccessRequestAdminItemStatus) GetSodPoliciesViolated() []map[string]interface{}`
+
+GetSodPoliciesViolated returns the SodPoliciesViolated field if non-nil, zero value otherwise.
+
+### GetSodPoliciesViolatedOk
+
+`func (o *AccessRequestAdminItemStatus) GetSodPoliciesViolatedOk() (*[]map[string]interface{}, bool)`
+
+GetSodPoliciesViolatedOk returns a tuple with the SodPoliciesViolated field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSodPoliciesViolated
+
+`func (o *AccessRequestAdminItemStatus) SetSodPoliciesViolated(v []map[string]interface{})`
+
+SetSodPoliciesViolated sets SodPoliciesViolated field to given value.
+
+### HasSodPoliciesViolated
+
+`func (o *AccessRequestAdminItemStatus) HasSodPoliciesViolated() bool`
+
+HasSodPoliciesViolated returns a boolean if a field has been set.
+
+### SetSodPoliciesViolatedNil
+
+`func (o *AccessRequestAdminItemStatus) SetSodPoliciesViolatedNil(b bool)`
+
+ SetSodPoliciesViolatedNil sets the value for SodPoliciesViolated to be an explicit nil
+
+### UnsetSodPoliciesViolated
+`func (o *AccessRequestAdminItemStatus) UnsetSodPoliciesViolated()`
+
+UnsetSodPoliciesViolated ensures that no value is present for SodPoliciesViolated, not even an explicit nil
+### GetAccessRequestPolicyCheckDetails
+
+`func (o *AccessRequestAdminItemStatus) GetAccessRequestPolicyCheckDetails() RequestedItemStatusAccessRequestPolicyCheckDetails`
+
+GetAccessRequestPolicyCheckDetails returns the AccessRequestPolicyCheckDetails field if non-nil, zero value otherwise.
+
+### GetAccessRequestPolicyCheckDetailsOk
+
+`func (o *AccessRequestAdminItemStatus) GetAccessRequestPolicyCheckDetailsOk() (*RequestedItemStatusAccessRequestPolicyCheckDetails, bool)`
+
+GetAccessRequestPolicyCheckDetailsOk returns a tuple with the AccessRequestPolicyCheckDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessRequestPolicyCheckDetails
+
+`func (o *AccessRequestAdminItemStatus) SetAccessRequestPolicyCheckDetails(v RequestedItemStatusAccessRequestPolicyCheckDetails)`
+
+SetAccessRequestPolicyCheckDetails sets AccessRequestPolicyCheckDetails field to given value.
+
+### HasAccessRequestPolicyCheckDetails
+
+`func (o *AccessRequestAdminItemStatus) HasAccessRequestPolicyCheckDetails() bool`
+
+HasAccessRequestPolicyCheckDetails returns a boolean if a field has been set.
+
+### SetAccessRequestPolicyCheckDetailsNil
+
+`func (o *AccessRequestAdminItemStatus) SetAccessRequestPolicyCheckDetailsNil(b bool)`
+
+ SetAccessRequestPolicyCheckDetailsNil sets the value for AccessRequestPolicyCheckDetails to be an explicit nil
+
+### UnsetAccessRequestPolicyCheckDetails
+`func (o *AccessRequestAdminItemStatus) UnsetAccessRequestPolicyCheckDetails()`
+
+UnsetAccessRequestPolicyCheckDetails ensures that no value is present for AccessRequestPolicyCheckDetails, not even an explicit nil
+### GetAccessRequestContext
+
+`func (o *AccessRequestAdminItemStatus) GetAccessRequestContext() AccessRequestContext`
+
+GetAccessRequestContext returns the AccessRequestContext field if non-nil, zero value otherwise.
+
+### GetAccessRequestContextOk
+
+`func (o *AccessRequestAdminItemStatus) GetAccessRequestContextOk() (*AccessRequestContext, bool)`
+
+GetAccessRequestContextOk returns a tuple with the AccessRequestContext field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessRequestContext
+
+`func (o *AccessRequestAdminItemStatus) SetAccessRequestContext(v AccessRequestContext)`
+
+SetAccessRequestContext sets AccessRequestContext field to given value.
+
+### HasAccessRequestContext
+
+`func (o *AccessRequestAdminItemStatus) HasAccessRequestContext() bool`
+
+HasAccessRequestContext returns a boolean if a field has been set.
+
+### SetAccessRequestContextNil
+
+`func (o *AccessRequestAdminItemStatus) SetAccessRequestContextNil(b bool)`
+
+ SetAccessRequestContextNil sets the value for AccessRequestContext to be an explicit nil
+
+### UnsetAccessRequestContext
+`func (o *AccessRequestAdminItemStatus) UnsetAccessRequestContext()`
+
+UnsetAccessRequestContext ensures that no value is present for AccessRequestContext, not even an explicit nil
+### GetPrivileged
+
+`func (o *AccessRequestAdminItemStatus) GetPrivileged() string`
+
+GetPrivileged returns the Privileged field if non-nil, zero value otherwise.
+
+### GetPrivilegedOk
+
+`func (o *AccessRequestAdminItemStatus) GetPrivilegedOk() (*string, bool)`
+
+GetPrivilegedOk returns a tuple with the Privileged field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivileged
+
+`func (o *AccessRequestAdminItemStatus) SetPrivileged(v string)`
+
+SetPrivileged sets Privileged field to given value.
+
+### HasPrivileged
+
+`func (o *AccessRequestAdminItemStatus) HasPrivileged() bool`
+
+HasPrivileged returns a boolean if a field has been set.
+
+### SetPrivilegedNil
+
+`func (o *AccessRequestAdminItemStatus) SetPrivilegedNil(b bool)`
+
+ SetPrivilegedNil sets the value for Privileged to be an explicit nil
+
+### UnsetPrivileged
+`func (o *AccessRequestAdminItemStatus) UnsetPrivileged()`
+
+UnsetPrivileged ensures that no value is present for Privileged, not even an explicit nil
+### GetRequestedAccounts
+
+`func (o *AccessRequestAdminItemStatus) GetRequestedAccounts() []RequestedAccountRef`
+
+GetRequestedAccounts returns the RequestedAccounts field if non-nil, zero value otherwise.
+
+### GetRequestedAccountsOk
+
+`func (o *AccessRequestAdminItemStatus) GetRequestedAccountsOk() (*[]RequestedAccountRef, bool)`
+
+GetRequestedAccountsOk returns a tuple with the RequestedAccounts field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRequestedAccounts
+
+`func (o *AccessRequestAdminItemStatus) SetRequestedAccounts(v []RequestedAccountRef)`
+
+SetRequestedAccounts sets RequestedAccounts field to given value.
+
+### HasRequestedAccounts
+
+`func (o *AccessRequestAdminItemStatus) HasRequestedAccounts() bool`
+
+HasRequestedAccounts returns a boolean if a field has been set.
+
+### SetRequestedAccountsNil
+
+`func (o *AccessRequestAdminItemStatus) SetRequestedAccountsNil(b bool)`
+
+ SetRequestedAccountsNil sets the value for RequestedAccounts to be an explicit nil
+
+### UnsetRequestedAccounts
+`func (o *AccessRequestAdminItemStatus) UnsetRequestedAccounts()`
+
+UnsetRequestedAccounts ensures that no value is present for RequestedAccounts, not even an explicit nil
+### GetPrivilegeLevel
+
+`func (o *AccessRequestAdminItemStatus) GetPrivilegeLevel() string`
+
+GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
+
+### GetPrivilegeLevelOk
+
+`func (o *AccessRequestAdminItemStatus) GetPrivilegeLevelOk() (*string, bool)`
+
+GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeLevel
+
+`func (o *AccessRequestAdminItemStatus) SetPrivilegeLevel(v string)`
+
+SetPrivilegeLevel sets PrivilegeLevel field to given value.
+
+### HasPrivilegeLevel
+
+`func (o *AccessRequestAdminItemStatus) HasPrivilegeLevel() bool`
+
+HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *AccessRequestAdminItemStatus) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *AccessRequestAdminItemStatus) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+### GetJitDetails
+
+`func (o *AccessRequestAdminItemStatus) GetJitDetails() []EntitlementStateSnapshotJitDetail`
+
+GetJitDetails returns the JitDetails field if non-nil, zero value otherwise.
+
+### GetJitDetailsOk
+
+`func (o *AccessRequestAdminItemStatus) GetJitDetailsOk() (*[]EntitlementStateSnapshotJitDetail, bool)`
+
+GetJitDetailsOk returns a tuple with the JitDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJitDetails
+
+`func (o *AccessRequestAdminItemStatus) SetJitDetails(v []EntitlementStateSnapshotJitDetail)`
+
+SetJitDetails sets JitDetails field to given value.
+
+### HasJitDetails
+
+`func (o *AccessRequestAdminItemStatus) HasJitDetails() bool`
+
+HasJitDetails returns a boolean if a field has been set.
+
+### SetJitDetailsNil
+
+`func (o *AccessRequestAdminItemStatus) SetJitDetailsNil(b bool)`
+
+ SetJitDetailsNil sets the value for JitDetails to be an explicit nil
+
+### UnsetJitDetails
+`func (o *AccessRequestAdminItemStatus) UnsetJitDetails()`
+
+UnsetJitDetails ensures that no value is present for JitDetails, not even an explicit nil
 

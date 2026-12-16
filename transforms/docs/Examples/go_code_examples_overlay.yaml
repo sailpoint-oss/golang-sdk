@@ -18,7 +18,9 @@
         func main() {
            transformJson := []byte(`{
           "name" : "Timestamp To Date",
-          "attributes" : "{}",
+          "attributes" : {
+            "key" : ""
+          },
           "type" : "dateFormat"
         }`) // Transform | The transform to be created.
 
@@ -167,7 +169,9 @@
           id := `2cd78adghjkja34jh2b1hkjhasuecd` // string | ID of the transform to update # string | ID of the transform to update
            transformJson := []byte(`{
           "name" : "Timestamp To Date",
-          "attributes" : "{}",
+          "attributes" : {
+            "key" : ""
+          },
           "type" : "dateFormat"
         }`) // Transform | The updated transform object. Must include \"name\", \"type\", and \"attributes\" fields, but \"name\" and \"type\" must not be modified. (optional)
 

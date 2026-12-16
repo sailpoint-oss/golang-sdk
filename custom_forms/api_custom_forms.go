@@ -127,7 +127,7 @@ func (a *CustomFormsAPIService) CreateFormDefinitionDynamicSchemaV1Execute(r Api
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -320,7 +320,7 @@ func (a *CustomFormsAPIService) CreateFormDefinitionFileRequestV1Execute(r ApiCr
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -524,7 +524,7 @@ func (a *CustomFormsAPIService) CreateFormDefinitionV1Execute(r ApiCreateFormDef
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -684,7 +684,7 @@ func (a *CustomFormsAPIService) CreateFormInstanceV1Execute(r ApiCreateFormInsta
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -747,7 +747,7 @@ type ApiDeleteFormDefinitionV1Request struct {
 	formDefinitionID string
 }
 
-func (r ApiDeleteFormDefinitionV1Request) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiDeleteFormDefinitionV1Request) Execute() (*http.Response, error) {
 	return r.ApiService.DeleteFormDefinitionV1Execute(r)
 }
 
@@ -769,18 +769,16 @@ func (a *CustomFormsAPIService) DeleteFormDefinitionV1(ctx context.Context, form
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *CustomFormsAPIService) DeleteFormDefinitionV1Execute(r ApiDeleteFormDefinitionV1Request) (map[string]interface{}, *http.Response, error) {
+func (a *CustomFormsAPIService) DeleteFormDefinitionV1Execute(r ApiDeleteFormDefinitionV1Request) (*http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CustomFormsAPIService.DeleteFormDefinitionV1")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/form-definitions/v1/{formDefinitionID}"
@@ -809,19 +807,19 @@ func (a *CustomFormsAPIService) DeleteFormDefinitionV1Execute(r ApiDeleteFormDef
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -834,79 +832,70 @@ func (a *CustomFormsAPIService) DeleteFormDefinitionV1Execute(r ApiDeleteFormDef
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v SearchFormDefinitionsByTenantV1400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
 			var v SearchFormDefinitionsByTenantV1400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v Error
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v SearchFormDefinitionsByTenantV1400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 type ApiExportFormDefinitionsByTenantV1Request struct {
@@ -1067,7 +1056,7 @@ func (a *CustomFormsAPIService) ExportFormDefinitionsByTenantV1Execute(r ApiExpo
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1226,7 +1215,7 @@ func (a *CustomFormsAPIService) GetFileFromS3V1Execute(r ApiGetFileFromS3V1Reque
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1405,7 +1394,7 @@ func (a *CustomFormsAPIService) GetFormDefinitionByKeyV1Execute(r ApiGetFormDefi
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1575,7 +1564,7 @@ func (a *CustomFormsAPIService) GetFormInstanceByKeyV1Execute(r ApiGetFormInstan
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1745,7 +1734,7 @@ func (a *CustomFormsAPIService) GetFormInstanceFileV1Execute(r ApiGetFormInstanc
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1827,11 +1816,11 @@ func (a *CustomFormsAPIService) GetFormInstanceFileV1Execute(r ApiGetFormInstanc
 type ApiImportFormDefinitionsV1Request struct {
 	ctx context.Context
 	ApiService *CustomFormsAPIService
-	body *[]ImportFormDefinitionsV1RequestInner
+	body *[]ExportFormDefinitionsByTenantV1200ResponseInner
 }
 
 // Body is the request payload to import form definitions
-func (r ApiImportFormDefinitionsV1Request) Body(body []ImportFormDefinitionsV1RequestInner) ApiImportFormDefinitionsV1Request {
+func (r ApiImportFormDefinitionsV1Request) Body(body []ExportFormDefinitionsByTenantV1200ResponseInner) ApiImportFormDefinitionsV1Request {
 	r.body = &body
 	return r
 }
@@ -1927,7 +1916,7 @@ func (a *CustomFormsAPIService) ImportFormDefinitionsV1Execute(r ApiImportFormDe
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1988,11 +1977,11 @@ type ApiPatchFormDefinitionV1Request struct {
 	ctx context.Context
 	ApiService *CustomFormsAPIService
 	formDefinitionID string
-	body *[]map[string]map[string]interface{}
+	body *[]Operation2
 }
 
 // Body is the request payload to patch a form definition, check: https://jsonpatch.com
-func (r ApiPatchFormDefinitionV1Request) Body(body []map[string]map[string]interface{}) ApiPatchFormDefinitionV1Request {
+func (r ApiPatchFormDefinitionV1Request) Body(body []Operation2) ApiPatchFormDefinitionV1Request {
 	r.body = &body
 	return r
 }
@@ -2093,7 +2082,7 @@ func (a *CustomFormsAPIService) PatchFormDefinitionV1Execute(r ApiPatchFormDefin
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2165,11 +2154,11 @@ type ApiPatchFormInstanceV1Request struct {
 	ctx context.Context
 	ApiService *CustomFormsAPIService
 	formInstanceID string
-	body *[]map[string]map[string]interface{}
+	body *[]Operation2
 }
 
 // Body is the request payload to patch a form instance, check: https://jsonpatch.com
-func (r ApiPatchFormInstanceV1Request) Body(body []map[string]map[string]interface{}) ApiPatchFormInstanceV1Request {
+func (r ApiPatchFormInstanceV1Request) Body(body []Operation2) ApiPatchFormInstanceV1Request {
 	r.body = &body
 	return r
 }
@@ -2272,7 +2261,7 @@ func (a *CustomFormsAPIService) PatchFormInstanceV1Execute(r ApiPatchFormInstanc
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2499,7 +2488,7 @@ func (a *CustomFormsAPIService) SearchFormDefinitionsByTenantV1Execute(r ApiSear
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2694,7 +2683,7 @@ func (a *CustomFormsAPIService) SearchFormElementDataByElementIDV1Execute(r ApiS
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2881,7 +2870,7 @@ func (a *CustomFormsAPIService) SearchFormInstancesByTenantV1Execute(r ApiSearch
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3034,7 +3023,7 @@ func (a *CustomFormsAPIService) SearchPreDefinedSelectOptionsV1Execute(r ApiSear
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3231,7 +3220,7 @@ func (a *CustomFormsAPIService) ShowPreviewDataSourceV1Execute(r ApiShowPreviewD
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v SearchFormDefinitionsByTenantV1400Response
+			var v SearchFormDefinitionsByTenantV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

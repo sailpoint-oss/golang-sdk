@@ -31,7 +31,7 @@ Name | Type | Description | Notes
 **AccessModelMetadata** | Pointer to [**AttributeDTOList**](attribute-dto-list) |  | [optional] 
 **ProvisioningCriteria** | Pointer to [**NullableProvisioningCriteriaLevel1**](provisioning-criteria-level1) |  | [optional] 
 **AdditionalOwners** | Pointer to [**[]AdditionalOwnerRef**](additional-owner-ref) | List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP). | [optional] 
-**PrivilegeLevel** | Pointer to [**Accessprofilev2PrivilegeLevel**](accessprofilev2-privilege-level) |  | [optional] 
+**PrivilegeLevel** | Pointer to [**NullableAccessProfilePrivilegeLevel**](access-profile-privilege-level) | Effective privilege level of the access profile. Read-only. It is null when the privilege level has not been calculated. | [optional] [readonly] 
 
 ## Methods
 
@@ -519,20 +519,20 @@ HasAdditionalOwners returns a boolean if a field has been set.
 UnsetAdditionalOwners ensures that no value is present for AdditionalOwners, not even an explicit nil
 ### GetPrivilegeLevel
 
-`func (o *Accessprofilev2) GetPrivilegeLevel() Accessprofilev2PrivilegeLevel`
+`func (o *Accessprofilev2) GetPrivilegeLevel() AccessProfilePrivilegeLevel`
 
 GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
 
 ### GetPrivilegeLevelOk
 
-`func (o *Accessprofilev2) GetPrivilegeLevelOk() (*Accessprofilev2PrivilegeLevel, bool)`
+`func (o *Accessprofilev2) GetPrivilegeLevelOk() (*AccessProfilePrivilegeLevel, bool)`
 
 GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivilegeLevel
 
-`func (o *Accessprofilev2) SetPrivilegeLevel(v Accessprofilev2PrivilegeLevel)`
+`func (o *Accessprofilev2) SetPrivilegeLevel(v AccessProfilePrivilegeLevel)`
 
 SetPrivilegeLevel sets PrivilegeLevel field to given value.
 
@@ -542,4 +542,14 @@ SetPrivilegeLevel sets PrivilegeLevel field to given value.
 
 HasPrivilegeLevel returns a boolean if a field has been set.
 
+### SetPrivilegeLevelNil
+
+`func (o *Accessprofilev2) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *Accessprofilev2) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 

@@ -1014,6 +1014,12 @@ paths:
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listWorkItemsV1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalItemsPayload'
+        required: true
       responses:
         "200":
           content:
@@ -1114,6 +1120,12 @@ paths:
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listWorkItemsV1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApprovalItemsPayload'
+        required: true
       responses:
         "200":
           content:
@@ -1364,6 +1376,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -1565,14 +1595,17 @@ components:
         targetId:
           description: The ID of the certification target
           example: 2c9180835d2e5168015d32f890ca1581
+          nullable: true
           type: string
         targetName:
           description: The name of the certification target
           example: john.smith
+          nullable: true
           type: string
         targetDisplayName:
           description: The display name of the certification target
           example: emailAddress
+          nullable: true
           type: string
         applicationName:
           description: The name of the application/source
@@ -1611,6 +1644,8 @@ components:
       type: string
     ApprovalItemDetails:
       example:
+        reviewerComment: Approved for the Q3 project.
+        reviewerCommentDate: 2024-03-07T05:00:00Z
         application: Active Directory
         name: emailAddress
         id: 2c9180835d2e5168015d32f890ca1581
@@ -1650,6 +1685,19 @@ components:
           allOf:
           - $ref: '#/components/schemas/WorkItemState'
           - nullable: true
+        reviewerComment:
+          description: Comment that the reviewer added when deciding this approval
+            item. Null when there is no comment.
+          example: Approved for the Q3 project.
+          nullable: true
+          type: string
+        reviewerCommentDate:
+          description: When the reviewer added the comment. Null when there is no
+            comment.
+          example: 2024-03-07T05:00:00Z
+          format: date-time
+          nullable: true
+          type: string
       title: Approval Item Details
       type: object
     FormItemDetails:
@@ -1685,6 +1733,19 @@ components:
       title: Section Details
       type: object
     FormDetails:
+      example:
+        subtitle: Please select from the following
+        name: AccountSelection Form
+        id: 2c9180835d2e5168015d32f890ca1581
+        title: Account Selection for John.Doe
+        targetUser: Jane.Doe
+        sections:
+        - formItems: []
+          name: Field1
+          label: Section 1
+        - formItems: []
+          name: Field1
+          label: Section 1
       properties:
         id:
           description: ID of the form
@@ -1723,14 +1784,18 @@ components:
         requesterId: 2c9180835d2e5168015d32f890ca1581
         created: 2017-07-11T18:45:37.098Z
         approvalItems:
-        - application: Active Directory
+        - reviewerComment: Approved for the Q3 project.
+          reviewerCommentDate: 2024-03-07T05:00:00Z
+          application: Active Directory
           name: emailAddress
           id: 2c9180835d2e5168015d32f890ca1581
           state: ""
           operation: update
           value: a@b.com
           account: john.smith
-        - application: Active Directory
+        - reviewerComment: Approved for the Q3 project.
+          reviewerCommentDate: 2024-03-07T05:00:00Z
+          application: Active Directory
           name: emailAddress
           id: 2c9180835d2e5168015d32f890ca1581
           state: ""
@@ -1854,7 +1919,7 @@ components:
           nullable: true
           type: integer
         form:
-          $ref: '#/components/schemas/WorkItems_form'
+          $ref: '#/components/schemas/FormDetails'
         errors:
           description: An array of errors that ocurred during the work item
           example:
@@ -1971,6 +2036,24 @@ components:
           type: integer
       title: Work Items Summary
       type: object
+    ApprovalItemsPayload:
+      description: The approval items of the work item to decide.
+      example:
+        approvalItemIds:
+        - 1a453d4d756240ac8a68ee829899f083
+        - 2b564e5e867351bd9b79ff939900a194
+      properties:
+        approvalItemIds:
+          description: IDs of the approval items to approve or reject. The IDs must
+            belong to the work item in the path.
+          example:
+          - 1a453d4d756240ac8a68ee829899f083
+          - 2b564e5e867351bd9b79ff939900a194
+          items:
+            type: string
+          type: array
+      title: Approval Items Payload
+      type: object
     WorkItemForward:
       example:
         targetOwnerId: 2c9180835d2e5168015d32f890ca1581
@@ -1997,11 +2080,16 @@ components:
       type: object
     listWorkItemsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listWorkItemsV1_429_response:
       example:
@@ -2011,20 +2099,3 @@ components:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
       type: object
-    WorkItems_form:
-      allOf:
-      - $ref: '#/components/schemas/FormDetails'
-      - nullable: true
-      example:
-        subtitle: Please select from the following
-        name: AccountSelection Form
-        id: 2c9180835d2e5168015d32f890ca1581
-        title: Account Selection for John.Doe
-        targetUser: Jane.Doe
-        sections:
-        - formItems: []
-          name: Field1
-          label: Section 1
-        - formItems: []
-          name: Field1
-          label: Section 1

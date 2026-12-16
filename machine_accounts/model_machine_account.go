@@ -41,10 +41,10 @@ type MachineAccount struct {
 	MachineIdentity interface{} `json:"machineIdentity,omitempty"`
 	// The identity who owns this account.
 	OwnerIdentity interface{} `json:"ownerIdentity,omitempty"`
-	// The connection type of the source this account is from
-	AccessType *string `json:"accessType,omitempty"`
-	// The sub-type
-	Subtype NullableString `json:"subtype,omitempty"`
+	// The connection type of the source this account is from.
+	AccessType NullableString `json:"accessType,omitempty"`
+	Owners NullableMachineAccountAllOfOwners `json:"owners,omitempty"`
+	Subtype NullableMachineAccountAllOfSubtype `json:"subtype,omitempty"`
 	// Environment
 	Environment NullableString `json:"environment,omitempty"`
 	// Custom attributes specific to the machine account
@@ -70,6 +70,14 @@ type MachineAccount struct {
 	Compliance []MachineAccountAllOfCompliance `json:"compliance,omitempty"`
 	// When the machine account was last used, from Entro. Null when not enriched. Read-only; written only by aggregation.
 	LastUsedAt NullableTime `json:"lastUsedAt,omitempty"`
+	Resource NullableMachineAccountAllOfResource `json:"resource,omitempty"`
+	// ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset.
+	DatasetId NullableString `json:"datasetId,omitempty"`
+	// The classification of the machine account.
+	Type NullableString `json:"type,omitempty"`
+	// Deprecated. Use `type`, which always has the same value.
+	// Deprecated
+	AccountType NullableString `json:"accountType,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -431,42 +439,94 @@ func (o *MachineAccount) SetOwnerIdentity(v interface{}) {
 	o.OwnerIdentity = v
 }
 
-// GetAccessType returns the AccessType field value if set, zero value otherwise.
+// GetAccessType returns the AccessType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineAccount) GetAccessType() string {
-	if o == nil || IsNil(o.AccessType) {
+	if o == nil || IsNil(o.AccessType.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.AccessType
+	return *o.AccessType.Get()
 }
 
 // GetAccessTypeOk returns a tuple with the AccessType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineAccount) GetAccessTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.AccessType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AccessType, true
+	return o.AccessType.Get(), o.AccessType.IsSet()
 }
 
 // HasAccessType returns a boolean if a field has been set.
 func (o *MachineAccount) HasAccessType() bool {
-	if o != nil && !IsNil(o.AccessType) {
+	if o != nil && o.AccessType.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAccessType gets a reference to the given string and assigns it to the AccessType field.
+// SetAccessType gets a reference to the given NullableString and assigns it to the AccessType field.
 func (o *MachineAccount) SetAccessType(v string) {
-	o.AccessType = &v
+	o.AccessType.Set(&v)
+}
+// SetAccessTypeNil sets the value for AccessType to be an explicit nil
+func (o *MachineAccount) SetAccessTypeNil() {
+	o.AccessType.Set(nil)
+}
+
+// UnsetAccessType ensures that no value is present for AccessType, not even an explicit nil
+func (o *MachineAccount) UnsetAccessType() {
+	o.AccessType.Unset()
+}
+
+// GetOwners returns the Owners field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineAccount) GetOwners() MachineAccountAllOfOwners {
+	if o == nil || IsNil(o.Owners.Get()) {
+		var ret MachineAccountAllOfOwners
+		return ret
+	}
+	return *o.Owners.Get()
+}
+
+// GetOwnersOk returns a tuple with the Owners field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineAccount) GetOwnersOk() (*MachineAccountAllOfOwners, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Owners.Get(), o.Owners.IsSet()
+}
+
+// HasOwners returns a boolean if a field has been set.
+func (o *MachineAccount) HasOwners() bool {
+	if o != nil && o.Owners.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOwners gets a reference to the given NullableMachineAccountAllOfOwners and assigns it to the Owners field.
+func (o *MachineAccount) SetOwners(v MachineAccountAllOfOwners) {
+	o.Owners.Set(&v)
+}
+// SetOwnersNil sets the value for Owners to be an explicit nil
+func (o *MachineAccount) SetOwnersNil() {
+	o.Owners.Set(nil)
+}
+
+// UnsetOwners ensures that no value is present for Owners, not even an explicit nil
+func (o *MachineAccount) UnsetOwners() {
+	o.Owners.Unset()
 }
 
 // GetSubtype returns the Subtype field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MachineAccount) GetSubtype() string {
+func (o *MachineAccount) GetSubtype() MachineAccountAllOfSubtype {
 	if o == nil || IsNil(o.Subtype.Get()) {
-		var ret string
+		var ret MachineAccountAllOfSubtype
 		return ret
 	}
 	return *o.Subtype.Get()
@@ -475,7 +535,7 @@ func (o *MachineAccount) GetSubtype() string {
 // GetSubtypeOk returns a tuple with the Subtype field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MachineAccount) GetSubtypeOk() (*string, bool) {
+func (o *MachineAccount) GetSubtypeOk() (*MachineAccountAllOfSubtype, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -491,8 +551,8 @@ func (o *MachineAccount) HasSubtype() bool {
 	return false
 }
 
-// SetSubtype gets a reference to the given NullableString and assigns it to the Subtype field.
-func (o *MachineAccount) SetSubtype(v string) {
+// SetSubtype gets a reference to the given NullableMachineAccountAllOfSubtype and assigns it to the Subtype field.
+func (o *MachineAccount) SetSubtype(v MachineAccountAllOfSubtype) {
 	o.Subtype.Set(&v)
 }
 // SetSubtypeNil sets the value for Subtype to be an explicit nil
@@ -919,6 +979,177 @@ func (o *MachineAccount) UnsetLastUsedAt() {
 	o.LastUsedAt.Unset()
 }
 
+// GetResource returns the Resource field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineAccount) GetResource() MachineAccountAllOfResource {
+	if o == nil || IsNil(o.Resource.Get()) {
+		var ret MachineAccountAllOfResource
+		return ret
+	}
+	return *o.Resource.Get()
+}
+
+// GetResourceOk returns a tuple with the Resource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineAccount) GetResourceOk() (*MachineAccountAllOfResource, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Resource.Get(), o.Resource.IsSet()
+}
+
+// HasResource returns a boolean if a field has been set.
+func (o *MachineAccount) HasResource() bool {
+	if o != nil && o.Resource.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetResource gets a reference to the given NullableMachineAccountAllOfResource and assigns it to the Resource field.
+func (o *MachineAccount) SetResource(v MachineAccountAllOfResource) {
+	o.Resource.Set(&v)
+}
+// SetResourceNil sets the value for Resource to be an explicit nil
+func (o *MachineAccount) SetResourceNil() {
+	o.Resource.Set(nil)
+}
+
+// UnsetResource ensures that no value is present for Resource, not even an explicit nil
+func (o *MachineAccount) UnsetResource() {
+	o.Resource.Unset()
+}
+
+// GetDatasetId returns the DatasetId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineAccount) GetDatasetId() string {
+	if o == nil || IsNil(o.DatasetId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.DatasetId.Get()
+}
+
+// GetDatasetIdOk returns a tuple with the DatasetId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineAccount) GetDatasetIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DatasetId.Get(), o.DatasetId.IsSet()
+}
+
+// HasDatasetId returns a boolean if a field has been set.
+func (o *MachineAccount) HasDatasetId() bool {
+	if o != nil && o.DatasetId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDatasetId gets a reference to the given NullableString and assigns it to the DatasetId field.
+func (o *MachineAccount) SetDatasetId(v string) {
+	o.DatasetId.Set(&v)
+}
+// SetDatasetIdNil sets the value for DatasetId to be an explicit nil
+func (o *MachineAccount) SetDatasetIdNil() {
+	o.DatasetId.Set(nil)
+}
+
+// UnsetDatasetId ensures that no value is present for DatasetId, not even an explicit nil
+func (o *MachineAccount) UnsetDatasetId() {
+	o.DatasetId.Unset()
+}
+
+// GetType returns the Type field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineAccount) GetType() string {
+	if o == nil || IsNil(o.Type.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Type.Get()
+}
+
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineAccount) GetTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Type.Get(), o.Type.IsSet()
+}
+
+// HasType returns a boolean if a field has been set.
+func (o *MachineAccount) HasType() bool {
+	if o != nil && o.Type.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetType gets a reference to the given NullableString and assigns it to the Type field.
+func (o *MachineAccount) SetType(v string) {
+	o.Type.Set(&v)
+}
+// SetTypeNil sets the value for Type to be an explicit nil
+func (o *MachineAccount) SetTypeNil() {
+	o.Type.Set(nil)
+}
+
+// UnsetType ensures that no value is present for Type, not even an explicit nil
+func (o *MachineAccount) UnsetType() {
+	o.Type.Unset()
+}
+
+// GetAccountType returns the AccountType field value if set, zero value otherwise (both if not set or set to explicit null).
+// Deprecated
+func (o *MachineAccount) GetAccountType() string {
+	if o == nil || IsNil(o.AccountType.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AccountType.Get()
+}
+
+// GetAccountTypeOk returns a tuple with the AccountType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+// Deprecated
+func (o *MachineAccount) GetAccountTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccountType.Get(), o.AccountType.IsSet()
+}
+
+// HasAccountType returns a boolean if a field has been set.
+func (o *MachineAccount) HasAccountType() bool {
+	if o != nil && o.AccountType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountType gets a reference to the given NullableString and assigns it to the AccountType field.
+// Deprecated
+func (o *MachineAccount) SetAccountType(v string) {
+	o.AccountType.Set(&v)
+}
+// SetAccountTypeNil sets the value for AccountType to be an explicit nil
+func (o *MachineAccount) SetAccountTypeNil() {
+	o.AccountType.Set(nil)
+}
+
+// UnsetAccountType ensures that no value is present for AccountType, not even an explicit nil
+func (o *MachineAccount) UnsetAccountType() {
+	o.AccountType.Unset()
+}
+
 func (o MachineAccount) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -953,8 +1184,11 @@ func (o MachineAccount) ToMap() (map[string]interface{}, error) {
 	if o.OwnerIdentity != nil {
 		toSerialize["ownerIdentity"] = o.OwnerIdentity
 	}
-	if !IsNil(o.AccessType) {
-		toSerialize["accessType"] = o.AccessType
+	if o.AccessType.IsSet() {
+		toSerialize["accessType"] = o.AccessType.Get()
+	}
+	if o.Owners.IsSet() {
+		toSerialize["owners"] = o.Owners.Get()
 	}
 	if o.Subtype.IsSet() {
 		toSerialize["subtype"] = o.Subtype.Get()
@@ -989,6 +1223,18 @@ func (o MachineAccount) ToMap() (map[string]interface{}, error) {
 	}
 	if o.LastUsedAt.IsSet() {
 		toSerialize["lastUsedAt"] = o.LastUsedAt.Get()
+	}
+	if o.Resource.IsSet() {
+		toSerialize["resource"] = o.Resource.Get()
+	}
+	if o.DatasetId.IsSet() {
+		toSerialize["datasetId"] = o.DatasetId.Get()
+	}
+	if o.Type.IsSet() {
+		toSerialize["type"] = o.Type.Get()
+	}
+	if o.AccountType.IsSet() {
+		toSerialize["accountType"] = o.AccountType.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -1052,6 +1298,7 @@ func (o *MachineAccount) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "machineIdentity")
 		delete(additionalProperties, "ownerIdentity")
 		delete(additionalProperties, "accessType")
+		delete(additionalProperties, "owners")
 		delete(additionalProperties, "subtype")
 		delete(additionalProperties, "environment")
 		delete(additionalProperties, "attributes")
@@ -1066,6 +1313,10 @@ func (o *MachineAccount) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "permissionLevel")
 		delete(additionalProperties, "compliance")
 		delete(additionalProperties, "lastUsedAt")
+		delete(additionalProperties, "resource")
+		delete(additionalProperties, "datasetId")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "accountType")
 		o.AdditionalProperties = additionalProperties
 	}
 

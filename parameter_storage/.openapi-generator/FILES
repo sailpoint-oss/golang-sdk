@@ -20,8 +20,13 @@ docs/ParameterStorageAttestationDocument.md
 docs/ParameterStorageJsonPatch.md
 docs/ParameterStorageNewParameter.md
 docs/ParameterStorageParameter.md
+docs/ParameterStorageParameterOwner.md
 docs/ParameterStorageReference.md
 docs/ParameterStorageUpdateParameter.md
+docs/Parameterstoragefieldspecification.md
+docs/ParameterstoragefieldspecificationOptionsInner.md
+docs/Parameterstoragetypegroup.md
+docs/Parameterstoragetypespecification.md
 git_push.sh
 go.mod
 go.sum
@@ -35,8 +40,13 @@ model_parameter_storage_attestation_document.go
 model_parameter_storage_json_patch.go
 model_parameter_storage_new_parameter.go
 model_parameter_storage_parameter.go
+model_parameter_storage_parameter_owner.go
 model_parameter_storage_reference.go
 model_parameter_storage_update_parameter.go
+model_parameterstoragefieldspecification.go
+model_parameterstoragefieldspecification_options_inner.go
+model_parameterstoragetypegroup.go
+model_parameterstoragetypespecification.go
 response.go
 test/api_parameter_storage_test.go
 utils.go

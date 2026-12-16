@@ -278,6 +278,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -395,7 +413,7 @@ components:
           example: test-tenant
           type: string
         id:
-          description: Identity ID.
+          description: ID of the Authentication Profile.
           example: 2c91808458ae7a4f0158b1bbf8af0628
           type: string
       title: Auth Profile Summary
@@ -481,12 +499,27 @@ components:
       example:
         offNetwork: true
         strongAuthLogin: true
+        authConfigs:
+        - type: PTA
+          applicationId: 2c91808458ae7a4f0158b1bbf8af0628
+          applicationName: EndToEnd-Source
         name: EndToEnd-Profile
         untrustedGeography: true
+        id: 2c91808458ae7a4f0158b1bbf8af0628
         applicationId: 2c91808458ae7a4f0158b1bbf8af0628
         type: PTA
+        tenant: test-tenant
         applicationName: EndToEnd-Source
       properties:
+        tenant:
+          description: Name of the tenant that the Authentication Profile belongs
+            to.
+          example: test-tenant
+          type: string
+        id:
+          description: ID of the Authentication Profile.
+          example: 2c91808458ae7a4f0158b1bbf8af0628
+          type: string
         name:
           description: Authentication Profile name.
           example: EndToEnd-Profile
@@ -525,6 +558,17 @@ components:
           description: Use it to enable strong authentication.
           example: true
           type: boolean
+        authConfigs:
+          description: The authentication configurations of the Authentication Profile.
+            Each item has a `type`. The other fields of an item depend on its type.
+            This field cannot be changed with PATCH.
+          example:
+          - type: PTA
+            applicationId: 2c91808458ae7a4f0158b1bbf8af0628
+            applicationName: EndToEnd-Source
+          items:
+            $ref: '#/components/schemas/AuthProfile_authConfigs_inner'
+          type: array
       title: Auth Profile
       type: object
     JsonPatchOperation:
@@ -559,11 +603,16 @@ components:
       type: object
     getProfileConfigListV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getProfileConfigListV1_429_response:
       example:
@@ -572,6 +621,52 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
+      type: object
+    AuthProfile_authConfigs_inner:
+      properties:
+        type:
+          description: Type of the authentication configuration.
+          enum:
+          - BLOCK
+          - MFA
+          - NON_PTA
+          - PTA
+          example: PTA
+          readOnly: true
+          type: string
+        offNetwork:
+          default: false
+          description: Only for type `BLOCK`. Blocks access from off network.
+          example: false
+          type: boolean
+        untrustedGeography:
+          default: false
+          description: Only for type `BLOCK`. Blocks access from untrusted geographies.
+          example: false
+          type: boolean
+        strongAuthLogin:
+          default: false
+          description: Only for type `MFA`. Enables strong authentication.
+          example: false
+          type: boolean
+        applicationId:
+          description: Only for type `PTA`. ID of the source that is used for pass-through
+            authentication.
+          example: 2c91808458ae7a4f0158b1bbf8af0628
+          nullable: true
+          type: string
+        applicationName:
+          description: Only for type `PTA`. Name of the source that is used for pass-through
+            authentication.
+          example: EndToEnd-Source
+          nullable: true
+          type: string
+        publicKey:
+          description: "Only for type `PTA`. The public key of the pass-through authentication\
+            \ source, in PEM format. Present only when the source has a public key."
+          example: '-----BEGIN PUBLIC KEY-----MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1w8cMgOCr3330mxZw7gO-----END
+            PUBLIC KEY-----'
+          type: string
       type: object
     array_inner:
       anyOf:
@@ -586,6 +681,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

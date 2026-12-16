@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **MaxActivationPeriodExtensionMins** | Pointer to **NullableInt32** | Maximum allowed extension of an active JIT activation, in minutes; null if unset. | [optional] 
 **DefaultMaxActivationPeriodMins** | Pointer to **NullableInt32** | Default activation duration offered when a user requests JIT access, in minutes; null if unset. | [optional] 
 **DefaultMaxActivationPeriodExtensionMins** | Pointer to **NullableInt32** | Default extension duration offered for an active JIT activation, in minutes; null if unset. | [optional] 
-**NotificationRecipients** | Pointer to **[]string** | Email addresses notified for JIT activation events (for example policy owners or a shared mailbox).  | [optional] 
+**NotificationRecipients** | Pointer to **[]string** | Recipients notified for JIT activation events. A value can be a recipient role, such as `ADMIN`, or an email address (for example a shared mailbox).  | [optional] 
 **NotificationTemplate** | Pointer to **NullableString** | Name or key of the email template used for JIT activation notifications; null if unset. | [optional] 
 **ApplyToFutureAssignments** | **bool** | Whether the policy applies to future entitlement assignments. | 
 

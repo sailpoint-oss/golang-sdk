@@ -28,7 +28,6 @@ docs/EntitlementSource.md
 docs/EntitlementV2.md
 docs/EntitlementV2AccessModelMetadata.md
 docs/EntitlementV2Owner.md
-docs/EntitlementV2PrivilegeLevel.md
 docs/EntitlementV2Source.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
@@ -60,7 +59,6 @@ docs/RoleMembershipIdentity.md
 docs/RoleMembershipSelector.md
 docs/RoleMembershipSelectorType.md
 docs/RoleMetadataBulkUpdateByFilterRequest.md
-docs/RoleMetadataBulkUpdateByFilterRequestValuesInner.md
 docs/RoleMetadataBulkUpdateByIdRequest.md
 docs/RoleMetadataBulkUpdateByIdRequestValuesInner.md
 docs/RoleMetadataBulkUpdateByQueryRequest.md
@@ -96,7 +94,6 @@ model_entitlement_source.go
 model_entitlement_v2.go
 model_entitlement_v2_access_model_metadata.go
 model_entitlement_v2_owner.go
-model_entitlement_v2_privilege_level.go
 model_entitlement_v2_source.go
 model_error_message_dto.go
 model_error_response_dto.go
@@ -127,7 +124,6 @@ model_role_membership_identity.go
 model_role_membership_selector.go
 model_role_membership_selector_type.go
 model_role_metadata_bulk_update_by_filter_request.go
-model_role_metadata_bulk_update_by_filter_request_values_inner.go
 model_role_metadata_bulk_update_by_id_request.go
 model_role_metadata_bulk_update_by_id_request_values_inner.go
 model_role_metadata_bulk_update_by_query_request.go

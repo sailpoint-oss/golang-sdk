@@ -92,6 +92,7 @@ Class | Method | HTTP request | Description
  - [FeatureValueDto](docs/FeatureValueDto.md)
  - [GetRecommendationsV1401Response](docs/GetRecommendationsV1401Response.md)
  - [GetRecommendationsV1429Response](docs/GetRecommendationsV1429Response.md)
+ - [IAIErrorResponseDto](docs/IAIErrorResponseDto.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)
  - [RecommendationConfigDto](docs/RecommendationConfigDto.md)
  - [RecommendationRequest](docs/RecommendationRequest.md)

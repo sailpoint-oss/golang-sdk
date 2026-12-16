@@ -421,6 +421,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -510,6 +528,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -697,6 +733,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -986,6 +1040,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -1047,7 +1119,7 @@ paths:
             application/json:
               example:
               - id: 464ae7bf-791e-49fd-b746-06a2e4a89635
-                status: "201"
+                status: 201
                 requestable: false
                 description: Access Profile updated successfully.
               schema:
@@ -3250,7 +3322,7 @@ paths:
       - ROLE_SUBADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
-  /access-profiles/v2/bulk-delete:
+  /access-profiles/v2/access-profile-bulk-delete:
     post:
       description: "This endpoint initiates a bulk deletion of one or more access\
         \ profiles.\n\nThis version behaves identically to [Delete Access Profile(s)\
@@ -3442,7 +3514,7 @@ paths:
             application/json:
               example:
               - id: 464ae7bf-791e-49fd-b746-06a2e4a89635
-                status: "201"
+                status: 201
                 requestable: false
                 description: Access Profile updated successfully.
               schema:
@@ -3893,10 +3965,11 @@ components:
           description: "Technical name of the Attribute value. This is unique and\
             \ cannot be changed after creation. Allowed characters are letters, numbers,\
             \ dashes (-), and underscores (_). Spaces are not supported. The value\
-            \ cannot start or end with a dash or underscore."
+            \ cannot start or end with a dash or underscore. Built-in values (for\
+            \ example `cfr21.11`) can also contain dots (.)."
           example: public
           maxLength: 255
-          pattern: "^[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$"
+          pattern: "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$"
           type: string
         name:
           description: "The display name of the Attribute value. Allowed characters\
@@ -3965,8 +4038,10 @@ components:
           type: string
         objectTypes:
           description: An array of object types this attributes values can be applied
-            to. Possible values are "all" or "entitlement". Value "all" means this
-            attribute can be used with all object types that are supported.
+            to. Possible values are "general" or "entitlement". Value "general" means
+            this attribute can be used with all object types that are supported. The
+            values "role" and "accessProfile" are also accepted when they are enabled
+            for the tenant. Create accepts exactly one object type.
           example:
           - entitlement
           items:
@@ -4202,6 +4277,23 @@ components:
           nullable: true
           type: string
       type: object
+    AccessProfilePrivilegeLevel:
+      description: Effective privilege level calculated for the access profile.
+      properties:
+        effective:
+          description: "Effective privilege level of the access profile, derived from\
+            \ the highest privilege level of the entitlements it contains. `UNDETERMINED`\
+            \ indicates the level could not be calculated."
+          enum:
+          - NONE
+          - LOW
+          - MEDIUM
+          - HIGH
+          - UNDETERMINED
+          example: MEDIUM
+          type: string
+      title: Access Profile Privilege Level
+      type: object
     AccessProfile:
       description: Access profile.
       example:
@@ -4216,6 +4308,7 @@ components:
         - name: "CN=entitlement.490efde5,OU=OrgCo,OU=ServiceDept,DC=HQAD,DC=local"
           id: 2c91809773dee32014e13e122092014e
           type: ENTITLEMENT
+        privilegeLevel: ""
         created: 2021-03-01T22:32:58.104Z
         description: Collection of entitlements to read/write the employee database
         source:
@@ -4380,6 +4473,14 @@ components:
             $ref: '#/components/schemas/AdditionalOwnerRef'
           nullable: true
           type: array
+        privilegeLevel:
+          allOf:
+          - $ref: '#/components/schemas/AccessProfilePrivilegeLevel'
+          description: "Effective privilege level of the access profile, calculated\
+            \ from the entitlements it contains. Read-only. It is null when the privilege\
+            \ level has not been calculated."
+          nullable: true
+          readOnly: true
       required:
       - name
       - owner
@@ -4865,8 +4966,9 @@ components:
             > 201   - Access profile is updated successfully.
 
             > 404   - Access profile not found.
-          example: "201"
-          type: string
+          example: 201
+          format: int32
+          type: integer
         description:
           description: |
             Human readable status description and containing additional context information about success or failures etc.
@@ -5172,23 +5274,6 @@ components:
           nullable: true
           type: array
       type: object
-    AccessProfilePrivilegeLevel:
-      description: Effective privilege level calculated for the access profile.
-      properties:
-        effective:
-          description: "Effective privilege level of the access profile, derived from\
-            \ the highest privilege level of the entitlements it contains. `UNDETERMINED`\
-            \ indicates the level could not be calculated."
-          enum:
-          - NONE
-          - LOW
-          - MEDIUM
-          - HIGH
-          - UNDETERMINED
-          example: MEDIUM
-          type: string
-      title: Access Profile Privilege Level
-      type: object
     Accessprofilev2:
       description: Access profile.
       example:
@@ -5203,8 +5288,7 @@ components:
         - name: "CN=entitlement.490efde5,OU=OrgCo,OU=ServiceDept,DC=HQAD,DC=local"
           id: 2c91809773dee32014e13e122092014e
           type: ENTITLEMENT
-        privilegeLevel:
-          effective: MEDIUM
+        privilegeLevel: ""
         created: 2021-03-01T22:32:58.104Z
         description: Collection of entitlements to read/write the employee database
         source:
@@ -5370,7 +5454,12 @@ components:
           nullable: true
           type: array
         privilegeLevel:
-          $ref: '#/components/schemas/Accessprofilev2_privilegeLevel'
+          allOf:
+          - $ref: '#/components/schemas/AccessProfilePrivilegeLevel'
+          description: Effective privilege level of the access profile. Read-only.
+            It is null when the privilege level has not been calculated.
+          nullable: true
+          readOnly: true
       required:
       - name
       - owner
@@ -5440,7 +5529,18 @@ components:
             nullable: true
             type: array
           privilegeLevel:
-            $ref: '#/components/schemas/Access_Profile_Entitlement_privilegeLevel'
+            allOf:
+            - $ref: '#/components/schemas/EntitlementPrivilegeLevel'
+            description: Privilege level of the entitlement. Read-only. It is null
+              when no privilege level is set.
+            nullable: true
+            readOnly: true
+          jit:
+            default: false
+            description: Indicates whether the entitlement is granted just in time
+              (JIT). Omitted when this information is not available.
+            example: false
+            type: boolean
         title: Access Profile Entitlement
         type: object
       example:
@@ -5448,12 +5548,7 @@ components:
           name: john.doe
           id: 2c9180827ca885d7017ca8ce28a000eb
           type: IDENTITY
-        privilegeLevel:
-          effective: HIGH
-          inherited: LOW
-          direct: HIGH
-          setByType: OVERRIDE
-          setBy: SAILPOINT_MIGRATION
+        privilegeLevel: ""
         created: 2020-10-08T18:33:52.029Z
         description: Grants the ability to access and manage payroll-related controls
           and settings within the Corporate Active Directory system.
@@ -5480,6 +5575,7 @@ components:
           target: SYS.GV_$TRANSACTION
         - rights: HereIsRight1
           target: SYS.GV_$TRANSACTION
+        jit: false
         manuallyUpdatedFields:
           DISPLAY_NAME: true
           DESCRIPTION: true
@@ -5586,11 +5682,16 @@ components:
       type: object
     listAccessProfilesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listAccessProfilesV1_429_response:
       example:
@@ -5621,6 +5722,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -5817,27 +5919,3 @@ components:
             type: string
           type: array
       type: object
-    Accessprofilev2_privilegeLevel:
-      allOf:
-      - $ref: '#/components/schemas/AccessProfilePrivilegeLevel'
-      - description: "Effective privilege level of the access profile. Returned on\
-          \ read operations only, and omitted when the privilege level has not been\
-          \ calculated."
-        nullable: true
-        readOnly: true
-        type: object
-      example:
-        effective: MEDIUM
-    Access_Profile_Entitlement_privilegeLevel:
-      allOf:
-      - $ref: '#/components/schemas/EntitlementPrivilegeLevel'
-      - description: Privilege level of the entitlement
-        nullable: true
-        readOnly: true
-        type: object
-      example:
-        effective: HIGH
-        inherited: LOW
-        direct: HIGH
-        setByType: OVERRIDE
-        setBy: SAILPOINT_MIGRATION

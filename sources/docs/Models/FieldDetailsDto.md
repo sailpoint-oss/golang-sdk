@@ -16,10 +16,10 @@ tags: ['SDK', 'Software Development Kit', 'FieldDetailsDto', 'V1FieldDetailsDto'
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** | The name of the attribute. | [optional] 
-**Transform** | Pointer to **map[string]interface{}** | The transform to apply to the field | [optional] [default to {}]
+**Transform** | Pointer to **map[string]interface{}** | The transform to apply to the field. This is null when the field has no transform. | [optional] [default to {}]
 **Attributes** | Pointer to **map[string]interface{}** | Attributes required for the transform | [optional] 
 **IsRequired** | Pointer to **bool** | Flag indicating whether or not the attribute is required. | [optional] [readonly] [default to false]
-**Type** | Pointer to **string** | The type of the attribute.  string: For text-based data.  int: For whole numbers.  long: For larger whole numbers.  date: For date and time values.  boolean: For true/false values.  secret: For sensitive data like passwords, which will be masked and encrypted.  | [optional] 
+**Type** | Pointer to **NullableString** | The type of the attribute. This is null when no type is set.  string: For text-based data.  int: For whole numbers.  long: For larger whole numbers.  date: For date and time values.  boolean: For true/false values.  secret: For sensitive data like passwords, which will be masked and encrypted.  | [optional] 
 **IsMultiValued** | Pointer to **bool** | Flag indicating whether or not the attribute is multi-valued. | [optional] [default to false]
 
 ## Methods
@@ -91,6 +91,16 @@ SetTransform sets Transform field to given value.
 
 HasTransform returns a boolean if a field has been set.
 
+### SetTransformNil
+
+`func (o *FieldDetailsDto) SetTransformNil(b bool)`
+
+ SetTransformNil sets the value for Transform to be an explicit nil
+
+### UnsetTransform
+`func (o *FieldDetailsDto) UnsetTransform()`
+
+UnsetTransform ensures that no value is present for Transform, not even an explicit nil
 ### GetAttributes
 
 `func (o *FieldDetailsDto) GetAttributes() map[string]interface{}`
@@ -166,6 +176,16 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### SetTypeNil
+
+`func (o *FieldDetailsDto) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *FieldDetailsDto) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetIsMultiValued
 
 `func (o *FieldDetailsDto) GetIsMultiValued() bool`

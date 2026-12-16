@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | Name of the entitlement | [optional] 
 **Id** | Pointer to **string** | Id of the entitlement | [optional] 
 **Description** | Pointer to **NullableString** | Description for the entitlement | [optional] 
+**PrivilegeLevel** | Pointer to **NullableString** | The privilege level of the entitlement. | [optional] 
 **Source** | Pointer to **string** | Source or the application for the entitlement | [optional] 
 **Attribute** | Pointer to **string** | Attribute for the entitlement | [optional] 
 **Value** | Pointer to **string** | Attribute value for the entitlement | [optional] 
@@ -126,6 +127,41 @@ HasDescription returns a boolean if a field has been set.
 `func (o *RoleInsightsEntitlement) UnsetDescription()`
 
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetPrivilegeLevel
+
+`func (o *RoleInsightsEntitlement) GetPrivilegeLevel() string`
+
+GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
+
+### GetPrivilegeLevelOk
+
+`func (o *RoleInsightsEntitlement) GetPrivilegeLevelOk() (*string, bool)`
+
+GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeLevel
+
+`func (o *RoleInsightsEntitlement) SetPrivilegeLevel(v string)`
+
+SetPrivilegeLevel sets PrivilegeLevel field to given value.
+
+### HasPrivilegeLevel
+
+`func (o *RoleInsightsEntitlement) HasPrivilegeLevel() bool`
+
+HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *RoleInsightsEntitlement) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *RoleInsightsEntitlement) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 ### GetSource
 
 `func (o *RoleInsightsEntitlement) GetSource() string`

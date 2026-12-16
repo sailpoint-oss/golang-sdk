@@ -621,8 +621,9 @@ paths:
                 items:
                   $ref: '#/components/schemas/OutlierContributingFeature'
                 type: array
-          description: Succeeded. Returns list of objects. Each object contains a
-            feature and metadata about that feature.
+          description: "Succeeded. Returns list of objects. Each object contains a\
+            \ feature and metadata about that feature. If the outlier ID does not\
+            \ exist, the list is empty."
           headers:
             X-Total-Count:
               description: The total result count.
@@ -668,24 +669,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -878,21 +861,11 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/listOutliersContributingFeatureAccessItemsV1_404_response'
+          description: "Not Found - Returned if the request URL refers to a resource\
+            \ that does not exist, for example a contributingFeatureName that is not\
+            \ one of the supported values."
         "429":
           content:
             application/json:
@@ -965,11 +938,8 @@ paths:
           description: No content - indicates the request was successful but there
             is no content to be returned in the response.
         "400":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the list of identity IDs is empty
+            or invalid. The response has no body.
         "401":
           content:
             application/json:
@@ -1064,11 +1034,8 @@ paths:
           description: No content - indicates the request was successful but there
             is no content to be returned in the response.
         "400":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the list of identity IDs is empty
+            or invalid. The response has no body.
         "401":
           content:
             application/json:
@@ -1313,23 +1280,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found - Returned if the contributing feature ID does not
+            exist. The response has no body.
         "429":
           content:
             application/json:
@@ -1459,24 +1411,6 @@ components:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: "Forbidden - Returned if the user you are running as, doesn't have\
         \ access to this end-point."
-    "404":
-      content:
-        application/json:
-          examples:
-            "404":
-              summary: An example of a 404 response object
-              value:
-                detailCode: 404 Not found
-                trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                messages:
-                - locale: en-US
-                  localeOrigin: DEFAULT
-                  text: The server did not find a current representation for the target
-                    resource.
-          schema:
-            $ref: '#/components/schemas/ErrorResponseDto'
-      description: Not Found - returned if the request URL refers to a resource or
-        object that does not exist
     "429":
       content:
         application/json:
@@ -1732,25 +1666,11 @@ components:
       type: object
     OutlierValueType:
       description: The data type of the value field
-      example:
-        name: INTEGER
-        ordinal: 0
-      properties:
-        name:
-          description: The data type of the value field
-          enum:
-          - INTEGER
-          - FLOAT
-          example: INTEGER
-          type: string
-        ordinal:
-          description: The position of the value type
-          example: 0
-          format: int32
-          maximum: 1
-          minimum: 0
-          type: integer
-      type: object
+      enum:
+      - INTEGER
+      - FLOAT
+      example: INTEGER
+      type: string
     TranslationMessage:
       example:
         values:
@@ -1807,9 +1727,7 @@ components:
             key: recommender-api.V2_WEIGHT_FEATURE_PRODUCT_INTERPRETATION_HIGH
         importance: -0.15
         displayName: Number of entitlements
-        valueType:
-          name: INTEGER
-          ordinal: 0
+        valueType: INTEGER
         name: entitlement_count
         description: The total number of entitlements belonging to an identity
         id: 66e38828-5017-47af-92ff-9844871352c5
@@ -1903,14 +1821,10 @@ components:
         peerDisplayName: Mary Jane
         outlierFeatureDisplayValues:
         - displayName: Aliza Chris
-          valueType:
-            name: INTEGER
-            ordinal: 0
+          valueType: INTEGER
           value: "55"
         - displayName: Aliza Chris
-          valueType:
-            name: INTEGER
-            ordinal: 0
+          valueType: INTEGER
           value: "55"
         contributingFeatureName: Rare Access
       properties:
@@ -1955,11 +1869,16 @@ components:
       type: object
     getIdentityOutlierSnapshotsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getIdentityOutlierSnapshotsV1_429_response:
       example:
@@ -1969,12 +1888,29 @@ components:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
       type: object
+    listOutliersContributingFeatureAccessItemsV1_404_response:
+      example:
+        errorName: NotFoundException
+        errorMessage: RESTEASY003870 Unable to extract parameter from http request
+        trackingId: e7eab60924f64aa284175b9fa3309599
+      properties:
+        errorName:
+          description: The name of the error.
+          example: NotFoundException
+          type: string
+        errorMessage:
+          description: A description of the error.
+          example: RESTEASY003870 Unable to extract parameter from http request
+          type: string
+        trackingId:
+          description: Unique tracking id for the error.
+          example: e7eab60924f64aa284175b9fa3309599
+          type: string
+      type: object
     OutlierFeatureSummary_outlierFeatureDisplayValues_inner:
       example:
         displayName: Aliza Chris
-        valueType:
-          name: INTEGER
-          ordinal: 0
+        valueType: INTEGER
         value: "55"
       properties:
         displayName:

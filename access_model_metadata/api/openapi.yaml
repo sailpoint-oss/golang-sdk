@@ -145,7 +145,7 @@ paths:
                     status: active
                     type: custom
                     objectTypes:
-                    - all
+                    - general
                     description: Specifies the level of privacy associated with an
                       access item.
                     values:
@@ -248,6 +248,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
     post:
       description: |
         Create a new Access Model Metadata Attribute.
@@ -273,7 +279,7 @@ paths:
                   isAdhoc: true
                   type: custom
                   objectTypes:
-                  - all
+                  - general
                   description: Specifies the level of privacy associated with an access
                     item.
                   values:
@@ -358,6 +364,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /access-model-metadata/v1/attributes/{key}:
     delete:
       description: |
@@ -384,9 +396,23 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when the attribute key or value in the path
+                    does not exist
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced key "iscPrivacy" was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            also returns 400 (not 404) with detail code "400.1.404 Referenced object
+            not found" when the attribute key or the attribute value in the path does
+            not exist.
         "401":
           content:
             application/json:
@@ -412,24 +438,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "410":
           content:
             application/json:
@@ -484,6 +492,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
     get:
       description: Get single Access Model Metadata Attribute
       operationId: getAccessModelMetadataAttributeV1
@@ -508,9 +522,23 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when the attribute key or value in the path
+                    does not exist
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced key "iscPrivacy" was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            also returns 400 (not 404) with detail code "400.1.404 Referenced object
+            not found" when the attribute key or the attribute value in the path does
+            not exist.
         "401":
           content:
             application/json:
@@ -536,24 +564,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -591,6 +601,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
     patch:
       description: "Update an existing Access Model Metadata Attribute.  \nThe following\
         \ fields are patchable: **name**, **description**, **multiselect**, **isAdhoc**,\
@@ -626,9 +642,23 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when the attribute key or value in the path
+                    does not exist
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced key "iscPrivacy" was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            also returns 400 (not 404) with detail code "400.1.404 Referenced object
+            not found" when the attribute key or the attribute value in the path does
+            not exist.
         "401":
           content:
             application/json:
@@ -654,24 +684,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -707,6 +719,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /access-model-metadata/v1/attributes/{key}/values:
     get:
       description: Get a list of Access Model Metadata Attribute Values. Supports
@@ -826,9 +844,23 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when the attribute key or value in the path
+                    does not exist
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced key "iscPrivacy" was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            also returns 400 (not 404) with detail code "400.1.404 Referenced object
+            not found" when the attribute key or the attribute value in the path does
+            not exist.
         "401":
           content:
             application/json:
@@ -854,24 +886,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -909,6 +923,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
     post:
       description: |
         Create a new value for an existing Access Model Metadata Attribute.
@@ -967,6 +987,16 @@ paths:
                       localeOrigin: DEFAULT
                       text: The request was syntactically correct but its content
                         is semantically invalid.
+                "400.1.404 Referenced object not found":
+                  description: "Response when the attribute key in the path does not\
+                    \ exist (this API returns 400, not 404)"
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced key "iscPrivacy" was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
@@ -995,24 +1025,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -1048,6 +1060,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /access-model-metadata/v1/attributes/{key}/values/{value}:
     delete:
       description: |
@@ -1084,9 +1102,23 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when the attribute key or value in the path
+                    does not exist
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced key "iscPrivacy" was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            also returns 400 (not 404) with detail code "400.1.404 Referenced object
+            not found" when the attribute key or the attribute value in the path does
+            not exist.
         "401":
           content:
             application/json:
@@ -1112,24 +1144,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "410":
           content:
             application/json:
@@ -1184,6 +1198,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
     get:
       description: Get single Access Model Metadata Attribute Value
       operationId: getAccessModelMetadataAttributeValueV1
@@ -1218,9 +1238,23 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when the attribute key or value in the path
+                    does not exist
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced key "iscPrivacy" was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            also returns 400 (not 404) with detail code "400.1.404 Referenced object
+            not found" when the attribute key or the attribute value in the path does
+            not exist.
         "401":
           content:
             application/json:
@@ -1246,24 +1280,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -1301,6 +1317,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
     patch:
       description: "Update an existing Access Model Metadata Attribute Value.    \n\
         The following fields are patchable: **name**\n"
@@ -1345,9 +1367,23 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when the attribute key or value in the path
+                    does not exist
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced key "iscPrivacy" was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            also returns 400 (not 404) with detail code "400.1.404 Referenced object
+            not found" when the attribute key or the attribute value in the path does
+            not exist.
         "401":
           content:
             application/json:
@@ -1373,24 +1409,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -1426,6 +1444,12 @@ paths:
       - Access Model Metadata
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /access-model-metadata/v1/bulk-update/filter:
     post:
       deprecated: true
@@ -1511,6 +1535,12 @@ paths:
         This API has been deprecated, please refer to entitlements, roles and access-profile documentations for latest API.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /access-model-metadata/v1/bulk-update/query:
     post:
       deprecated: true
@@ -1596,6 +1626,12 @@ paths:
         This API has been deprecated, please refer to entitlements, roles and access-profile documentations for latest API.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /access-model-metadata/v1/bulk-update/ids:
     post:
       deprecated: true
@@ -1681,6 +1717,12 @@ paths:
         This API has been deprecated, please refer to entitlements, roles and access-profile documentations for latest API.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     limit:
@@ -1821,6 +1863,25 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: Internal Server Error - Returned if there is an unexpected error.
+    "400-2":
+      content:
+        application/json:
+          examples:
+            "400.1.404 Referenced object not found":
+              description: Response when the attribute key or value in the path does
+                not exist
+              value:
+                detailCode: 400.1.404 Referenced object not found
+                trackingId: 1ea1adcb84da4dcb890145e05745774e
+                messages:
+                - locale: en-US
+                  localeOrigin: DEFAULT
+                  text: Referenced key "iscPrivacy" was not found.
+          schema:
+            $ref: '#/components/schemas/ErrorResponseDto'
+      description: Client Error - Returned if the request is invalid. This API also
+        returns 400 (not 404) with detail code "400.1.404 Referenced object not found"
+        when the attribute key or the attribute value in the path does not exist.
   schemas:
     AttributeValueDTO:
       example:
@@ -1833,10 +1894,11 @@ components:
           description: "Technical name of the Attribute value. This is unique and\
             \ cannot be changed after creation. Allowed characters are letters, numbers,\
             \ dashes (-), and underscores (_). Spaces are not supported. The value\
-            \ cannot start or end with a dash or underscore."
+            \ cannot start or end with a dash or underscore. Built-in values (for\
+            \ example `cfr21.11`) can also contain dots (.)."
           example: public
           maxLength: 255
-          pattern: "^[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$"
+          pattern: "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$"
           type: string
         name:
           description: "The display name of the Attribute value. Allowed characters\
@@ -1924,8 +1986,10 @@ components:
           type: string
         objectTypes:
           description: An array of object types this attributes values can be applied
-            to. Possible values are "all" or "entitlement". Value "all" means this
-            attribute can be used with all object types that are supported.
+            to. Possible values are "general" or "entitlement". Value "general" means
+            this attribute can be used with all object types that are supported. The
+            values "role" and "accessProfile" are also accepted when they are enabled
+            for the tenant. Create accepts exactly one object type.
           example:
           - entitlement
           items:
@@ -2294,7 +2358,10 @@ components:
       example:
         query: name:a*
         timeZone: America/Chicago
-        fields: "[\"firstName,lastName,email\"]"
+        fields:
+        - firstName
+        - lastName
+        - email
         innerHit:
           query: source.name:\"Active Directory\"
           type: access
@@ -2316,8 +2383,13 @@ components:
             \ but you couldn't use \"firstName\" with a search on \"access profiles\"\
             .  Refer to the response schema for the respective lists of available\
             \ fields. "
-          example: "[\"firstName,lastName,email\"]"
-          type: string
+          example:
+          - firstName
+          - lastName
+          - email
+          items:
+            type: string
+          type: array
         timeZone:
           description: The time zone to be applied to any range query related to dates.
           example: America/Chicago
@@ -2812,7 +2884,10 @@ components:
         query:
           query: name:a*
           timeZone: America/Chicago
-          fields: "[\"firstName,lastName,email\"]"
+          fields:
+          - firstName
+          - lastName
+          - email
           innerHit:
             query: source.name:\"Active Directory\"
             type: access
@@ -3016,7 +3091,10 @@ components:
           query:
             query: name:a*
             timeZone: America/Chicago
-            fields: "[\"firstName,lastName,email\"]"
+            fields:
+            - firstName
+            - lastName
+            - email
             innerHit:
               query: source.name:\"Active Directory\"
               type: access
@@ -3198,11 +3276,16 @@ components:
       type: object
     listAccessModelMetadataAttributeV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listAccessModelMetadataAttributeV1_429_response:
       example:
@@ -3225,6 +3308,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

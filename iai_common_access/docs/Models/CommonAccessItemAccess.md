@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Common access ID | [optional] 
 **Type** | Pointer to **CommonAccessType** |  | [optional] 
+**CommonAccessType** | Pointer to **NullableString** | How this access item was identified as common access. | [optional] 
 **Name** | Pointer to **string** | Common access name | [optional] 
 **Description** | Pointer to **NullableString** | Common access description | [optional] 
 **OwnerName** | Pointer to **string** | Common access owner name | [optional] 
@@ -91,6 +92,41 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### GetCommonAccessType
+
+`func (o *CommonAccessItemAccess) GetCommonAccessType() string`
+
+GetCommonAccessType returns the CommonAccessType field if non-nil, zero value otherwise.
+
+### GetCommonAccessTypeOk
+
+`func (o *CommonAccessItemAccess) GetCommonAccessTypeOk() (*string, bool)`
+
+GetCommonAccessTypeOk returns a tuple with the CommonAccessType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCommonAccessType
+
+`func (o *CommonAccessItemAccess) SetCommonAccessType(v string)`
+
+SetCommonAccessType sets CommonAccessType field to given value.
+
+### HasCommonAccessType
+
+`func (o *CommonAccessItemAccess) HasCommonAccessType() bool`
+
+HasCommonAccessType returns a boolean if a field has been set.
+
+### SetCommonAccessTypeNil
+
+`func (o *CommonAccessItemAccess) SetCommonAccessTypeNil(b bool)`
+
+ SetCommonAccessTypeNil sets the value for CommonAccessType to be an explicit nil
+
+### UnsetCommonAccessType
+`func (o *CommonAccessItemAccess) UnsetCommonAccessType()`
+
+UnsetCommonAccessType ensures that no value is present for CommonAccessType, not even an explicit nil
 ### GetName
 
 `func (o *CommonAccessItemAccess) GetName() string`

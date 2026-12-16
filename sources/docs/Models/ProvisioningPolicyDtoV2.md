@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | System-generated unique ID of the provisioning policy. | [optional] 
 **Name** | **NullableString** | the provisioning policy name | 
 **SubtypeId** | Pointer to **NullableString** | Subtype ID for which provisioning policy will be created when usageType is CREATE_MACHINE_ACCOUNT. | [optional] 
-**Description** | Pointer to **string** | the description of the provisioning policy | [optional] 
+**Description** | Pointer to **NullableString** | the description of the provisioning policy. This is null when the policy has no description. | [optional] 
 **UsageType** | Pointer to **Usagetypev2** |  | [optional] 
 **Fields** | Pointer to [**[]FieldDetailsDtoV2**](field-details-dto-v2) |  | [optional] 
 
@@ -156,6 +156,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *ProvisioningPolicyDtoV2) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *ProvisioningPolicyDtoV2) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetUsageType
 
 `func (o *ProvisioningPolicyDtoV2) GetUsageType() Usagetypev2`

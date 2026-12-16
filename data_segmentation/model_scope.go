@@ -21,8 +21,9 @@ var _ MappedNullable = &Scope{}
 type Scope struct {
 	Scope *ScopeType `json:"scope,omitempty"`
 	Visibility *ScopeVisibilityType `json:"visibility,omitempty"`
-	ScopeFilter *VisibilityCriteria `json:"scopeFilter,omitempty"`
-	// List of Identities that are assigned to the segment
+	// The filter that selects the objects of the scope. `null` when the visibility is not `FILTER`.
+	ScopeFilter NullableVisibilityCriteria `json:"scopeFilter,omitempty"`
+	// The objects selected for the scope. `null` when the visibility is not `SELECTION`.
 	ScopeSelection []Ref `json:"scopeSelection,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -110,41 +111,51 @@ func (o *Scope) SetVisibility(v ScopeVisibilityType) {
 	o.Visibility = &v
 }
 
-// GetScopeFilter returns the ScopeFilter field value if set, zero value otherwise.
+// GetScopeFilter returns the ScopeFilter field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Scope) GetScopeFilter() VisibilityCriteria {
-	if o == nil || IsNil(o.ScopeFilter) {
+	if o == nil || IsNil(o.ScopeFilter.Get()) {
 		var ret VisibilityCriteria
 		return ret
 	}
-	return *o.ScopeFilter
+	return *o.ScopeFilter.Get()
 }
 
 // GetScopeFilterOk returns a tuple with the ScopeFilter field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Scope) GetScopeFilterOk() (*VisibilityCriteria, bool) {
-	if o == nil || IsNil(o.ScopeFilter) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ScopeFilter, true
+	return o.ScopeFilter.Get(), o.ScopeFilter.IsSet()
 }
 
 // HasScopeFilter returns a boolean if a field has been set.
 func (o *Scope) HasScopeFilter() bool {
-	if o != nil && !IsNil(o.ScopeFilter) {
+	if o != nil && o.ScopeFilter.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetScopeFilter gets a reference to the given VisibilityCriteria and assigns it to the ScopeFilter field.
+// SetScopeFilter gets a reference to the given NullableVisibilityCriteria and assigns it to the ScopeFilter field.
 func (o *Scope) SetScopeFilter(v VisibilityCriteria) {
-	o.ScopeFilter = &v
+	o.ScopeFilter.Set(&v)
+}
+// SetScopeFilterNil sets the value for ScopeFilter to be an explicit nil
+func (o *Scope) SetScopeFilterNil() {
+	o.ScopeFilter.Set(nil)
 }
 
-// GetScopeSelection returns the ScopeSelection field value if set, zero value otherwise.
+// UnsetScopeFilter ensures that no value is present for ScopeFilter, not even an explicit nil
+func (o *Scope) UnsetScopeFilter() {
+	o.ScopeFilter.Unset()
+}
+
+// GetScopeSelection returns the ScopeSelection field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Scope) GetScopeSelection() []Ref {
-	if o == nil || IsNil(o.ScopeSelection) {
+	if o == nil {
 		var ret []Ref
 		return ret
 	}
@@ -153,6 +164,7 @@ func (o *Scope) GetScopeSelection() []Ref {
 
 // GetScopeSelectionOk returns a tuple with the ScopeSelection field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Scope) GetScopeSelectionOk() ([]Ref, bool) {
 	if o == nil || IsNil(o.ScopeSelection) {
 		return nil, false
@@ -190,10 +202,10 @@ func (o Scope) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Visibility) {
 		toSerialize["visibility"] = o.Visibility
 	}
-	if !IsNil(o.ScopeFilter) {
-		toSerialize["scopeFilter"] = o.ScopeFilter
+	if o.ScopeFilter.IsSet() {
+		toSerialize["scopeFilter"] = o.ScopeFilter.Get()
 	}
-	if !IsNil(o.ScopeSelection) {
+	if o.ScopeSelection != nil {
 		toSerialize["scopeSelection"] = o.ScopeSelection
 	}
 

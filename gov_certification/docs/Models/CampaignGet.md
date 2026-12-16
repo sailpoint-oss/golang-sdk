@@ -29,10 +29,10 @@ Name | Type | Description | Notes
 **Type** | **CampaignType** |  | 
 **Reviewer** | [**Reviewer**](reviewer) |  | 
 **Alerts** | Pointer to [**[]Alert**](alert) | A list of errors and warnings that have accumulated. | [optional] [readonly] [default to []]
-**FilterRef** | Pointer to [**CampaignFilterRef**](campaign-filter-ref) |  | [optional] 
-**InlineFilter** | Pointer to [**CampaignFilterInline**](campaign-filter-inline) |  | [optional] 
+**FilterRef** | Pointer to [**NullableCampaignFilterRef**](campaign-filter-ref) |  | [optional] 
+**InlineFilter** | Pointer to [**NullableCampaignFilterInline**](campaign-filter-inline) |  | [optional] 
 **SearchBasedParams** | Pointer to [**CampaignSearchBasedParams**](campaign-search-based-params) |  | [optional] 
-**RemediatorRef** | Pointer to [**CampaignRemediatorRef**](campaign-remediator-ref) |  | [optional] 
+**RemediatorRef** | Pointer to [**NullableCampaignRemediatorRef**](campaign-remediator-ref) |  | [optional] 
 **OwnerId** | Pointer to **string** | The campaign owner is the Identity that created the campaign. | [optional] 
 **Created** | Pointer to **SailPointTime** | Created time of the campaign | [optional] [readonly] 
 **Modified** | Pointer to **SailPointTime** | Modified time of the campaign | [optional] [readonly] 
@@ -418,6 +418,16 @@ SetFilterRef sets FilterRef field to given value.
 
 HasFilterRef returns a boolean if a field has been set.
 
+### SetFilterRefNil
+
+`func (o *CampaignGet) SetFilterRefNil(b bool)`
+
+ SetFilterRefNil sets the value for FilterRef to be an explicit nil
+
+### UnsetFilterRef
+`func (o *CampaignGet) UnsetFilterRef()`
+
+UnsetFilterRef ensures that no value is present for FilterRef, not even an explicit nil
 ### GetInlineFilter
 
 `func (o *CampaignGet) GetInlineFilter() CampaignFilterInline`
@@ -443,6 +453,16 @@ SetInlineFilter sets InlineFilter field to given value.
 
 HasInlineFilter returns a boolean if a field has been set.
 
+### SetInlineFilterNil
+
+`func (o *CampaignGet) SetInlineFilterNil(b bool)`
+
+ SetInlineFilterNil sets the value for InlineFilter to be an explicit nil
+
+### UnsetInlineFilter
+`func (o *CampaignGet) UnsetInlineFilter()`
+
+UnsetInlineFilter ensures that no value is present for InlineFilter, not even an explicit nil
 ### GetSearchBasedParams
 
 `func (o *CampaignGet) GetSearchBasedParams() CampaignSearchBasedParams`
@@ -493,6 +513,16 @@ SetRemediatorRef sets RemediatorRef field to given value.
 
 HasRemediatorRef returns a boolean if a field has been set.
 
+### SetRemediatorRefNil
+
+`func (o *CampaignGet) SetRemediatorRefNil(b bool)`
+
+ SetRemediatorRefNil sets the value for RemediatorRef to be an explicit nil
+
+### UnsetRemediatorRef
+`func (o *CampaignGet) UnsetRemediatorRef()`
+
+UnsetRemediatorRef ensures that no value is present for RemediatorRef, not even an explicit nil
 ### GetOwnerId
 
 `func (o *CampaignGet) GetOwnerId() string`

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | the ID of connector customizer. | [optional] 
 **Name** | Pointer to **string** | name of the connector customizer. | [optional] 
-**TenantID** | Pointer to **string** | Connector customizer tenant id. | [optional] 
+**TenantId** | Pointer to **string** | Connector customizer tenant id. | [optional] 
 **Created** | Pointer to **SailPointTime** | Date-time when the connector customizer was created. | [optional] 
 
 ## Methods
@@ -89,30 +89,30 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### GetTenantID
+### GetTenantId
 
-`func (o *ConnectorCustomizerCreateResponse) GetTenantID() string`
+`func (o *ConnectorCustomizerCreateResponse) GetTenantId() string`
 
-GetTenantID returns the TenantID field if non-nil, zero value otherwise.
+GetTenantId returns the TenantId field if non-nil, zero value otherwise.
 
-### GetTenantIDOk
+### GetTenantIdOk
 
-`func (o *ConnectorCustomizerCreateResponse) GetTenantIDOk() (*string, bool)`
+`func (o *ConnectorCustomizerCreateResponse) GetTenantIdOk() (*string, bool)`
 
-GetTenantIDOk returns a tuple with the TenantID field if it's non-nil, zero value otherwise
+GetTenantIdOk returns a tuple with the TenantId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTenantID
+### SetTenantId
 
-`func (o *ConnectorCustomizerCreateResponse) SetTenantID(v string)`
+`func (o *ConnectorCustomizerCreateResponse) SetTenantId(v string)`
 
-SetTenantID sets TenantID field to given value.
+SetTenantId sets TenantId field to given value.
 
-### HasTenantID
+### HasTenantId
 
-`func (o *ConnectorCustomizerCreateResponse) HasTenantID() bool`
+`func (o *ConnectorCustomizerCreateResponse) HasTenantId() bool`
 
-HasTenantID returns a boolean if a field has been set.
+HasTenantId returns a boolean if a field has been set.
 
 ### GetCreated
 

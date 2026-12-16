@@ -12,6 +12,7 @@ package access_requests
 
 import (
 	"encoding/json"
+	
 )
 
 // checks if the PreApprovalTriggerDetails type satisfies the MappedNullable interface at compile time
@@ -25,6 +26,8 @@ type PreApprovalTriggerDetails struct {
 	Reviewer *string `json:"reviewer,omitempty"`
 	// The decision of the pre-approval trigger
 	Decision *string `json:"decision,omitempty"`
+	// When the pre-approval decision was made.
+	Date NullableTime `json:"date,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -143,6 +146,48 @@ func (o *PreApprovalTriggerDetails) SetDecision(v string) {
 	o.Decision = &v
 }
 
+// GetDate returns the Date field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PreApprovalTriggerDetails) GetDate() SailPointTime {
+	if o == nil || IsNil(o.Date.Get()) {
+		var ret SailPointTime
+		return ret
+	}
+	return *o.Date.Get()
+}
+
+// GetDateOk returns a tuple with the Date field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PreApprovalTriggerDetails) GetDateOk() (*SailPointTime, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Date.Get(), o.Date.IsSet()
+}
+
+// HasDate returns a boolean if a field has been set.
+func (o *PreApprovalTriggerDetails) HasDate() bool {
+	if o != nil && o.Date.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDate gets a reference to the given NullableTime and assigns it to the Date field.
+func (o *PreApprovalTriggerDetails) SetDate(v SailPointTime) {
+	o.Date.Set(&v)
+}
+// SetDateNil sets the value for Date to be an explicit nil
+func (o *PreApprovalTriggerDetails) SetDateNil() {
+	o.Date.Set(nil)
+}
+
+// UnsetDate ensures that no value is present for Date, not even an explicit nil
+func (o *PreApprovalTriggerDetails) UnsetDate() {
+	o.Date.Unset()
+}
+
 func (o PreApprovalTriggerDetails) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -161,6 +206,9 @@ func (o PreApprovalTriggerDetails) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Decision) {
 		toSerialize["decision"] = o.Decision
+	}
+	if o.Date.IsSet() {
+		toSerialize["date"] = o.Date.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -187,6 +235,7 @@ func (o *PreApprovalTriggerDetails) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "comment")
 		delete(additionalProperties, "reviewer")
 		delete(additionalProperties, "decision")
+		delete(additionalProperties, "date")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -15,14 +15,14 @@ tags: ['SDK', 'Software Development Kit', 'BulkCancelRequestDTO', 'V1BulkCancelR
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApprovalIds** | Pointer to **[]string** | Array of Approval IDs to be bulk cancelled | [optional] 
-**Comment** | Pointer to **string** | Optional comment to include with the bulk cancellation request | [optional] 
+**ApprovalIds** | **[]string** | Array of Approval IDs (UUIDs) to be bulk cancelled. At least one ID is required (400 otherwise). | 
+**Comment** | **string** | Comment to include with the bulk cancellation request. Required; an empty or blank comment is rejected with 400. | 
 
 ## Methods
 
 ### NewBulkCancelRequestDTO
 
-`func NewBulkCancelRequestDTO() *BulkCancelRequestDTO`
+`func NewBulkCancelRequestDTO(approvalIds []string, comment string, ) *BulkCancelRequestDTO`
 
 NewBulkCancelRequestDTO instantiates a new BulkCancelRequestDTO object
 This constructor will assign default values to properties that have it defined,
@@ -56,11 +56,6 @@ and a boolean to check if the value has been set.
 
 SetApprovalIds sets ApprovalIds field to given value.
 
-### HasApprovalIds
-
-`func (o *BulkCancelRequestDTO) HasApprovalIds() bool`
-
-HasApprovalIds returns a boolean if a field has been set.
 
 ### GetComment
 
@@ -81,10 +76,5 @@ and a boolean to check if the value has been set.
 
 SetComment sets Comment field to given value.
 
-### HasComment
-
-`func (o *BulkCancelRequestDTO) HasComment() bool`
-
-HasComment returns a boolean if a field has been set.
 
 

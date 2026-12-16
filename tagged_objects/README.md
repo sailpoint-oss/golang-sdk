@@ -93,7 +93,6 @@ Class | Method | HTTP request | Description
 
  - [BulkAddTaggedObject](docs/BulkAddTaggedObject.md)
  - [BulkRemoveTaggedObject](docs/BulkRemoveTaggedObject.md)
- - [BulkTaggedObjectResponse](docs/BulkTaggedObjectResponse.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [ListTaggedObjectsV1401Response](docs/ListTaggedObjectsV1401Response.md)

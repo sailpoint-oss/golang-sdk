@@ -49,13 +49,19 @@ type EntitlementRecommendationRecord struct {
 	// The AI-suggested privilege level for the entitlement (privilege records only).
 	SuggestedPrivilege NullableString `json:"suggestedPrivilege,omitempty"`
 	// The ID of the identity who approved this recommendation.
-	ApprovedBy NullableString `json:"approvedBy,omitempty"`
+	ApprovedBy NullableString `json:"approved_by,omitempty"`
 	// How the recommendation was approved (e.g. \"direct\").
-	ApprovedType NullableString `json:"approvedType,omitempty"`
+	ApprovedType NullableString `json:"approved_type,omitempty"`
 	// The timestamp when the recommendation was approved.
-	ApprovedWhen NullableTime `json:"approvedWhen,omitempty"`
+	ApprovedWhen NullableTime `json:"approved_when,omitempty"`
 	// The timestamp when the LLM batch that generated this recommendation was created.
-	LlmBatchCreatedAt NullableTime `json:"llmBatchCreatedAt,omitempty"`
+	LlmBatchCreatedAt NullableTime `json:"llm_batch_created_at,omitempty"`
+	// The number of organizations in which this entitlement was found to be privileged (privilege records only). It is null for SED records.
+	OrgCount NullableInt32 `json:"orgCount,omitempty"`
+	// The confidence score of the privilege recommendation, from 0 to 1 (privilege records only). It is null for SED records.
+	RecommendationScore NullableFloat64 `json:"recommendationScore,omitempty"`
+	// Indicates whether the privilege level was changed from the suggested value when the recommendation was approved. It is null when the recommendation has not been approved or for SED records.
+	IsPrivilegeLevelEdited NullableBool `json:"isPrivilegeLevelEdited,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -67,6 +73,8 @@ type _EntitlementRecommendationRecord EntitlementRecommendationRecord
 // will change when the set of required properties is changed
 func NewEntitlementRecommendationRecord() *EntitlementRecommendationRecord {
 	this := EntitlementRecommendationRecord{}
+	var isPrivilegeLevelEdited bool = false
+	this.IsPrivilegeLevelEdited = *NewNullableBool(&isPrivilegeLevelEdited)
 	return &this
 }
 
@@ -75,6 +83,8 @@ func NewEntitlementRecommendationRecord() *EntitlementRecommendationRecord {
 // but it doesn't guarantee that properties required by API are set
 func NewEntitlementRecommendationRecordWithDefaults() *EntitlementRecommendationRecord {
 	this := EntitlementRecommendationRecord{}
+	var isPrivilegeLevelEdited bool = false
+	this.IsPrivilegeLevelEdited = *NewNullableBool(&isPrivilegeLevelEdited)
 	return &this
 }
 
@@ -774,6 +784,132 @@ func (o *EntitlementRecommendationRecord) UnsetLlmBatchCreatedAt() {
 	o.LlmBatchCreatedAt.Unset()
 }
 
+// GetOrgCount returns the OrgCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EntitlementRecommendationRecord) GetOrgCount() int32 {
+	if o == nil || IsNil(o.OrgCount.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.OrgCount.Get()
+}
+
+// GetOrgCountOk returns a tuple with the OrgCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EntitlementRecommendationRecord) GetOrgCountOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OrgCount.Get(), o.OrgCount.IsSet()
+}
+
+// HasOrgCount returns a boolean if a field has been set.
+func (o *EntitlementRecommendationRecord) HasOrgCount() bool {
+	if o != nil && o.OrgCount.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrgCount gets a reference to the given NullableInt32 and assigns it to the OrgCount field.
+func (o *EntitlementRecommendationRecord) SetOrgCount(v int32) {
+	o.OrgCount.Set(&v)
+}
+// SetOrgCountNil sets the value for OrgCount to be an explicit nil
+func (o *EntitlementRecommendationRecord) SetOrgCountNil() {
+	o.OrgCount.Set(nil)
+}
+
+// UnsetOrgCount ensures that no value is present for OrgCount, not even an explicit nil
+func (o *EntitlementRecommendationRecord) UnsetOrgCount() {
+	o.OrgCount.Unset()
+}
+
+// GetRecommendationScore returns the RecommendationScore field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EntitlementRecommendationRecord) GetRecommendationScore() float64 {
+	if o == nil || IsNil(o.RecommendationScore.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.RecommendationScore.Get()
+}
+
+// GetRecommendationScoreOk returns a tuple with the RecommendationScore field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EntitlementRecommendationRecord) GetRecommendationScoreOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RecommendationScore.Get(), o.RecommendationScore.IsSet()
+}
+
+// HasRecommendationScore returns a boolean if a field has been set.
+func (o *EntitlementRecommendationRecord) HasRecommendationScore() bool {
+	if o != nil && o.RecommendationScore.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRecommendationScore gets a reference to the given NullableFloat64 and assigns it to the RecommendationScore field.
+func (o *EntitlementRecommendationRecord) SetRecommendationScore(v float64) {
+	o.RecommendationScore.Set(&v)
+}
+// SetRecommendationScoreNil sets the value for RecommendationScore to be an explicit nil
+func (o *EntitlementRecommendationRecord) SetRecommendationScoreNil() {
+	o.RecommendationScore.Set(nil)
+}
+
+// UnsetRecommendationScore ensures that no value is present for RecommendationScore, not even an explicit nil
+func (o *EntitlementRecommendationRecord) UnsetRecommendationScore() {
+	o.RecommendationScore.Unset()
+}
+
+// GetIsPrivilegeLevelEdited returns the IsPrivilegeLevelEdited field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EntitlementRecommendationRecord) GetIsPrivilegeLevelEdited() bool {
+	if o == nil || IsNil(o.IsPrivilegeLevelEdited.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.IsPrivilegeLevelEdited.Get()
+}
+
+// GetIsPrivilegeLevelEditedOk returns a tuple with the IsPrivilegeLevelEdited field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EntitlementRecommendationRecord) GetIsPrivilegeLevelEditedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IsPrivilegeLevelEdited.Get(), o.IsPrivilegeLevelEdited.IsSet()
+}
+
+// HasIsPrivilegeLevelEdited returns a boolean if a field has been set.
+func (o *EntitlementRecommendationRecord) HasIsPrivilegeLevelEdited() bool {
+	if o != nil && o.IsPrivilegeLevelEdited.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIsPrivilegeLevelEdited gets a reference to the given NullableBool and assigns it to the IsPrivilegeLevelEdited field.
+func (o *EntitlementRecommendationRecord) SetIsPrivilegeLevelEdited(v bool) {
+	o.IsPrivilegeLevelEdited.Set(&v)
+}
+// SetIsPrivilegeLevelEditedNil sets the value for IsPrivilegeLevelEdited to be an explicit nil
+func (o *EntitlementRecommendationRecord) SetIsPrivilegeLevelEditedNil() {
+	o.IsPrivilegeLevelEdited.Set(nil)
+}
+
+// UnsetIsPrivilegeLevelEdited ensures that no value is present for IsPrivilegeLevelEdited, not even an explicit nil
+func (o *EntitlementRecommendationRecord) UnsetIsPrivilegeLevelEdited() {
+	o.IsPrivilegeLevelEdited.Unset()
+}
+
 func (o EntitlementRecommendationRecord) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -827,16 +963,25 @@ func (o EntitlementRecommendationRecord) ToMap() (map[string]interface{}, error)
 		toSerialize["suggestedPrivilege"] = o.SuggestedPrivilege.Get()
 	}
 	if o.ApprovedBy.IsSet() {
-		toSerialize["approvedBy"] = o.ApprovedBy.Get()
+		toSerialize["approved_by"] = o.ApprovedBy.Get()
 	}
 	if o.ApprovedType.IsSet() {
-		toSerialize["approvedType"] = o.ApprovedType.Get()
+		toSerialize["approved_type"] = o.ApprovedType.Get()
 	}
 	if o.ApprovedWhen.IsSet() {
-		toSerialize["approvedWhen"] = o.ApprovedWhen.Get()
+		toSerialize["approved_when"] = o.ApprovedWhen.Get()
 	}
 	if o.LlmBatchCreatedAt.IsSet() {
-		toSerialize["llmBatchCreatedAt"] = o.LlmBatchCreatedAt.Get()
+		toSerialize["llm_batch_created_at"] = o.LlmBatchCreatedAt.Get()
+	}
+	if o.OrgCount.IsSet() {
+		toSerialize["orgCount"] = o.OrgCount.Get()
+	}
+	if o.RecommendationScore.IsSet() {
+		toSerialize["recommendationScore"] = o.RecommendationScore.Get()
+	}
+	if o.IsPrivilegeLevelEdited.IsSet() {
+		toSerialize["isPrivilegeLevelEdited"] = o.IsPrivilegeLevelEdited.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -874,10 +1019,13 @@ func (o *EntitlementRecommendationRecord) UnmarshalJSON(data []byte) (err error)
 		delete(additionalProperties, "suggestedDescription")
 		delete(additionalProperties, "privilege")
 		delete(additionalProperties, "suggestedPrivilege")
-		delete(additionalProperties, "approvedBy")
-		delete(additionalProperties, "approvedType")
-		delete(additionalProperties, "approvedWhen")
-		delete(additionalProperties, "llmBatchCreatedAt")
+		delete(additionalProperties, "approved_by")
+		delete(additionalProperties, "approved_type")
+		delete(additionalProperties, "approved_when")
+		delete(additionalProperties, "llm_batch_created_at")
+		delete(additionalProperties, "orgCount")
+		delete(additionalProperties, "recommendationScore")
+		delete(additionalProperties, "isPrivilegeLevelEdited")
 		o.AdditionalProperties = additionalProperties
 	}
 

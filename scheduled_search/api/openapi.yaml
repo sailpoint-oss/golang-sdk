@@ -620,7 +620,9 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: Internal Server Error - Returned if there is an unexpected
             error.
-      security: []
+      security:
+      - userAuth:
+        - sp:scheduled-search:manage
       summary: Get a scheduled search
       tags:
       - Scheduled Search
@@ -1174,9 +1176,11 @@ components:
           expiration: 2018-06-25T20:22:28.104Z
           type: WEEKLY
         recipients:
-        - id: 2c9180867624cbd7017642d8c8c81f67
+        - name: john.doe
+          id: 2c9180867624cbd7017642d8c8c81f67
           type: IDENTITY
-        - id: 2c9180867624cbd7017642d8c8c81f67
+        - name: john.doe
+          id: 2c9180867624cbd7017642d8c8c81f67
           type: IDENTITY
         savedSearchId: 554f1511-f0a1-4744-ab14-599514d3e57c
         name: Daily disabled accounts
@@ -1320,11 +1324,16 @@ components:
       type: object
     listScheduledSearchV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listScheduledSearchV1_429_response:
       example:
@@ -1342,7 +1351,8 @@ components:
       allOf:
       - $ref: '#/components/schemas/Selector'
       - description: |
-          The months to execute the search. This only applies to schedules with a type of `ANNUALLY`.
+          The months to execute the search. This only applies to schedules with a type of `ANNUALLY`. It is null for
+          other schedule types.
         example:
           type: LIST
           values:
@@ -1350,13 +1360,13 @@ components:
           - "6"
           - "9"
           - "12"
-        nullable: true
       example:
         values:
         - MON
         - WED
         interval: 3
         type: LIST
+      nullable: true
     Schedule_days:
       allOf:
       - $ref: '#/components/schemas/Selector'
@@ -1372,13 +1382,13 @@ components:
           - MON
           - WED
           - FRI
-        nullable: true
       example:
         values:
         - MON
         - WED
         interval: 3
         type: LIST
+      nullable: true
     Schedule_hours:
       allOf:
       - $ref: '#/components/schemas/Selector'
@@ -1397,6 +1407,7 @@ components:
         type: LIST
     SearchSchedule_recipients_inner:
       example:
+        name: john.doe
         id: 2c9180867624cbd7017642d8c8c81f67
         type: IDENTITY
       properties:
@@ -1409,6 +1420,14 @@ components:
         id:
           description: The ID of the referenced object
           example: 2c9180867624cbd7017642d8c8c81f67
+          type: string
+        name:
+          description: "The name of the identity. The API adds it to responses; it\
+            \ is ignored in requests. It is null when the API cannot find the identity,\
+            \ for example in the response to a create request."
+          example: john.doe
+          nullable: true
+          readOnly: true
           type: string
       required:
       - id

@@ -23,8 +23,8 @@ var _ MappedNullable = &GetPersonalAccessTokenResponse{}
 type GetPersonalAccessTokenResponse struct {
 	// The ID of the personal access token (to be used as the username for Basic Auth).
 	Id string `json:"id"`
-	// The name of the personal access token. Cannot be the same as other personal access tokens owned by a user.
-	Name string `json:"name"`
+	// The name of the personal access token. Cannot be the same as other personal access tokens owned by a user. Null for old tokens that were created without a name.
+	Name NullableString `json:"name"`
 	// Scopes of the personal  access token.
 	Scope []string `json:"scope"`
 	Owner PatOwner `json:"owner"`
@@ -40,6 +40,10 @@ type GetPersonalAccessTokenResponse struct {
 	ExpirationDate NullableTime `json:"expirationDate,omitempty"`
 	// Indicates that the user who created or updated this Personal Access Token is aware of and acknowledges the security implications of creating a token that will never expire. When `true`, this flag confirms that the user understood the security risks associated with non-expiring tokens at the time of creation or update. **Security Awareness:** This field serves as a record that the user acknowledged: * Tokens that never expire pose a greater security risk if compromised * Non-expiring tokens should be used only when necessary and with appropriate security measures * Regular rotation and monitoring of non-expiring tokens is recommended **Behavior:** * When `true`: Indicates that the user acknowledged they were creating a token that will never expire. When `expirationDate` is `null`, the token will never expire. * When `false`: The token follows normal expiration rules based on the `expirationDate` field and `accessTokenValiditySeconds` setting.
 	UserAwareTokenNeverExpires *bool `json:"userAwareTokenNeverExpires,omitempty"`
+	// ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.
+	IntegrationId NullableString `json:"integrationId,omitempty"`
+	// Indicates whether notifications are sent about this personal access token, for example before it expires.
+	SendNotifications *bool `json:"sendNotifications,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,7 +53,7 @@ type _GetPersonalAccessTokenResponse GetPersonalAccessTokenResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetPersonalAccessTokenResponse(id string, name string, scope []string, owner PatOwner, created SailPointTime) *GetPersonalAccessTokenResponse {
+func NewGetPersonalAccessTokenResponse(id string, name NullableString, scope []string, owner PatOwner, created SailPointTime) *GetPersonalAccessTokenResponse {
 	this := GetPersonalAccessTokenResponse{}
 	this.Id = id
 	this.Name = name
@@ -62,6 +66,8 @@ func NewGetPersonalAccessTokenResponse(id string, name string, scope []string, o
 	this.AccessTokenValiditySeconds = &accessTokenValiditySeconds
 	var userAwareTokenNeverExpires bool = false
 	this.UserAwareTokenNeverExpires = &userAwareTokenNeverExpires
+	var sendNotifications bool = false
+	this.SendNotifications = &sendNotifications
 	return &this
 }
 
@@ -76,6 +82,8 @@ func NewGetPersonalAccessTokenResponseWithDefaults() *GetPersonalAccessTokenResp
 	this.AccessTokenValiditySeconds = &accessTokenValiditySeconds
 	var userAwareTokenNeverExpires bool = false
 	this.UserAwareTokenNeverExpires = &userAwareTokenNeverExpires
+	var sendNotifications bool = false
+	this.SendNotifications = &sendNotifications
 	return &this
 }
 
@@ -104,27 +112,29 @@ func (o *GetPersonalAccessTokenResponse) SetId(v string) {
 }
 
 // GetName returns the Name field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *GetPersonalAccessTokenResponse) GetName() string {
-	if o == nil {
+	if o == nil || o.Name.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Name
+	return *o.Name.Get()
 }
 
 // GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetPersonalAccessTokenResponse) GetNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Name, true
+	return o.Name.Get(), o.Name.IsSet()
 }
 
 // SetName sets field value
 func (o *GetPersonalAccessTokenResponse) SetName(v string) {
-	o.Name = v
+	o.Name.Set(&v)
 }
 
 // GetScope returns the Scope field value
@@ -381,6 +391,80 @@ func (o *GetPersonalAccessTokenResponse) SetUserAwareTokenNeverExpires(v bool) {
 	o.UserAwareTokenNeverExpires = &v
 }
 
+// GetIntegrationId returns the IntegrationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetPersonalAccessTokenResponse) GetIntegrationId() string {
+	if o == nil || IsNil(o.IntegrationId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IntegrationId.Get()
+}
+
+// GetIntegrationIdOk returns a tuple with the IntegrationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetPersonalAccessTokenResponse) GetIntegrationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IntegrationId.Get(), o.IntegrationId.IsSet()
+}
+
+// HasIntegrationId returns a boolean if a field has been set.
+func (o *GetPersonalAccessTokenResponse) HasIntegrationId() bool {
+	if o != nil && o.IntegrationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIntegrationId gets a reference to the given NullableString and assigns it to the IntegrationId field.
+func (o *GetPersonalAccessTokenResponse) SetIntegrationId(v string) {
+	o.IntegrationId.Set(&v)
+}
+// SetIntegrationIdNil sets the value for IntegrationId to be an explicit nil
+func (o *GetPersonalAccessTokenResponse) SetIntegrationIdNil() {
+	o.IntegrationId.Set(nil)
+}
+
+// UnsetIntegrationId ensures that no value is present for IntegrationId, not even an explicit nil
+func (o *GetPersonalAccessTokenResponse) UnsetIntegrationId() {
+	o.IntegrationId.Unset()
+}
+
+// GetSendNotifications returns the SendNotifications field value if set, zero value otherwise.
+func (o *GetPersonalAccessTokenResponse) GetSendNotifications() bool {
+	if o == nil || IsNil(o.SendNotifications) {
+		var ret bool
+		return ret
+	}
+	return *o.SendNotifications
+}
+
+// GetSendNotificationsOk returns a tuple with the SendNotifications field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetPersonalAccessTokenResponse) GetSendNotificationsOk() (*bool, bool) {
+	if o == nil || IsNil(o.SendNotifications) {
+		return nil, false
+	}
+	return o.SendNotifications, true
+}
+
+// HasSendNotifications returns a boolean if a field has been set.
+func (o *GetPersonalAccessTokenResponse) HasSendNotifications() bool {
+	if o != nil && !IsNil(o.SendNotifications) {
+		return true
+	}
+
+	return false
+}
+
+// SetSendNotifications gets a reference to the given bool and assigns it to the SendNotifications field.
+func (o *GetPersonalAccessTokenResponse) SetSendNotifications(v bool) {
+	o.SendNotifications = &v
+}
+
 func (o GetPersonalAccessTokenResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -392,7 +476,7 @@ func (o GetPersonalAccessTokenResponse) MarshalJSON() ([]byte, error) {
 func (o GetPersonalAccessTokenResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["name"] = o.Name
+	toSerialize["name"] = o.Name.Get()
 	if o.Scope != nil {
 		toSerialize["scope"] = o.Scope
 	}
@@ -412,6 +496,12 @@ func (o GetPersonalAccessTokenResponse) ToMap() (map[string]interface{}, error) 
 	}
 	if !IsNil(o.UserAwareTokenNeverExpires) {
 		toSerialize["userAwareTokenNeverExpires"] = o.UserAwareTokenNeverExpires
+	}
+	if o.IntegrationId.IsSet() {
+		toSerialize["integrationId"] = o.IntegrationId.Get()
+	}
+	if !IsNil(o.SendNotifications) {
+		toSerialize["sendNotifications"] = o.SendNotifications
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -470,6 +560,8 @@ func (o *GetPersonalAccessTokenResponse) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "accessTokenValiditySeconds")
 		delete(additionalProperties, "expirationDate")
 		delete(additionalProperties, "userAwareTokenNeverExpires")
+		delete(additionalProperties, "integrationId")
+		delete(additionalProperties, "sendNotifications")
 		o.AdditionalProperties = additionalProperties
 	}
 

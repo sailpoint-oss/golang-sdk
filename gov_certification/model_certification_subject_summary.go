@@ -32,7 +32,7 @@ type CertificationSubjectSummary struct {
 	// Email of the subject
 	SubjectEmail *string `json:"subjectEmail,omitempty"`
 	// The name of the subject's manager
-	SubjectManagerName *string `json:"subjectManagerName,omitempty"`
+	SubjectManagerName NullableString `json:"subjectManagerName,omitempty"`
 	// The state of identity/subject
 	IdentityState *string `json:"identityState,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -253,36 +253,46 @@ func (o *CertificationSubjectSummary) SetSubjectEmail(v string) {
 	o.SubjectEmail = &v
 }
 
-// GetSubjectManagerName returns the SubjectManagerName field value if set, zero value otherwise.
+// GetSubjectManagerName returns the SubjectManagerName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CertificationSubjectSummary) GetSubjectManagerName() string {
-	if o == nil || IsNil(o.SubjectManagerName) {
+	if o == nil || IsNil(o.SubjectManagerName.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.SubjectManagerName
+	return *o.SubjectManagerName.Get()
 }
 
 // GetSubjectManagerNameOk returns a tuple with the SubjectManagerName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CertificationSubjectSummary) GetSubjectManagerNameOk() (*string, bool) {
-	if o == nil || IsNil(o.SubjectManagerName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SubjectManagerName, true
+	return o.SubjectManagerName.Get(), o.SubjectManagerName.IsSet()
 }
 
 // HasSubjectManagerName returns a boolean if a field has been set.
 func (o *CertificationSubjectSummary) HasSubjectManagerName() bool {
-	if o != nil && !IsNil(o.SubjectManagerName) {
+	if o != nil && o.SubjectManagerName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSubjectManagerName gets a reference to the given string and assigns it to the SubjectManagerName field.
+// SetSubjectManagerName gets a reference to the given NullableString and assigns it to the SubjectManagerName field.
 func (o *CertificationSubjectSummary) SetSubjectManagerName(v string) {
-	o.SubjectManagerName = &v
+	o.SubjectManagerName.Set(&v)
+}
+// SetSubjectManagerNameNil sets the value for SubjectManagerName to be an explicit nil
+func (o *CertificationSubjectSummary) SetSubjectManagerNameNil() {
+	o.SubjectManagerName.Set(nil)
+}
+
+// UnsetSubjectManagerName ensures that no value is present for SubjectManagerName, not even an explicit nil
+func (o *CertificationSubjectSummary) UnsetSubjectManagerName() {
+	o.SubjectManagerName.Unset()
 }
 
 // GetIdentityState returns the IdentityState field value if set, zero value otherwise.
@@ -345,8 +355,8 @@ func (o CertificationSubjectSummary) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SubjectEmail) {
 		toSerialize["subjectEmail"] = o.SubjectEmail
 	}
-	if !IsNil(o.SubjectManagerName) {
-		toSerialize["subjectManagerName"] = o.SubjectManagerName
+	if o.SubjectManagerName.IsSet() {
+		toSerialize["subjectManagerName"] = o.SubjectManagerName.Get()
 	}
 	if !IsNil(o.IdentityState) {
 		toSerialize["identityState"] = o.IdentityState

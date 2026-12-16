@@ -151,6 +151,9 @@ import (
 
 func main() {
     templatedtoJson := []byte(`{
+          "inboxTemplate" : {
+            "key" : ""
+          },
           "slackTemplate" : {
             "isSubscription" : false,
             "attachments" : "[]",
@@ -198,7 +201,7 @@ func main() {
             "notificationType" : "notificationType",
             "title" : "title",
             "key" : "key",
-            "messageJSON" : "messageJSON"
+            "messageJson" : "{\"type\": \"AdaptiveCard\", \"body\": [{\"type\": \"TextBlock\", \"text\": \"**Request submitted**\"}]}"
           },
           "subject" : "You have $numberOfPendingTasks $taskTasks to complete in ${__global.productName}.",
           "created" : "2020-01-01T00:00:00Z",
@@ -1322,6 +1325,7 @@ func main() {
             "type" : "ORG_ADMINS"
           } ],
           "mediums" : [ "EMAIL" ],
+          "value" : "value",
           "key" : "cloud_manual_work_item_summary"
         }`) // PreferencesDto | 
 

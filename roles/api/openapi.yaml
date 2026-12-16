@@ -1337,9 +1337,22 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when no role has the given ID
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 77aa89ac6f0e422dbc588866abc22be9
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced role "2c91808a7813090a017814121e121518" was
+                        not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            returns 400 (not 404) with detail code "400.1.404 Referenced object not
+            found" when no role has the given ID.
         "401":
           content:
             application/json:
@@ -1455,6 +1468,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -1654,6 +1685,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -1951,6 +2000,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -1990,6 +2057,12 @@ paths:
       summary: List identities assigned a role
       tags:
       - Roles
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds
+          for each client ID.
   /roles/v1/{id}/entitlements:
     get:
       description: Get a list of entitlements associated with a specified role.
@@ -2130,6 +2203,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -2582,26 +2673,27 @@ paths:
       requestBody:
         content:
           application/json:
-            example:
+            examples:
               example of a success update:
-                query:
-                  indices:
-                  - roles
-                  queryType: TEXT
-                  textQuery:
-                    terms:
-                    - test123
-                    fields:
-                    - id
-                    matchAny: false
-                    contains: true
-                  includeNested: false
-                operation: REPLACE
-                replaceScope: ALL
-                values:
-                - attribute: iscFederalClassifications
+                value:
+                  query:
+                    indices:
+                    - roles
+                    queryType: TEXT
+                    textQuery:
+                      terms:
+                      - test123
+                      fields:
+                      - id
+                      matchAny: false
+                      contains: true
+                    includeNested: false
+                  operation: REPLACE
+                  replaceScope: ALL
                   values:
-                  - secret
+                  - attribute: iscFederalClassifications
+                    values:
+                    - secret
             schema:
               $ref: '#/components/schemas/RoleMetadataBulkUpdateByQueryRequest'
         required: true
@@ -2682,20 +2774,22 @@ paths:
       summary: Bulk-update roles' metadata by query
       tags:
       - Roles
-  /roles/v1/access-model-metadata/bulk-update/id:
+  /roles/v1/access-model-metadata/bulk-update/{id}:
     get:
       description: "\nThis API initial a request for one bulk update's status by bulk\
         \ update Id returns the status of the bulk update process.\nA token with ORG_ADMIN,\
         \ ROLE_ADMIN ROLE_SUBADMIN authority is required to call this API. "
       operationId: getBulkUpdateStatusByIdV1
       parameters:
-      - description: The Id of the bulk update task.
-        example: c24359c389374d0fb8585698a2189e3d
+      - description: "The Id of the bulk update task. It must be a UUID, otherwise\
+          \ the API returns 400."
+        example: 2d82ac17-eb0d-4ba6-9918-dcad6ee0294d
         explode: false
         in: path
         name: id
         required: true
         schema:
+          format: uuid
           type: string
         style: simple
       responses:
@@ -3351,6 +3445,12 @@ components:
       description: Defines STANDARD type Role membership
       example:
         stringValue: carlee.cert1c9f9b6fd@mailinator.com
+        children:
+        - "{}"
+        - "{}"
+        values:
+        - Engineering
+        - Product
         operation: EQUALS
         key:
           sourceId: 2c9180867427f3a301745aec18211519
@@ -3370,6 +3470,28 @@ components:
           example: carlee.cert1c9f9b6fd@mailinator.com
           nullable: true
           type: string
+        values:
+          description: "List of values to test the Identity attribute, Account attribute,\
+            \ or Entitlement specified in the key w/r/t the specified operation. Use\
+            \ either this field or stringValue for a leaf node, not both. More than\
+            \ one value is allowed only with the EQUALS operation, and the criteria\
+            \ then matches any of the values. It is null when stringValue is used\
+            \ and for AND and OR nodes."
+          example:
+          - Engineering
+          - Product
+          items:
+            type: string
+          nullable: true
+          type: array
+        children:
+          description: "Always null. Criteria at the third level must be leaf nodes,\
+            \ because a maximum of three levels of criteria is supported."
+          items:
+            type: object
+          nullable: true
+          type: array
+          example: null
       type: object
     RoleCriteriaLevel2:
       description: Defines STANDARD type Role membership
@@ -3377,17 +3499,32 @@ components:
         stringValue: carlee.cert1c9f9b6fd@mailinator.com
         children:
         - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+          children:
+          - "{}"
+          - "{}"
+          values:
+          - Engineering
+          - Product
           operation: EQUALS
           key:
             sourceId: 2c9180867427f3a301745aec18211519
             property: attribute.email
             type: ACCOUNT
         - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+          children:
+          - "{}"
+          - "{}"
+          values:
+          - Engineering
+          - Product
           operation: EQUALS
           key:
             sourceId: 2c9180867427f3a301745aec18211519
             property: attribute.email
             type: ACCOUNT
+        values:
+        - Engineering
+        - Product
         operation: EQUALS
         key:
           sourceId: 2c9180867427f3a301745aec18211519
@@ -3408,6 +3545,20 @@ components:
           example: carlee.cert1c9f9b6fd@mailinator.com
           nullable: true
           type: string
+        values:
+          description: "List of values to test the Identity attribute, Account attribute,\
+            \ or Entitlement specified in the key w/r/t the specified operation. Use\
+            \ either this field or stringValue for a leaf node, not both. More than\
+            \ one value is allowed only with the EQUALS operation, and the criteria\
+            \ then matches any of the values. It is null when stringValue is used\
+            \ and for AND and OR nodes."
+          example:
+          - Engineering
+          - Product
+          items:
+            type: string
+          nullable: true
+          type: array
         children:
           description: "Array of child criteria. Required if the operation is AND\
             \ or OR, otherwise it must be left null. A maximum of three levels of\
@@ -3426,17 +3577,32 @@ components:
         - stringValue: carlee.cert1c9f9b6fd@mailinator.com
           children:
           - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+            children:
+            - "{}"
+            - "{}"
+            values:
+            - Engineering
+            - Product
             operation: EQUALS
             key:
               sourceId: 2c9180867427f3a301745aec18211519
               property: attribute.email
               type: ACCOUNT
           - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+            children:
+            - "{}"
+            - "{}"
+            values:
+            - Engineering
+            - Product
             operation: EQUALS
             key:
               sourceId: 2c9180867427f3a301745aec18211519
               property: attribute.email
               type: ACCOUNT
+          values:
+          - Engineering
+          - Product
           operation: EQUALS
           key:
             sourceId: 2c9180867427f3a301745aec18211519
@@ -3445,22 +3611,40 @@ components:
         - stringValue: carlee.cert1c9f9b6fd@mailinator.com
           children:
           - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+            children:
+            - "{}"
+            - "{}"
+            values:
+            - Engineering
+            - Product
             operation: EQUALS
             key:
               sourceId: 2c9180867427f3a301745aec18211519
               property: attribute.email
               type: ACCOUNT
           - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+            children:
+            - "{}"
+            - "{}"
+            values:
+            - Engineering
+            - Product
             operation: EQUALS
             key:
               sourceId: 2c9180867427f3a301745aec18211519
               property: attribute.email
               type: ACCOUNT
+          values:
+          - Engineering
+          - Product
           operation: EQUALS
           key:
             sourceId: 2c9180867427f3a301745aec18211519
             property: attribute.email
             type: ACCOUNT
+        values:
+        - Engineering
+        - Product
         operation: EQUALS
         key:
           sourceId: 2c9180867427f3a301745aec18211519
@@ -3481,6 +3665,20 @@ components:
           example: carlee.cert1c9f9b6fd@mailinator.com
           nullable: true
           type: string
+        values:
+          description: "List of values to test the Identity attribute, Account attribute,\
+            \ or Entitlement specified in the key w/r/t the specified operation. Use\
+            \ either this field or stringValue for a leaf node, not both. More than\
+            \ one value is allowed only with the EQUALS operation, and the criteria\
+            \ then matches any of the values. It is null when stringValue is used\
+            \ and for AND and OR nodes."
+          example:
+          - Engineering
+          - Product
+          items:
+            type: string
+          nullable: true
+          type: array
         children:
           description: "Array of child criteria. Required if the operation is AND\
             \ or OR, otherwise it must be left null. A maximum of three levels of\
@@ -3572,17 +3770,32 @@ components:
           - stringValue: carlee.cert1c9f9b6fd@mailinator.com
             children:
             - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+              children:
+              - "{}"
+              - "{}"
+              values:
+              - Engineering
+              - Product
               operation: EQUALS
               key:
                 sourceId: 2c9180867427f3a301745aec18211519
                 property: attribute.email
                 type: ACCOUNT
             - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+              children:
+              - "{}"
+              - "{}"
+              values:
+              - Engineering
+              - Product
               operation: EQUALS
               key:
                 sourceId: 2c9180867427f3a301745aec18211519
                 property: attribute.email
                 type: ACCOUNT
+            values:
+            - Engineering
+            - Product
             operation: EQUALS
             key:
               sourceId: 2c9180867427f3a301745aec18211519
@@ -3591,32 +3804,54 @@ components:
           - stringValue: carlee.cert1c9f9b6fd@mailinator.com
             children:
             - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+              children:
+              - "{}"
+              - "{}"
+              values:
+              - Engineering
+              - Product
               operation: EQUALS
               key:
                 sourceId: 2c9180867427f3a301745aec18211519
                 property: attribute.email
                 type: ACCOUNT
             - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+              children:
+              - "{}"
+              - "{}"
+              values:
+              - Engineering
+              - Product
               operation: EQUALS
               key:
                 sourceId: 2c9180867427f3a301745aec18211519
                 property: attribute.email
                 type: ACCOUNT
+            values:
+            - Engineering
+            - Product
             operation: EQUALS
             key:
               sourceId: 2c9180867427f3a301745aec18211519
               property: attribute.email
               type: ACCOUNT
+          values:
+          - Engineering
+          - Product
           operation: EQUALS
           key:
             sourceId: 2c9180867427f3a301745aec18211519
             property: attribute.email
             type: ACCOUNT
-        type: IDENTITY_LIST
+        type: ""
       nullable: true
       properties:
         type:
-          $ref: '#/components/schemas/RoleMembershipSelectorType'
+          allOf:
+          - $ref: '#/components/schemas/RoleMembershipSelectorType'
+          description: Type of the Role's membership selector. It can be null in responses
+            from the v2 (Search Lite) APIs when the role has no membership selector.
+          nullable: true
         criteria:
           $ref: '#/components/schemas/RoleCriteriaLevel1'
         identities:
@@ -3785,9 +4020,12 @@ components:
         maxPermittedAccessDuration:
           $ref: '#/components/schemas/AccessDuration'
         approvalSchemes:
-          description: List describing the steps in approving the request
+          description: List describing the steps in approving the request. It can
+            be null in responses from the v2 (Search Lite) APIs when there are no
+            approval schemes.
           items:
             $ref: '#/components/schemas/ApprovalSchemeForRole'
+          nullable: true
           type: array
         dimensionSchema:
           $ref: '#/components/schemas/DimensionSchema'
@@ -3824,9 +4062,12 @@ components:
           nullable: true
           type: boolean
         approvalSchemes:
-          description: List describing the steps in approving the revocation request
+          description: List describing the steps in approving the revocation request.
+            It can be null in responses from the v2 (Search Lite) APIs when there
+            are no approval schemes.
           items:
             $ref: '#/components/schemas/ApprovalSchemeForRole'
+          nullable: true
           type: array
       type: object
     DimensionRef:
@@ -3857,10 +4098,11 @@ components:
           description: "Technical name of the Attribute value. This is unique and\
             \ cannot be changed after creation. Allowed characters are letters, numbers,\
             \ dashes (-), and underscores (_). Spaces are not supported. The value\
-            \ cannot start or end with a dash or underscore."
+            \ cannot start or end with a dash or underscore. Built-in values (for\
+            \ example `cfr21.11`) can also contain dots (.)."
           example: public
           maxLength: 255
-          pattern: "^[a-zA-Z0-9]([a-zA-Z0-9_-]*[a-zA-Z0-9])?$"
+          pattern: "^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$"
           type: string
         name:
           description: "The display name of the Attribute value. Allowed characters\
@@ -3929,8 +4171,10 @@ components:
           type: string
         objectTypes:
           description: An array of object types this attributes values can be applied
-            to. Possible values are "all" or "entitlement". Value "all" means this
-            attribute can be used with all object types that are supported.
+            to. Possible values are "general" or "entitlement". Value "general" means
+            this attribute can be used with all object types that are supported. The
+            values "role" and "accessProfile" are also accepted when they are enabled
+            for the tenant. Create accepts exactly one object type.
           example:
           - entitlement
           items:
@@ -4045,17 +4289,32 @@ components:
             - stringValue: carlee.cert1c9f9b6fd@mailinator.com
               children:
               - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+                children:
+                - "{}"
+                - "{}"
+                values:
+                - Engineering
+                - Product
                 operation: EQUALS
                 key:
                   sourceId: 2c9180867427f3a301745aec18211519
                   property: attribute.email
                   type: ACCOUNT
               - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+                children:
+                - "{}"
+                - "{}"
+                values:
+                - Engineering
+                - Product
                 operation: EQUALS
                 key:
                   sourceId: 2c9180867427f3a301745aec18211519
                   property: attribute.email
                   type: ACCOUNT
+              values:
+              - Engineering
+              - Product
               operation: EQUALS
               key:
                 sourceId: 2c9180867427f3a301745aec18211519
@@ -4064,28 +4323,46 @@ components:
             - stringValue: carlee.cert1c9f9b6fd@mailinator.com
               children:
               - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+                children:
+                - "{}"
+                - "{}"
+                values:
+                - Engineering
+                - Product
                 operation: EQUALS
                 key:
                   sourceId: 2c9180867427f3a301745aec18211519
                   property: attribute.email
                   type: ACCOUNT
               - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+                children:
+                - "{}"
+                - "{}"
+                values:
+                - Engineering
+                - Product
                 operation: EQUALS
                 key:
                   sourceId: 2c9180867427f3a301745aec18211519
                   property: attribute.email
                   type: ACCOUNT
+              values:
+              - Engineering
+              - Product
               operation: EQUALS
               key:
                 sourceId: 2c9180867427f3a301745aec18211519
                 property: attribute.email
                 type: ACCOUNT
+            values:
+            - Engineering
+            - Product
             operation: EQUALS
             key:
               sourceId: 2c9180867427f3a301745aec18211519
               property: attribute.email
               type: ACCOUNT
-          type: IDENTITY_LIST
+          type: ""
         additionalOwners:
         - name: support
           id: 2c9180a46faadee4016fb4e018c20639
@@ -4490,12 +4767,7 @@ components:
           name: john.doe
           id: 2c9180827ca885d7017ca8ce28a000eb
           type: IDENTITY
-        privilegeLevel:
-          effective: HIGH
-          inherited: HIGH
-          direct: HIGH
-          setByType: OVERRIDE
-          setBy: SAILPOINT_MIGRATION
+        privilegeLevel: ""
         created: 2020-10-08T18:33:52.029Z
         description: "This entitlement allows users to access the accounts payable\
           \ module of the organization's financial management system. Users can view,\
@@ -4573,8 +4845,10 @@ components:
           example: Account Payable
           type: string
         attribute:
-          description: The entitlement attribute name
+          description: The entitlement attribute name. It can be null for entitlements
+            that have no attribute name.
           example: memberOf
+          nullable: true
           type: string
         value:
           description: The value of the entitlement
@@ -4593,7 +4867,11 @@ components:
           nullable: true
           type: string
         privilegeLevel:
-          $ref: '#/components/schemas/EntitlementV2_privilegeLevel'
+          allOf:
+          - $ref: '#/components/schemas/EntitlementPrivilegeLevel'
+          description: Privilege level of the entitlement. It is null when no privilege
+            level is set.
+          nullable: true
         tags:
           description: List of tags assigned to the entitlement
           example:
@@ -4765,17 +5043,32 @@ components:
             - stringValue: carlee.cert1c9f9b6fd@mailinator.com
               children:
               - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+                children:
+                - "{}"
+                - "{}"
+                values:
+                - Engineering
+                - Product
                 operation: EQUALS
                 key:
                   sourceId: 2c9180867427f3a301745aec18211519
                   property: attribute.email
                   type: ACCOUNT
               - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+                children:
+                - "{}"
+                - "{}"
+                values:
+                - Engineering
+                - Product
                 operation: EQUALS
                 key:
                   sourceId: 2c9180867427f3a301745aec18211519
                   property: attribute.email
                   type: ACCOUNT
+              values:
+              - Engineering
+              - Product
               operation: EQUALS
               key:
                 sourceId: 2c9180867427f3a301745aec18211519
@@ -4784,28 +5077,46 @@ components:
             - stringValue: carlee.cert1c9f9b6fd@mailinator.com
               children:
               - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+                children:
+                - "{}"
+                - "{}"
+                values:
+                - Engineering
+                - Product
                 operation: EQUALS
                 key:
                   sourceId: 2c9180867427f3a301745aec18211519
                   property: attribute.email
                   type: ACCOUNT
               - stringValue: carlee.cert1c9f9b6fd@mailinator.com
+                children:
+                - "{}"
+                - "{}"
+                values:
+                - Engineering
+                - Product
                 operation: EQUALS
                 key:
                   sourceId: 2c9180867427f3a301745aec18211519
                   property: attribute.email
                   type: ACCOUNT
+              values:
+              - Engineering
+              - Product
               operation: EQUALS
               key:
                 sourceId: 2c9180867427f3a301745aec18211519
                 property: attribute.email
                 type: ACCOUNT
+            values:
+            - Engineering
+            - Product
             operation: EQUALS
             key:
               sourceId: 2c9180867427f3a301745aec18211519
               property: attribute.email
               type: ACCOUNT
-          type: IDENTITY_LIST
+          type: ""
         additionalOwners:
         - name: support
           id: 2c9180a46faadee4016fb4e018c20639
@@ -5403,7 +5714,7 @@ components:
             values:
             - topSecret
           items:
-            $ref: '#/components/schemas/RoleMetadataBulkUpdateByFilterRequest_values_inner'
+            $ref: '#/components/schemas/RoleMetadataBulkUpdateByIdRequest_values_inner'
           nullable: false
           type: array
       required:
@@ -5417,7 +5728,30 @@ components:
         For more information about the query could refer to  [V3 API Perform Search](https://developer.sailpoint.com/docs/api/search-post-v-1)
       example:
         query:
-          query":
+          indices:
+          - roles
+          queryType: TEXT
+          textQuery:
+            terms:
+            - test123
+            fields:
+            - id
+            matchAny: false
+            contains: true
+          includeNested: false
+        values:
+        - values:
+          - topSecret
+          attribute: iscFederalClassifications
+        - values:
+          - topSecret
+          attribute: iscFederalClassifications
+        replaceScope: ALL
+        operation: REPLACE
+      properties:
+        query:
+          description: query the identities to be updated
+          example:
             indices:
             - roles
             queryType: TEXT
@@ -5429,31 +5763,6 @@ components:
               matchAny: false
               contains: true
             includeNested: false
-        values:
-        - attributeValue:
-          - topSecret
-          attributeKey: iscFederalClassifications
-        - attributeValue:
-          - topSecret
-          attributeKey: iscFederalClassifications
-        replaceScope: ALL
-        operation: REPLACE
-      properties:
-        query:
-          description: query the identities to be updated
-          example:
-            query":
-              indices:
-              - roles
-              queryType: TEXT
-              textQuery:
-                terms:
-                - test123
-                fields:
-                - id
-                matchAny: false
-                contains: true
-              includeNested: false
           type: object
         operation:
           description: The operation to be performed
@@ -5555,11 +5864,16 @@ components:
       type: object
     listRolesV2_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listRolesV2_429_response:
       example:
@@ -5589,17 +5903,6 @@ components:
           example: active
           type: string
       type: object
-    EntitlementV2_privilegeLevel:
-      allOf:
-      - $ref: '#/components/schemas/EntitlementPrivilegeLevel'
-      - description: Privilege level of the entitlement
-        nullable: true
-      example:
-        effective: HIGH
-        inherited: HIGH
-        direct: HIGH
-        setByType: OVERRIDE
-        setBy: SAILPOINT_MIGRATION
     EntitlementV2_owner:
       description: The identity that owns the entitlement
       example:
@@ -5715,6 +6018,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -5772,42 +6076,24 @@ components:
       - attribute
       - values
       type: object
-    RoleMetadataBulkUpdateByFilterRequest_values_inner:
+    RoleMetadataBulkUpdateByQueryRequest_values_inner:
+      example:
+        values:
+        - topSecret
+        attribute: iscFederalClassifications
       properties:
-        attributeKey:
+        attribute:
           description: the key of metadata attribute
           example: iscFederalClassifications
           type: string
         values:
           description: the values of attribute to be updated
           example:
-          - secret
-          items:
-            example: secret
-            type: string
-          nullable: true
-          type: array
-      required:
-      - attribute
-      - values
-      type: object
-    RoleMetadataBulkUpdateByQueryRequest_values_inner:
-      example:
-        attributeValue:
-        - topSecret
-        attributeKey: iscFederalClassifications
-      properties:
-        attributeKey:
-          description: the key of metadata attribute
-          example: iscFederalClassifications
-          type: string
-        attributeValue:
-          description: the values of attribute to be updated
-          example:
           - topSecret
           items:
             example: topSecret
             type: string
+          nullable: true
           type: array
       required:
       - attribute

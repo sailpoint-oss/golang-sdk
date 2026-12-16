@@ -771,9 +771,6 @@ components:
           type: string
       type: object
     Value:
-      example:
-        type: STRING
-        value: Austin
       nullable: true
       properties:
         type:
@@ -787,13 +784,6 @@ components:
       title: Value
       type: object
     Expression:
-      example:
-        children: []
-        attribute: location
-        value:
-          type: STRING
-          value: Austin
-        operator: EQUALS
       properties:
         operator:
           description: Operator for the expression
@@ -831,14 +821,7 @@ components:
           id: 2c9180a46faadee4016fb4e018c20639
           type: IDENTITY
         created: 2020-01-01T00:00:00Z
-        visibilityCriteria:
-          expression:
-            children: []
-            attribute: location
-            value:
-              type: STRING
-              value: Austin
-            operator: EQUALS
+        visibilityCriteria: ""
         name: segment-xyz
         modified: 2020-01-01T00:00:00Z
         description: This segment represents xyz
@@ -870,7 +853,9 @@ components:
         owner:
           $ref: '#/components/schemas/OwnerReferenceSegments'
         visibilityCriteria:
-          $ref: '#/components/schemas/Segment_visibilityCriteria'
+          allOf:
+          - $ref: '#/components/schemas/VisibilityCriteria'
+          nullable: true
         active:
           default: false
           description: This boolean indicates whether the segment is currently active.
@@ -958,11 +943,16 @@ components:
       type: object
     listSegmentsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listSegmentsV1_429_response:
       example:
@@ -995,15 +985,3 @@ components:
           type: string
           example: null
       type: object
-    Segment_visibilityCriteria:
-      allOf:
-      - $ref: '#/components/schemas/VisibilityCriteria'
-      - nullable: true
-      example:
-        expression:
-          children: []
-          attribute: location
-          value:
-            type: STRING
-            value: Austin
-          operator: EQUALS

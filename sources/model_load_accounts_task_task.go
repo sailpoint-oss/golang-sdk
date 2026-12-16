@@ -12,7 +12,6 @@ package sources
 
 import (
 	"encoding/json"
-	
 )
 
 // checks if the LoadAccountsTaskTask type satisfies the MappedNullable interface at compile time
@@ -30,12 +29,12 @@ type LoadAccountsTaskTask struct {
 	Description *string `json:"description,omitempty"`
 	// The user who initiated the task
 	Launcher *string `json:"launcher,omitempty"`
-	// The Task creation date
-	Created *SailPointTime `json:"created,omitempty"`
-	// The task start date
-	Launched NullableTime `json:"launched,omitempty"`
-	// The task completion date
-	Completed NullableTime `json:"completed,omitempty"`
+	// The task creation date, in milliseconds since the Unix epoch.
+	Created *int64 `json:"created,omitempty"`
+	// The task start date, in milliseconds since the Unix epoch. This is null when the task has not started.
+	Launched NullableInt64 `json:"launched,omitempty"`
+	// The task completion date, in milliseconds since the Unix epoch. This is null when the task has not completed.
+	Completed NullableInt64 `json:"completed,omitempty"`
 	// Task completion status.
 	CompletionStatus NullableString `json:"completionStatus,omitempty"`
 	// Name of the parent task if exists.
@@ -230,9 +229,9 @@ func (o *LoadAccountsTaskTask) SetLauncher(v string) {
 }
 
 // GetCreated returns the Created field value if set, zero value otherwise.
-func (o *LoadAccountsTaskTask) GetCreated() SailPointTime {
+func (o *LoadAccountsTaskTask) GetCreated() int64 {
 	if o == nil || IsNil(o.Created) {
-		var ret SailPointTime
+		var ret int64
 		return ret
 	}
 	return *o.Created
@@ -240,7 +239,7 @@ func (o *LoadAccountsTaskTask) GetCreated() SailPointTime {
 
 // GetCreatedOk returns a tuple with the Created field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LoadAccountsTaskTask) GetCreatedOk() (*SailPointTime, bool) {
+func (o *LoadAccountsTaskTask) GetCreatedOk() (*int64, bool) {
 	if o == nil || IsNil(o.Created) {
 		return nil, false
 	}
@@ -256,15 +255,15 @@ func (o *LoadAccountsTaskTask) HasCreated() bool {
 	return false
 }
 
-// SetCreated gets a reference to the given SailPointTime and assigns it to the Created field.
-func (o *LoadAccountsTaskTask) SetCreated(v SailPointTime) {
+// SetCreated gets a reference to the given int64 and assigns it to the Created field.
+func (o *LoadAccountsTaskTask) SetCreated(v int64) {
 	o.Created = &v
 }
 
 // GetLaunched returns the Launched field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *LoadAccountsTaskTask) GetLaunched() SailPointTime {
+func (o *LoadAccountsTaskTask) GetLaunched() int64 {
 	if o == nil || IsNil(o.Launched.Get()) {
-		var ret SailPointTime
+		var ret int64
 		return ret
 	}
 	return *o.Launched.Get()
@@ -273,7 +272,7 @@ func (o *LoadAccountsTaskTask) GetLaunched() SailPointTime {
 // GetLaunchedOk returns a tuple with the Launched field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *LoadAccountsTaskTask) GetLaunchedOk() (*SailPointTime, bool) {
+func (o *LoadAccountsTaskTask) GetLaunchedOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -289,8 +288,8 @@ func (o *LoadAccountsTaskTask) HasLaunched() bool {
 	return false
 }
 
-// SetLaunched gets a reference to the given NullableTime and assigns it to the Launched field.
-func (o *LoadAccountsTaskTask) SetLaunched(v SailPointTime) {
+// SetLaunched gets a reference to the given NullableInt64 and assigns it to the Launched field.
+func (o *LoadAccountsTaskTask) SetLaunched(v int64) {
 	o.Launched.Set(&v)
 }
 // SetLaunchedNil sets the value for Launched to be an explicit nil
@@ -304,9 +303,9 @@ func (o *LoadAccountsTaskTask) UnsetLaunched() {
 }
 
 // GetCompleted returns the Completed field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *LoadAccountsTaskTask) GetCompleted() SailPointTime {
+func (o *LoadAccountsTaskTask) GetCompleted() int64 {
 	if o == nil || IsNil(o.Completed.Get()) {
-		var ret SailPointTime
+		var ret int64
 		return ret
 	}
 	return *o.Completed.Get()
@@ -315,7 +314,7 @@ func (o *LoadAccountsTaskTask) GetCompleted() SailPointTime {
 // GetCompletedOk returns a tuple with the Completed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *LoadAccountsTaskTask) GetCompletedOk() (*SailPointTime, bool) {
+func (o *LoadAccountsTaskTask) GetCompletedOk() (*int64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -331,8 +330,8 @@ func (o *LoadAccountsTaskTask) HasCompleted() bool {
 	return false
 }
 
-// SetCompleted gets a reference to the given NullableTime and assigns it to the Completed field.
-func (o *LoadAccountsTaskTask) SetCompleted(v SailPointTime) {
+// SetCompleted gets a reference to the given NullableInt64 and assigns it to the Completed field.
+func (o *LoadAccountsTaskTask) SetCompleted(v int64) {
 	o.Completed.Set(&v)
 }
 // SetCompletedNil sets the value for Completed to be an explicit nil

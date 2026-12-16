@@ -240,10 +240,12 @@ Name | Type | Description  | Notes
 
  **xSailPointExperimental** | **string** | Use this header to enable this experimental API. | [default to &quot;true&quot;]
  **exclusionFilters** | **[]string** | Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - &#x60;SELF_REVIEW_DELEGATION&#x60;: This will exclude delegations of self-review reassignments | 
+ **requestedBy** | **string** | ID of the identity that requested the work item (for example, the requester of an access request). Required together with &#x60;requestedFor&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400. | 
+ **requestedFor** | **string** | ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with &#x60;requestedBy&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400. | 
 
 ### Return type
 
-[**[]EvaluateResponse**](../models/evaluate-response)
+[**EvaluateResponse**](../models/evaluate-response)
 
 ### HTTP request headers
 
@@ -269,18 +271,20 @@ func main() {
     configType := accessRequests // ConfigTypeEnum | Reassignment work type # ConfigTypeEnum | Reassignment work type
     xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
     exclusionfilters := []byte(`SELF_REVIEW_DELEGATION`) // []string | Exclusion filters that disable parts of the reassignment evaluation. Possible values are listed below: - `SELF_REVIEW_DELEGATION`: This will exclude delegations of self-review reassignments (optional)
+    requestedBy := `2c91808781a71ddb0181b9090b5c504f` // string | ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional) # string | ID of the identity that requested the work item (for example, the requester of an access request). Required together with `requestedFor` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional)
+    requestedFor := `2c91808781a71ddb0181b9090b5c5050` // string | ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional) # string | ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with `requestedBy` unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise the API returns 400. (optional)
 
     
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
     resp, r, err := apiClient.WorkReassignmentAPI.GetEvaluateReassignmentConfigurationV1(context.Background(), identityId, configType).XSailPointExperimental(xSailPointExperimental).Execute()
-	  //resp, r, err := apiClient.WorkReassignmentAPI.GetEvaluateReassignmentConfigurationV1(context.Background(), identityId, configType).XSailPointExperimental(xSailPointExperimental).ExclusionFilters(exclusionFilters).Execute()
+	  //resp, r, err := apiClient.WorkReassignmentAPI.GetEvaluateReassignmentConfigurationV1(context.Background(), identityId, configType).XSailPointExperimental(xSailPointExperimental).ExclusionFilters(exclusionFilters).RequestedBy(requestedBy).RequestedFor(requestedFor).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `WorkReassignmentAPI.GetEvaluateReassignmentConfigurationV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `GetEvaluateReassignmentConfigurationV1`: []EvaluateResponse
+    // response from `GetEvaluateReassignmentConfigurationV1`: EvaluateResponse
     fmt.Fprintf(os.Stdout, "Response from `WorkReassignmentAPI.GetEvaluateReassignmentConfigurationV1`: %v\n", resp)
 }
 ```

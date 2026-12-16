@@ -370,7 +370,7 @@ func (r ApiGetJWKSDataV1Request) Execute() (*JWKS, *http.Response, error) {
 /*
 GetJWKSDataV1 Get JWKS
 
-Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests.
+Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests. This is the `jwks_uri` of the SSF configuration. It needs no authentication.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetJWKSDataV1Request
@@ -397,7 +397,7 @@ func (a *SharedSignalsFrameworkSSFAPIService) GetJWKSDataV1Execute(r ApiGetJWKSD
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/ssf/v1/jwks"
+	localVarPath := localBasePath + "/ssf/jwks"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -523,7 +523,7 @@ func (r ApiGetSSFConfigurationV1Request) Execute() (*TransmitterMetadata, *http.
 /*
 GetSSFConfigurationV1 Get SSF configuration
 
-Returns the SSF transmitter discovery metadata (well-known configuration).
+Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has no version, as the SSF specification defines it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetSSFConfigurationV1Request
@@ -550,7 +550,7 @@ func (a *SharedSignalsFrameworkSSFAPIService) GetSSFConfigurationV1Execute(r Api
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/.well-known/v1/ssf-configuration"
+	localVarPath := localBasePath + "/.well-known/ssf-configuration"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -1135,6 +1135,17 @@ func (a *SharedSignalsFrameworkSSFAPIService) SendStreamVerificationV1Execute(r 
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

@@ -29,6 +29,9 @@ type AccessRequestConfig2 struct {
 	GovGroupVisibilityEnabled *bool `json:"govGroupVisibilityEnabled,omitempty"`
 	// If this is false, machine identity access requests and machine accounts-selection are rejected with 403 (for example, \"Machine identity access request is disabled in access request configuration.\"). Defaults to true. Exposed on access-request-config v2 only. 
 	MachineIdentityAccessRequestEnabled *bool `json:"machineIdentityAccessRequestEnabled,omitempty"`
+	// Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set.
+	FallbackAccessDurationInDays NullableInt32 `json:"fallbackAccessDurationInDays,omitempty"`
+	SodConfig *AccessRequestConfig2SodConfig `json:"sodConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -259,6 +262,80 @@ func (o *AccessRequestConfig2) SetMachineIdentityAccessRequestEnabled(v bool) {
 	o.MachineIdentityAccessRequestEnabled = &v
 }
 
+// GetFallbackAccessDurationInDays returns the FallbackAccessDurationInDays field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AccessRequestConfig2) GetFallbackAccessDurationInDays() int32 {
+	if o == nil || IsNil(o.FallbackAccessDurationInDays.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.FallbackAccessDurationInDays.Get()
+}
+
+// GetFallbackAccessDurationInDaysOk returns a tuple with the FallbackAccessDurationInDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AccessRequestConfig2) GetFallbackAccessDurationInDaysOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FallbackAccessDurationInDays.Get(), o.FallbackAccessDurationInDays.IsSet()
+}
+
+// HasFallbackAccessDurationInDays returns a boolean if a field has been set.
+func (o *AccessRequestConfig2) HasFallbackAccessDurationInDays() bool {
+	if o != nil && o.FallbackAccessDurationInDays.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFallbackAccessDurationInDays gets a reference to the given NullableInt32 and assigns it to the FallbackAccessDurationInDays field.
+func (o *AccessRequestConfig2) SetFallbackAccessDurationInDays(v int32) {
+	o.FallbackAccessDurationInDays.Set(&v)
+}
+// SetFallbackAccessDurationInDaysNil sets the value for FallbackAccessDurationInDays to be an explicit nil
+func (o *AccessRequestConfig2) SetFallbackAccessDurationInDaysNil() {
+	o.FallbackAccessDurationInDays.Set(nil)
+}
+
+// UnsetFallbackAccessDurationInDays ensures that no value is present for FallbackAccessDurationInDays, not even an explicit nil
+func (o *AccessRequestConfig2) UnsetFallbackAccessDurationInDays() {
+	o.FallbackAccessDurationInDays.Unset()
+}
+
+// GetSodConfig returns the SodConfig field value if set, zero value otherwise.
+func (o *AccessRequestConfig2) GetSodConfig() AccessRequestConfig2SodConfig {
+	if o == nil || IsNil(o.SodConfig) {
+		var ret AccessRequestConfig2SodConfig
+		return ret
+	}
+	return *o.SodConfig
+}
+
+// GetSodConfigOk returns a tuple with the SodConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccessRequestConfig2) GetSodConfigOk() (*AccessRequestConfig2SodConfig, bool) {
+	if o == nil || IsNil(o.SodConfig) {
+		return nil, false
+	}
+	return o.SodConfig, true
+}
+
+// HasSodConfig returns a boolean if a field has been set.
+func (o *AccessRequestConfig2) HasSodConfig() bool {
+	if o != nil && !IsNil(o.SodConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetSodConfig gets a reference to the given AccessRequestConfig2SodConfig and assigns it to the SodConfig field.
+func (o *AccessRequestConfig2) SetSodConfig(v AccessRequestConfig2SodConfig) {
+	o.SodConfig = &v
+}
+
 func (o AccessRequestConfig2) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -286,6 +363,12 @@ func (o AccessRequestConfig2) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.MachineIdentityAccessRequestEnabled) {
 		toSerialize["machineIdentityAccessRequestEnabled"] = o.MachineIdentityAccessRequestEnabled
+	}
+	if o.FallbackAccessDurationInDays.IsSet() {
+		toSerialize["fallbackAccessDurationInDays"] = o.FallbackAccessDurationInDays.Get()
+	}
+	if !IsNil(o.SodConfig) {
+		toSerialize["sodConfig"] = o.SodConfig
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -315,6 +398,8 @@ func (o *AccessRequestConfig2) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "entitlementRequestConfig")
 		delete(additionalProperties, "govGroupVisibilityEnabled")
 		delete(additionalProperties, "machineIdentityAccessRequestEnabled")
+		delete(additionalProperties, "fallbackAccessDurationInDays")
+		delete(additionalProperties, "sodConfig")
 		o.AdditionalProperties = additionalProperties
 	}
 

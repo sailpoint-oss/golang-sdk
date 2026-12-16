@@ -18,7 +18,8 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | the identity ID | [optional] 
 **DisplayName** | Pointer to **string** | the display name of the identity | [optional] 
 **Snapshot** | Pointer to **string** | the date when the identity record was created | [optional] 
-**DeletedDate** | Pointer to **string** | the date when the identity was deleted | [optional] 
+**DeletedDate** | Pointer to **NullableString** | the date when the identity was deleted. Null when the identity is not deleted. | [optional] 
+**LatestEventSnapshotDate** | Pointer to **NullableString** | The date of the latest event of the identity. Null when the identity has no events, or when this date is not enabled for the tenant. | [optional] 
 **AccessItemCount** | Pointer to **map[string]int32** | A map containing the count of each access item | [optional] 
 **Attributes** | Pointer to **map[string]interface{}** | A map containing the identity attributes | [optional] 
 
@@ -141,6 +142,51 @@ SetDeletedDate sets DeletedDate field to given value.
 
 HasDeletedDate returns a boolean if a field has been set.
 
+### SetDeletedDateNil
+
+`func (o *IdentityHistoryResponse) SetDeletedDateNil(b bool)`
+
+ SetDeletedDateNil sets the value for DeletedDate to be an explicit nil
+
+### UnsetDeletedDate
+`func (o *IdentityHistoryResponse) UnsetDeletedDate()`
+
+UnsetDeletedDate ensures that no value is present for DeletedDate, not even an explicit nil
+### GetLatestEventSnapshotDate
+
+`func (o *IdentityHistoryResponse) GetLatestEventSnapshotDate() string`
+
+GetLatestEventSnapshotDate returns the LatestEventSnapshotDate field if non-nil, zero value otherwise.
+
+### GetLatestEventSnapshotDateOk
+
+`func (o *IdentityHistoryResponse) GetLatestEventSnapshotDateOk() (*string, bool)`
+
+GetLatestEventSnapshotDateOk returns a tuple with the LatestEventSnapshotDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLatestEventSnapshotDate
+
+`func (o *IdentityHistoryResponse) SetLatestEventSnapshotDate(v string)`
+
+SetLatestEventSnapshotDate sets LatestEventSnapshotDate field to given value.
+
+### HasLatestEventSnapshotDate
+
+`func (o *IdentityHistoryResponse) HasLatestEventSnapshotDate() bool`
+
+HasLatestEventSnapshotDate returns a boolean if a field has been set.
+
+### SetLatestEventSnapshotDateNil
+
+`func (o *IdentityHistoryResponse) SetLatestEventSnapshotDateNil(b bool)`
+
+ SetLatestEventSnapshotDateNil sets the value for LatestEventSnapshotDate to be an explicit nil
+
+### UnsetLatestEventSnapshotDate
+`func (o *IdentityHistoryResponse) UnsetLatestEventSnapshotDate()`
+
+UnsetLatestEventSnapshotDate ensures that no value is present for LatestEventSnapshotDate, not even an explicit nil
 ### GetAccessItemCount
 
 `func (o *IdentityHistoryResponse) GetAccessItemCount() map[string]int32`

@@ -159,6 +159,12 @@ paths:
       summary: Delete an icon
       tags:
       - Icons
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     put:
       description: This API endpoint updates an icon by object type and object id.
         A token with ORG_ADMIN authority is required to call this API.
@@ -290,6 +296,12 @@ paths:
       summary: Update an icon
       tags:
       - Icons
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
 components:
   responses:
     "204":
@@ -468,11 +480,16 @@ components:
       type: object
     setIconV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     setIconV1_429_response:
       example:

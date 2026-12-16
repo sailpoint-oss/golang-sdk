@@ -31,10 +31,10 @@ type RequestableObject struct {
 	// Description of the requestable object.
 	Description NullableString `json:"description,omitempty"`
 	Type *RequestableObjectType `json:"type,omitempty"`
-	RequestStatus *RequestableObjectRequestStatus `json:"requestStatus,omitempty"`
+	RequestStatus NullableRequestableObjectRequestStatus `json:"requestStatus,omitempty"`
 	// If *requestStatus* is *PENDING*, indicates the id of the associated account activity.
 	IdentityRequestId NullableString `json:"identityRequestId,omitempty"`
-	OwnerRef NullableIdentityReferenceWithNameAndEmail `json:"ownerRef,omitempty"`
+	OwnerRef NullableRequestableObjectOwner `json:"ownerRef,omitempty"`
 	// Whether the requester must provide comments when requesting the object.
 	RequestCommentsRequired *bool `json:"requestCommentsRequired,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -271,36 +271,46 @@ func (o *RequestableObject) SetType(v RequestableObjectType) {
 	o.Type = &v
 }
 
-// GetRequestStatus returns the RequestStatus field value if set, zero value otherwise.
+// GetRequestStatus returns the RequestStatus field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RequestableObject) GetRequestStatus() RequestableObjectRequestStatus {
-	if o == nil || IsNil(o.RequestStatus) {
+	if o == nil || IsNil(o.RequestStatus.Get()) {
 		var ret RequestableObjectRequestStatus
 		return ret
 	}
-	return *o.RequestStatus
+	return *o.RequestStatus.Get()
 }
 
 // GetRequestStatusOk returns a tuple with the RequestStatus field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RequestableObject) GetRequestStatusOk() (*RequestableObjectRequestStatus, bool) {
-	if o == nil || IsNil(o.RequestStatus) {
+	if o == nil {
 		return nil, false
 	}
-	return o.RequestStatus, true
+	return o.RequestStatus.Get(), o.RequestStatus.IsSet()
 }
 
 // HasRequestStatus returns a boolean if a field has been set.
 func (o *RequestableObject) HasRequestStatus() bool {
-	if o != nil && !IsNil(o.RequestStatus) {
+	if o != nil && o.RequestStatus.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRequestStatus gets a reference to the given RequestableObjectRequestStatus and assigns it to the RequestStatus field.
+// SetRequestStatus gets a reference to the given NullableRequestableObjectRequestStatus and assigns it to the RequestStatus field.
 func (o *RequestableObject) SetRequestStatus(v RequestableObjectRequestStatus) {
-	o.RequestStatus = &v
+	o.RequestStatus.Set(&v)
+}
+// SetRequestStatusNil sets the value for RequestStatus to be an explicit nil
+func (o *RequestableObject) SetRequestStatusNil() {
+	o.RequestStatus.Set(nil)
+}
+
+// UnsetRequestStatus ensures that no value is present for RequestStatus, not even an explicit nil
+func (o *RequestableObject) UnsetRequestStatus() {
+	o.RequestStatus.Unset()
 }
 
 // GetIdentityRequestId returns the IdentityRequestId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -346,9 +356,9 @@ func (o *RequestableObject) UnsetIdentityRequestId() {
 }
 
 // GetOwnerRef returns the OwnerRef field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *RequestableObject) GetOwnerRef() IdentityReferenceWithNameAndEmail {
+func (o *RequestableObject) GetOwnerRef() RequestableObjectOwner {
 	if o == nil || IsNil(o.OwnerRef.Get()) {
-		var ret IdentityReferenceWithNameAndEmail
+		var ret RequestableObjectOwner
 		return ret
 	}
 	return *o.OwnerRef.Get()
@@ -357,7 +367,7 @@ func (o *RequestableObject) GetOwnerRef() IdentityReferenceWithNameAndEmail {
 // GetOwnerRefOk returns a tuple with the OwnerRef field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *RequestableObject) GetOwnerRefOk() (*IdentityReferenceWithNameAndEmail, bool) {
+func (o *RequestableObject) GetOwnerRefOk() (*RequestableObjectOwner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -373,8 +383,8 @@ func (o *RequestableObject) HasOwnerRef() bool {
 	return false
 }
 
-// SetOwnerRef gets a reference to the given NullableIdentityReferenceWithNameAndEmail and assigns it to the OwnerRef field.
-func (o *RequestableObject) SetOwnerRef(v IdentityReferenceWithNameAndEmail) {
+// SetOwnerRef gets a reference to the given NullableRequestableObjectOwner and assigns it to the OwnerRef field.
+func (o *RequestableObject) SetOwnerRef(v RequestableObjectOwner) {
 	o.OwnerRef.Set(&v)
 }
 // SetOwnerRefNil sets the value for OwnerRef to be an explicit nil
@@ -447,8 +457,8 @@ func (o RequestableObject) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
-	if !IsNil(o.RequestStatus) {
-		toSerialize["requestStatus"] = o.RequestStatus
+	if o.RequestStatus.IsSet() {
+		toSerialize["requestStatus"] = o.RequestStatus.Get()
 	}
 	if o.IdentityRequestId.IsSet() {
 		toSerialize["identityRequestId"] = o.IdentityRequestId.Get()

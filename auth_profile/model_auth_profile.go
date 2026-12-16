@@ -19,6 +19,10 @@ var _ MappedNullable = &AuthProfile{}
 
 // AuthProfile struct for AuthProfile
 type AuthProfile struct {
+	// Name of the tenant that the Authentication Profile belongs to.
+	Tenant *string `json:"tenant,omitempty"`
+	// ID of the Authentication Profile.
+	Id *string `json:"id,omitempty"`
 	// Authentication Profile name.
 	Name *string `json:"name,omitempty"`
 	// Use it to block access from off network.
@@ -33,6 +37,8 @@ type AuthProfile struct {
 	Type *string `json:"type,omitempty"`
 	// Use it to enable strong authentication.
 	StrongAuthLogin *bool `json:"strongAuthLogin,omitempty"`
+	// The authentication configurations of the Authentication Profile. Each item has a `type`. The other fields of an item depend on its type. This field cannot be changed with PATCH.
+	AuthConfigs []AuthProfileAuthConfigsInner `json:"authConfigs,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -65,6 +71,70 @@ func NewAuthProfileWithDefaults() *AuthProfile {
 	var strongAuthLogin bool = false
 	this.StrongAuthLogin = &strongAuthLogin
 	return &this
+}
+
+// GetTenant returns the Tenant field value if set, zero value otherwise.
+func (o *AuthProfile) GetTenant() string {
+	if o == nil || IsNil(o.Tenant) {
+		var ret string
+		return ret
+	}
+	return *o.Tenant
+}
+
+// GetTenantOk returns a tuple with the Tenant field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AuthProfile) GetTenantOk() (*string, bool) {
+	if o == nil || IsNil(o.Tenant) {
+		return nil, false
+	}
+	return o.Tenant, true
+}
+
+// HasTenant returns a boolean if a field has been set.
+func (o *AuthProfile) HasTenant() bool {
+	if o != nil && !IsNil(o.Tenant) {
+		return true
+	}
+
+	return false
+}
+
+// SetTenant gets a reference to the given string and assigns it to the Tenant field.
+func (o *AuthProfile) SetTenant(v string) {
+	o.Tenant = &v
+}
+
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *AuthProfile) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AuthProfile) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *AuthProfile) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *AuthProfile) SetId(v string) {
+	o.Id = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -311,6 +381,38 @@ func (o *AuthProfile) SetStrongAuthLogin(v bool) {
 	o.StrongAuthLogin = &v
 }
 
+// GetAuthConfigs returns the AuthConfigs field value if set, zero value otherwise.
+func (o *AuthProfile) GetAuthConfigs() []AuthProfileAuthConfigsInner {
+	if o == nil || IsNil(o.AuthConfigs) {
+		var ret []AuthProfileAuthConfigsInner
+		return ret
+	}
+	return o.AuthConfigs
+}
+
+// GetAuthConfigsOk returns a tuple with the AuthConfigs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AuthProfile) GetAuthConfigsOk() ([]AuthProfileAuthConfigsInner, bool) {
+	if o == nil || IsNil(o.AuthConfigs) {
+		return nil, false
+	}
+	return o.AuthConfigs, true
+}
+
+// HasAuthConfigs returns a boolean if a field has been set.
+func (o *AuthProfile) HasAuthConfigs() bool {
+	if o != nil && !IsNil(o.AuthConfigs) {
+		return true
+	}
+
+	return false
+}
+
+// SetAuthConfigs gets a reference to the given []AuthProfileAuthConfigsInner and assigns it to the AuthConfigs field.
+func (o *AuthProfile) SetAuthConfigs(v []AuthProfileAuthConfigsInner) {
+	o.AuthConfigs = v
+}
+
 func (o AuthProfile) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -321,6 +423,12 @@ func (o AuthProfile) MarshalJSON() ([]byte, error) {
 
 func (o AuthProfile) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Tenant) {
+		toSerialize["tenant"] = o.Tenant
+	}
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
@@ -341,6 +449,9 @@ func (o AuthProfile) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.StrongAuthLogin) {
 		toSerialize["strongAuthLogin"] = o.StrongAuthLogin
+	}
+	if !IsNil(o.AuthConfigs) {
+		toSerialize["authConfigs"] = o.AuthConfigs
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -364,6 +475,8 @@ func (o *AuthProfile) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "tenant")
+		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "offNetwork")
 		delete(additionalProperties, "untrustedGeography")
@@ -371,6 +484,7 @@ func (o *AuthProfile) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "applicationName")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "strongAuthLogin")
+		delete(additionalProperties, "authConfigs")
 		o.AdditionalProperties = additionalProperties
 	}
 

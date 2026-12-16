@@ -180,11 +180,8 @@ paths:
                 $ref: '#/components/schemas/TaskResultDetails'
           description: Details about running report task.
         "400":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned when `reportType` is missing. The response
+            has no body.
         "401":
           content:
             application/json:
@@ -210,6 +207,13 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Not Found - Returned when `reportType` is not a known report\
+            \ type, because no task definition with that name exists."
         "429":
           content:
             application/json:
@@ -347,13 +351,14 @@ paths:
           type: string
         style: simple
         x-sailpoint-resource-operation-id: startReportV1
-      - description: Output format of the requested report file
+      - description: Output format of the requested report file. The default is `csv`.
         example: csv
         explode: true
         in: query
         name: fileFormat
-        required: true
+        required: false
         schema:
+          default: csv
           enum:
           - csv
           - pdf
@@ -392,7 +397,15 @@ paths:
               schema:
                 format: binary
                 type: string
-          description: Report file in selected format. CSV by default.
+            application/zip:
+              schema:
+                description: A ZIP archive that contains the report file. The API
+                  returns this content type when the report file is stored as a ZIP
+                  archive.
+                format: binary
+                type: string
+          description: Report file in selected format. CSV by default. Some reports
+            are returned as a ZIP archive (`application/zip`) that contains the file.
           headers:
             Content-disposition:
               description: The requested report's filename
@@ -655,7 +668,9 @@ components:
       description: Internal Server Error - Returned if there is an unexpected error.
   schemas:
     ReportResults:
-      description: Details about report result or current state.
+      description: "Details about report result or current state. For an unknown task\
+        \ result ID, the API returns this object with every property null (and duration\
+        \ and rows 0)."
       example:
         reportType: IDENTITIES_DETAILS
         duration: 342
@@ -682,20 +697,25 @@ components:
           - UNCORRELATED_ACCOUNTS
           - UNCORRELATED_ACCOUNTS_REPORT
           - WORK_ITEMS
+          - null
           example: IDENTITIES_DETAILS
+          nullable: true
           type: string
         taskDefName:
           description: Name of the task definition which is started to process requesting
             report. Usually the same as report name
           example: Identities Details Report
+          nullable: true
           type: string
         id:
           description: Unique task definition identifier.
           example: a248c16fe22222b2bd49615481311111
+          nullable: true
           type: string
         created:
           description: Report processing start date
           format: date-time
+          nullable: true
           type: string
         status:
           description: Report current state or result status.
@@ -704,7 +724,9 @@ components:
           - FAILURE
           - WARNING
           - TERMINATED
+          - null
           example: SUCCESS
+          nullable: true
           type: string
         duration:
           description: Report processing time in ms.
@@ -727,6 +749,7 @@ components:
             - CSV
             - PDF
             type: string
+          nullable: true
           type: array
       type: object
     LocaleOrigin:
@@ -1129,11 +1152,16 @@ components:
       type: object
     getReportResultV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getReportResultV1_429_response:
       example:

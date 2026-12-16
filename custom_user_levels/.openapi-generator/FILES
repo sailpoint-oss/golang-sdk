@@ -17,7 +17,6 @@ docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/HierarchicalRightSet.md
 docs/IdentityReference.md
-docs/JsonPatch.md
 docs/JsonPatchOperation.md
 docs/JsonPatchOperationValue.md
 docs/ListUserLevelsV1401Response.md
@@ -25,8 +24,10 @@ docs/ListUserLevelsV1429Response.md
 docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/NestedConfig.md
+docs/OwnerReference.md
 docs/PublicIdentity.md
 docs/PublicIdentityAttributesInner.md
+docs/PublishCustomUserLevelV1404Response.md
 docs/RightSetDTO.md
 docs/UserLevelPublishSummary.md
 docs/UserLevelRequest.md
@@ -42,15 +43,16 @@ model_error_message_dto.go
 model_error_response_dto.go
 model_hierarchical_right_set.go
 model_identity_reference.go
-model_json_patch.go
 model_json_patch_operation.go
 model_json_patch_operation_value.go
 model_list_user_levels_v1_401_response.go
 model_list_user_levels_v1_429_response.go
 model_locale_origin.go
 model_nested_config.go
+model_owner_reference.go
 model_public_identity.go
 model_public_identity_attributes_inner.go
+model_publish_custom_user_level_v1_404_response.go
 model_right_set_dto.go
 model_user_level_publish_summary.go
 model_user_level_request.go

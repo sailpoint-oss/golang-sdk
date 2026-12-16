@@ -113,4 +113,14 @@ SetObjectOptions sets ObjectOptions field to given value.
 
 HasObjectOptions returns a boolean if a field has been set.
 
+### SetObjectOptionsNil
+
+`func (o *ExportOptions) SetObjectOptionsNil(b bool)`
+
+ SetObjectOptionsNil sets the value for ObjectOptions to be an explicit nil
+
+### UnsetObjectOptions
+`func (o *ExportOptions) UnsetObjectOptions()`
+
+UnsetObjectOptions ensures that no value is present for ObjectOptions, not even an explicit nil
 

@@ -17,8 +17,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CriteriaType** | **CriteriaType** |  | 
 **Operation** | **Operation** |  | 
-**CriteriaProperty** | Pointer to **string** | The specified key from the Type of criteria. | [optional] 
-**CriteriaValue** | Pointer to **string** | The value for the specified key from the Type of Criteria. Used for scalar operations. Must be absent when operation is IN. | [optional] 
+**CriteriaProperty** | Pointer to **NullableString** | The specified key from the Type of criteria. | [optional] 
+**CriteriaValue** | Pointer to **NullableString** | The value for the specified key from the Type of Criteria. Used for scalar operations. Must be absent when operation is IN. | [optional] 
 **CriteriaValues** | Pointer to **[]string** | List of values for the IN operation. Required when operation is IN; must be absent for all other operations. | [optional] 
 **Children** | Pointer to [**[]Criteria**](criteria) | List of child criteria. Applicable only for COMPOSITE criteriaType | [optional] 
 
@@ -106,6 +106,16 @@ SetCriteriaProperty sets CriteriaProperty field to given value.
 
 HasCriteriaProperty returns a boolean if a field has been set.
 
+### SetCriteriaPropertyNil
+
+`func (o *Criteria) SetCriteriaPropertyNil(b bool)`
+
+ SetCriteriaPropertyNil sets the value for CriteriaProperty to be an explicit nil
+
+### UnsetCriteriaProperty
+`func (o *Criteria) UnsetCriteriaProperty()`
+
+UnsetCriteriaProperty ensures that no value is present for CriteriaProperty, not even an explicit nil
 ### GetCriteriaValue
 
 `func (o *Criteria) GetCriteriaValue() string`
@@ -131,6 +141,16 @@ SetCriteriaValue sets CriteriaValue field to given value.
 
 HasCriteriaValue returns a boolean if a field has been set.
 
+### SetCriteriaValueNil
+
+`func (o *Criteria) SetCriteriaValueNil(b bool)`
+
+ SetCriteriaValueNil sets the value for CriteriaValue to be an explicit nil
+
+### UnsetCriteriaValue
+`func (o *Criteria) UnsetCriteriaValue()`
+
+UnsetCriteriaValue ensures that no value is present for CriteriaValue, not even an explicit nil
 ### GetCriteriaValues
 
 `func (o *Criteria) GetCriteriaValues() []string`

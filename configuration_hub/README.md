@@ -115,7 +115,6 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [GetObjectMappingsV1401Response](docs/GetObjectMappingsV1401Response.md)
  - [GetObjectMappingsV1429Response](docs/GetObjectMappingsV1429Response.md)
- - [JsonPatch](docs/JsonPatch.md)
  - [JsonPatchOperation](docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](docs/JsonPatchOperationValue.md)
  - [ListDeploysV1200Response](docs/ListDeploysV1200Response.md)

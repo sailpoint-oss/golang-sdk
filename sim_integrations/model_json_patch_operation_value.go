@@ -64,6 +64,11 @@ func StringAsJsonPatchOperationValue(v *string) JsonPatchOperationValue {
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *JsonPatchOperationValue) UnmarshalJSON(data []byte) error {
 	var err error
+	// this object is nullable so check if the payload is null or empty string
+	if string(data) == "" || string(data) == "{}" {
+		return nil
+	}
+
 	match := 0
 	// try to unmarshal data into ArrayOfArrayInner
 	err = newStrictDecoder(data).Decode(&dst.ArrayOfArrayInner)

@@ -24,6 +24,7 @@ type Expression struct {
 	// Name for the attribute
 	Attribute NullableString `json:"attribute,omitempty"`
 	Value NullableValue `json:"value,omitempty"`
+	Metadata NullableExpressionMetadata `json:"metadata,omitempty"`
 	// List of expressions
 	Children []ExpressionChildrenInner `json:"children,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -164,6 +165,48 @@ func (o *Expression) UnsetValue() {
 	o.Value.Unset()
 }
 
+// GetMetadata returns the Metadata field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Expression) GetMetadata() ExpressionMetadata {
+	if o == nil || IsNil(o.Metadata.Get()) {
+		var ret ExpressionMetadata
+		return ret
+	}
+	return *o.Metadata.Get()
+}
+
+// GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Expression) GetMetadataOk() (*ExpressionMetadata, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Metadata.Get(), o.Metadata.IsSet()
+}
+
+// HasMetadata returns a boolean if a field has been set.
+func (o *Expression) HasMetadata() bool {
+	if o != nil && o.Metadata.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMetadata gets a reference to the given NullableExpressionMetadata and assigns it to the Metadata field.
+func (o *Expression) SetMetadata(v ExpressionMetadata) {
+	o.Metadata.Set(&v)
+}
+// SetMetadataNil sets the value for Metadata to be an explicit nil
+func (o *Expression) SetMetadataNil() {
+	o.Metadata.Set(nil)
+}
+
+// UnsetMetadata ensures that no value is present for Metadata, not even an explicit nil
+func (o *Expression) UnsetMetadata() {
+	o.Metadata.Unset()
+}
+
 // GetChildren returns the Children field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Expression) GetChildren() []ExpressionChildrenInner {
 	if o == nil {
@@ -216,6 +259,9 @@ func (o Expression) ToMap() (map[string]interface{}, error) {
 	if o.Value.IsSet() {
 		toSerialize["value"] = o.Value.Get()
 	}
+	if o.Metadata.IsSet() {
+		toSerialize["metadata"] = o.Metadata.Get()
+	}
 	if o.Children != nil {
 		toSerialize["children"] = o.Children
 	}
@@ -244,6 +290,7 @@ func (o *Expression) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "operator")
 		delete(additionalProperties, "attribute")
 		delete(additionalProperties, "value")
+		delete(additionalProperties, "metadata")
 		delete(additionalProperties, "children")
 		o.AdditionalProperties = additionalProperties
 	}

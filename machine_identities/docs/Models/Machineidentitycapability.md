@@ -25,9 +25,9 @@ Name | Type | Description | Notes
 **NativeIdentity** | Pointer to **string** | Unique identifier of the capability on the source. | [optional] 
 **Environment** | Pointer to **string** | Environment the capability runs in. | [optional] 
 **Source** | Pointer to [**MachineIdentityCapabilitySource**](machine-identity-capability-source) |  | [optional] 
-**Resource** | Pointer to [**ResourceV2**](resource-v2) |  | [optional] 
+**Resource** | Pointer to [**NullableResourceV2**](resource-v2) |  | [optional] 
 **DatasetId** | Pointer to **string** | ID of the source dataset the capability was aggregated from. | [optional] 
-**Owners** | Pointer to [**MachineIdentityOwnersV2**](machine-identity-owners-v2) |  | [optional] 
+**Owners** | Pointer to [**NullableMachineIdentityOwnersV2**](machine-identity-owners-v2) |  | [optional] 
 **Attributes** | Pointer to **map[string]interface{}** | A map of curated capability attributes. | [optional] 
 **ConnectorAttributes** | Pointer to **map[string]interface{}** | A map of attributes sourced from the connector during aggregation. | [optional] 
 **ManuallyEdited** | Pointer to **bool** | Indicates whether the capability has been manually edited. | [optional] [default to false]
@@ -341,6 +341,16 @@ SetResource sets Resource field to given value.
 
 HasResource returns a boolean if a field has been set.
 
+### SetResourceNil
+
+`func (o *Machineidentitycapability) SetResourceNil(b bool)`
+
+ SetResourceNil sets the value for Resource to be an explicit nil
+
+### UnsetResource
+`func (o *Machineidentitycapability) UnsetResource()`
+
+UnsetResource ensures that no value is present for Resource, not even an explicit nil
 ### GetDatasetId
 
 `func (o *Machineidentitycapability) GetDatasetId() string`
@@ -391,6 +401,16 @@ SetOwners sets Owners field to given value.
 
 HasOwners returns a boolean if a field has been set.
 
+### SetOwnersNil
+
+`func (o *Machineidentitycapability) SetOwnersNil(b bool)`
+
+ SetOwnersNil sets the value for Owners to be an explicit nil
+
+### UnsetOwners
+`func (o *Machineidentitycapability) UnsetOwners()`
+
+UnsetOwners ensures that no value is present for Owners, not even an explicit nil
 ### GetAttributes
 
 `func (o *Machineidentitycapability) GetAttributes() map[string]interface{}`

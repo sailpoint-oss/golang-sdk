@@ -15,17 +15,17 @@ tags: ['SDK', 'Software Development Kit', 'MfaClear1Config', 'V1MfaClear1Config'
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**MfaMethod** | **string** | Mfa method name | 
+**MfaMethod** | **NullableString** | Mfa method name. Null when the CLEAR1 method was never configured. | 
 **Enabled** | Pointer to **bool** | If MFA method is enabled. | [optional] [default to false]
-**ApiKey** | **string** | The API key for authenticating requests to the CLEAR1 provider. This field is always required, regardless of whether the MFA method is enabled. This value is masked in responses. | 
+**ApiKey** | **NullableString** | **Secret.** The API key for authenticating requests to the CLEAR1 provider. This field is always required in a PUT request, regardless of whether the MFA method is enabled. Responses mask this value. A GET response contains null when the CLEAR1 method was never configured. | 
 **KnownUserKeyFlowConfig** | Pointer to [**NullableMfaclear1knownuserkeyflowconfig**](mfaclear1knownuserkeyflowconfig) |  | [optional] 
-**EstablishedIdentityFlowConfig** | Pointer to [**NullableMfaclear1establishedidentityflowconfig**](mfaclear1establishedidentityflowconfig) |  | [optional] 
+**EstablishIdentityFlowConfig** | Pointer to [**NullableMfaclear1establishedidentityflowconfig**](mfaclear1establishedidentityflowconfig) |  | [optional] 
 
 ## Methods
 
 ### NewMfaClear1Config
 
-`func NewMfaClear1Config(mfaMethod string, apiKey string, ) *MfaClear1Config`
+`func NewMfaClear1Config(mfaMethod NullableString, apiKey NullableString, ) *MfaClear1Config`
 
 NewMfaClear1Config instantiates a new MfaClear1Config object
 This constructor will assign default values to properties that have it defined,
@@ -60,6 +60,16 @@ and a boolean to check if the value has been set.
 SetMfaMethod sets MfaMethod field to given value.
 
 
+### SetMfaMethodNil
+
+`func (o *MfaClear1Config) SetMfaMethodNil(b bool)`
+
+ SetMfaMethodNil sets the value for MfaMethod to be an explicit nil
+
+### UnsetMfaMethod
+`func (o *MfaClear1Config) UnsetMfaMethod()`
+
+UnsetMfaMethod ensures that no value is present for MfaMethod, not even an explicit nil
 ### GetEnabled
 
 `func (o *MfaClear1Config) GetEnabled() bool`
@@ -105,6 +115,16 @@ and a boolean to check if the value has been set.
 SetApiKey sets ApiKey field to given value.
 
 
+### SetApiKeyNil
+
+`func (o *MfaClear1Config) SetApiKeyNil(b bool)`
+
+ SetApiKeyNil sets the value for ApiKey to be an explicit nil
+
+### UnsetApiKey
+`func (o *MfaClear1Config) UnsetApiKey()`
+
+UnsetApiKey ensures that no value is present for ApiKey, not even an explicit nil
 ### GetKnownUserKeyFlowConfig
 
 `func (o *MfaClear1Config) GetKnownUserKeyFlowConfig() Mfaclear1knownuserkeyflowconfig`
@@ -140,39 +160,39 @@ HasKnownUserKeyFlowConfig returns a boolean if a field has been set.
 `func (o *MfaClear1Config) UnsetKnownUserKeyFlowConfig()`
 
 UnsetKnownUserKeyFlowConfig ensures that no value is present for KnownUserKeyFlowConfig, not even an explicit nil
-### GetEstablishedIdentityFlowConfig
+### GetEstablishIdentityFlowConfig
 
-`func (o *MfaClear1Config) GetEstablishedIdentityFlowConfig() Mfaclear1establishedidentityflowconfig`
+`func (o *MfaClear1Config) GetEstablishIdentityFlowConfig() Mfaclear1establishedidentityflowconfig`
 
-GetEstablishedIdentityFlowConfig returns the EstablishedIdentityFlowConfig field if non-nil, zero value otherwise.
+GetEstablishIdentityFlowConfig returns the EstablishIdentityFlowConfig field if non-nil, zero value otherwise.
 
-### GetEstablishedIdentityFlowConfigOk
+### GetEstablishIdentityFlowConfigOk
 
-`func (o *MfaClear1Config) GetEstablishedIdentityFlowConfigOk() (*Mfaclear1establishedidentityflowconfig, bool)`
+`func (o *MfaClear1Config) GetEstablishIdentityFlowConfigOk() (*Mfaclear1establishedidentityflowconfig, bool)`
 
-GetEstablishedIdentityFlowConfigOk returns a tuple with the EstablishedIdentityFlowConfig field if it's non-nil, zero value otherwise
+GetEstablishIdentityFlowConfigOk returns a tuple with the EstablishIdentityFlowConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetEstablishedIdentityFlowConfig
+### SetEstablishIdentityFlowConfig
 
-`func (o *MfaClear1Config) SetEstablishedIdentityFlowConfig(v Mfaclear1establishedidentityflowconfig)`
+`func (o *MfaClear1Config) SetEstablishIdentityFlowConfig(v Mfaclear1establishedidentityflowconfig)`
 
-SetEstablishedIdentityFlowConfig sets EstablishedIdentityFlowConfig field to given value.
+SetEstablishIdentityFlowConfig sets EstablishIdentityFlowConfig field to given value.
 
-### HasEstablishedIdentityFlowConfig
+### HasEstablishIdentityFlowConfig
 
-`func (o *MfaClear1Config) HasEstablishedIdentityFlowConfig() bool`
+`func (o *MfaClear1Config) HasEstablishIdentityFlowConfig() bool`
 
-HasEstablishedIdentityFlowConfig returns a boolean if a field has been set.
+HasEstablishIdentityFlowConfig returns a boolean if a field has been set.
 
-### SetEstablishedIdentityFlowConfigNil
+### SetEstablishIdentityFlowConfigNil
 
-`func (o *MfaClear1Config) SetEstablishedIdentityFlowConfigNil(b bool)`
+`func (o *MfaClear1Config) SetEstablishIdentityFlowConfigNil(b bool)`
 
- SetEstablishedIdentityFlowConfigNil sets the value for EstablishedIdentityFlowConfig to be an explicit nil
+ SetEstablishIdentityFlowConfigNil sets the value for EstablishIdentityFlowConfig to be an explicit nil
 
-### UnsetEstablishedIdentityFlowConfig
-`func (o *MfaClear1Config) UnsetEstablishedIdentityFlowConfig()`
+### UnsetEstablishIdentityFlowConfig
+`func (o *MfaClear1Config) UnsetEstablishIdentityFlowConfig()`
 
-UnsetEstablishedIdentityFlowConfig ensures that no value is present for EstablishedIdentityFlowConfig, not even an explicit nil
+UnsetEstablishIdentityFlowConfig ensures that no value is present for EstablishIdentityFlowConfig, not even an explicit nil
 

@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **SubjectTargetId** | Pointer to **string** | The ID of the entity being targeted by a certification | [optional] 
 **Completed** | Pointer to **bool** | Indicates whether the review items for the linked subject's certification have been completed | [optional] [default to false]
 **SubjectEmail** | Pointer to **string** | Email of the subject | [optional] 
-**SubjectManagerName** | Pointer to **string** | The name of the subject's manager | [optional] 
+**SubjectManagerName** | Pointer to **NullableString** | The name of the subject's manager | [optional] 
 **IdentityState** | Pointer to **string** | The state of identity/subject | [optional] 
 
 ## Methods
@@ -218,6 +218,16 @@ SetSubjectManagerName sets SubjectManagerName field to given value.
 
 HasSubjectManagerName returns a boolean if a field has been set.
 
+### SetSubjectManagerNameNil
+
+`func (o *CertificationSubjectSummary) SetSubjectManagerNameNil(b bool)`
+
+ SetSubjectManagerNameNil sets the value for SubjectManagerName to be an explicit nil
+
+### UnsetSubjectManagerName
+`func (o *CertificationSubjectSummary) UnsetSubjectManagerName()`
+
+UnsetSubjectManagerName ensures that no value is present for SubjectManagerName, not even an explicit nil
 ### GetIdentityState
 
 `func (o *CertificationSubjectSummary) GetIdentityState() string`

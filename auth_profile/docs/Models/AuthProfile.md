@@ -15,6 +15,8 @@ tags: ['SDK', 'Software Development Kit', 'AuthProfile', 'V1AuthProfile']
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**Tenant** | Pointer to **string** | Name of the tenant that the Authentication Profile belongs to. | [optional] 
+**Id** | Pointer to **string** | ID of the Authentication Profile. | [optional] 
 **Name** | Pointer to **string** | Authentication Profile name. | [optional] 
 **OffNetwork** | Pointer to **bool** | Use it to block access from off network. | [optional] [default to false]
 **UntrustedGeography** | Pointer to **bool** | Use it to block access from untrusted geoographies. | [optional] [default to false]
@@ -22,6 +24,7 @@ Name | Type | Description | Notes
 **ApplicationName** | Pointer to **NullableString** | Application name. | [optional] 
 **Type** | Pointer to **string** | Type of the Authentication Profile. | [optional] 
 **StrongAuthLogin** | Pointer to **bool** | Use it to enable strong authentication. | [optional] [default to false]
+**AuthConfigs** | Pointer to [**[]AuthProfileAuthConfigsInner**](auth-profile-auth-configs-inner) | The authentication configurations of the Authentication Profile. Each item has a `type`. The other fields of an item depend on its type. This field cannot be changed with PATCH. | [optional] 
 
 ## Methods
 
@@ -41,6 +44,56 @@ will change when the set of required properties is changed
 NewAuthProfileWithDefaults instantiates a new AuthProfile object
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
+
+### GetTenant
+
+`func (o *AuthProfile) GetTenant() string`
+
+GetTenant returns the Tenant field if non-nil, zero value otherwise.
+
+### GetTenantOk
+
+`func (o *AuthProfile) GetTenantOk() (*string, bool)`
+
+GetTenantOk returns a tuple with the Tenant field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTenant
+
+`func (o *AuthProfile) SetTenant(v string)`
+
+SetTenant sets Tenant field to given value.
+
+### HasTenant
+
+`func (o *AuthProfile) HasTenant() bool`
+
+HasTenant returns a boolean if a field has been set.
+
+### GetId
+
+`func (o *AuthProfile) GetId() string`
+
+GetId returns the Id field if non-nil, zero value otherwise.
+
+### GetIdOk
+
+`func (o *AuthProfile) GetIdOk() (*string, bool)`
+
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetId
+
+`func (o *AuthProfile) SetId(v string)`
+
+SetId sets Id field to given value.
+
+### HasId
+
+`func (o *AuthProfile) HasId() bool`
+
+HasId returns a boolean if a field has been set.
 
 ### GetName
 
@@ -236,5 +289,30 @@ SetStrongAuthLogin sets StrongAuthLogin field to given value.
 `func (o *AuthProfile) HasStrongAuthLogin() bool`
 
 HasStrongAuthLogin returns a boolean if a field has been set.
+
+### GetAuthConfigs
+
+`func (o *AuthProfile) GetAuthConfigs() []AuthProfileAuthConfigsInner`
+
+GetAuthConfigs returns the AuthConfigs field if non-nil, zero value otherwise.
+
+### GetAuthConfigsOk
+
+`func (o *AuthProfile) GetAuthConfigsOk() (*[]AuthProfileAuthConfigsInner, bool)`
+
+GetAuthConfigsOk returns a tuple with the AuthConfigs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAuthConfigs
+
+`func (o *AuthProfile) SetAuthConfigs(v []AuthProfileAuthConfigsInner)`
+
+SetAuthConfigs sets AuthConfigs field to given value.
+
+### HasAuthConfigs
+
+`func (o *AuthProfile) HasAuthConfigs() bool`
+
+HasAuthConfigs returns a boolean if a field has been set.
 
 

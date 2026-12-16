@@ -21,14 +21,14 @@ var _ MappedNullable = &ServiceDeskIntegrationTemplateDto{}
 
 // ServiceDeskIntegrationTemplateDto struct for ServiceDeskIntegrationTemplateDto
 type ServiceDeskIntegrationTemplateDto struct {
-	// System-generated unique ID of the Object
-	Id *string `json:"id,omitempty"`
+	// System-generated unique ID of the Object. Templates have no ID, so this is null for a template.
+	Id NullableString `json:"id,omitempty"`
 	// Name of the Object
 	Name NullableString `json:"name"`
-	// Creation date of the Object
-	Created *SailPointTime `json:"created,omitempty"`
-	// Last modification date of the Object
-	Modified *SailPointTime `json:"modified,omitempty"`
+	// Creation date of the Object. This is null for a template.
+	Created NullableTime `json:"created,omitempty"`
+	// Last modification date of the Object. This is null for a template.
+	Modified NullableTime `json:"modified,omitempty"`
 	// The 'type' property specifies the type of the Service Desk integration template.
 	Type string `json:"type"`
 	// The 'attributes' property value is a map of attributes available for integrations using this Service Desk integration template.
@@ -62,36 +62,46 @@ func NewServiceDeskIntegrationTemplateDtoWithDefaults() *ServiceDeskIntegrationT
 	return &this
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceDeskIntegrationTemplateDto) GetId() string {
-	if o == nil || IsNil(o.Id) {
+	if o == nil || IsNil(o.Id.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Id
+	return *o.Id.Get()
 }
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceDeskIntegrationTemplateDto) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return o.Id.Get(), o.Id.IsSet()
 }
 
 // HasId returns a boolean if a field has been set.
 func (o *ServiceDeskIntegrationTemplateDto) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
+	if o != nil && o.Id.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
 func (o *ServiceDeskIntegrationTemplateDto) SetId(v string) {
-	o.Id = &v
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *ServiceDeskIntegrationTemplateDto) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *ServiceDeskIntegrationTemplateDto) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetName returns the Name field value
@@ -120,68 +130,88 @@ func (o *ServiceDeskIntegrationTemplateDto) SetName(v string) {
 	o.Name.Set(&v)
 }
 
-// GetCreated returns the Created field value if set, zero value otherwise.
+// GetCreated returns the Created field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceDeskIntegrationTemplateDto) GetCreated() SailPointTime {
-	if o == nil || IsNil(o.Created) {
+	if o == nil || IsNil(o.Created.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Created
+	return *o.Created.Get()
 }
 
 // GetCreatedOk returns a tuple with the Created field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceDeskIntegrationTemplateDto) GetCreatedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Created) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Created, true
+	return o.Created.Get(), o.Created.IsSet()
 }
 
 // HasCreated returns a boolean if a field has been set.
 func (o *ServiceDeskIntegrationTemplateDto) HasCreated() bool {
-	if o != nil && !IsNil(o.Created) {
+	if o != nil && o.Created.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCreated gets a reference to the given SailPointTime and assigns it to the Created field.
+// SetCreated gets a reference to the given NullableTime and assigns it to the Created field.
 func (o *ServiceDeskIntegrationTemplateDto) SetCreated(v SailPointTime) {
-	o.Created = &v
+	o.Created.Set(&v)
+}
+// SetCreatedNil sets the value for Created to be an explicit nil
+func (o *ServiceDeskIntegrationTemplateDto) SetCreatedNil() {
+	o.Created.Set(nil)
 }
 
-// GetModified returns the Modified field value if set, zero value otherwise.
+// UnsetCreated ensures that no value is present for Created, not even an explicit nil
+func (o *ServiceDeskIntegrationTemplateDto) UnsetCreated() {
+	o.Created.Unset()
+}
+
+// GetModified returns the Modified field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceDeskIntegrationTemplateDto) GetModified() SailPointTime {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil || IsNil(o.Modified.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Modified
+	return *o.Modified.Get()
 }
 
 // GetModifiedOk returns a tuple with the Modified field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceDeskIntegrationTemplateDto) GetModifiedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Modified, true
+	return o.Modified.Get(), o.Modified.IsSet()
 }
 
 // HasModified returns a boolean if a field has been set.
 func (o *ServiceDeskIntegrationTemplateDto) HasModified() bool {
-	if o != nil && !IsNil(o.Modified) {
+	if o != nil && o.Modified.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetModified gets a reference to the given SailPointTime and assigns it to the Modified field.
+// SetModified gets a reference to the given NullableTime and assigns it to the Modified field.
 func (o *ServiceDeskIntegrationTemplateDto) SetModified(v SailPointTime) {
-	o.Modified = &v
+	o.Modified.Set(&v)
+}
+// SetModifiedNil sets the value for Modified to be an explicit nil
+func (o *ServiceDeskIntegrationTemplateDto) SetModifiedNil() {
+	o.Modified.Set(nil)
+}
+
+// UnsetModified ensures that no value is present for Modified, not even an explicit nil
+func (o *ServiceDeskIntegrationTemplateDto) UnsetModified() {
+	o.Modified.Unset()
 }
 
 // GetType returns the Type field value
@@ -266,15 +296,15 @@ func (o ServiceDeskIntegrationTemplateDto) MarshalJSON() ([]byte, error) {
 
 func (o ServiceDeskIntegrationTemplateDto) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	toSerialize["name"] = o.Name.Get()
-	if !IsNil(o.Created) {
-		toSerialize["created"] = o.Created
+	if o.Created.IsSet() {
+		toSerialize["created"] = o.Created.Get()
 	}
-	if !IsNil(o.Modified) {
-		toSerialize["modified"] = o.Modified
+	if o.Modified.IsSet() {
+		toSerialize["modified"] = o.Modified.Get()
 	}
 	toSerialize["type"] = o.Type
 	toSerialize["attributes"] = o.Attributes

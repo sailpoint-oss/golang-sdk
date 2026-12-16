@@ -88,7 +88,7 @@ Class | Method | HTTP request | Description
 *SuggestedEntitlementDescriptionAPI* | [**ListPrivilegedEntitlementRecommendationsV1**](docs/SuggestedEntitlementDescriptionAPI.md#listprivilegedentitlementrecommendationsv1) | **Get** /privileged-recommendations/v1 | List privileged entitlement recommendations
 *SuggestedEntitlementDescriptionAPI* | [**ListSedsV1**](docs/SuggestedEntitlementDescriptionAPI.md#listsedsv1) | **Get** /suggested-entitlement-descriptions/v1 | List suggested entitlement descriptions
 *SuggestedEntitlementDescriptionAPI* | [**PatchEntitlementRecommendationV1**](docs/SuggestedEntitlementDescriptionAPI.md#patchentitlementrecommendationv1) | **Patch** /entitlement-recommendations/v1/{id} | Update an entitlement recommendation
-*SuggestedEntitlementDescriptionAPI* | [**PatchSedV1**](docs/SuggestedEntitlementDescriptionAPI.md#patchsedv1) | **Patch** /suggested-entitlement-descriptions/v1 | Patch suggested entitlement description
+*SuggestedEntitlementDescriptionAPI* | [**PatchSedV1**](docs/SuggestedEntitlementDescriptionAPI.md#patchsedv1) | **Patch** /suggested-entitlement-descriptions/v1/{id} | Patch suggested entitlement description
 *SuggestedEntitlementDescriptionAPI* | [**SubmitEntitlementRecommendationsAssignmentV1**](docs/SuggestedEntitlementDescriptionAPI.md#submitentitlementrecommendationsassignmentv1) | **Post** /entitlement-recommendations/v1/assign | Assign entitlement recommendations for review
 *SuggestedEntitlementDescriptionAPI* | [**SubmitSedApprovalV1**](docs/SuggestedEntitlementDescriptionAPI.md#submitsedapprovalv1) | **Post** /suggested-entitlement-description-approvals/v1 | Submit bulk approval request
 *SuggestedEntitlementDescriptionAPI* | [**SubmitSedAssignmentV1**](docs/SuggestedEntitlementDescriptionAPI.md#submitsedassignmentv1) | **Post** /suggested-entitlement-description-assignments/v1 | Submit sed assignment request
@@ -105,6 +105,7 @@ Class | Method | HTTP request | Description
  - [AutoWriteSettingResponse](docs/AutoWriteSettingResponse.md)
  - [BulkApproveEntitlementRecommendationItem](docs/BulkApproveEntitlementRecommendationItem.md)
  - [BulkApproveEntitlementRecommendationRequest](docs/BulkApproveEntitlementRecommendationRequest.md)
+ - [BulkApproveEntitlementRecommendationResponse](docs/BulkApproveEntitlementRecommendationResponse.md)
  - [BulkApproveEntitlementRecommendationResult](docs/BulkApproveEntitlementRecommendationResult.md)
  - [CreateAutoWriteSettingsV1409Response](docs/CreateAutoWriteSettingsV1409Response.md)
  - [EntitlementRecommendationAssignRequest](docs/EntitlementRecommendationAssignRequest.md)
@@ -120,6 +121,7 @@ Class | Method | HTTP request | Description
  - [JsonPatchOperation](docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](docs/JsonPatchOperationValue.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)
+ - [PatchEntitlementRecommendationV1404Response](docs/PatchEntitlementRecommendationV1404Response.md)
  - [PrivilegedRecommendationGroup](docs/PrivilegedRecommendationGroup.md)
  - [PrivilegedRecommendationInstance](docs/PrivilegedRecommendationInstance.md)
  - [SearchCriteria](docs/SearchCriteria.md)
@@ -131,6 +133,7 @@ Class | Method | HTTP request | Description
  - [SearchCriteriaTextQuery](docs/SearchCriteriaTextQuery.md)
  - [Sed](docs/Sed.md)
  - [SedApproval](docs/SedApproval.md)
+ - [SedApprovalItems](docs/SedApprovalItems.md)
  - [SedApprovalStatus](docs/SedApprovalStatus.md)
  - [SedAssignee](docs/SedAssignee.md)
  - [SedAssignment](docs/SedAssignment.md)
@@ -140,6 +143,7 @@ Class | Method | HTTP request | Description
  - [SedBatchResponse](docs/SedBatchResponse.md)
  - [SedBatchStats](docs/SedBatchStats.md)
  - [SedPatch](docs/SedPatch.md)
+ - [SubmitSedApprovalV1501Response](docs/SubmitSedApprovalV1501Response.md)
 
 
 ## Documentation For Authorization

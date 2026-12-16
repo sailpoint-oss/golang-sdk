@@ -27,8 +27,8 @@ type WorkgroupDtoOwner struct {
 	Name *string `json:"name,omitempty"`
 	// The display name of the identity
 	DisplayName *string `json:"displayName,omitempty"`
-	// The primary email address of the identity
-	EmailAddress *string `json:"emailAddress,omitempty"`
+	// The primary email address of the identity. `null` when the identity has no email address.
+	EmailAddress NullableString `json:"emailAddress,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -179,36 +179,46 @@ func (o *WorkgroupDtoOwner) SetDisplayName(v string) {
 	o.DisplayName = &v
 }
 
-// GetEmailAddress returns the EmailAddress field value if set, zero value otherwise.
+// GetEmailAddress returns the EmailAddress field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *WorkgroupDtoOwner) GetEmailAddress() string {
-	if o == nil || IsNil(o.EmailAddress) {
+	if o == nil || IsNil(o.EmailAddress.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.EmailAddress
+	return *o.EmailAddress.Get()
 }
 
 // GetEmailAddressOk returns a tuple with the EmailAddress field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WorkgroupDtoOwner) GetEmailAddressOk() (*string, bool) {
-	if o == nil || IsNil(o.EmailAddress) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EmailAddress, true
+	return o.EmailAddress.Get(), o.EmailAddress.IsSet()
 }
 
 // HasEmailAddress returns a boolean if a field has been set.
 func (o *WorkgroupDtoOwner) HasEmailAddress() bool {
-	if o != nil && !IsNil(o.EmailAddress) {
+	if o != nil && o.EmailAddress.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEmailAddress gets a reference to the given string and assigns it to the EmailAddress field.
+// SetEmailAddress gets a reference to the given NullableString and assigns it to the EmailAddress field.
 func (o *WorkgroupDtoOwner) SetEmailAddress(v string) {
-	o.EmailAddress = &v
+	o.EmailAddress.Set(&v)
+}
+// SetEmailAddressNil sets the value for EmailAddress to be an explicit nil
+func (o *WorkgroupDtoOwner) SetEmailAddressNil() {
+	o.EmailAddress.Set(nil)
+}
+
+// UnsetEmailAddress ensures that no value is present for EmailAddress, not even an explicit nil
+func (o *WorkgroupDtoOwner) UnsetEmailAddress() {
+	o.EmailAddress.Unset()
 }
 
 func (o WorkgroupDtoOwner) MarshalJSON() ([]byte, error) {
@@ -233,8 +243,8 @@ func (o WorkgroupDtoOwner) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DisplayName) {
 		toSerialize["displayName"] = o.DisplayName
 	}
-	if !IsNil(o.EmailAddress) {
-		toSerialize["emailAddress"] = o.EmailAddress
+	if o.EmailAddress.IsSet() {
+		toSerialize["emailAddress"] = o.EmailAddress.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

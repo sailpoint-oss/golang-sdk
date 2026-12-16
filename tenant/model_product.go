@@ -22,18 +22,18 @@ var _ MappedNullable = &Product{}
 type Product struct {
 	// Name of the Product
 	ProductName *string `json:"productName,omitempty"`
-	// URL of the Product
-	Url *string `json:"url,omitempty"`
+	// URL of the Product. Null for products that have no user interface URL.
+	Url NullableString `json:"url,omitempty"`
 	// An identifier for a specific product-tenant combination
 	ProductTenantId *string `json:"productTenantId,omitempty"`
 	// Product region
 	ProductRegion *string `json:"productRegion,omitempty"`
 	// Right needed for the Product
-	ProductRight *string `json:"productRight,omitempty"`
+	ProductRight NullableString `json:"productRight,omitempty"`
 	// API URL of the Product
 	ApiUrl NullableString `json:"apiUrl,omitempty"`
 	Licenses []License `json:"licenses,omitempty"`
-	// Additional attributes for a product
+	// Additional attributes for a product. Null when the product has no attributes.
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
 	// Zone
 	Zone *string `json:"zone,omitempty"`
@@ -105,36 +105,46 @@ func (o *Product) SetProductName(v string) {
 	o.ProductName = &v
 }
 
-// GetUrl returns the Url field value if set, zero value otherwise.
+// GetUrl returns the Url field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Product) GetUrl() string {
-	if o == nil || IsNil(o.Url) {
+	if o == nil || IsNil(o.Url.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Url
+	return *o.Url.Get()
 }
 
 // GetUrlOk returns a tuple with the Url field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Product) GetUrlOk() (*string, bool) {
-	if o == nil || IsNil(o.Url) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Url, true
+	return o.Url.Get(), o.Url.IsSet()
 }
 
 // HasUrl returns a boolean if a field has been set.
 func (o *Product) HasUrl() bool {
-	if o != nil && !IsNil(o.Url) {
+	if o != nil && o.Url.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetUrl gets a reference to the given string and assigns it to the Url field.
+// SetUrl gets a reference to the given NullableString and assigns it to the Url field.
 func (o *Product) SetUrl(v string) {
-	o.Url = &v
+	o.Url.Set(&v)
+}
+// SetUrlNil sets the value for Url to be an explicit nil
+func (o *Product) SetUrlNil() {
+	o.Url.Set(nil)
+}
+
+// UnsetUrl ensures that no value is present for Url, not even an explicit nil
+func (o *Product) UnsetUrl() {
+	o.Url.Unset()
 }
 
 // GetProductTenantId returns the ProductTenantId field value if set, zero value otherwise.
@@ -201,36 +211,46 @@ func (o *Product) SetProductRegion(v string) {
 	o.ProductRegion = &v
 }
 
-// GetProductRight returns the ProductRight field value if set, zero value otherwise.
+// GetProductRight returns the ProductRight field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Product) GetProductRight() string {
-	if o == nil || IsNil(o.ProductRight) {
+	if o == nil || IsNil(o.ProductRight.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ProductRight
+	return *o.ProductRight.Get()
 }
 
 // GetProductRightOk returns a tuple with the ProductRight field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Product) GetProductRightOk() (*string, bool) {
-	if o == nil || IsNil(o.ProductRight) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ProductRight, true
+	return o.ProductRight.Get(), o.ProductRight.IsSet()
 }
 
 // HasProductRight returns a boolean if a field has been set.
 func (o *Product) HasProductRight() bool {
-	if o != nil && !IsNil(o.ProductRight) {
+	if o != nil && o.ProductRight.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetProductRight gets a reference to the given string and assigns it to the ProductRight field.
+// SetProductRight gets a reference to the given NullableString and assigns it to the ProductRight field.
 func (o *Product) SetProductRight(v string) {
-	o.ProductRight = &v
+	o.ProductRight.Set(&v)
+}
+// SetProductRightNil sets the value for ProductRight to be an explicit nil
+func (o *Product) SetProductRightNil() {
+	o.ProductRight.Set(nil)
+}
+
+// UnsetProductRight ensures that no value is present for ProductRight, not even an explicit nil
+func (o *Product) UnsetProductRight() {
+	o.ProductRight.Unset()
 }
 
 // GetApiUrl returns the ApiUrl field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -307,9 +327,9 @@ func (o *Product) SetLicenses(v []License) {
 	o.Licenses = v
 }
 
-// GetAttributes returns the Attributes field value if set, zero value otherwise.
+// GetAttributes returns the Attributes field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Product) GetAttributes() map[string]interface{} {
-	if o == nil || IsNil(o.Attributes) {
+	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
@@ -318,6 +338,7 @@ func (o *Product) GetAttributes() map[string]interface{} {
 
 // GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Product) GetAttributesOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Attributes) {
 		return map[string]interface{}{}, false
@@ -638,8 +659,8 @@ func (o Product) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ProductName) {
 		toSerialize["productName"] = o.ProductName
 	}
-	if !IsNil(o.Url) {
-		toSerialize["url"] = o.Url
+	if o.Url.IsSet() {
+		toSerialize["url"] = o.Url.Get()
 	}
 	if !IsNil(o.ProductTenantId) {
 		toSerialize["productTenantId"] = o.ProductTenantId
@@ -647,8 +668,8 @@ func (o Product) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ProductRegion) {
 		toSerialize["productRegion"] = o.ProductRegion
 	}
-	if !IsNil(o.ProductRight) {
-		toSerialize["productRight"] = o.ProductRight
+	if o.ProductRight.IsSet() {
+		toSerialize["productRight"] = o.ProductRight.Get()
 	}
 	if o.ApiUrl.IsSet() {
 		toSerialize["apiUrl"] = o.ApiUrl.Get()
@@ -656,7 +677,7 @@ func (o Product) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Licenses) {
 		toSerialize["licenses"] = o.Licenses
 	}
-	if !IsNil(o.Attributes) {
+	if o.Attributes != nil {
 		toSerialize["attributes"] = o.Attributes
 	}
 	if !IsNil(o.Zone) {

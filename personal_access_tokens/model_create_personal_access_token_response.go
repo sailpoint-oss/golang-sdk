@@ -23,7 +23,7 @@ var _ MappedNullable = &CreatePersonalAccessTokenResponse{}
 type CreatePersonalAccessTokenResponse struct {
 	// The ID of the personal access token (to be used as the username for Basic Auth).
 	Id string `json:"id"`
-	// The secret of the personal access token (to be used as the password for Basic Auth).
+	// **Secret.** The secret of the personal access token (to be used as the password for Basic Auth). The API returns it only in this response. Store it in a safe place.
 	Secret string `json:"secret"`
 	// Scopes of the personal  access token.
 	Scope []string `json:"scope"`
@@ -36,6 +36,12 @@ type CreatePersonalAccessTokenResponse struct {
 	AccessTokenValiditySeconds int32 `json:"accessTokenValiditySeconds"`
 	// Date and time, down to the millisecond, when this personal access token will expire. If not provided, the token will expire 6 months after its creation date. The value must be a valid date-time string between the current date and 6 months from the creation date.
 	ExpirationDate SailPointTime `json:"expirationDate"`
+	// Indicates that the user who created this personal access token acknowledged that the token never expires. `true` when the token was created without an `expirationDate`.
+	UserAwareTokenNeverExpires *bool `json:"userAwareTokenNeverExpires,omitempty"`
+	// ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration.
+	IntegrationId NullableString `json:"integrationId,omitempty"`
+	// Indicates whether notifications are sent about this personal access token, for example before it expires.
+	SendNotifications *bool `json:"sendNotifications,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -55,6 +61,10 @@ func NewCreatePersonalAccessTokenResponse(id string, secret string, scope []stri
 	this.Created = created
 	this.AccessTokenValiditySeconds = accessTokenValiditySeconds
 	this.ExpirationDate = expirationDate
+	var userAwareTokenNeverExpires bool = false
+	this.UserAwareTokenNeverExpires = &userAwareTokenNeverExpires
+	var sendNotifications bool = false
+	this.SendNotifications = &sendNotifications
 	return &this
 }
 
@@ -63,6 +73,10 @@ func NewCreatePersonalAccessTokenResponse(id string, secret string, scope []stri
 // but it doesn't guarantee that properties required by API are set
 func NewCreatePersonalAccessTokenResponseWithDefaults() *CreatePersonalAccessTokenResponse {
 	this := CreatePersonalAccessTokenResponse{}
+	var userAwareTokenNeverExpires bool = false
+	this.UserAwareTokenNeverExpires = &userAwareTokenNeverExpires
+	var sendNotifications bool = false
+	this.SendNotifications = &sendNotifications
 	return &this
 }
 
@@ -260,6 +274,112 @@ func (o *CreatePersonalAccessTokenResponse) SetExpirationDate(v SailPointTime) {
 	o.ExpirationDate = v
 }
 
+// GetUserAwareTokenNeverExpires returns the UserAwareTokenNeverExpires field value if set, zero value otherwise.
+func (o *CreatePersonalAccessTokenResponse) GetUserAwareTokenNeverExpires() bool {
+	if o == nil || IsNil(o.UserAwareTokenNeverExpires) {
+		var ret bool
+		return ret
+	}
+	return *o.UserAwareTokenNeverExpires
+}
+
+// GetUserAwareTokenNeverExpiresOk returns a tuple with the UserAwareTokenNeverExpires field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePersonalAccessTokenResponse) GetUserAwareTokenNeverExpiresOk() (*bool, bool) {
+	if o == nil || IsNil(o.UserAwareTokenNeverExpires) {
+		return nil, false
+	}
+	return o.UserAwareTokenNeverExpires, true
+}
+
+// HasUserAwareTokenNeverExpires returns a boolean if a field has been set.
+func (o *CreatePersonalAccessTokenResponse) HasUserAwareTokenNeverExpires() bool {
+	if o != nil && !IsNil(o.UserAwareTokenNeverExpires) {
+		return true
+	}
+
+	return false
+}
+
+// SetUserAwareTokenNeverExpires gets a reference to the given bool and assigns it to the UserAwareTokenNeverExpires field.
+func (o *CreatePersonalAccessTokenResponse) SetUserAwareTokenNeverExpires(v bool) {
+	o.UserAwareTokenNeverExpires = &v
+}
+
+// GetIntegrationId returns the IntegrationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePersonalAccessTokenResponse) GetIntegrationId() string {
+	if o == nil || IsNil(o.IntegrationId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IntegrationId.Get()
+}
+
+// GetIntegrationIdOk returns a tuple with the IntegrationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePersonalAccessTokenResponse) GetIntegrationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IntegrationId.Get(), o.IntegrationId.IsSet()
+}
+
+// HasIntegrationId returns a boolean if a field has been set.
+func (o *CreatePersonalAccessTokenResponse) HasIntegrationId() bool {
+	if o != nil && o.IntegrationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIntegrationId gets a reference to the given NullableString and assigns it to the IntegrationId field.
+func (o *CreatePersonalAccessTokenResponse) SetIntegrationId(v string) {
+	o.IntegrationId.Set(&v)
+}
+// SetIntegrationIdNil sets the value for IntegrationId to be an explicit nil
+func (o *CreatePersonalAccessTokenResponse) SetIntegrationIdNil() {
+	o.IntegrationId.Set(nil)
+}
+
+// UnsetIntegrationId ensures that no value is present for IntegrationId, not even an explicit nil
+func (o *CreatePersonalAccessTokenResponse) UnsetIntegrationId() {
+	o.IntegrationId.Unset()
+}
+
+// GetSendNotifications returns the SendNotifications field value if set, zero value otherwise.
+func (o *CreatePersonalAccessTokenResponse) GetSendNotifications() bool {
+	if o == nil || IsNil(o.SendNotifications) {
+		var ret bool
+		return ret
+	}
+	return *o.SendNotifications
+}
+
+// GetSendNotificationsOk returns a tuple with the SendNotifications field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreatePersonalAccessTokenResponse) GetSendNotificationsOk() (*bool, bool) {
+	if o == nil || IsNil(o.SendNotifications) {
+		return nil, false
+	}
+	return o.SendNotifications, true
+}
+
+// HasSendNotifications returns a boolean if a field has been set.
+func (o *CreatePersonalAccessTokenResponse) HasSendNotifications() bool {
+	if o != nil && !IsNil(o.SendNotifications) {
+		return true
+	}
+
+	return false
+}
+
+// SetSendNotifications gets a reference to the given bool and assigns it to the SendNotifications field.
+func (o *CreatePersonalAccessTokenResponse) SetSendNotifications(v bool) {
+	o.SendNotifications = &v
+}
+
 func (o CreatePersonalAccessTokenResponse) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -280,6 +400,15 @@ func (o CreatePersonalAccessTokenResponse) ToMap() (map[string]interface{}, erro
 	toSerialize["created"] = o.Created
 	toSerialize["accessTokenValiditySeconds"] = o.AccessTokenValiditySeconds
 	toSerialize["expirationDate"] = o.ExpirationDate
+	if !IsNil(o.UserAwareTokenNeverExpires) {
+		toSerialize["userAwareTokenNeverExpires"] = o.UserAwareTokenNeverExpires
+	}
+	if o.IntegrationId.IsSet() {
+		toSerialize["integrationId"] = o.IntegrationId.Get()
+	}
+	if !IsNil(o.SendNotifications) {
+		toSerialize["sendNotifications"] = o.SendNotifications
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -338,6 +467,9 @@ func (o *CreatePersonalAccessTokenResponse) UnmarshalJSON(data []byte) (err erro
 		delete(additionalProperties, "created")
 		delete(additionalProperties, "accessTokenValiditySeconds")
 		delete(additionalProperties, "expirationDate")
+		delete(additionalProperties, "userAwareTokenNeverExpires")
+		delete(additionalProperties, "integrationId")
+		delete(additionalProperties, "sendNotifications")
 		o.AdditionalProperties = additionalProperties
 	}
 

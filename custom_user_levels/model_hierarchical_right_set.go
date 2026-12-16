@@ -25,9 +25,11 @@ type HierarchicalRightSet struct {
 	Name *string `json:"name,omitempty"`
 	// A human-readable description of the RightSet.
 	Description NullableString `json:"description,omitempty"`
-	// The category of the RightSet.
-	Category *string `json:"category,omitempty"`
+	// The category of the RightSet. Null when the RightSet has no category.
+	Category NullableString `json:"category,omitempty"`
 	NestedConfig *NestedConfig `json:"nestedConfig,omitempty"`
+	// The total number of descendant RightSets of this RightSet.
+	TotalChildrenCount *int32 `json:"totalChildrenCount,omitempty"`
 	// List of child HierarchicalRightSets.
 	Children []HierarchicalRightSet `json:"children,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -158,36 +160,46 @@ func (o *HierarchicalRightSet) UnsetDescription() {
 	o.Description.Unset()
 }
 
-// GetCategory returns the Category field value if set, zero value otherwise.
+// GetCategory returns the Category field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *HierarchicalRightSet) GetCategory() string {
-	if o == nil || IsNil(o.Category) {
+	if o == nil || IsNil(o.Category.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Category
+	return *o.Category.Get()
 }
 
 // GetCategoryOk returns a tuple with the Category field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *HierarchicalRightSet) GetCategoryOk() (*string, bool) {
-	if o == nil || IsNil(o.Category) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Category, true
+	return o.Category.Get(), o.Category.IsSet()
 }
 
 // HasCategory returns a boolean if a field has been set.
 func (o *HierarchicalRightSet) HasCategory() bool {
-	if o != nil && !IsNil(o.Category) {
+	if o != nil && o.Category.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCategory gets a reference to the given string and assigns it to the Category field.
+// SetCategory gets a reference to the given NullableString and assigns it to the Category field.
 func (o *HierarchicalRightSet) SetCategory(v string) {
-	o.Category = &v
+	o.Category.Set(&v)
+}
+// SetCategoryNil sets the value for Category to be an explicit nil
+func (o *HierarchicalRightSet) SetCategoryNil() {
+	o.Category.Set(nil)
+}
+
+// UnsetCategory ensures that no value is present for Category, not even an explicit nil
+func (o *HierarchicalRightSet) UnsetCategory() {
+	o.Category.Unset()
 }
 
 // GetNestedConfig returns the NestedConfig field value if set, zero value otherwise.
@@ -220,6 +232,38 @@ func (o *HierarchicalRightSet) HasNestedConfig() bool {
 // SetNestedConfig gets a reference to the given NestedConfig and assigns it to the NestedConfig field.
 func (o *HierarchicalRightSet) SetNestedConfig(v NestedConfig) {
 	o.NestedConfig = &v
+}
+
+// GetTotalChildrenCount returns the TotalChildrenCount field value if set, zero value otherwise.
+func (o *HierarchicalRightSet) GetTotalChildrenCount() int32 {
+	if o == nil || IsNil(o.TotalChildrenCount) {
+		var ret int32
+		return ret
+	}
+	return *o.TotalChildrenCount
+}
+
+// GetTotalChildrenCountOk returns a tuple with the TotalChildrenCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *HierarchicalRightSet) GetTotalChildrenCountOk() (*int32, bool) {
+	if o == nil || IsNil(o.TotalChildrenCount) {
+		return nil, false
+	}
+	return o.TotalChildrenCount, true
+}
+
+// HasTotalChildrenCount returns a boolean if a field has been set.
+func (o *HierarchicalRightSet) HasTotalChildrenCount() bool {
+	if o != nil && !IsNil(o.TotalChildrenCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetTotalChildrenCount gets a reference to the given int32 and assigns it to the TotalChildrenCount field.
+func (o *HierarchicalRightSet) SetTotalChildrenCount(v int32) {
+	o.TotalChildrenCount = &v
 }
 
 // GetChildren returns the Children field value if set, zero value otherwise.
@@ -273,11 +317,14 @@ func (o HierarchicalRightSet) ToMap() (map[string]interface{}, error) {
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
 	}
-	if !IsNil(o.Category) {
-		toSerialize["category"] = o.Category
+	if o.Category.IsSet() {
+		toSerialize["category"] = o.Category.Get()
 	}
 	if !IsNil(o.NestedConfig) {
 		toSerialize["nestedConfig"] = o.NestedConfig
+	}
+	if !IsNil(o.TotalChildrenCount) {
+		toSerialize["totalChildrenCount"] = o.TotalChildrenCount
 	}
 	if !IsNil(o.Children) {
 		toSerialize["children"] = o.Children
@@ -309,6 +356,7 @@ func (o *HierarchicalRightSet) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "category")
 		delete(additionalProperties, "nestedConfig")
+		delete(additionalProperties, "totalChildrenCount")
 		delete(additionalProperties, "children")
 		o.AdditionalProperties = additionalProperties
 	}

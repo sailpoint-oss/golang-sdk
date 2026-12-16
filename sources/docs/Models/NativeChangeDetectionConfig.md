@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | Pointer to **bool** | A flag indicating if Native Change Detection is enabled for a source. | [optional] [default to false]
 **Operations** | Pointer to **[]string** | Operation types for which Native Change Detection is enabled for a source. | [optional] 
+**CaseSensitive** | Pointer to **bool** | A flag indicating that attribute values are compared case-sensitively when Native Change Detection looks for changes. | [optional] [default to true]
 **AllEntitlements** | Pointer to **bool** | A flag indicating that all entitlements participate in Native Change Detection. | [optional] [default to false]
 **AllNonEntitlementAttributes** | Pointer to **bool** | A flag indicating that all non-entitlement account attributes participate in Native Change Detection. | [optional] [default to false]
 **SelectedEntitlements** | Pointer to **[]string** | If allEntitlements flag is off this field lists entitlements that participate in Native Change Detection. | [optional] 
@@ -90,6 +91,31 @@ SetOperations sets Operations field to given value.
 `func (o *NativeChangeDetectionConfig) HasOperations() bool`
 
 HasOperations returns a boolean if a field has been set.
+
+### GetCaseSensitive
+
+`func (o *NativeChangeDetectionConfig) GetCaseSensitive() bool`
+
+GetCaseSensitive returns the CaseSensitive field if non-nil, zero value otherwise.
+
+### GetCaseSensitiveOk
+
+`func (o *NativeChangeDetectionConfig) GetCaseSensitiveOk() (*bool, bool)`
+
+GetCaseSensitiveOk returns a tuple with the CaseSensitive field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCaseSensitive
+
+`func (o *NativeChangeDetectionConfig) SetCaseSensitive(v bool)`
+
+SetCaseSensitive sets CaseSensitive field to given value.
+
+### HasCaseSensitive
+
+`func (o *NativeChangeDetectionConfig) HasCaseSensitive() bool`
+
+HasCaseSensitive returns a boolean if a field has been set.
 
 ### GetAllEntitlements
 

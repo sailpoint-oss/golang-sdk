@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'SourceEntitlementRequestConfig', 'V1S
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **AccessRequestConfig** | Pointer to [**SourceEntitlementAccessRequestConfig**](source-entitlement-access-request-config) |  | [optional] 
-**RevocationRequestConfig** | Pointer to [**SourceEntitlementRevocationRequestConfig**](source-entitlement-revocation-request-config) |  | [optional] 
+**RevocationRequestConfig** | Pointer to [**NullableSourceEntitlementRequestConfigRevocationRequestConfig**](source-entitlement-request-config-revocation-request-config) |  | [optional] 
 
 ## Methods
 
@@ -64,20 +64,20 @@ HasAccessRequestConfig returns a boolean if a field has been set.
 
 ### GetRevocationRequestConfig
 
-`func (o *SourceEntitlementRequestConfig) GetRevocationRequestConfig() SourceEntitlementRevocationRequestConfig`
+`func (o *SourceEntitlementRequestConfig) GetRevocationRequestConfig() SourceEntitlementRequestConfigRevocationRequestConfig`
 
 GetRevocationRequestConfig returns the RevocationRequestConfig field if non-nil, zero value otherwise.
 
 ### GetRevocationRequestConfigOk
 
-`func (o *SourceEntitlementRequestConfig) GetRevocationRequestConfigOk() (*SourceEntitlementRevocationRequestConfig, bool)`
+`func (o *SourceEntitlementRequestConfig) GetRevocationRequestConfigOk() (*SourceEntitlementRequestConfigRevocationRequestConfig, bool)`
 
 GetRevocationRequestConfigOk returns a tuple with the RevocationRequestConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetRevocationRequestConfig
 
-`func (o *SourceEntitlementRequestConfig) SetRevocationRequestConfig(v SourceEntitlementRevocationRequestConfig)`
+`func (o *SourceEntitlementRequestConfig) SetRevocationRequestConfig(v SourceEntitlementRequestConfigRevocationRequestConfig)`
 
 SetRevocationRequestConfig sets RevocationRequestConfig field to given value.
 
@@ -87,4 +87,14 @@ SetRevocationRequestConfig sets RevocationRequestConfig field to given value.
 
 HasRevocationRequestConfig returns a boolean if a field has been set.
 
+### SetRevocationRequestConfigNil
+
+`func (o *SourceEntitlementRequestConfig) SetRevocationRequestConfigNil(b bool)`
+
+ SetRevocationRequestConfigNil sets the value for RevocationRequestConfig to be an explicit nil
+
+### UnsetRevocationRequestConfig
+`func (o *SourceEntitlementRequestConfig) UnsetRevocationRequestConfig()`
+
+UnsetRevocationRequestConfig ensures that no value is present for RevocationRequestConfig, not even an explicit nil
 

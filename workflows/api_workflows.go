@@ -288,7 +288,7 @@ func (a *WorkflowsAPIService) CreateExternalExecuteWorkflowV1Execute(r ApiCreate
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v ListWorkflowsV1401Response
+			var v CreateExternalExecuteWorkflowV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -466,6 +466,17 @@ func (a *WorkflowsAPIService) CreateWorkflowExternalTriggerV1Execute(r ApiCreate
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v ListWorkflowsV1429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -598,7 +609,7 @@ func (a *WorkflowsAPIService) CreateWorkflowV1Execute(r ApiCreateWorkflowV1Reque
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v CreateWorkflowV1400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -775,6 +786,17 @@ func (a *WorkflowsAPIService) DeleteWorkflowV1Execute(r ApiDeleteWorkflowV1Reque
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2442,6 +2464,7 @@ type ApiListWorkflowsV1Request struct {
 	ApiService *WorkflowsAPIService
 	limit *int32
 	offset *int32
+	includeExecCount *bool
 }
 
 // Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
@@ -2453,6 +2476,12 @@ func (r ApiListWorkflowsV1Request) Limit(limit int32) ApiListWorkflowsV1Request 
 // Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
 func (r ApiListWorkflowsV1Request) Offset(offset int32) ApiListWorkflowsV1Request {
 	r.offset = &offset
+	return r
+}
+
+// Whether to return the daily execution counters of each workflow (&#x60;dailyExecutionCount&#x60;, &#x60;dailyExecutionCountWarningThreshold&#x60; and &#x60;dailyExecutionCountLimitThreshold&#x60;). Any value other than &#x60;false&#x60; returns them.
+func (r ApiListWorkflowsV1Request) IncludeExecCount(includeExecCount bool) ApiListWorkflowsV1Request {
+	r.includeExecCount = &includeExecCount
 	return r
 }
 
@@ -2507,6 +2536,12 @@ func (a *WorkflowsAPIService) ListWorkflowsV1Execute(r ApiListWorkflowsV1Request
 	} else {
 		var defaultValue int32 = 0
 		r.offset = &defaultValue
+	}
+	if r.includeExecCount != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "includeExecCount", r.includeExecCount, "form", "")
+	} else {
+		var defaultValue bool = true
+		r.includeExecCount = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -2716,7 +2751,7 @@ func (a *WorkflowsAPIService) PatchWorkflowV1Execute(r ApiPatchWorkflowV1Request
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v CreateWorkflowV1400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2738,6 +2773,17 @@ func (a *WorkflowsAPIService) PatchWorkflowV1Execute(r ApiPatchWorkflowV1Request
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2884,7 +2930,7 @@ func (a *WorkflowsAPIService) PutWorkflowV1Execute(r ApiPutWorkflowV1Request) (*
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v CreateWorkflowV1400Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2906,6 +2952,17 @@ func (a *WorkflowsAPIService) PutWorkflowV1Execute(r ApiPutWorkflowV1Request) (*
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -3060,7 +3117,7 @@ func (a *WorkflowsAPIService) TestExternalExecuteWorkflowV1Execute(r ApiTestExte
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v ListWorkflowsV1401Response
+			var v CreateExternalExecuteWorkflowV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

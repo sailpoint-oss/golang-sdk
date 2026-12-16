@@ -19,7 +19,7 @@ var _ MappedNullable = &CompleteInvocationInput{}
 
 // CompleteInvocationInput struct for CompleteInvocationInput
 type CompleteInvocationInput struct {
-	LocalizedError NullableLocalizedMessage `json:"localizedError,omitempty"`
+	LocalizedError NullableCompleteInvocationInputLocalizedError `json:"localizedError,omitempty"`
 	// Trigger output that completed the invocation. Its schema is defined in the trigger definition.
 	Output map[string]interface{} `json:"output,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -45,9 +45,9 @@ func NewCompleteInvocationInputWithDefaults() *CompleteInvocationInput {
 }
 
 // GetLocalizedError returns the LocalizedError field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CompleteInvocationInput) GetLocalizedError() LocalizedMessage {
+func (o *CompleteInvocationInput) GetLocalizedError() CompleteInvocationInputLocalizedError {
 	if o == nil || IsNil(o.LocalizedError.Get()) {
-		var ret LocalizedMessage
+		var ret CompleteInvocationInputLocalizedError
 		return ret
 	}
 	return *o.LocalizedError.Get()
@@ -56,7 +56,7 @@ func (o *CompleteInvocationInput) GetLocalizedError() LocalizedMessage {
 // GetLocalizedErrorOk returns a tuple with the LocalizedError field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CompleteInvocationInput) GetLocalizedErrorOk() (*LocalizedMessage, bool) {
+func (o *CompleteInvocationInput) GetLocalizedErrorOk() (*CompleteInvocationInputLocalizedError, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,8 +72,8 @@ func (o *CompleteInvocationInput) HasLocalizedError() bool {
 	return false
 }
 
-// SetLocalizedError gets a reference to the given NullableLocalizedMessage and assigns it to the LocalizedError field.
-func (o *CompleteInvocationInput) SetLocalizedError(v LocalizedMessage) {
+// SetLocalizedError gets a reference to the given NullableCompleteInvocationInputLocalizedError and assigns it to the LocalizedError field.
+func (o *CompleteInvocationInput) SetLocalizedError(v CompleteInvocationInputLocalizedError) {
 	o.LocalizedError.Set(&v)
 }
 // SetLocalizedErrorNil sets the value for LocalizedError to be an explicit nil

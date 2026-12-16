@@ -90,8 +90,8 @@ Class | Method | HTTP request | Description
 *IAIRoleMiningAPI* | [**GetEntitlementsPotentialRoleV1**](docs/IAIRoleMiningAPI.md#getentitlementspotentialrolev1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlement-popularities | Retrieves entitlements for a potential role in a role mining session
 *IAIRoleMiningAPI* | [**GetExcludedEntitlementsPotentialRoleV1**](docs/IAIRoleMiningAPI.md#getexcludedentitlementspotentialrolev1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/excluded-entitlements | Retrieves excluded entitlements for a potential role in a role mining session
 *IAIRoleMiningAPI* | [**GetIdentitiesPotentialRoleV1**](docs/IAIRoleMiningAPI.md#getidentitiespotentialrolev1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/identities | Retrieves identities for a potential role in a role mining session
-*IAIRoleMiningAPI* | [**GetPotentialRoleApplicationsV1**](docs/IAIRoleMiningAPI.md#getpotentialroleapplicationsv1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/applications | Retrieves the applications of a potential role for a role mining session
-*IAIRoleMiningAPI* | [**GetPotentialRoleEntitlementsV1**](docs/IAIRoleMiningAPI.md#getpotentialroleentitlementsv1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/entitlements | Retrieves the entitlements of a potential role for a role mining session
+*IAIRoleMiningAPI* | [**GetPotentialRoleApplicationsV1**](docs/IAIRoleMiningAPI.md#getpotentialroleapplicationsv1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/applications | Retrieves the applications of a potential role for a role mining session
+*IAIRoleMiningAPI* | [**GetPotentialRoleEntitlementsV1**](docs/IAIRoleMiningAPI.md#getpotentialroleentitlementsv1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlements | Retrieves the entitlements of a potential role for a role mining session
 *IAIRoleMiningAPI* | [**GetPotentialRoleSourceIdentityUsageV1**](docs/IAIRoleMiningAPI.md#getpotentialrolesourceidentityusagev1) | **Get** /role-mining-potential-roles/v1/{potentialRoleId}/sources/{sourceId}/identityUsage | Retrieves potential role source usage
 *IAIRoleMiningAPI* | [**GetPotentialRoleSummariesV1**](docs/IAIRoleMiningAPI.md#getpotentialrolesummariesv1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-role-summaries | Retrieves all potential role summaries
 *IAIRoleMiningAPI* | [**GetPotentialRoleV1**](docs/IAIRoleMiningAPI.md#getpotentialrolev1) | **Get** /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId} | Retrieves a specific potential role
@@ -110,11 +110,13 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](docs/ArrayInner.md)
  - [ArrayInner1](docs/ArrayInner1.md)
+ - [CreatePotentialRoleProvisionRequestV1409Response](docs/CreatePotentialRoleProvisionRequestV1409Response.md)
  - [EntityCreatedByDTO](docs/EntityCreatedByDTO.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [GetRoleMiningSessionsV1401Response](docs/GetRoleMiningSessionsV1401Response.md)
  - [GetRoleMiningSessionsV1429Response](docs/GetRoleMiningSessionsV1429Response.md)
+ - [IAIErrorResponseDto](docs/IAIErrorResponseDto.md)
  - [JsonPatchOperation](docs/JsonPatchOperation.md)
  - [JsonPatchOperationRoleMining](docs/JsonPatchOperationRoleMining.md)
  - [JsonPatchOperationRoleMiningValue](docs/JsonPatchOperationRoleMiningValue.md)

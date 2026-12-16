@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'ClientLogConfigurationExpiration', 'V
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientId** | Pointer to **string** | Log configuration's client ID | [optional] 
+**ClientId** | Pointer to **NullableString** | Log configuration's client ID. Null when the log configuration applies to all clients of the cluster. | [optional] 
 **Expiration** | Pointer to **SailPointTime** | Expiration date-time of the log configuration request.  Can be no greater than 24 hours from current date-time. | [optional] 
 **RootLevel** | **StandardLevel** |  | 
 **LogLevels** | Pointer to **map[string]StandardLevel** | Mapping of identifiers to Standard Log Level values | [optional] 
@@ -64,6 +64,16 @@ SetClientId sets ClientId field to given value.
 
 HasClientId returns a boolean if a field has been set.
 
+### SetClientIdNil
+
+`func (o *ClientLogConfigurationExpiration) SetClientIdNil(b bool)`
+
+ SetClientIdNil sets the value for ClientId to be an explicit nil
+
+### UnsetClientId
+`func (o *ClientLogConfigurationExpiration) UnsetClientId()`
+
+UnsetClientId ensures that no value is present for ClientId, not even an explicit nil
 ### GetExpiration
 
 `func (o *ClientLogConfigurationExpiration) GetExpiration() SailPointTime`

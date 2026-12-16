@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 **Subtype** | **string** | The subtype value associated to the machine identity | 
 **Owners** | Pointer to [**NullableMachineIdentityDtoOwners**](machine-identity-dto-owners) |  | [optional] 
 **SourceId** | Pointer to **string** | The source id associated to the machine identity | [optional] 
-**Uuid** | Pointer to **string** | The UUID associated to the machine identity directly aggregated from a source | [optional] 
+**Uuid** | Pointer to **NullableString** | The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually. | [optional] 
 
 ## Methods
 
@@ -326,4 +326,14 @@ SetUuid sets Uuid field to given value.
 
 HasUuid returns a boolean if a field has been set.
 
+### SetUuidNil
+
+`func (o *MachineIdentity) SetUuidNil(b bool)`
+
+ SetUuidNil sets the value for Uuid to be an explicit nil
+
+### UnsetUuid
+`func (o *MachineIdentity) UnsetUuid()`
+
+UnsetUuid ensures that no value is present for Uuid, not even an explicit nil
 

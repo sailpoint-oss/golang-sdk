@@ -30,7 +30,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **NullableString** | The work item name | [optional] 
 **Completed** | Pointer to **NullableTime** | The time at which the work item completed | [optional] 
 **NumItems** | Pointer to **NullableInt32** | The number of items in the work item | [optional] 
-**Form** | Pointer to [**WorkItemsForm**](work-items-form) |  | [optional] 
+**Form** | Pointer to [**NullableFormDetails**](form-details) |  | [optional] 
 **Errors** | Pointer to **[]string** | An array of errors that ocurred during the work item | [optional] 
 
 ## Methods
@@ -519,20 +519,20 @@ HasNumItems returns a boolean if a field has been set.
 UnsetNumItems ensures that no value is present for NumItems, not even an explicit nil
 ### GetForm
 
-`func (o *WorkItems) GetForm() WorkItemsForm`
+`func (o *WorkItems) GetForm() FormDetails`
 
 GetForm returns the Form field if non-nil, zero value otherwise.
 
 ### GetFormOk
 
-`func (o *WorkItems) GetFormOk() (*WorkItemsForm, bool)`
+`func (o *WorkItems) GetFormOk() (*FormDetails, bool)`
 
 GetFormOk returns a tuple with the Form field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetForm
 
-`func (o *WorkItems) SetForm(v WorkItemsForm)`
+`func (o *WorkItems) SetForm(v FormDetails)`
 
 SetForm sets Form field to given value.
 
@@ -542,6 +542,16 @@ SetForm sets Form field to given value.
 
 HasForm returns a boolean if a field has been set.
 
+### SetFormNil
+
+`func (o *WorkItems) SetFormNil(b bool)`
+
+ SetFormNil sets the value for Form to be an explicit nil
+
+### UnsetForm
+`func (o *WorkItems) UnsetForm()`
+
+UnsetForm ensures that no value is present for Form, not even an explicit nil
 ### GetErrors
 
 `func (o *WorkItems) GetErrors() []string`

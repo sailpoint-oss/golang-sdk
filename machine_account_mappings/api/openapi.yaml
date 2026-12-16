@@ -60,7 +60,7 @@ paths:
           type: string
         style: simple
       responses:
-        "200":
+        "204":
           description: No content - indicates the request was successful but there
             is no content to be returned in the response.
         "400":
@@ -330,7 +330,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AttributeMappings'
+              items:
+                $ref: '#/components/schemas/AttributeMappings'
+              type: array
+        description: The list of machine account attribute mappings for the source.
         required: true
       responses:
         "200":
@@ -441,7 +444,10 @@ paths:
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/AttributeMappings'
+              items:
+                $ref: '#/components/schemas/AttributeMappings'
+              type: array
+        description: The list of machine account attribute mappings for the source.
         required: true
       responses:
         "200":
@@ -751,11 +757,16 @@ components:
       type: object
     listMachineAccountMappingsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listMachineAccountMappingsV1_429_response:
       example:

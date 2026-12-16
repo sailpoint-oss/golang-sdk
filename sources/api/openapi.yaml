@@ -7290,10 +7290,8 @@ paths:
       - Sources
   /sources/v1/{sourceId}/upload-connector-file:
     post:
-      description: |-
-        This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
-
-        **This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
+      description: This uploads a supplemental source connector file (like jdbc driver
+        jars) to a source's S3 bucket. This also sends ETS and Audit events.
       operationId: importConnectorFileV1
       parameters:
       - description: The Source id.
@@ -7383,6 +7381,12 @@ paths:
       - Sources
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 20
+        intervalSeconds: 600
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 20 requests per
+          10 minutes.
   /sources/v1/{sourceId}/connections:
     get:
       description: "Use this API to get all dependent Profiles, Attributes, Applications\
@@ -7872,6 +7876,7 @@ paths:
       description: |
         This API can be used to get Password Policy in IdentityNow for the specified Source.
         Source must support PASSWORD feature.
+        If the source does not exist, the API returns an empty list.
       operationId: listPasswordPolicyHoldersOnSourceV1
       parameters:
       - description: The Source id
@@ -7966,24 +7971,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -8024,6 +8011,7 @@ paths:
       description: |
         This API can be used to set up or update Password Policy in IdentityNow for the specified Source.
         Source must support PASSWORD feature.
+        If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
       operationId: updatePasswordPolicyHoldersV1
       parameters:
       - description: The Source id
@@ -8080,24 +8068,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -8164,9 +8134,15 @@ paths:
         "400":
           content:
             application/json:
+              example:
+                errorName: IllegalArgumentException
+                errorMessage: Test connection not allowed for flat file sources
+                trackingId: d74eaa19716442758a47acde73a244a8
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+                $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+          description: "Client Error - Returned if the request is invalid, for example\
+            \ when the source type does not support this operation. The body is either\
+            \ the standard error response or a connector error response."
         "401":
           content:
             application/json:
@@ -8195,21 +8171,15 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                errorName: NotFoundException
+                errorMessage: Application with ID or name 2c9180835d191a86015d28455b4a2329
+                  was not found.
+                trackingId: d74eaa19716442758a47acde73a244a8
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+          description: Not Found - Returned if the source does not exist. The body
+            is either the standard error response or a connector error response.
         "429":
           content:
             application/json:
@@ -8277,9 +8247,15 @@ paths:
         "400":
           content:
             application/json:
+              example:
+                errorName: IllegalArgumentException
+                errorMessage: Test connection not allowed for flat file sources
+                trackingId: d74eaa19716442758a47acde73a244a8
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+                $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+          description: "Client Error - Returned if the request is invalid, for example\
+            \ when the source type does not support this operation. The body is either\
+            \ the standard error response or a connector error response."
         "401":
           content:
             application/json:
@@ -8308,21 +8284,15 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                errorName: NotFoundException
+                errorMessage: Application with ID or name 2c9180835d191a86015d28455b4a2329
+                  was not found.
+                trackingId: d74eaa19716442758a47acde73a244a8
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+          description: Not Found - Returned if the source does not exist. The body
+            is either the standard error response or a connector error response.
         "429":
           content:
             application/json:
@@ -8384,9 +8354,15 @@ paths:
         "400":
           content:
             application/json:
+              example:
+                errorName: IllegalArgumentException
+                errorMessage: Test connection not allowed for flat file sources
+                trackingId: d74eaa19716442758a47acde73a244a8
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+                $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+          description: "Client Error - Returned if the request is invalid, for example\
+            \ when the source type does not support this operation. The body is either\
+            \ the standard error response or a connector error response."
         "401":
           content:
             application/json:
@@ -8415,21 +8391,15 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                errorName: NotFoundException
+                errorMessage: Application with ID or name 2c9180835d191a86015d28455b4a2329
+                  was not found.
+                trackingId: d74eaa19716442758a47acde73a244a8
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+          description: Not Found - Returned if the source does not exist. The body
+            is either the standard error response or a connector error response.
         "429":
           content:
             application/json:
@@ -8493,9 +8463,15 @@ paths:
         "400":
           content:
             application/json:
+              example:
+                errorName: IllegalArgumentException
+                errorMessage: Test connection not allowed for flat file sources
+                trackingId: d74eaa19716442758a47acde73a244a8
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+                $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+          description: "Client Error - Returned if the request is invalid, for example\
+            \ when the source type does not support this operation. The body is either\
+            \ the standard error response or a connector error response."
         "401":
           content:
             application/json:
@@ -8524,21 +8500,15 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                errorName: NotFoundException
+                errorMessage: Application with ID or name 2c9180835d191a86015d28455b4a2329
+                  was not found.
+                trackingId: d74eaa19716442758a47acde73a244a8
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+          description: Not Found - Returned if the source does not exist. The body
+            is either the standard error response or a connector error response.
         "429":
           content:
             application/json:
@@ -8600,7 +8570,7 @@ paths:
         schema:
           enum:
           - de
-          - "false"
+          - "no"
           - fi
           - sv
           - ru
@@ -8712,8 +8682,9 @@ paths:
       - ORG_ADMIN
   /sources/v1/{sourceId}/native-change-detection-config:
     delete:
-      description: Deletes the native change detection configuration for the source
-        specified by the given ID.
+      description: "Deletes the native change detection configuration for the source\
+        \ specified by the given ID. If the source does not exist, the API returns\
+        \ 400 with detail code 400.1.404 (referenced object not found)."
       operationId: deleteNativeChangeDetectionConfigV1
       parameters:
       - description: The source id
@@ -8761,24 +8732,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -8815,8 +8768,9 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
     get:
-      description: This API returns the existing native change detection configuration
-        for a source specified by the given ID.
+      description: "This API returns the existing native change detection configuration\
+        \ for a source specified by the given ID. If the source does not exist, the\
+        \ API returns 400 with detail code 400.1.404 (referenced object not found)."
       operationId: getNativeChangeDetectionConfigV1
       parameters:
       - description: The source id
@@ -8867,24 +8821,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -8979,24 +8915,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -9729,7 +9647,20 @@ paths:
                   dataJson: "{\"sourceId\":\"2c918083746f642c01746f990884012a\"}"
               schema:
                 $ref: '#/components/schemas/SourceSyncJob'
-          description: A Source Sync job
+          description: "The synchronization started. When the feature flag GOV_ARSENAL_ENABLE_SOURCE_ACCOUNTS_EVENT_UPDATES\
+            \ is on, the body is empty and the `X-Total-Count` header gives the number\
+            \ of accounts to synchronize (0 when the source has no accounts). When\
+            \ the flag is off, the body is the Source Sync job."
+          headers:
+            X-Total-Count:
+              description: The number of accounts that the synchronization processes.
+                Returned only when the body is empty.
+              example: 42
+              explode: false
+              schema:
+                format: int64
+                type: integer
+              style: simple
         "400":
           content:
             application/json:
@@ -9813,6 +9744,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 3
+        intervalSeconds: 86400
+        type: url
+        description: This endpoint has a rate limit of 3 requests per day for each
+          client ID and resource URL.
   /sources/v1/{id}/entitlement-request-config:
     get:
       description: |-
@@ -10316,7 +10253,7 @@ paths:
         description: The JSONPatch payload used to update the object.
         required: true
       responses:
-        "200":
+        "202":
           content:
             application/json:
               example:
@@ -10326,8 +10263,8 @@ paths:
                   comments: ALL
               schema:
                 $ref: '#/components/schemas/AccountDeleteConfigDto'
-          description: This response indicates the PATCH operation succeeded and the
-            API returns the updated AccountDeleteConfigDto object.
+          description: This response indicates the PATCH operation was accepted and
+            the API returns the updated AccountDeleteConfigDto object.
         "400":
           content:
             application/json:
@@ -10416,7 +10353,7 @@ paths:
   /sources/v1/{sourceId}/approval-config/account-delete:
     get:
       description: |
-        The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object.
+        The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration.
       operationId: getAccountDeleteApprovalConfigV1
       parameters:
       - description: The Source id
@@ -10468,24 +10405,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -10551,7 +10470,7 @@ paths:
         description: The JSONPatch payload used to update the object.
         required: true
       responses:
-        "200":
+        "202":
           content:
             application/json:
               example:
@@ -10561,8 +10480,8 @@ paths:
                   comments: ALL
               schema:
                 $ref: '#/components/schemas/AccountDeleteConfigDto'
-          description: This response indicates the PATCH operation succeeded and the
-            API returns the updated AccountDeleteConfigDto object.
+          description: This response indicates the PATCH operation was accepted and
+            the API returns the updated AccountDeleteConfigDto object.
         "400":
           content:
             application/json:
@@ -10594,24 +10513,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -10774,8 +10675,35 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: Internal Server Error - Returned if there is an unexpected error.
+    connector-400:
+      content:
+        application/json:
+          example:
+            errorName: IllegalArgumentException
+            errorMessage: Test connection not allowed for flat file sources
+            trackingId: d74eaa19716442758a47acde73a244a8
+          schema:
+            $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+      description: "Client Error - Returned if the request is invalid, for example\
+        \ when the source type does not support this operation. The body is either\
+        \ the standard error response or a connector error response."
+    connector-404:
+      content:
+        application/json:
+          example:
+            errorName: NotFoundException
+            errorMessage: Application with ID or name 2c9180835d191a86015d28455b4a2329
+              was not found.
+            trackingId: d74eaa19716442758a47acde73a244a8
+          schema:
+            $ref: '#/components/schemas/testSourceConnectionV1_400_response'
+      description: Not Found - Returned if the source does not exist. The body is
+        either the standard error response or a connector error response.
   schemas:
     ManagerCorrelationMapping:
+      example:
+        accountAttributeName: manager
+        identityAttributeName: manager
       properties:
         accountAttributeName:
           description: Name of the attribute to use for manager correlation. The value
@@ -10823,6 +10751,11 @@ components:
         * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM
         * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM
         * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM
+        * APPLICATION_DISCOVERY: The source supports application discovery.
+        * DELETE: The source supports deleting accounts.
+        * AI_AGENT_AGGREGATION: The source can aggregate AI agents.
+        * TICKETS_PROVISIONING: The source provisions through tickets.
+        * MACHINE_IDENTITY_AGGREGATION: The source can aggregate machine identities.
       example:
       - PROVISIONING
       - NO_PERMISSIONS_PROVISIONING
@@ -10862,9 +10795,104 @@ components:
         - USES_UUID
         - APPLICATION_DISCOVERY
         - DELETE
+        - AI_AGENT_AGGREGATION
+        - TICKETS_PROVISIONING
+        - MACHINE_IDENTITY_AGGREGATION
         example: AUTHENTICATE
         type: string
       type: array
+    AggregationFile:
+      description: A file that was uploaded to a source for a delimited file aggregation.
+      example:
+        bucket: bucket
+        expired: false
+        name: employees.csv
+        expiry: 2026-08-22T00:00Z
+        uploadTime: 2025-12-11T15:54:48.272551Z
+        key: acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv
+      properties:
+        name:
+          description: Name of the uploaded file.
+          example: employees.csv
+          nullable: true
+          type: string
+        key:
+          description: Storage key of the uploaded file.
+          example: acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv
+          nullable: true
+          type: string
+        uploadTime:
+          description: Date-time when the file was uploaded.
+          example: 2025-12-11T15:54:48.272551Z
+          format: date-time
+          nullable: true
+          type: string
+        expiry:
+          description: "Date-time when the stored file expires. This is null when\
+            \ the file does not expire. The value can have no seconds, for example\
+            \ `2026-08-22T00:00Z`."
+          example: 2026-08-22T00:00Z
+          nullable: true
+          type: string
+        expired:
+          default: false
+          description: True if the stored file has expired.
+          example: false
+          type: boolean
+        bucket:
+          description: Storage bucket of the file. This is null when the default bucket
+            is used.
+          nullable: true
+          type: string
+          example: null
+      title: Aggregation File
+      type: object
+    SourceResponseMeta:
+      description: Information about how a source response was built.
+      example:
+        skippedFields:
+        - managementWorkgroup
+        additionalFields:
+        - schemas
+        - connectorAttributes
+        warnings:
+        - id: WORKGROUP_NOT_FOUND
+          type: GOVERNANCE_GROUP
+          message: The management workgroup was not found.
+          statusCode: 404
+        - id: WORKGROUP_NOT_FOUND
+          type: GOVERNANCE_GROUP
+          message: The management workgroup was not found.
+          statusCode: 404
+      properties:
+        warnings:
+          description: "Warnings that tell that optional data was not available, for\
+            \ example that the workgroup name could not be read."
+          items:
+            $ref: '#/components/schemas/SourceResponseMeta_warnings_inner'
+          nullable: true
+          type: array
+        skippedFields:
+          description: Names of the fields that were skipped because of errors or
+            warnings.
+          example:
+          - managementWorkgroup
+          items:
+            type: string
+          nullable: true
+          type: array
+        additionalFields:
+          description: Names of the fields that are available with the full detail
+            level but are left out of this (slim) response.
+          example:
+          - schemas
+          - connectorAttributes
+          items:
+            type: string
+          nullable: true
+          type: array
+      title: Source Response Meta
+      type: object
     Source:
       example:
         cluster:
@@ -10877,6 +10905,13 @@ components:
         type: OpenLDAP - Direct
         connectorClass: sailpoint.connector.LDAPConnector
         connectionType: file
+        accountsFile:
+          bucket: bucket
+          expired: false
+          name: employees.csv
+          expiry: 2026-08-22T00:00Z
+          uploadTime: 2025-12-11T15:54:48.272551Z
+          key: acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv
         features:
         - PROVISIONING
         - NO_PERMISSIONS_PROVISIONING
@@ -10903,6 +10938,14 @@ components:
           name: My Management Workgroup
           id: 2c91808568c529c60168cca6f90c2222
           type: GOVERNANCE_GROUP
+        entitlementFiles:
+          group:
+            name: demo_source_entitlements.csv
+            key: gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv
+            uploadTime: 2026-08-14T15:21:23.966313491Z
+            expiry: 2026-08-22T00:00Z
+            expired: true
+            bucket: null
         accountCorrelationRule:
           name: Example Rule
           id: 2c918085708c274401708c2a8a760001
@@ -10925,6 +10968,21 @@ components:
           type: ACCOUNT_CORRELATION_CONFIG
         connector: active-directory
         healthy: true
+        meta:
+          skippedFields:
+          - managementWorkgroup
+          additionalFields:
+          - schemas
+          - connectorAttributes
+          warnings:
+          - id: WORKGROUP_NOT_FOUND
+            type: GOVERNANCE_GROUP
+            message: The management workgroup was not found.
+            statusCode: 404
+          - id: WORKGROUP_NOT_FOUND
+            type: GOVERNANCE_GROUP
+            message: The management workgroup was not found.
+            statusCode: 404
         schemas:
         - type: CONNECTOR_SCHEMA
           id: 2c9180835d191a86015d28455b4b232a
@@ -11028,6 +11086,11 @@ components:
             * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM
             * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM
             * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM
+            * APPLICATION_DISCOVERY: The source supports application discovery.
+            * DELETE: The source supports deleting accounts.
+            * AI_AGENT_AGGREGATION: The source can aggregate AI agents.
+            * TICKETS_PROVISIONING: The source provisions through tickets.
+            * MACHINE_IDENTITY_AGGREGATION: The source can aggregate machine identities.
           example:
           - PROVISIONING
           - NO_PERMISSIONS_PROVISIONING
@@ -11067,6 +11130,9 @@ components:
             - USES_UUID
             - APPLICATION_DISCOVERY
             - DELETE
+            - AI_AGENT_AGGREGATION
+            - TICKETS_PROVISIONING
+            - MACHINE_IDENTITY_AGGREGATION
             example: AUTHENTICATE
             type: string
           type: array
@@ -11173,6 +11239,27 @@ components:
           example: CredentialProvider
           nullable: true
           type: string
+        accountsFile:
+          $ref: '#/components/schemas/Source_accountsFile'
+        entitlementFiles:
+          additionalProperties:
+            $ref: '#/components/schemas/AggregationFile'
+          description: "The last entitlements files that were uploaded to the source\
+            \ for a delimited file aggregation, by entitlement type (schema object\
+            \ type). This is null when no entitlements file was uploaded."
+          example:
+            group:
+              name: demo_source_entitlements.csv
+              key: gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv
+              uploadTime: 2026-08-14T15:21:23.966313491Z
+              expiry: 2026-08-22T00:00Z
+              expired: true
+              bucket: null
+          nullable: true
+          readOnly: true
+          type: object
+        meta:
+          $ref: '#/components/schemas/Source_meta'
       required:
       - connector
       - name
@@ -11321,6 +11408,7 @@ components:
       - EDIT_GROUP
       - UNLOCK
       - CHANGE_PASSWORD
+      - CREATE_MACHINE_ACCOUNT
       example: CREATE
       nullable: false
       type: string
@@ -11346,11 +11434,13 @@ components:
           type: string
         transform:
           default: {}
-          description: The transform to apply to the field
+          description: The transform to apply to the field. This is null when the
+            field has no transform.
           example:
             type: rule
             attributes:
               name: Create Unique LDAP Attribute
+          nullable: true
           type: object
         attributes:
           description: Attributes required for the transform
@@ -11368,7 +11458,7 @@ components:
           type: boolean
         type:
           description: |
-            The type of the attribute.
+            The type of the attribute. This is null when no type is set.
 
             string: For text-based data.
 
@@ -11389,6 +11479,7 @@ components:
           - boolean
           - secret
           example: string
+          nullable: true
           type: string
         isMultiValued:
           default: false
@@ -11437,9 +11528,11 @@ components:
           nullable: true
           type: string
         description:
-          description: the description of the provisioning policy
+          description: the description of the provisioning policy. This is null when
+            the policy has no description.
           example: this provisioning policy creates access based on an identity going
             inactive
+          nullable: true
           type: string
         usageType:
           $ref: '#/components/schemas/UsageType'
@@ -11514,11 +11607,13 @@ components:
           type: string
         transform:
           default: {}
-          description: The transform to apply to the field
+          description: The transform to apply to the field. This is null when the
+            field has no transform.
           example:
             type: rule
             attributes:
               name: Create Unique LDAP Attribute
+          nullable: true
           type: object
         attributes:
           description: Attributes required for the transform
@@ -11536,7 +11631,7 @@ components:
           type: boolean
         type:
           description: |
-            The type of the attribute.
+            The type of the attribute. This is null when no type is set.
 
             string: For text-based data.
 
@@ -11557,6 +11652,7 @@ components:
           - boolean
           - secret
           example: string
+          nullable: true
           type: string
         isMultiValued:
           default: false
@@ -11617,9 +11713,11 @@ components:
           nullable: true
           type: string
         description:
-          description: the description of the provisioning policy
+          description: the description of the provisioning policy. This is null when
+            the policy has no description.
           example: this provisioning policy creates access based on an identity going
             inactive
+          nullable: true
           type: string
         usageType:
           $ref: '#/components/schemas/Usagetypev2'
@@ -11811,8 +11909,10 @@ components:
         schema:
           $ref: '#/components/schemas/AttributeDefinition_schema'
         description:
-          description: A human-readable description of the attribute.
+          description: A human-readable description of the attribute. This is null
+            when the attribute has no description.
           example: SAM Account Name
+          nullable: true
           type: string
         isMulti:
           default: false
@@ -11829,6 +11929,12 @@ components:
           description: |
             Flag indicating whether or not the attribute represents a group.
             This can only be `true` if `isEntitlement` is also `true` **and** there is a schema defined for the attribute..
+          example: false
+          type: boolean
+        isManaged:
+          default: false
+          description: Flag indicating whether or not the attribute is a managed attribute
+            (its values are kept as entitlements).
           example: false
           type: boolean
       title: Attribute Definition
@@ -11936,6 +12042,11 @@ components:
             * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM
             * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM
             * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM
+            * APPLICATION_DISCOVERY: The source supports application discovery.
+            * DELETE: The source supports deleting accounts.
+            * AI_AGENT_AGGREGATION: The source can aggregate AI agents.
+            * TICKETS_PROVISIONING: The source provisions through tickets.
+            * MACHINE_IDENTITY_AGGREGATION: The source can aggregate machine identities.
           example:
           - PROVISIONING
           - NO_PERMISSIONS_PROVISIONING
@@ -11975,6 +12086,9 @@ components:
             - USES_UUID
             - APPLICATION_DISCOVERY
             - DELETE
+            - AI_AGENT_AGGREGATION
+            - TICKETS_PROVISIONING
+            - MACHINE_IDENTITY_AGGREGATION
             example: AUTHENTICATE
             type: string
           type: array
@@ -12253,18 +12367,26 @@ components:
       example:
         cronExpression: "0 0 5,13,21 * * ?"
         type: ACCOUNT_AGGREGATION
+        config:
+          datasetIds: []
       properties:
         type:
           description: The type of the Schedule.
           enum:
           - ACCOUNT_AGGREGATION
           - GROUP_AGGREGATION
+          - APP_DISCOVERY
+          - AI_AGENT_AGGREGATION
+          - APPLICATION_DISCOVERY
+          - MACHINE_IDENTITY_AGGREGATION
           example: ACCOUNT_AGGREGATION
           type: string
         cronExpression:
           description: The cron expression of the schedule.
           example: "0 0 5,13,21 * * ?"
           type: string
+        config:
+          $ref: '#/components/schemas/Schedule_3_config'
       required:
       - cronExpression
       - type
@@ -12277,16 +12399,24 @@ components:
         pod: megapod-useast1
         org: denali-cjh
         name: Source1234
+        externalId: "34340"
         isAuthoritative: false
         id: 2c91808568c529c60168cca6f90c1324
         type: OpenLDAP - Direct
         isCluster: false
         status: SOURCE_STATE_UNCHECKED_SOURCE
+        since: 2025-03-28T05:08:35.109Z
       properties:
         id:
           description: the id of the Source
           example: 2c91808568c529c60168cca6f90c1324
           readOnly: true
+          type: string
+        externalId:
+          description: External (legacy numeric) ID of the source. This is null for
+            a source that has no external ID yet.
+          example: "34340"
+          nullable: true
           type: string
         type:
           description: "Specifies the type of system being managed e.g. Active Directory,\
@@ -12338,6 +12468,12 @@ components:
           - SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS
           - SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT
           example: SOURCE_STATE_UNCHECKED_SOURCE
+          type: string
+        since:
+          description: Date-time when the source got its current health status.
+          example: 2025-03-28T05:08:35.109Z
+          format: date-time
+          nullable: true
           type: string
       title: Source Health Dto
       type: object
@@ -12538,6 +12674,38 @@ components:
       type: object
     SourceConnectionsDto:
       example:
+        pendingCisTasks: []
+        accessProfiles:
+        - owner:
+            type: IDENTITY
+            id: 2c918085840ffd5201841b62859f2d1f
+            name: John Doe
+          created: 2025-01-14T14:50:51.437243Z
+          name: Corporate Directory Access
+          description: Access to the corporate directory.
+          modified: 2025-01-14T15:00:32.490286Z
+          id: 251de6d43a0943159a054a2d5aff915b
+          requestable: false
+          source:
+            type: SOURCE
+            id: 2c91808779ecf55c0179f11698a03905
+            name: Active Directory
+          enabled: true
+        - owner:
+            type: IDENTITY
+            id: 2c918085840ffd5201841b62859f2d1f
+            name: John Doe
+          created: 2025-01-14T14:50:51.437243Z
+          name: Corporate Directory Access
+          description: Access to the corporate directory.
+          modified: 2025-01-14T15:00:32.490286Z
+          id: 251de6d43a0943159a054a2d5aff915b
+          requestable: false
+          source:
+            type: SOURCE
+            id: 2c91808779ecf55c0179f11698a03905
+            name: Active Directory
+          enabled: true
         identityProfiles:
         - name: ODS-Identity-Profile
           id: 76cfddb62818416f816bc494410f46c4
@@ -12608,6 +12776,8 @@ components:
         mappingProfiles:
         - ODS-AD-Profile
         - ODS-Profile2
+        activeCertifications:
+        - 2c9180835d191a86015d28455b4a2329
         credentialProfiles:
         - "[\"Profile ODS\"]"
         - "[\"Profile ODS\"]"
@@ -12623,6 +12793,15 @@ components:
           ,\"manager\",\"telephoneNumber\"]"
         - "[\"sAMAccountName\",\"mail\",\"sn\",\"givenName\",\"displayName\",\"employeeNumber\"\
           ,\"manager\",\"telephoneNumber\"]"
+        provisioningPolicies:
+        - sourceId: 2c9180835d191a86015d28455b4a2329
+          provisioningPolicyName: Account Create Policy
+          sourceName: Corporate Active Directory
+          provisioningPolicyUsageType: CREATE
+        - sourceId: 2c9180835d191a86015d28455b4a2329
+          provisioningPolicyName: Account Create Policy
+          sourceName: Corporate Active Directory
+          provisioningPolicyUsageType: CREATE
       properties:
         identityProfiles:
           description: The IdentityProfile attached to this source
@@ -12675,8 +12854,41 @@ components:
             $ref: '#/components/schemas/DependantAppConnections'
           type: array
         missingDependents:
+          description: "Dependencies that could not be checked, with the reason. This\
+            \ is null when every dependency was checked."
           items:
             $ref: '#/components/schemas/DependantConnectionsMissingDto'
+          nullable: true
+          type: array
+        accessProfiles:
+          description: Access profiles that use entitlements of this source.
+          items:
+            $ref: '#/components/schemas/SourceConnectionsDto_accessProfiles_inner'
+          nullable: true
+          type: array
+        pendingCisTasks:
+          description: Pending tasks in the identity cube store (CIS) that use this
+            source. This is null when the pending tasks were not checked.
+          example: []
+          items:
+            type: string
+          nullable: true
+          type: array
+        provisioningPolicies:
+          description: Provisioning policies of other sources that refer to this source.
+          items:
+            $ref: '#/components/schemas/SourceConnectionsDto_provisioningPolicies_inner'
+          nullable: true
+          type: array
+        activeCertifications:
+          description: IDs of active certifications that contain items of this source.
+            This is null when the active certifications were not checked; missingDependents
+            then tells why.
+          example:
+          - 2c9180835d191a86015d28455b4a2329
+          items:
+            type: string
+          nullable: true
           type: array
       title: Source Connections Dto
       type: object
@@ -12717,14 +12929,16 @@ components:
       description: Source configuration information that is used by correlation process.
       example:
         attributeAssignments:
-        - filterString: first_name == "John"
+        - sequence: 1
+          filterString: first_name == "John"
           ignoreCase: false
           complex: false
           property: first_name
           value: firstName
           operation: EQ
           matchMode: ANYWHERE
-        - filterString: first_name == "John"
+        - sequence: 1
+          filterString: first_name == "John"
           ignoreCase: false
           complex: false
           property: first_name
@@ -12855,6 +13069,25 @@ components:
           readOnly: true
           type: object
       title: Status Response
+      type: object
+    ConnectorErrorResponse:
+      description: "Error body that the connector service returns for some errors,\
+        \ for example when the source does not exist or does not support the operation."
+      properties:
+        errorName:
+          description: Name of the error.
+          example: NotFoundException
+          type: string
+        errorMessage:
+          description: Description of the error.
+          example: Application with ID or name 2c9180835d191a86015d28455b4a2329 was
+            not found.
+          type: string
+        trackingId:
+          description: Unique tracking ID of the error.
+          example: d74eaa19716442758a47acde73a244a8
+          type: string
+      title: Connector Error Response
       type: object
     ResourceObjectsRequest:
       description: Request model for peek resource objects from source connectors.
@@ -13085,6 +13318,8 @@ components:
           <Application connector="sailpoint.connector.OpenConnectorAdapter" name="custom Atlassian Suite - Cloud" type="custom Atlassian Suite - Cloud"/>
         uploadedFiles:
         - pod/org/connectorFiles/testconnector/test1.jar
+        featureDependentSchemaAttributes: "{\"dynamicSchemaAttributes\": [{\"nativeObjectType\"\
+          : \"User\", \"attributes\": []}]}"
         translationProperties:
           de: |-
             # Copyright (C) 2024 SailPoint Technologies, Inc.  All rights reserved.
@@ -13110,8 +13345,23 @@ components:
             SchemaAttribute=Schema-Attribut
             JSONpath=JSON-Pfad
             ShortDesc=Das Integrationsmodul IdentityNow f\u00fcr Delinea Secret Server On-Premise bietet die M\u00f6glichkeit einer tiefen Governance f\u00fcr Konten und Gruppen. Es unterst\u00fctzt au\u00dferdem das End-to-End-Lebenszyklus-Management.
+        expressSetupConfig: ""
         directConnect: true
         className: class name
+        machineClassificationCriteria:
+          operation: OR
+          ignoreCase: false
+          dataType: null
+          attribute: null
+          value: null
+          children:
+          - operation: EQUALS
+            ignoreCase: false
+            dataType: null
+            attribute: objectType
+            value: msDS-ManagedServiceAccount
+            children: null
+        accountCorrelationConfig: accountCorrelationConfig
         type: ServiceNow
         fileUpload: true
         provisioningPolicies:
@@ -13315,6 +13565,43 @@ components:
           - RELEASED
           example: RELEASED
           type: string
+        machineClassificationCriteria:
+          description: "Criteria from the connector that classify accounts of the\
+            \ source as machine accounts. This is a tree of conditions (operation,\
+            \ attribute, value and children). This is null when the connector has\
+            \ no machine classification criteria."
+          example:
+            operation: OR
+            ignoreCase: false
+            dataType: null
+            attribute: null
+            value: null
+            children:
+            - operation: EQUALS
+              ignoreCase: false
+              dataType: null
+              attribute: objectType
+              value: msDS-ManagedServiceAccount
+              children: null
+          nullable: true
+        featureDependentSchemaAttributes:
+          description: "Schema attributes that the connector adds when some features\
+            \ are enabled, as configured in the connector. This is null when the connector\
+            \ has none."
+          example: "{\"dynamicSchemaAttributes\": [{\"nativeObjectType\": \"User\"\
+            , \"attributes\": []}]}"
+          nullable: true
+        expressSetupConfig:
+          description: Express setup configuration of the connector. This is null
+            when the connector has no express setup.
+          nullable: true
+          example: null
+        accountCorrelationConfig:
+          description: Default account correlation configuration of the connector.
+            This is null when the connector has no default account correlation configuration.
+          nullable: true
+          type: string
+          example: null
       title: Connector Detail
       type: object
     NativeChangeDetectionConfig:
@@ -13332,6 +13619,7 @@ components:
         - phoneNumber
         - objectType
         - servicePrincipalName
+        caseSensitive: true
         allNonEntitlementAttributes: false
         allEntitlements: false
         enabled: true
@@ -13355,6 +13643,12 @@ components:
             - ACCOUNT_DELETED
             type: string
           type: array
+        caseSensitive:
+          default: true
+          description: A flag indicating that attribute values are compared case-sensitively
+            when Native Change Detection looks for changes.
+          example: true
+          type: boolean
         allEntitlements:
           default: false
           description: A flag indicating that all entitlements participate in Native
@@ -13726,11 +14020,11 @@ components:
     LoadAccountsTask:
       example:
         task:
-          created: 2000-01-23T04:56:07.000+00:00
+          created: 1599516840364
           description: Aggregate from the specified application
-          completed: 2000-01-23T04:56:07.000+00:00
+          completed: 1599516841137
           type: QUARTZ
-          launched: 2000-01-23T04:56:07.000+00:00
+          launched: 1599516840521
           parentName: Audit Report
           name: Cloud Account Aggregation
           messages: []
@@ -13738,6 +14032,8 @@ components:
           attributes:
             appId: c31386cb18bb403cbb6df4c86294ff82
             optimizedAggregation: enabled
+            eventId: -1
+            isExecutedByOrgAdmin: "true"
           returns:
           - - displayLabel: TASK_OUT_ACCOUNT_AGGREGATION_APPLICATIONS
               attributeName: applications
@@ -14220,14 +14516,22 @@ components:
         accessRequestConfig:
           $ref: '#/components/schemas/SourceEntitlementAccessRequestConfig'
         revocationRequestConfig:
-          $ref: '#/components/schemas/SourceEntitlementRevocationRequestConfig'
+          $ref: '#/components/schemas/SourceEntitlementRequestConfig_revocationRequestConfig'
       title: Source Entitlement Request Config
       type: object
     LoadEntitlementTask:
       example:
-        uniqueName: Cloud Group Aggregation
         created: 2020-07-11T21:23:15Z
         description: Aggregate from the specified application
+        completed: 2000-01-23T04:56:07.000+00:00
+        type: QUARTZ
+        launched: 2020-07-11T21:23:15.2Z
+        parentName: parentName
+        name: Cloud Group Aggregation
+        progress: Initializing...
+        messages: []
+        attributes:
+          appId: c31386cb18bb403cbb6df4c86294ff82
         returns:
         - displayLabel: TASK_OUT_ACCOUNT_GROUP_AGGREGATION_APPLICATIONS
           attributeName: applications
@@ -14240,7 +14544,7 @@ components:
         - displayLabel: TASK_OUT_ACCOUNT_GROUP_AGGREGATION_DELETED
           attributeName: groupsDeleted
         id: ef38f94347e94562b5bb8424a56397d8
-        type: QUARTZ
+        completionStatus: completionStatus
         launcher: John Doe
       properties:
         id:
@@ -14251,7 +14555,7 @@ components:
           description: Type of task this task represents
           example: QUARTZ
           type: string
-        uniqueName:
+        name:
           description: The name of the task
           example: Cloud Group Aggregation
           type: string
@@ -14268,6 +14572,53 @@ components:
           example: 2020-07-11T21:23:15Z
           format: date-time
           type: string
+        launched:
+          description: The date when the task was started. This is null when the task
+            has not started.
+          example: 2020-07-11T21:23:15.2Z
+          format: date-time
+          nullable: true
+          type: string
+        completed:
+          description: The date when the task completed. This is null when the task
+            has not completed.
+          format: date-time
+          nullable: true
+          type: string
+          example: null
+        parentName:
+          description: Name of the parent task. This is null when the task has no
+            parent.
+          nullable: true
+          type: string
+          example: null
+        progress:
+          description: Current state of the task. This is null when no progress is
+            reported.
+          example: Initializing...
+          nullable: true
+          type: string
+        completionStatus:
+          description: Completion status of the task (for example SUCCESS or ERROR).
+            This is null when the task has not completed.
+          nullable: true
+          type: string
+          example: null
+        messages:
+          description: "Messages of the task, usually warnings or errors."
+          example: []
+          items:
+            additionalProperties: true
+            type: object
+          nullable: true
+          type: array
+        attributes:
+          additionalProperties: true
+          description: Extra attributes of the task.
+          example:
+            appId: c31386cb18bb403cbb6df4c86294ff82
+          nullable: true
+          type: object
         returns:
           description: Return values from the task
           example:
@@ -14286,149 +14637,12 @@ components:
           type: array
       title: Load Entitlement Task
       type: object
-    ApprovalConfig:
-      description: Approval config Object
-      example:
-        timeoutConfig:
-          daysUntilTimeout: 2
-          enabled: true
-          timeoutResult: EXPIRED
-        requiresComment: ALL
-        cronTimezone:
-          offset: ""
-          location: America/New_York
-        fallbackApprover:
-          identityID: fdfda352157d4cc79bb749953131b457
-          type: MANAGER_OF
-        reminderConfig:
-          reminderCronSchedule: '@every 24h'
-          daysUntilFirstReminder: 0
-          maxReminders: 5
-          enabled: false
-        circumventApprovalProcess: false
-        escalationConfig:
-          escalationCronSchedule: '@every 72h'
-          escalationChain:
-          - identityType: IDENTITY
-            identityId: fdfda352157d4cc79bb749953131b457
-          - identityType: IDENTITY
-            identityId: fdfda352157d4cc79bb749953131b457
-          daysUntilFirstEscalation: 2
-          enabled: true
-        serialChain:
-        - identityType: IDENTITY
-          identityId: 2c9180858090ea8801809a0465e829da
-        - identityType: IDENTITY
-          identityId: 2c9180858090ea8801809a0465e829da
-        machineIdentityManagerAssignment: MACHINE_IDENTITY_OWNER
-        autoApprove: "OFF"
-      properties:
-        reminderConfig:
-          $ref: '#/components/schemas/ApprovalConfig_reminderConfig'
-        escalationConfig:
-          $ref: '#/components/schemas/ApprovalConfig_escalationConfig'
-        timeoutConfig:
-          $ref: '#/components/schemas/ApprovalConfig_timeoutConfig'
-        cronTimezone:
-          $ref: '#/components/schemas/ApprovalConfig_cronTimezone'
-        serialChain:
-          description: If the approval request has an approvalCriteria of SERIAL this
-            chain will be used to determine the assignment order.
-          items:
-            $ref: '#/components/schemas/ApprovalConfig_serialChain_inner'
-          type: array
-        requiresComment:
-          description: Determines whether a comment is required when approving or
-            rejecting the approval request.
-          enum:
-          - APPROVAL
-          - REJECTION
-          - ALL
-          - "OFF"
-          example: ALL
-          type: string
-        fallbackApprover:
-          $ref: '#/components/schemas/ApprovalConfig_fallbackApprover'
-        machineIdentityManagerAssignment:
-          default: MANAGER_OF_REQUESTER
-          description: Specifies how to treat the identity type "MANAGER_OF" when
-            the requestee is a machine identity.
-          enum:
-          - MANAGER_OF_REQUESTER
-          - MACHINE_IDENTITY_OWNER
-          - MANAGER_OF_MACHINE_IDENTITY_OWNER
-          - REQUESTED_TARGET_OWNER
-          - MANAGER_OF_REQUESTED_TARGET_OWNER
-          - ACCOUNT_OWNER
-          - MANAGER_OF_ACCOUNT_OWNER
-          example: MACHINE_IDENTITY_OWNER
-          type: string
-        circumventApprovalProcess:
-          default: false
-          description: "When true, all approvals will be created with the status \"\
-            PASSED\" effectively skipping the approval process. Note this field should\
-            \ only be used for Machine Account or Machine related approvals."
-          example: false
-          type: boolean
-        autoApprove:
-          description: |-
-            OFF will prevent the approval request from being assigned to the requester or requestee by assigning it to their manager instead.
-            DIRECT when the requester != requestee this will cause steps assigned directly to the requester to be auto-approved.
-            INDIRECT when the requester != requestee this will cause steps assigned to the requester or a group containing the requester to be auto-approved.
-            SELF_REQUEST will cause steps assigned to the requester or a group containing the requester to be auto-approved whether or not the requester is the same as the requestee.
-            This field will only be effective if requestedTarget.reauthRequired is set to false, otherwise the approval will have to be manually approved.
-          enum:
-          - "OFF"
-          - DIRECT
-          - INDIRECT
-          - SELF_REQUEST
-          example: "OFF"
-          type: string
-      type: object
-      x-sailpoint-lint-ignore:
-        schema-property-names-must-not-be-type: Property name "type" is part of the
-          existing sp-approvals JSON contract; do not rename in the spec (SailPoint
-          Rule 410).
-        schema-array-names-should-be-plural: Array properties escalationChain and
-          serialChain match sp-approvals wire JSON; do not rename in the spec (SailPoint
-          Rule 120).
     AccountDeleteConfigDto:
       description: detailed information about account delete approval config
       example:
         approvalConfig:
-          timeoutConfig:
-            daysUntilTimeout: 2
-            enabled: true
-            timeoutResult: EXPIRED
-          requiresComment: ALL
-          cronTimezone:
-            offset: ""
-            location: America/New_York
-          fallbackApprover:
-            identityID: fdfda352157d4cc79bb749953131b457
-            type: MANAGER_OF
-          reminderConfig:
-            reminderCronSchedule: '@every 24h'
-            daysUntilFirstReminder: 0
-            maxReminders: 5
-            enabled: false
-          circumventApprovalProcess: false
-          escalationConfig:
-            escalationCronSchedule: '@every 72h'
-            escalationChain:
-            - identityType: IDENTITY
-              identityId: fdfda352157d4cc79bb749953131b457
-            - identityType: IDENTITY
-              identityId: fdfda352157d4cc79bb749953131b457
-            daysUntilFirstEscalation: 2
-            enabled: true
-          serialChain:
-          - identityType: IDENTITY
-            identityId: 2c9180858090ea8801809a0465e829da
-          - identityType: IDENTITY
-            identityId: 2c9180858090ea8801809a0465e829da
-          machineIdentityManagerAssignment: MACHINE_IDENTITY_OWNER
-          autoApprove: "OFF"
+          comments: "OFF"
+          approvers: "manager,sourceOwner"
         approvalRequired: true
       properties:
         approvalRequired:
@@ -14437,16 +14651,21 @@ components:
           example: true
           type: boolean
         approvalConfig:
-          $ref: '#/components/schemas/ApprovalConfig'
+          $ref: '#/components/schemas/AccountDeleteConfigDto_approvalConfig'
       title: Account Delete Config
       type: object
     listSourcesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listSourcesV1_429_response:
       example:
@@ -14473,7 +14692,9 @@ components:
           example: 2c91808779ecf55b0179f720942f181a
           type: string
         name:
-          description: Task result's human-readable display name (this should be null/empty).
+          description: Task result's human-readable display name. This is null for
+            a source delete task.
+          nullable: true
           type: string
           example: null
       type: object
@@ -14483,6 +14704,10 @@ components:
           format: binary
           type: string
       type: object
+    testSourceConnectionV1_400_response:
+      anyOf:
+      - $ref: '#/components/schemas/ErrorResponseDto'
+      - $ref: '#/components/schemas/ConnectorErrorResponse'
     importAccountsV1_request:
       properties:
         file:
@@ -14500,6 +14725,33 @@ components:
         file:
           description: The CSV file containing the source entitlements to aggregate.
           format: binary
+          type: string
+      type: object
+    SourceResponseMeta_warnings_inner:
+      example:
+        id: WORKGROUP_NOT_FOUND
+        type: GOVERNANCE_GROUP
+        message: The management workgroup was not found.
+        statusCode: 404
+      properties:
+        id:
+          description: Stable identifier of the warning.
+          example: WORKGROUP_NOT_FOUND
+          type: string
+        type:
+          description: Type of the data that the warning is about.
+          example: GOVERNANCE_GROUP
+          nullable: true
+          type: string
+        statusCode:
+          description: HTTP-style status code of the problem.
+          example: 404
+          format: int32
+          type: integer
+        message:
+          description: Message that explains the warning.
+          example: The management workgroup was not found.
+          nullable: true
           type: string
       type: object
     Source_owner:
@@ -14600,15 +14852,12 @@ components:
           type: string
       type: object
     Source_managerCorrelationMapping:
-      allOf:
+      description: |
+        Filter object used during manager correlation to match incoming manager values to an existing manager's
+        account/identity. This is null when the source has no manager correlation mapping.
+      nullable: true
+      oneOf:
       - $ref: '#/components/schemas/ManagerCorrelationMapping'
-      - description: |
-          Filter object used during manager correlation to match incoming manager values to an existing manager's
-          account/identity.
-        nullable: true
-      example:
-        accountAttributeName: manager
-        identityAttributeName: manager
     Source_managerCorrelationRule:
       description: Reference to the ManagerCorrelationRule. Only use this rule when
         a simple filter isn't sufficient.
@@ -14673,6 +14922,15 @@ components:
           description: Schema's human-readable display name.
           example: MySchema
           type: string
+        configuration:
+          additionalProperties: true
+          description: "Extra configuration of the schema, for example the group member\
+            \ attribute of a group schema or the dataset and resource of a resource\
+            \ schema. This is an empty object when the schema has no extra configuration."
+          example:
+            groupMemberAttribute: member
+          readOnly: true
+          type: object
       type: object
     Source_passwordPolicies_inner:
       properties:
@@ -14714,6 +14972,21 @@ components:
           example: My Management Workgroup
           type: string
       type: object
+    Source_accountsFile:
+      description: The last accounts file that was uploaded to the source for a delimited
+        file aggregation. This is null when no accounts file was uploaded.
+      nullable: true
+      oneOf:
+      - $ref: '#/components/schemas/AggregationFile'
+      readOnly: true
+    Source_meta:
+      description: "Information about how the response was built: warnings for optional\
+        \ data that was not available, and fields that were skipped or left out. This\
+        \ is null when there is nothing to report."
+      nullable: true
+      oneOf:
+      - $ref: '#/components/schemas/SourceResponseMeta'
+      readOnly: true
     array_inner:
       anyOf:
       - type: string
@@ -14727,6 +15000,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -14796,6 +15070,24 @@ components:
         id: 2c91808568c529c60168cca6f90c1313
         type: IDENTITY
       nullable: true
+    Schedule_3_config:
+      additionalProperties: true
+      description: Extra settings of the schedule. `datasetIds` lists the IDs of the
+        datasets that the scheduled aggregation covers; it is empty when the aggregation
+        covers the whole source.
+      example:
+        datasetIds: []
+      nullable: true
+      properties:
+        datasetIds:
+          description: IDs of the datasets that the scheduled aggregation covers.
+          example: []
+          items:
+            type: string
+          nullable: true
+          type: array
+      readOnly: true
+      type: object
     DependantAppConnections_accountSource_passwordPolicies_inner:
       example:
         name: Policy ODS
@@ -14839,9 +15131,107 @@ components:
             $ref: '#/components/schemas/DependantAppConnections_accountSource_passwordPolicies_inner'
           type: array
       type: object
+    SourceConnectionsDto_accessProfiles_inner:
+      additionalProperties: true
+      description: An access profile that uses entitlements of this source.
+      example:
+        owner:
+          type: IDENTITY
+          id: 2c918085840ffd5201841b62859f2d1f
+          name: John Doe
+        created: 2025-01-14T14:50:51.437243Z
+        name: Corporate Directory Access
+        description: Access to the corporate directory.
+        modified: 2025-01-14T15:00:32.490286Z
+        id: 251de6d43a0943159a054a2d5aff915b
+        requestable: false
+        source:
+          type: SOURCE
+          id: 2c91808779ecf55c0179f11698a03905
+          name: Active Directory
+        enabled: true
+      properties:
+        id:
+          description: Access profile ID.
+          example: 251de6d43a0943159a054a2d5aff915b
+          type: string
+        name:
+          description: Access profile name.
+          example: Corporate Directory Access
+          type: string
+        description:
+          description: Access profile description.
+          example: Access to the corporate directory.
+          nullable: true
+          type: string
+        enabled:
+          default: false
+          description: True if the access profile is enabled.
+          example: true
+          type: boolean
+        requestable:
+          default: false
+          description: True if the access profile can be requested.
+          example: false
+          type: boolean
+        owner:
+          additionalProperties: true
+          description: Reference to the owner identity of the access profile.
+          example:
+            type: IDENTITY
+            id: 2c918085840ffd5201841b62859f2d1f
+            name: John Doe
+          nullable: true
+          type: object
+        source:
+          additionalProperties: true
+          description: Reference to the source of the access profile.
+          example:
+            type: SOURCE
+            id: 2c91808779ecf55c0179f11698a03905
+            name: Active Directory
+          nullable: true
+          type: object
+        created:
+          description: Date-time when the access profile was created.
+          example: 2025-01-14T14:50:51.437243Z
+          format: date-time
+          type: string
+        modified:
+          description: Date-time when the access profile was last modified.
+          example: 2025-01-14T15:00:32.490286Z
+          format: date-time
+          nullable: true
+          type: string
+      type: object
+    SourceConnectionsDto_provisioningPolicies_inner:
+      example:
+        sourceId: 2c9180835d191a86015d28455b4a2329
+        provisioningPolicyName: Account Create Policy
+        sourceName: Corporate Active Directory
+        provisioningPolicyUsageType: CREATE
+      properties:
+        sourceId:
+          description: ID of the source that owns the provisioning policy.
+          example: 2c9180835d191a86015d28455b4a2329
+          type: string
+        sourceName:
+          description: Name of the source that owns the provisioning policy.
+          example: Corporate Active Directory
+          type: string
+        provisioningPolicyName:
+          description: Name of the provisioning policy.
+          example: Account Create Policy
+          type: string
+        provisioningPolicyUsageType:
+          description: Usage type of the provisioning policy.
+          example: CREATE
+          type: string
+      type: object
     CorrelationConfig_attributeAssignments_inner:
       description: The attribute assignment of the correlation configuration.
       example:
+        sequence: 1
         filterString: first_name == "John"
         ignoreCase: false
         complex: false
@@ -14875,17 +15265,29 @@ components:
           example: false
           type: boolean
         matchMode:
-          description: The match mode of the attribute assignment.
+          description: The match mode of the attribute assignment. This is null when
+            no match mode is set.
           enum:
           - ANYWHERE
           - START
           - END
           example: ANYWHERE
+          nullable: true
           type: string
         filterString:
-          description: The filter string of the attribute assignment.
+          description: The filter string of the attribute assignment. This is null
+            for a simple (not complex) assignment.
           example: first_name == "John"
+          nullable: true
           type: string
+        sequence:
+          description: "Position of the attribute assignment in the list, starting\
+            \ at 1."
+          example: 1
+          format: int32
+          nullable: true
+          readOnly: true
+          type: integer
       type: object
     PasswordPolicyHoldersDtoAttributes_identityAttr_inner:
       properties:
@@ -14960,12 +15362,13 @@ components:
           type: string
       type: object
     LoadAccountsTask_task_attributes:
-      additionalProperties:
-        type: object
+      additionalProperties: true
       description: Extra attributes map(dictionary) for the task.
       example:
         appId: c31386cb18bb403cbb6df4c86294ff82
         optimizedAggregation: enabled
+        eventId: -1
+        isExecutedByOrgAdmin: "true"
       properties:
         appId:
           description: The id of the source
@@ -15047,11 +15450,11 @@ components:
       type: object
     LoadAccountsTask_task:
       example:
-        created: 2000-01-23T04:56:07.000+00:00
+        created: 1599516840364
         description: Aggregate from the specified application
-        completed: 2000-01-23T04:56:07.000+00:00
+        completed: 1599516841137
         type: QUARTZ
-        launched: 2000-01-23T04:56:07.000+00:00
+        launched: 1599516840521
         parentName: Audit Report
         name: Cloud Account Aggregation
         messages: []
@@ -15059,6 +15462,8 @@ components:
         attributes:
           appId: c31386cb18bb403cbb6df4c86294ff82
           optimizedAggregation: enabled
+          eventId: -1
+          isExecutedByOrgAdmin: "true"
         returns:
         - - displayLabel: TASK_OUT_ACCOUNT_AGGREGATION_APPLICATIONS
             attributeName: applications
@@ -15197,19 +15602,24 @@ components:
           example: John Doe
           type: string
         created:
-          description: The Task creation date
-          format: date-time
-          type: string
+          description: "The task creation date, in milliseconds since the Unix epoch."
+          example: 1599516840364
+          format: int64
+          type: integer
         launched:
-          description: The task start date
-          format: date-time
+          description: "The task start date, in milliseconds since the Unix epoch.\
+            \ This is null when the task has not started."
+          example: 1599516840521
+          format: int64
           nullable: true
-          type: string
+          type: integer
         completed:
-          description: The task completion date
-          format: date-time
+          description: "The task completion date, in milliseconds since the Unix epoch.\
+            \ This is null when the task has not completed."
+          example: 1599516841137
+          format: int64
           nullable: true
-          type: string
+          type: integer
         completionStatus:
           description: Task completion status.
           enum:
@@ -15513,6 +15923,12 @@ components:
           example: DAYS
           type: string
       type: object
+    SourceEntitlementRequestConfig_revocationRequestConfig:
+      description: Configuration for revoking access to entitlements. This is null
+        when no revocation request configuration is set.
+      nullable: true
+      oneOf:
+      - $ref: '#/components/schemas/SourceEntitlementRevocationRequestConfig'
     LoadEntitlementTask_returns_inner:
       properties:
         displayLabel:
@@ -15524,304 +15940,30 @@ components:
           example: applications
           type: string
       type: object
-    ApprovalConfig_reminderConfig:
-      description: Configuration for reminders.
+    AccountDeleteConfigDto_approvalConfig:
+      description: Approval settings for account deletion requests. This is null when
+        no approval settings are stored.
       example:
-        reminderCronSchedule: '@every 24h'
-        daysUntilFirstReminder: 0
-        maxReminders: 5
-        enabled: false
+        comments: "OFF"
+        approvers: "manager,sourceOwner"
+      nullable: true
       properties:
-        enabled:
-          default: false
-          description: Indicates if reminders are enabled.
-          example: false
-          type: boolean
-        daysUntilFirstReminder:
-          description: Number of days until the first reminder.
-          example: 0
-          format: int64
-          type: integer
-        reminderCronSchedule:
-          description: Cron schedule for reminders.
-          example: '@every 24h'
-          externalDocs:
-            description: Predefined schedules and cron expression format
-            url: https://pkg.go.dev/github.com/robfig/cron#hdr-Predefined_schedules
+        approvers:
+          description: "Comma-separated list of the approvers of an account deletion\
+            \ request, in order. Values can be `manager`, `sourceOwner`, `accountOwner`\
+            \ and `workgroup:{workgroupId}`."
+          example: "manager,sourceOwner"
+          nullable: true
           type: string
-        maxReminders:
-          description: Maximum number of reminders. Max is 20.
-          example: 5
-          format: int64
-          type: integer
-      type: object
-    ApprovalConfig_escalationConfig_escalationChain_inner:
-      example:
-        identityType: IDENTITY
-        identityId: fdfda352157d4cc79bb749953131b457
-      properties:
-        identityId:
-          description: Optional Identity ID of the type of identity defined in the
-            'identityType' field.
-          example: fdfda352157d4cc79bb749953131b457
-          type: string
-        identityType:
-          description: Type of identityId in the escalation chain.
+        comments:
+          description: "Specifies when a comment is required: for all decisions (ALL),\
+            \ only to approve (APPROVAL), only to reject (REJECTION), or never (OFF)."
           enum:
-          - IDENTITY
-          - GOVERNANCE_GROUP
-          - MANAGER_OF
-          - ACCOUNT_OWNER
-          - MACHINE_ACCOUNT_OWNER
-          - MACHINE_IDENTITY_OWNER
-          - MANAGER_OF_REQUESTED_TARGET_OWNER
-          - MANAGER_OF_MACHINE_IDENTITY_OWNER
-          - MANAGER_OF_ACCOUNT_OWNER
-          - MANAGER_OF_MACHINE_ACCOUNT_OWNER
-          - MANAGER_OF_REQUESTER
-          - MANAGER_OF_REQUESTER_OWNER
-          - MANAGER_OF_OWNER
-          - ACCESS_PROFILE_OWNER
-          - APPLICATION_OWNER
-          - ENTITLEMENT_OWNER
-          - ROLE_OWNER
-          - SOURCE_OWNER
-          - REQUESTED_TARGET_OWNER
-          - ACCESS_PROFILE_PRIMARY_OWNER
-          - APPLICATION_PRIMARY_OWNER
-          - ENTITLEMENT_PRIMARY_OWNER
-          - ROLE_PRIMARY_OWNER
-          - SOURCE_PRIMARY_OWNER
-          - ACCOUNT_PRIMARY_OWNER
-          - MACHINE_ACCOUNT_PRIMARY_OWNER
-          - MACHINE_IDENTITY_PRIMARY_OWNER
-          - REQUESTED_TARGET_PRIMARY_OWNER
-          - ACCESS_PROFILE_SECONDARY_OWNER_GROUP
-          - APPLICATION_SECONDARY_OWNER_GROUP
-          - ENTITLEMENT_SECONDARY_OWNER_GROUP
-          - ROLE_SECONDARY_OWNER_GROUP
-          - SOURCE_SECONDARY_OWNER_GROUP
-          - ACCOUNT_SECONDARY_OWNER_GROUP
-          - MACHINE_ACCOUNT_SECONDARY_OWNER_GROUP
-          - MACHINE_IDENTITY_SECONDARY_OWNER_GROUP
-          - REQUESTED_TARGET_SECONDARY_OWNER_GROUP
-          - ACCESS_PROFILE_ALL_OWNER_GROUP
-          - APPLICATION_ALL_OWNER_GROUP
-          - ENTITLEMENT_ALL_OWNER_GROUP
-          - ROLE_ALL_OWNER_GROUP
-          - SOURCE_ALL_OWNER_GROUP
-          - ACCOUNT_ALL_OWNER_GROUP
-          - MACHINE_ACCOUNT_ALL_OWNER_GROUP
-          - MACHINE_IDENTITY_ALL_OWNER_GROUP
-          - REQUESTED_TARGET_ALL_OWNER_GROUP
-          example: IDENTITY
+          - ALL
+          - APPROVAL
+          - REJECTION
+          - "OFF"
+          example: "OFF"
+          nullable: true
           type: string
       type: object
-    ApprovalConfig_escalationConfig:
-      description: Configuration for escalations.
-      example:
-        escalationCronSchedule: '@every 72h'
-        escalationChain:
-        - identityType: IDENTITY
-          identityId: fdfda352157d4cc79bb749953131b457
-        - identityType: IDENTITY
-          identityId: fdfda352157d4cc79bb749953131b457
-        daysUntilFirstEscalation: 2
-        enabled: true
-      properties:
-        enabled:
-          default: false
-          description: Indicates if escalations are enabled.
-          example: true
-          type: boolean
-        daysUntilFirstEscalation:
-          description: Number of days until the first escalation.
-          example: 2
-          format: int64
-          type: integer
-        escalationCronSchedule:
-          description: Cron schedule for escalations.
-          example: '@every 72h'
-          externalDocs:
-            description: Predefined schedules and cron expression format
-            url: https://pkg.go.dev/github.com/robfig/cron#hdr-Predefined_schedules
-          type: string
-        escalationChain:
-          description: Escalation chain configuration.
-          items:
-            $ref: '#/components/schemas/ApprovalConfig_escalationConfig_escalationChain_inner'
-          type: array
-      type: object
-    ApprovalConfig_timeoutConfig:
-      description: TimeoutConfig contains configurations around when the approval
-        request should expire.
-      example:
-        daysUntilTimeout: 2
-        enabled: true
-        timeoutResult: EXPIRED
-      properties:
-        enabled:
-          default: false
-          description: Indicates if timeout is enabled.
-          example: true
-          type: boolean
-        daysUntilTimeout:
-          description: Number of days until approval request times out. Max value
-            is 90.
-          example: 2
-          format: int64
-          type: integer
-        timeoutResult:
-          description: Result of timeout.
-          enum:
-          - EXPIRED
-          - APPROVED
-          example: EXPIRED
-          type: string
-      type: object
-    ApprovalConfig_cronTimezone:
-      description: Timezone configuration for cron schedules.
-      example:
-        offset: ""
-        location: America/New_York
-      properties:
-        location:
-          description: Timezone location for cron schedules.
-          example: America/New_York
-          type: string
-        offset:
-          description: Timezone offset for cron schedules.
-          example: ""
-          type: string
-      type: object
-    ApprovalConfig_serialChain_inner:
-      example:
-        identityType: IDENTITY
-        identityId: 2c9180858090ea8801809a0465e829da
-      properties:
-        identityId:
-          description: Optional Identity ID of the type of identity defined in the
-            'identityType' field.
-          example: 2c9180858090ea8801809a0465e829da
-          type: string
-        identityType:
-          description: Type of identityId in the serial chain.
-          enum:
-          - IDENTITY
-          - GOVERNANCE_GROUP
-          - MANAGER_OF
-          - ACCOUNT_OWNER
-          - MACHINE_ACCOUNT_OWNER
-          - MACHINE_IDENTITY_OWNER
-          - MANAGER_OF_REQUESTED_TARGET_OWNER
-          - MANAGER_OF_MACHINE_IDENTITY_OWNER
-          - MANAGER_OF_ACCOUNT_OWNER
-          - MANAGER_OF_MACHINE_ACCOUNT_OWNER
-          - MANAGER_OF_REQUESTER
-          - MANAGER_OF_REQUESTER_OWNER
-          - MANAGER_OF_OWNER
-          - ACCESS_PROFILE_OWNER
-          - APPLICATION_OWNER
-          - ENTITLEMENT_OWNER
-          - ROLE_OWNER
-          - SOURCE_OWNER
-          - REQUESTED_TARGET_OWNER
-          - ACCESS_PROFILE_PRIMARY_OWNER
-          - APPLICATION_PRIMARY_OWNER
-          - ENTITLEMENT_PRIMARY_OWNER
-          - ROLE_PRIMARY_OWNER
-          - SOURCE_PRIMARY_OWNER
-          - ACCOUNT_PRIMARY_OWNER
-          - MACHINE_ACCOUNT_PRIMARY_OWNER
-          - MACHINE_IDENTITY_PRIMARY_OWNER
-          - REQUESTED_TARGET_PRIMARY_OWNER
-          - ACCESS_PROFILE_SECONDARY_OWNER_GROUP
-          - APPLICATION_SECONDARY_OWNER_GROUP
-          - ENTITLEMENT_SECONDARY_OWNER_GROUP
-          - ROLE_SECONDARY_OWNER_GROUP
-          - SOURCE_SECONDARY_OWNER_GROUP
-          - ACCOUNT_SECONDARY_OWNER_GROUP
-          - MACHINE_ACCOUNT_SECONDARY_OWNER_GROUP
-          - MACHINE_IDENTITY_SECONDARY_OWNER_GROUP
-          - REQUESTED_TARGET_SECONDARY_OWNER_GROUP
-          - ACCESS_PROFILE_ALL_OWNER_GROUP
-          - APPLICATION_ALL_OWNER_GROUP
-          - ENTITLEMENT_ALL_OWNER_GROUP
-          - ROLE_ALL_OWNER_GROUP
-          - SOURCE_ALL_OWNER_GROUP
-          - ACCOUNT_ALL_OWNER_GROUP
-          - MACHINE_ACCOUNT_ALL_OWNER_GROUP
-          - MACHINE_IDENTITY_ALL_OWNER_GROUP
-          - REQUESTED_TARGET_ALL_OWNER_GROUP
-          example: IDENTITY
-          type: string
-      type: object
-    ApprovalConfig_fallbackApprover:
-      description: Configuration for fallback approver. Used if the user cannot be
-        found for whatever reason and escalation config does not exist.
-      example:
-        identityID: fdfda352157d4cc79bb749953131b457
-        type: MANAGER_OF
-      properties:
-        identityID:
-          description: Optional Identity ID of the type of identity defined in the
-            'type' field.
-          example: fdfda352157d4cc79bb749953131b457
-          type: string
-        type:
-          description: Type of identityID for the fallback approver.
-          enum:
-          - IDENTITY
-          - GOVERNANCE_GROUP
-          - MANAGER_OF
-          - ACCOUNT_OWNER
-          - MACHINE_ACCOUNT_OWNER
-          - MACHINE_IDENTITY_OWNER
-          - MANAGER_OF_REQUESTED_TARGET_OWNER
-          - MANAGER_OF_MACHINE_IDENTITY_OWNER
-          - MANAGER_OF_ACCOUNT_OWNER
-          - MANAGER_OF_MACHINE_ACCOUNT_OWNER
-          - MANAGER_OF_REQUESTER
-          - MANAGER_OF_REQUESTER_OWNER
-          - MANAGER_OF_OWNER
-          - ACCESS_PROFILE_OWNER
-          - APPLICATION_OWNER
-          - ENTITLEMENT_OWNER
-          - ROLE_OWNER
-          - SOURCE_OWNER
-          - REQUESTED_TARGET_OWNER
-          - ACCESS_PROFILE_PRIMARY_OWNER
-          - APPLICATION_PRIMARY_OWNER
-          - ENTITLEMENT_PRIMARY_OWNER
-          - ROLE_PRIMARY_OWNER
-          - SOURCE_PRIMARY_OWNER
-          - ACCOUNT_PRIMARY_OWNER
-          - MACHINE_ACCOUNT_PRIMARY_OWNER
-          - MACHINE_IDENTITY_PRIMARY_OWNER
-          - REQUESTED_TARGET_PRIMARY_OWNER
-          - ACCESS_PROFILE_SECONDARY_OWNER_GROUP
-          - APPLICATION_SECONDARY_OWNER_GROUP
-          - ENTITLEMENT_SECONDARY_OWNER_GROUP
-          - ROLE_SECONDARY_OWNER_GROUP
-          - SOURCE_SECONDARY_OWNER_GROUP
-          - ACCOUNT_SECONDARY_OWNER_GROUP
-          - MACHINE_ACCOUNT_SECONDARY_OWNER_GROUP
-          - MACHINE_IDENTITY_SECONDARY_OWNER_GROUP
-          - REQUESTED_TARGET_SECONDARY_OWNER_GROUP
-          - ACCESS_PROFILE_ALL_OWNER_GROUP
-          - APPLICATION_ALL_OWNER_GROUP
-          - ENTITLEMENT_ALL_OWNER_GROUP
-          - ROLE_ALL_OWNER_GROUP
-          - SOURCE_ALL_OWNER_GROUP
-          - ACCOUNT_ALL_OWNER_GROUP
-          - MACHINE_ACCOUNT_ALL_OWNER_GROUP
-          - MACHINE_IDENTITY_ALL_OWNER_GROUP
-          - REQUESTED_TARGET_ALL_OWNER_GROUP
-          example: MANAGER_OF
-          type: string
-      type: object
-      x-sailpoint-lint-ignore:
-        schema-property-names-must-be-camel-case: Nested property "identityID" matches
-          the sp-approvals wire JSON; do not rename in the spec (SailPoint Rule 118).
-        schema-references-must-use-id-names: Nested property "identityID" matches
-          the sp-approvals wire JSON; do not rename in the spec (SailPoint Rule 313).

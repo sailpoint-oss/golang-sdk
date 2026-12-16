@@ -84,7 +84,7 @@ Class | Method | HTTP request | Description
 *AccessProfilesAPI* | [**DeleteAccessProfileV1**](docs/AccessProfilesAPI.md#deleteaccessprofilev1) | **Delete** /access-profiles/v1/{id} | Delete the specified access profile
 *AccessProfilesAPI* | [**DeleteAccessProfileV2**](docs/AccessProfilesAPI.md#deleteaccessprofilev2) | **Delete** /access-profiles/v2/{id} | Delete the specified access profile
 *AccessProfilesAPI* | [**DeleteAccessProfilesInBulkV1**](docs/AccessProfilesAPI.md#deleteaccessprofilesinbulkv1) | **Post** /access-profiles/v1/bulk-delete | Delete access profile(s)
-*AccessProfilesAPI* | [**DeleteAccessProfilesInBulkV2**](docs/AccessProfilesAPI.md#deleteaccessprofilesinbulkv2) | **Post** /access-profiles/v2/bulk-delete | Delete access profile(s)
+*AccessProfilesAPI* | [**DeleteAccessProfilesInBulkV2**](docs/AccessProfilesAPI.md#deleteaccessprofilesinbulkv2) | **Post** /access-profiles/v2/access-profile-bulk-delete | Delete access profile(s)
 *AccessProfilesAPI* | [**DeleteMetadataFromAccessProfileByKeyAndValueV1**](docs/AccessProfilesAPI.md#deletemetadatafromaccessprofilebykeyandvaluev1) | **Delete** /access-profiles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue} | Remove metadata from access profile
 *AccessProfilesAPI* | [**GetAccessProfileEntitlementsV1**](docs/AccessProfilesAPI.md#getaccessprofileentitlementsv1) | **Get** /access-profiles/v1/{id}/entitlements | List access profile&#39;s entitlements
 *AccessProfilesAPI* | [**GetAccessProfileEntitlementsV2**](docs/AccessProfilesAPI.md#getaccessprofileentitlementsv2) | **Get** /access-profiles/v2/{id}/entitlements | List access profile&#39;s entitlements
@@ -114,7 +114,6 @@ Class | Method | HTTP request | Description
  - [AccessProfileBulkDeleteRequest](docs/AccessProfileBulkDeleteRequest.md)
  - [AccessProfileBulkDeleteResponse](docs/AccessProfileBulkDeleteResponse.md)
  - [AccessProfileBulkUpdateRequestInner](docs/AccessProfileBulkUpdateRequestInner.md)
- - [AccessProfileEntitlementPrivilegeLevel](docs/AccessProfileEntitlementPrivilegeLevel.md)
  - [AccessProfileListFilterDTO](docs/AccessProfileListFilterDTO.md)
  - [AccessProfileListFilterDTOAmmKeyValuesInner](docs/AccessProfileListFilterDTOAmmKeyValuesInner.md)
  - [AccessProfileListFilterV2](docs/AccessProfileListFilterV2.md)
@@ -130,7 +129,6 @@ Class | Method | HTTP request | Description
  - [AccessProfileUsageUsedByInner](docs/AccessProfileUsageUsedByInner.md)
  - [Accessprofileentitlementv2](docs/Accessprofileentitlementv2.md)
  - [Accessprofilev2](docs/Accessprofilev2.md)
- - [Accessprofilev2PrivilegeLevel](docs/Accessprofilev2PrivilegeLevel.md)
  - [AdditionalOwnerRef](docs/AdditionalOwnerRef.md)
  - [ArrayInner](docs/ArrayInner.md)
  - [AttributeDTO](docs/AttributeDTO.md)

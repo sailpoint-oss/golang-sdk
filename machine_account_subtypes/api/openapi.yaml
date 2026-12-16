@@ -368,7 +368,7 @@ paths:
               $ref: '#/components/schemas/createSourceSubtypeV1_request'
         required: true
       responses:
-        "201":
+        "200":
           content:
             application/json:
               examples:
@@ -3169,6 +3169,7 @@ components:
         type:
           description: Type of the subtype. Either MACHINE OR null.
           example: MACHINE
+          nullable: true
           type: string
           x-sailpoint-lint-ignore:
             schema-property-names-must-not-be-type: Existing wire contract returns
@@ -3266,7 +3267,7 @@ components:
       properties:
         approvers:
           description: |-
-            Comma separated string of approvers.
+            Comma separated string of approvers. Null when no approvers are set.
 
             Following are the options for approver types: manager, sourceOwner, accountOwner, workgroup:[workgroupId] (Governance group).
 
@@ -3276,6 +3277,7 @@ components:
 
             >**Note:** accountOwner approver type is only for machine account delete approval settings.
           example: "manager, workgroup:1419fc28-a8ed-4a07-9f5c-0cb5dfad6311"
+          nullable: true
           type: string
         comments:
           description: |-
@@ -3301,6 +3303,7 @@ components:
           entitlementId: 858d2151-ff19-464b-ae0d-6938b3af2baf
           passwordAttribute: accountName
           passwordSetting: SET_TO_EXISTING_ATTRIBUTE
+          policy: "{}"
         machineAccountDelete:
           approvalConfig:
             comments: ALL
@@ -3439,8 +3442,11 @@ components:
           type: string
         type:
           default: MACHINE
-          description: Entity type of the subtype. Defaults to `MACHINE` when omitted.
+          description: Entity type of the subtype. Defaults to `MACHINE` when omitted
+            on create. Responses can return null for subtypes that have no entity
+            type.
           example: MACHINE
+          nullable: true
           type: string
           x-sailpoint-lint-ignore:
             schema-property-names-must-not-be-type: The service returns this field
@@ -3751,11 +3757,13 @@ components:
           type: string
         transform:
           default: {}
-          description: The transform to apply to the field.
+          description: The transform to apply to the field. Null when the field has
+            no transform.
           example:
             type: rule
             attributes:
               name: Create Unique LDAP Attribute
+          nullable: true
           type: object
         attributes:
           default: {}
@@ -3859,11 +3867,16 @@ components:
       type: object
     loadBulkSourceSubtypesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     loadBulkSourceSubtypesV1_429_response:
       example:
@@ -3942,6 +3955,7 @@ components:
         entitlementId: 858d2151-ff19-464b-ae0d-6938b3af2baf
         passwordAttribute: accountName
         passwordSetting: SET_TO_EXISTING_ATTRIBUTE
+        policy: "{}"
       properties:
         accountCreateEnabled:
           default: false
@@ -3956,13 +3970,15 @@ components:
           example: true
           type: boolean
         formId:
-          description: Id of the form linked to subtype.
+          description: Id of the form linked to subtype. Null when no form is linked.
           example: 4f1bb61b-a0ab-4c0a-b9fb-20f44407b75a
+          nullable: true
           type: string
         entitlementId:
-          description: Id of the system created entitlement entitlement upon enabling
-            account creation for this subtype.
+          description: Id of the system created entitlement upon enabling account
+            creation for this subtype. Null until account creation is enabled.
           example: 858d2151-ff19-464b-ae0d-6938b3af2baf
+          nullable: true
           type: string
         passwordSetting:
           description: This is required before enabling the account creation to true.
@@ -3971,15 +3987,27 @@ components:
           - DO_NOT_SET_PASSWORD
           - SET_TO_EXISTING_ATTRIBUTE
           - SET_TO_NEW_ATTRIBUTE
+          - null
           example: SET_TO_EXISTING_ATTRIBUTE
+          nullable: true
           type: string
         passwordAttribute:
           description: Name of the account attribute from the source's schema or new
-            custom attribute to use when password settings is enabled.
+            custom attribute to use when password settings is enabled. Null when no
+            password attribute is set.
           example: accountName
+          nullable: true
           type: string
         approvalConfig:
           $ref: '#/components/schemas/MachineSubtypeApprovalConfig'
+        policy:
+          description: "Not used by this API and always null. Read and change the\
+            \ machine account create provisioning policy of the subtype with the subtype\
+            \ provisioning policy API (`/source-subtypes/v2/{id}/provisioning-policy`)."
+          nullable: true
+          readOnly: true
+          type: object
+          example: null
       type: object
     MachineAccountSubtypeConfigDto_machineAccountDelete:
       description: "Configuration options for machine account deletion, including\
@@ -4013,6 +4041,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

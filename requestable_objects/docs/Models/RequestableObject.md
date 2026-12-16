@@ -21,9 +21,9 @@ Name | Type | Description | Notes
 **Modified** | Pointer to **NullableTime** | The time when the requestable object was last modified | [optional] 
 **Description** | Pointer to **NullableString** | Description of the requestable object. | [optional] 
 **Type** | Pointer to **RequestableObjectType** |  | [optional] 
-**RequestStatus** | Pointer to [**RequestableObjectRequestStatus**](requestable-object-request-status) |  | [optional] 
+**RequestStatus** | Pointer to **NullableRequestableObjectRequestStatus** |  | [optional] 
 **IdentityRequestId** | Pointer to **NullableString** | If *requestStatus* is *PENDING*, indicates the id of the associated account activity. | [optional] 
-**OwnerRef** | Pointer to [**NullableIdentityReferenceWithNameAndEmail**](identity-reference-with-name-and-email) |  | [optional] 
+**OwnerRef** | Pointer to [**NullableRequestableObjectOwner**](requestable-object-owner) |  | [optional] 
 **RequestCommentsRequired** | Pointer to **bool** | Whether the requester must provide comments when requesting the object. | [optional] 
 
 ## Methods
@@ -240,6 +240,16 @@ SetRequestStatus sets RequestStatus field to given value.
 
 HasRequestStatus returns a boolean if a field has been set.
 
+### SetRequestStatusNil
+
+`func (o *RequestableObject) SetRequestStatusNil(b bool)`
+
+ SetRequestStatusNil sets the value for RequestStatus to be an explicit nil
+
+### UnsetRequestStatus
+`func (o *RequestableObject) UnsetRequestStatus()`
+
+UnsetRequestStatus ensures that no value is present for RequestStatus, not even an explicit nil
 ### GetIdentityRequestId
 
 `func (o *RequestableObject) GetIdentityRequestId() string`
@@ -277,20 +287,20 @@ HasIdentityRequestId returns a boolean if a field has been set.
 UnsetIdentityRequestId ensures that no value is present for IdentityRequestId, not even an explicit nil
 ### GetOwnerRef
 
-`func (o *RequestableObject) GetOwnerRef() IdentityReferenceWithNameAndEmail`
+`func (o *RequestableObject) GetOwnerRef() RequestableObjectOwner`
 
 GetOwnerRef returns the OwnerRef field if non-nil, zero value otherwise.
 
 ### GetOwnerRefOk
 
-`func (o *RequestableObject) GetOwnerRefOk() (*IdentityReferenceWithNameAndEmail, bool)`
+`func (o *RequestableObject) GetOwnerRefOk() (*RequestableObjectOwner, bool)`
 
 GetOwnerRefOk returns a tuple with the OwnerRef field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOwnerRef
 
-`func (o *RequestableObject) SetOwnerRef(v IdentityReferenceWithNameAndEmail)`
+`func (o *RequestableObject) SetOwnerRef(v RequestableObjectOwner)`
 
 SetOwnerRef sets OwnerRef field to given value.
 

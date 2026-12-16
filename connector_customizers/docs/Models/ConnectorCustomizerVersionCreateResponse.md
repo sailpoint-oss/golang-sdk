@@ -15,8 +15,8 @@ tags: ['SDK', 'Software Development Kit', 'ConnectorCustomizerVersionCreateRespo
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**CustomizerID** | Pointer to **string** | ID of connector customizer. | [optional] 
-**ImageID** | Pointer to **string** | ImageID of the connector customizer. | [optional] 
+**ConnectorCustomizerId** | Pointer to **string** | ID of connector customizer. | [optional] 
+**ImageId** | Pointer to **string** | Image ID of the connector customizer version. | [optional] 
 **Version** | Pointer to **int64** | Image version of the connector customizer. | [optional] 
 **Created** | Pointer to **SailPointTime** | Date-time when the connector customizer version was created. | [optional] 
 
@@ -39,55 +39,55 @@ NewConnectorCustomizerVersionCreateResponseWithDefaults instantiates a new Conne
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetCustomizerID
+### GetConnectorCustomizerId
 
-`func (o *ConnectorCustomizerVersionCreateResponse) GetCustomizerID() string`
+`func (o *ConnectorCustomizerVersionCreateResponse) GetConnectorCustomizerId() string`
 
-GetCustomizerID returns the CustomizerID field if non-nil, zero value otherwise.
+GetConnectorCustomizerId returns the ConnectorCustomizerId field if non-nil, zero value otherwise.
 
-### GetCustomizerIDOk
+### GetConnectorCustomizerIdOk
 
-`func (o *ConnectorCustomizerVersionCreateResponse) GetCustomizerIDOk() (*string, bool)`
+`func (o *ConnectorCustomizerVersionCreateResponse) GetConnectorCustomizerIdOk() (*string, bool)`
 
-GetCustomizerIDOk returns a tuple with the CustomizerID field if it's non-nil, zero value otherwise
+GetConnectorCustomizerIdOk returns a tuple with the ConnectorCustomizerId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCustomizerID
+### SetConnectorCustomizerId
 
-`func (o *ConnectorCustomizerVersionCreateResponse) SetCustomizerID(v string)`
+`func (o *ConnectorCustomizerVersionCreateResponse) SetConnectorCustomizerId(v string)`
 
-SetCustomizerID sets CustomizerID field to given value.
+SetConnectorCustomizerId sets ConnectorCustomizerId field to given value.
 
-### HasCustomizerID
+### HasConnectorCustomizerId
 
-`func (o *ConnectorCustomizerVersionCreateResponse) HasCustomizerID() bool`
+`func (o *ConnectorCustomizerVersionCreateResponse) HasConnectorCustomizerId() bool`
 
-HasCustomizerID returns a boolean if a field has been set.
+HasConnectorCustomizerId returns a boolean if a field has been set.
 
-### GetImageID
+### GetImageId
 
-`func (o *ConnectorCustomizerVersionCreateResponse) GetImageID() string`
+`func (o *ConnectorCustomizerVersionCreateResponse) GetImageId() string`
 
-GetImageID returns the ImageID field if non-nil, zero value otherwise.
+GetImageId returns the ImageId field if non-nil, zero value otherwise.
 
-### GetImageIDOk
+### GetImageIdOk
 
-`func (o *ConnectorCustomizerVersionCreateResponse) GetImageIDOk() (*string, bool)`
+`func (o *ConnectorCustomizerVersionCreateResponse) GetImageIdOk() (*string, bool)`
 
-GetImageIDOk returns a tuple with the ImageID field if it's non-nil, zero value otherwise
+GetImageIdOk returns a tuple with the ImageId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetImageID
+### SetImageId
 
-`func (o *ConnectorCustomizerVersionCreateResponse) SetImageID(v string)`
+`func (o *ConnectorCustomizerVersionCreateResponse) SetImageId(v string)`
 
-SetImageID sets ImageID field to given value.
+SetImageId sets ImageId field to given value.
 
-### HasImageID
+### HasImageId
 
-`func (o *ConnectorCustomizerVersionCreateResponse) HasImageID() bool`
+`func (o *ConnectorCustomizerVersionCreateResponse) HasImageId() bool`
 
-HasImageID returns a boolean if a field has been set.
+HasImageId returns a boolean if a field has been set.
 
 ### GetVersion
 

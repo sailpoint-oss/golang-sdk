@@ -922,23 +922,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found - No template exists for the given script name. The
+            response has no body.
         "429":
           content:
             application/json:
@@ -1484,6 +1469,9 @@ components:
           ownerRef:
             allOf:
             - $ref: '#/components/schemas/OwnerDto'
+            description: Owner of the Service Desk integration. This is null when
+              the integration has no owner.
+            nullable: true
             x-sailpoint-lint-ignore:
               schema-optional-properties-must-have-default: Object reference. A default
                 of null on an object property fails openapi-generator spec validation
@@ -1533,6 +1521,12 @@ components:
               schema-optional-properties-must-have-default: Object reference. A default
                 of null on an object property fails openapi-generator spec validation
                 (Rule 316).
+          credentialProviderEnabled:
+            default: false
+            description: Indicates whether a credential provider is used for this
+              Service Desk integration.
+            example: false
+            type: boolean
         required:
         - attributes
         - description
@@ -1544,6 +1538,7 @@ components:
         cluster: xyzzy999
         created: 2024-01-17T18:45:25.994Z
         description: A very nice Service Desk integration
+        credentialProviderEnabled: false
         clusterRef: ""
         type: ServiceNowSDIM
         managedSources:
@@ -1680,9 +1675,17 @@ components:
     ServiceDeskIntegrationTemplateType:
       description: This represents a Service Desk Integration template type.
       example:
+        licenses:
+        - integrations: CONN_SERVICE_NOW_SDIM
         name: aName
         scriptName: aScriptName
         type: aType
+        connectorMetadata:
+          encrypted: "client_secret,refresh_token,oauth_token_info"
+          scope: '*:*'
+          category: ServiceDeskIntegration
+          supportedUI: ANGULAR
+          platform: ccg
       properties:
         name:
           description: This is the name of the type.
@@ -1696,42 +1699,67 @@ components:
           description: This is the scriptName attribute value for the type.
           example: aScriptName
           type: string
+        licenses:
+          description: Licenses that the tenant needs to use this type. Each item
+            maps a license category to a license name. An empty list means that no
+            license is needed.
+          example:
+          - integrations: CONN_SERVICE_NOW_SDIM
+          items:
+            additionalProperties:
+              type: string
+            type: object
+          type: array
+        connectorMetadata:
+          additionalProperties:
+            type: string
+          description: Metadata of the connector that implements this type.
+          example:
+            encrypted: "client_secret,refresh_token,oauth_token_info"
+            scope: '*:*'
+            category: ServiceDeskIntegration
+            supportedUI: ANGULAR
+            platform: ccg
+          type: object
       required:
       - scriptName
       - type
       title: Service Desk Integration Template Type
       type: object
-    BaseCommonDto:
-      properties:
-        id:
-          description: System-generated unique ID of the Object
-          example: id12345
-          readOnly: true
-          type: string
-        name:
-          description: Name of the Object
-          example: aName
-          nullable: true
-          type: string
-        created:
-          description: Creation date of the Object
-          example: 2015-05-28T14:07:17Z
-          format: date-time
-          readOnly: true
-          type: string
-        modified:
-          description: Last modification date of the Object
-          example: 2015-05-28T14:07:17Z
-          format: date-time
-          readOnly: true
-          type: string
-      required:
-      - name
-      title: Base Common Dto
-      type: object
     ServiceDeskIntegrationTemplateDto:
       allOf:
-      - $ref: '#/components/schemas/BaseCommonDto'
+      - properties:
+          id:
+            description: "System-generated unique ID of the Object. Templates have\
+              \ no ID, so this is null for a template."
+            nullable: true
+            readOnly: true
+            type: string
+            example: null
+          name:
+            description: Name of the Object
+            example: aName
+            nullable: true
+            type: string
+          created:
+            description: Creation date of the Object. This is null for a template.
+            format: date-time
+            nullable: true
+            readOnly: true
+            type: string
+            example: null
+          modified:
+            description: Last modification date of the Object. This is null for a
+              template.
+            format: date-time
+            nullable: true
+            readOnly: true
+            type: string
+            example: null
+        required:
+        - name
+        title: Base Common Dto
+        type: object
       - description: "This is the model for a Service Desk integration template, used\
           \ to create and edit Service Desk Integrations."
         properties:
@@ -1771,13 +1799,13 @@ components:
           planInitializerScript:
             source: |
               <?xml version='1.0' encoding='UTF-8'?>\r\n<!DOCTYPE Rule PUBLIC \"sailpoint.dtd\" \"sailpoint.dtd\">\r\n<Rule name=\"Example Rule\" type=\"BeforeProvisioning\">\r\n  <Description>Before Provisioning Rule which changes disables and enables to a modify.</Description>\r\n  <Source><![CDATA[\r\nimport sailpoint.object.*;\r\nimport sailpoint.object.ProvisioningPlan.AccountRequest;\r\nimport sailpoint.object.ProvisioningPlan.AccountRequest.Operation;\r\nimport sailpoint.object.ProvisioningPlan.AttributeRequest;\r\nimport sailpoint.object.ProvisioningPlan;\r\nimport sailpoint.object.ProvisioningPlan.Operation;\r\n\r\nfor ( AccountRequest accountRequest : plan.getAccountRequests() ) {\r\n  if ( accountRequest.getOp().equals( ProvisioningPlan.ObjectOperation.Disable ) ) {\r\n    accountRequest.setOp( ProvisioningPlan.ObjectOperation.Modify );\r\n  }\r\n  if ( accountRequest.getOp().equals( ProvisioningPlan.ObjectOperation.Enable ) ) {\r\n    accountRequest.setOp( ProvisioningPlan.ObjectOperation.Modify );\r\n  }\r\n}\r\n\r\n  ]]></Source>
-        created: 2015-05-28T14:07:17Z
+        created: 2000-01-23T04:56:07.000+00:00
         name: aName
-        modified: 2015-05-28T14:07:17Z
+        modified: 2000-01-23T04:56:07.000+00:00
         attributes:
           property: value
           key: value
-        id: id12345
+        id: id
         type: Web Service SDIM
     QueuedCheckConfigDetails:
       description: Configuration of maximum number of days and interval for checking
@@ -1801,11 +1829,16 @@ components:
       type: object
     getServiceDeskIntegrationsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getServiceDeskIntegrationsV1_429_response:
       example:
@@ -1846,6 +1879,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

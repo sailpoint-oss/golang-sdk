@@ -119,9 +119,7 @@ func Test_data_segmentation_DataSegmentationAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var segmentId string
-
-		httpRes, err := apiClient.DataSegmentationAPI.PublishDataSegmentV1(context.Background(), segmentId).Execute()
+		httpRes, err := apiClient.DataSegmentationAPI.PublishDataSegmentV1(context.Background()).Execute()
 
 		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)

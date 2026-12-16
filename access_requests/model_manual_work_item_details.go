@@ -22,13 +22,18 @@ var _ MappedNullable = &ManualWorkItemDetails{}
 type ManualWorkItemDetails struct {
 	// True if the request for this item was forwarded from one owner to another.
 	Forwarded *bool `json:"forwarded,omitempty"`
-	OriginalOwner NullableManualWorkItemDetailsOriginalOwner `json:"originalOwner,omitempty"`
-	CurrentOwner NullableManualWorkItemDetailsCurrentOwner `json:"currentOwner,omitempty"`
+	OriginalOwner NullableIdentityReferenceWithEmail `json:"originalOwner,omitempty"`
+	CurrentOwner NullableIdentityReferenceWithEmail `json:"currentOwner,omitempty"`
 	// Time at which item was modified.
-	Modified *SailPointTime `json:"modified,omitempty"`
+	Modified NullableTime `json:"modified,omitempty"`
 	Status *ManualWorkItemState `json:"status,omitempty"`
 	// The history of approval forward action.
 	ForwardHistory []ApprovalForwardHistory `json:"forwardHistory,omitempty"`
+	// Current owners of the work item, when it is assigned to several owners or owner groups.
+	CurrentOwners []ApprovalOwnerGroupReference `json:"currentOwners,omitempty"`
+	ReviewedBy NullableIdentityReferenceWithEmail `json:"reviewedBy,omitempty"`
+	// Identities or groups that reviewed the item, with their decisions.
+	ReviewedByIdentities []ApprovalDecisionReference `json:"reviewedByIdentities,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -88,9 +93,9 @@ func (o *ManualWorkItemDetails) SetForwarded(v bool) {
 }
 
 // GetOriginalOwner returns the OriginalOwner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ManualWorkItemDetails) GetOriginalOwner() ManualWorkItemDetailsOriginalOwner {
+func (o *ManualWorkItemDetails) GetOriginalOwner() IdentityReferenceWithEmail {
 	if o == nil || IsNil(o.OriginalOwner.Get()) {
-		var ret ManualWorkItemDetailsOriginalOwner
+		var ret IdentityReferenceWithEmail
 		return ret
 	}
 	return *o.OriginalOwner.Get()
@@ -99,7 +104,7 @@ func (o *ManualWorkItemDetails) GetOriginalOwner() ManualWorkItemDetailsOriginal
 // GetOriginalOwnerOk returns a tuple with the OriginalOwner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ManualWorkItemDetails) GetOriginalOwnerOk() (*ManualWorkItemDetailsOriginalOwner, bool) {
+func (o *ManualWorkItemDetails) GetOriginalOwnerOk() (*IdentityReferenceWithEmail, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -115,8 +120,8 @@ func (o *ManualWorkItemDetails) HasOriginalOwner() bool {
 	return false
 }
 
-// SetOriginalOwner gets a reference to the given NullableManualWorkItemDetailsOriginalOwner and assigns it to the OriginalOwner field.
-func (o *ManualWorkItemDetails) SetOriginalOwner(v ManualWorkItemDetailsOriginalOwner) {
+// SetOriginalOwner gets a reference to the given NullableIdentityReferenceWithEmail and assigns it to the OriginalOwner field.
+func (o *ManualWorkItemDetails) SetOriginalOwner(v IdentityReferenceWithEmail) {
 	o.OriginalOwner.Set(&v)
 }
 // SetOriginalOwnerNil sets the value for OriginalOwner to be an explicit nil
@@ -130,9 +135,9 @@ func (o *ManualWorkItemDetails) UnsetOriginalOwner() {
 }
 
 // GetCurrentOwner returns the CurrentOwner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ManualWorkItemDetails) GetCurrentOwner() ManualWorkItemDetailsCurrentOwner {
+func (o *ManualWorkItemDetails) GetCurrentOwner() IdentityReferenceWithEmail {
 	if o == nil || IsNil(o.CurrentOwner.Get()) {
-		var ret ManualWorkItemDetailsCurrentOwner
+		var ret IdentityReferenceWithEmail
 		return ret
 	}
 	return *o.CurrentOwner.Get()
@@ -141,7 +146,7 @@ func (o *ManualWorkItemDetails) GetCurrentOwner() ManualWorkItemDetailsCurrentOw
 // GetCurrentOwnerOk returns a tuple with the CurrentOwner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ManualWorkItemDetails) GetCurrentOwnerOk() (*ManualWorkItemDetailsCurrentOwner, bool) {
+func (o *ManualWorkItemDetails) GetCurrentOwnerOk() (*IdentityReferenceWithEmail, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -157,8 +162,8 @@ func (o *ManualWorkItemDetails) HasCurrentOwner() bool {
 	return false
 }
 
-// SetCurrentOwner gets a reference to the given NullableManualWorkItemDetailsCurrentOwner and assigns it to the CurrentOwner field.
-func (o *ManualWorkItemDetails) SetCurrentOwner(v ManualWorkItemDetailsCurrentOwner) {
+// SetCurrentOwner gets a reference to the given NullableIdentityReferenceWithEmail and assigns it to the CurrentOwner field.
+func (o *ManualWorkItemDetails) SetCurrentOwner(v IdentityReferenceWithEmail) {
 	o.CurrentOwner.Set(&v)
 }
 // SetCurrentOwnerNil sets the value for CurrentOwner to be an explicit nil
@@ -171,36 +176,46 @@ func (o *ManualWorkItemDetails) UnsetCurrentOwner() {
 	o.CurrentOwner.Unset()
 }
 
-// GetModified returns the Modified field value if set, zero value otherwise.
+// GetModified returns the Modified field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManualWorkItemDetails) GetModified() SailPointTime {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil || IsNil(o.Modified.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Modified
+	return *o.Modified.Get()
 }
 
 // GetModifiedOk returns a tuple with the Modified field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManualWorkItemDetails) GetModifiedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Modified, true
+	return o.Modified.Get(), o.Modified.IsSet()
 }
 
 // HasModified returns a boolean if a field has been set.
 func (o *ManualWorkItemDetails) HasModified() bool {
-	if o != nil && !IsNil(o.Modified) {
+	if o != nil && o.Modified.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetModified gets a reference to the given SailPointTime and assigns it to the Modified field.
+// SetModified gets a reference to the given NullableTime and assigns it to the Modified field.
 func (o *ManualWorkItemDetails) SetModified(v SailPointTime) {
-	o.Modified = &v
+	o.Modified.Set(&v)
+}
+// SetModifiedNil sets the value for Modified to be an explicit nil
+func (o *ManualWorkItemDetails) SetModifiedNil() {
+	o.Modified.Set(nil)
+}
+
+// UnsetModified ensures that no value is present for Modified, not even an explicit nil
+func (o *ManualWorkItemDetails) UnsetModified() {
+	o.Modified.Unset()
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -268,6 +283,114 @@ func (o *ManualWorkItemDetails) SetForwardHistory(v []ApprovalForwardHistory) {
 	o.ForwardHistory = v
 }
 
+// GetCurrentOwners returns the CurrentOwners field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManualWorkItemDetails) GetCurrentOwners() []ApprovalOwnerGroupReference {
+	if o == nil {
+		var ret []ApprovalOwnerGroupReference
+		return ret
+	}
+	return o.CurrentOwners
+}
+
+// GetCurrentOwnersOk returns a tuple with the CurrentOwners field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManualWorkItemDetails) GetCurrentOwnersOk() ([]ApprovalOwnerGroupReference, bool) {
+	if o == nil || IsNil(o.CurrentOwners) {
+		return nil, false
+	}
+	return o.CurrentOwners, true
+}
+
+// HasCurrentOwners returns a boolean if a field has been set.
+func (o *ManualWorkItemDetails) HasCurrentOwners() bool {
+	if o != nil && !IsNil(o.CurrentOwners) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrentOwners gets a reference to the given []ApprovalOwnerGroupReference and assigns it to the CurrentOwners field.
+func (o *ManualWorkItemDetails) SetCurrentOwners(v []ApprovalOwnerGroupReference) {
+	o.CurrentOwners = v
+}
+
+// GetReviewedBy returns the ReviewedBy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManualWorkItemDetails) GetReviewedBy() IdentityReferenceWithEmail {
+	if o == nil || IsNil(o.ReviewedBy.Get()) {
+		var ret IdentityReferenceWithEmail
+		return ret
+	}
+	return *o.ReviewedBy.Get()
+}
+
+// GetReviewedByOk returns a tuple with the ReviewedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManualWorkItemDetails) GetReviewedByOk() (*IdentityReferenceWithEmail, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReviewedBy.Get(), o.ReviewedBy.IsSet()
+}
+
+// HasReviewedBy returns a boolean if a field has been set.
+func (o *ManualWorkItemDetails) HasReviewedBy() bool {
+	if o != nil && o.ReviewedBy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReviewedBy gets a reference to the given NullableIdentityReferenceWithEmail and assigns it to the ReviewedBy field.
+func (o *ManualWorkItemDetails) SetReviewedBy(v IdentityReferenceWithEmail) {
+	o.ReviewedBy.Set(&v)
+}
+// SetReviewedByNil sets the value for ReviewedBy to be an explicit nil
+func (o *ManualWorkItemDetails) SetReviewedByNil() {
+	o.ReviewedBy.Set(nil)
+}
+
+// UnsetReviewedBy ensures that no value is present for ReviewedBy, not even an explicit nil
+func (o *ManualWorkItemDetails) UnsetReviewedBy() {
+	o.ReviewedBy.Unset()
+}
+
+// GetReviewedByIdentities returns the ReviewedByIdentities field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManualWorkItemDetails) GetReviewedByIdentities() []ApprovalDecisionReference {
+	if o == nil {
+		var ret []ApprovalDecisionReference
+		return ret
+	}
+	return o.ReviewedByIdentities
+}
+
+// GetReviewedByIdentitiesOk returns a tuple with the ReviewedByIdentities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManualWorkItemDetails) GetReviewedByIdentitiesOk() ([]ApprovalDecisionReference, bool) {
+	if o == nil || IsNil(o.ReviewedByIdentities) {
+		return nil, false
+	}
+	return o.ReviewedByIdentities, true
+}
+
+// HasReviewedByIdentities returns a boolean if a field has been set.
+func (o *ManualWorkItemDetails) HasReviewedByIdentities() bool {
+	if o != nil && !IsNil(o.ReviewedByIdentities) {
+		return true
+	}
+
+	return false
+}
+
+// SetReviewedByIdentities gets a reference to the given []ApprovalDecisionReference and assigns it to the ReviewedByIdentities field.
+func (o *ManualWorkItemDetails) SetReviewedByIdentities(v []ApprovalDecisionReference) {
+	o.ReviewedByIdentities = v
+}
+
 func (o ManualWorkItemDetails) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -287,14 +410,23 @@ func (o ManualWorkItemDetails) ToMap() (map[string]interface{}, error) {
 	if o.CurrentOwner.IsSet() {
 		toSerialize["currentOwner"] = o.CurrentOwner.Get()
 	}
-	if !IsNil(o.Modified) {
-		toSerialize["modified"] = o.Modified
+	if o.Modified.IsSet() {
+		toSerialize["modified"] = o.Modified.Get()
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
 	if o.ForwardHistory != nil {
 		toSerialize["forwardHistory"] = o.ForwardHistory
+	}
+	if o.CurrentOwners != nil {
+		toSerialize["currentOwners"] = o.CurrentOwners
+	}
+	if o.ReviewedBy.IsSet() {
+		toSerialize["reviewedBy"] = o.ReviewedBy.Get()
+	}
+	if o.ReviewedByIdentities != nil {
+		toSerialize["reviewedByIdentities"] = o.ReviewedByIdentities
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -324,6 +456,9 @@ func (o *ManualWorkItemDetails) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "modified")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "forwardHistory")
+		delete(additionalProperties, "currentOwners")
+		delete(additionalProperties, "reviewedBy")
+		delete(additionalProperties, "reviewedByIdentities")
 		o.AdditionalProperties = additionalProperties
 	}
 

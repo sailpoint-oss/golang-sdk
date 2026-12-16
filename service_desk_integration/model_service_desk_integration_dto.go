@@ -33,7 +33,8 @@ type ServiceDeskIntegrationDto struct {
 	Description string `json:"description"`
 	// Service Desk integration types:  - ServiceNowSDIM - ServiceNow 
 	Type string `json:"type"`
-	OwnerRef *OwnerDto `json:"ownerRef,omitempty"`
+	// Owner of the Service Desk integration. This is null when the integration has no owner.
+	OwnerRef NullableOwnerDto `json:"ownerRef,omitempty"`
 	ClusterRef *SourceClusterDto `json:"clusterRef,omitempty"`
 	// Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration.
 	// Deprecated
@@ -45,6 +46,8 @@ type ServiceDeskIntegrationDto struct {
 	// Service Desk integration's attributes. Validation constraints enforced by the implementation.
 	Attributes map[string]interface{} `json:"attributes"`
 	BeforeProvisioningRule *BeforeProvisioningRuleDto `json:"beforeProvisioningRule,omitempty"`
+	// Indicates whether a credential provider is used for this Service Desk integration.
+	CredentialProviderEnabled *bool `json:"credentialProviderEnabled,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -60,6 +63,8 @@ func NewServiceDeskIntegrationDto(name string, description string, type_ string,
 	this.Description = description
 	this.Type = type_
 	this.Attributes = attributes
+	var credentialProviderEnabled bool = false
+	this.CredentialProviderEnabled = &credentialProviderEnabled
 	return &this
 }
 
@@ -70,6 +75,8 @@ func NewServiceDeskIntegrationDtoWithDefaults() *ServiceDeskIntegrationDto {
 	this := ServiceDeskIntegrationDto{}
 	var type_ string = "ServiceNowSDIM"
 	this.Type = type_
+	var credentialProviderEnabled bool = false
+	this.CredentialProviderEnabled = &credentialProviderEnabled
 	return &this
 }
 
@@ -251,36 +258,46 @@ func (o *ServiceDeskIntegrationDto) SetType(v string) {
 	o.Type = v
 }
 
-// GetOwnerRef returns the OwnerRef field value if set, zero value otherwise.
+// GetOwnerRef returns the OwnerRef field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceDeskIntegrationDto) GetOwnerRef() OwnerDto {
-	if o == nil || IsNil(o.OwnerRef) {
+	if o == nil || IsNil(o.OwnerRef.Get()) {
 		var ret OwnerDto
 		return ret
 	}
-	return *o.OwnerRef
+	return *o.OwnerRef.Get()
 }
 
 // GetOwnerRefOk returns a tuple with the OwnerRef field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ServiceDeskIntegrationDto) GetOwnerRefOk() (*OwnerDto, bool) {
-	if o == nil || IsNil(o.OwnerRef) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OwnerRef, true
+	return o.OwnerRef.Get(), o.OwnerRef.IsSet()
 }
 
 // HasOwnerRef returns a boolean if a field has been set.
 func (o *ServiceDeskIntegrationDto) HasOwnerRef() bool {
-	if o != nil && !IsNil(o.OwnerRef) {
+	if o != nil && o.OwnerRef.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOwnerRef gets a reference to the given OwnerDto and assigns it to the OwnerRef field.
+// SetOwnerRef gets a reference to the given NullableOwnerDto and assigns it to the OwnerRef field.
 func (o *ServiceDeskIntegrationDto) SetOwnerRef(v OwnerDto) {
-	o.OwnerRef = &v
+	o.OwnerRef.Set(&v)
+}
+// SetOwnerRefNil sets the value for OwnerRef to be an explicit nil
+func (o *ServiceDeskIntegrationDto) SetOwnerRefNil() {
+	o.OwnerRef.Set(nil)
+}
+
+// UnsetOwnerRef ensures that no value is present for OwnerRef, not even an explicit nil
+func (o *ServiceDeskIntegrationDto) UnsetOwnerRef() {
+	o.OwnerRef.Unset()
 }
 
 // GetClusterRef returns the ClusterRef field value if set, zero value otherwise.
@@ -483,6 +500,38 @@ func (o *ServiceDeskIntegrationDto) SetBeforeProvisioningRule(v BeforeProvisioni
 	o.BeforeProvisioningRule = &v
 }
 
+// GetCredentialProviderEnabled returns the CredentialProviderEnabled field value if set, zero value otherwise.
+func (o *ServiceDeskIntegrationDto) GetCredentialProviderEnabled() bool {
+	if o == nil || IsNil(o.CredentialProviderEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.CredentialProviderEnabled
+}
+
+// GetCredentialProviderEnabledOk returns a tuple with the CredentialProviderEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServiceDeskIntegrationDto) GetCredentialProviderEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.CredentialProviderEnabled) {
+		return nil, false
+	}
+	return o.CredentialProviderEnabled, true
+}
+
+// HasCredentialProviderEnabled returns a boolean if a field has been set.
+func (o *ServiceDeskIntegrationDto) HasCredentialProviderEnabled() bool {
+	if o != nil && !IsNil(o.CredentialProviderEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetCredentialProviderEnabled gets a reference to the given bool and assigns it to the CredentialProviderEnabled field.
+func (o *ServiceDeskIntegrationDto) SetCredentialProviderEnabled(v bool) {
+	o.CredentialProviderEnabled = &v
+}
+
 func (o ServiceDeskIntegrationDto) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -505,8 +554,8 @@ func (o ServiceDeskIntegrationDto) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["description"] = o.Description
 	toSerialize["type"] = o.Type
-	if !IsNil(o.OwnerRef) {
-		toSerialize["ownerRef"] = o.OwnerRef
+	if o.OwnerRef.IsSet() {
+		toSerialize["ownerRef"] = o.OwnerRef.Get()
 	}
 	if !IsNil(o.ClusterRef) {
 		toSerialize["clusterRef"] = o.ClusterRef
@@ -523,6 +572,9 @@ func (o ServiceDeskIntegrationDto) ToMap() (map[string]interface{}, error) {
 	toSerialize["attributes"] = o.Attributes
 	if !IsNil(o.BeforeProvisioningRule) {
 		toSerialize["beforeProvisioningRule"] = o.BeforeProvisioningRule
+	}
+	if !IsNil(o.CredentialProviderEnabled) {
+		toSerialize["credentialProviderEnabled"] = o.CredentialProviderEnabled
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -583,6 +635,7 @@ func (o *ServiceDeskIntegrationDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "provisioningConfig")
 		delete(additionalProperties, "attributes")
 		delete(additionalProperties, "beforeProvisioningRule")
+		delete(additionalProperties, "credentialProviderEnabled")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -349,7 +349,7 @@ type ApiGetReportV1Request struct {
 	auditable *bool
 }
 
-// Output format of the requested report file
+// Output format of the requested report file. The default is &#x60;csv&#x60;.
 func (r ApiGetReportV1Request) FileFormat(fileFormat string) ApiGetReportV1Request {
 	r.fileFormat = &fileFormat
 	return r
@@ -409,11 +409,13 @@ func (a *ReportsDataExtractionAPIService) GetReportV1Execute(r ApiGetReportV1Req
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.fileFormat == nil {
-		return localVarReturnValue, nil, reportError("fileFormat is required and must be specified")
-	}
 
-	parameterAddToHeaderOrQuery(localVarQueryParams, "fileFormat", r.fileFormat, "form", "")
+	if r.fileFormat != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fileFormat", r.fileFormat, "form", "")
+	} else {
+		var defaultValue string = "csv"
+		r.fileFormat = &defaultValue
+	}
 	if r.name != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "name", r.name, "form", "")
 	}
@@ -433,7 +435,7 @@ func (a *ReportsDataExtractionAPIService) GetReportV1Execute(r ApiGetReportV1Req
 	}
 
 	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/csv", "application/pdf", "application/json"}
+	localVarHTTPHeaderAccepts := []string{"application/csv", "application/pdf", "application/zip", "application/json"}
 
 	// set Accept header
 	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
@@ -637,17 +639,6 @@ func (a *ReportsDataExtractionAPIService) StartReportV1Execute(r ApiStartReportV
 			body:  localVarBody,
 			error: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v GetReportResultV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -660,6 +651,17 @@ func (a *ReportsDataExtractionAPIService) StartReportV1Execute(r ApiStartReportV
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

@@ -12,6 +12,7 @@ package parameter_storage
 
 import (
 	"encoding/json"
+	
 	"fmt"
 )
 
@@ -35,13 +36,18 @@ type ParameterStorageParameter struct {
 	// Describe the parameter
 	Description *string `json:"description,omitempty"`
 	// ISO8606 format datetime of the last time any field of the parameter was changed.
-	LastModifiedAt *string `json:"lastModifiedAt,omitempty"`
+	LastModifiedAt *SailPointTime `json:"lastModifiedAt,omitempty"`
 	// The ID of the user who last modified the parameter. Empty when identity is not known.
 	LastModifiedBy *string `json:"lastModifiedBy,omitempty"`
 	// ISO8606 format datetime of the time the secret fields were changed on the parameter.
-	PrivateFieldsLastModifiedAt *string `json:"privateFieldsLastModifiedAt,omitempty"`
+	PrivateFieldsLastModifiedAt *SailPointTime `json:"privateFieldsLastModifiedAt,omitempty"`
 	// The ID of the user who last modified the private fields. Empty when identity is not known.
 	PrivateFieldsLastModifiedBy *string `json:"privateFieldsLastModifiedBy,omitempty"`
+	// Whether the parameter is enabled and can be used by consumers.
+	Enabled *bool `json:"enabled,omitempty"`
+	// Whether one or more consumers (for example, sources) reference the parameter.
+	HasReferences *bool `json:"hasReferences,omitempty"`
+	Owner *ParameterStorageParameterOwner `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -57,6 +63,10 @@ func NewParameterStorageParameter(id string, ownerId string, name string, public
 	this.OwnerId = ownerId
 	this.Name = name
 	this.PublicFields = publicFields
+	var enabled bool = false
+	this.Enabled = &enabled
+	var hasReferences bool = false
+	this.HasReferences = &hasReferences
 	return &this
 }
 
@@ -65,6 +75,10 @@ func NewParameterStorageParameter(id string, ownerId string, name string, public
 // but it doesn't guarantee that properties required by API are set
 func NewParameterStorageParameterWithDefaults() *ParameterStorageParameter {
 	this := ParameterStorageParameter{}
+	var enabled bool = false
+	this.Enabled = &enabled
+	var hasReferences bool = false
+	this.HasReferences = &hasReferences
 	return &this
 }
 
@@ -261,9 +275,9 @@ func (o *ParameterStorageParameter) SetDescription(v string) {
 }
 
 // GetLastModifiedAt returns the LastModifiedAt field value if set, zero value otherwise.
-func (o *ParameterStorageParameter) GetLastModifiedAt() string {
+func (o *ParameterStorageParameter) GetLastModifiedAt() SailPointTime {
 	if o == nil || IsNil(o.LastModifiedAt) {
-		var ret string
+		var ret SailPointTime
 		return ret
 	}
 	return *o.LastModifiedAt
@@ -271,7 +285,7 @@ func (o *ParameterStorageParameter) GetLastModifiedAt() string {
 
 // GetLastModifiedAtOk returns a tuple with the LastModifiedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ParameterStorageParameter) GetLastModifiedAtOk() (*string, bool) {
+func (o *ParameterStorageParameter) GetLastModifiedAtOk() (*SailPointTime, bool) {
 	if o == nil || IsNil(o.LastModifiedAt) {
 		return nil, false
 	}
@@ -287,8 +301,8 @@ func (o *ParameterStorageParameter) HasLastModifiedAt() bool {
 	return false
 }
 
-// SetLastModifiedAt gets a reference to the given string and assigns it to the LastModifiedAt field.
-func (o *ParameterStorageParameter) SetLastModifiedAt(v string) {
+// SetLastModifiedAt gets a reference to the given SailPointTime and assigns it to the LastModifiedAt field.
+func (o *ParameterStorageParameter) SetLastModifiedAt(v SailPointTime) {
 	o.LastModifiedAt = &v
 }
 
@@ -325,9 +339,9 @@ func (o *ParameterStorageParameter) SetLastModifiedBy(v string) {
 }
 
 // GetPrivateFieldsLastModifiedAt returns the PrivateFieldsLastModifiedAt field value if set, zero value otherwise.
-func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAt() string {
+func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAt() SailPointTime {
 	if o == nil || IsNil(o.PrivateFieldsLastModifiedAt) {
-		var ret string
+		var ret SailPointTime
 		return ret
 	}
 	return *o.PrivateFieldsLastModifiedAt
@@ -335,7 +349,7 @@ func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAt() string {
 
 // GetPrivateFieldsLastModifiedAtOk returns a tuple with the PrivateFieldsLastModifiedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAtOk() (*string, bool) {
+func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAtOk() (*SailPointTime, bool) {
 	if o == nil || IsNil(o.PrivateFieldsLastModifiedAt) {
 		return nil, false
 	}
@@ -351,8 +365,8 @@ func (o *ParameterStorageParameter) HasPrivateFieldsLastModifiedAt() bool {
 	return false
 }
 
-// SetPrivateFieldsLastModifiedAt gets a reference to the given string and assigns it to the PrivateFieldsLastModifiedAt field.
-func (o *ParameterStorageParameter) SetPrivateFieldsLastModifiedAt(v string) {
+// SetPrivateFieldsLastModifiedAt gets a reference to the given SailPointTime and assigns it to the PrivateFieldsLastModifiedAt field.
+func (o *ParameterStorageParameter) SetPrivateFieldsLastModifiedAt(v SailPointTime) {
 	o.PrivateFieldsLastModifiedAt = &v
 }
 
@@ -386,6 +400,102 @@ func (o *ParameterStorageParameter) HasPrivateFieldsLastModifiedBy() bool {
 // SetPrivateFieldsLastModifiedBy gets a reference to the given string and assigns it to the PrivateFieldsLastModifiedBy field.
 func (o *ParameterStorageParameter) SetPrivateFieldsLastModifiedBy(v string) {
 	o.PrivateFieldsLastModifiedBy = &v
+}
+
+// GetEnabled returns the Enabled field value if set, zero value otherwise.
+func (o *ParameterStorageParameter) GetEnabled() bool {
+	if o == nil || IsNil(o.Enabled) {
+		var ret bool
+		return ret
+	}
+	return *o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ParameterStorageParameter) GetEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.Enabled) {
+		return nil, false
+	}
+	return o.Enabled, true
+}
+
+// HasEnabled returns a boolean if a field has been set.
+func (o *ParameterStorageParameter) HasEnabled() bool {
+	if o != nil && !IsNil(o.Enabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+func (o *ParameterStorageParameter) SetEnabled(v bool) {
+	o.Enabled = &v
+}
+
+// GetHasReferences returns the HasReferences field value if set, zero value otherwise.
+func (o *ParameterStorageParameter) GetHasReferences() bool {
+	if o == nil || IsNil(o.HasReferences) {
+		var ret bool
+		return ret
+	}
+	return *o.HasReferences
+}
+
+// GetHasReferencesOk returns a tuple with the HasReferences field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ParameterStorageParameter) GetHasReferencesOk() (*bool, bool) {
+	if o == nil || IsNil(o.HasReferences) {
+		return nil, false
+	}
+	return o.HasReferences, true
+}
+
+// HasHasReferences returns a boolean if a field has been set.
+func (o *ParameterStorageParameter) HasHasReferences() bool {
+	if o != nil && !IsNil(o.HasReferences) {
+		return true
+	}
+
+	return false
+}
+
+// SetHasReferences gets a reference to the given bool and assigns it to the HasReferences field.
+func (o *ParameterStorageParameter) SetHasReferences(v bool) {
+	o.HasReferences = &v
+}
+
+// GetOwner returns the Owner field value if set, zero value otherwise.
+func (o *ParameterStorageParameter) GetOwner() ParameterStorageParameterOwner {
+	if o == nil || IsNil(o.Owner) {
+		var ret ParameterStorageParameterOwner
+		return ret
+	}
+	return *o.Owner
+}
+
+// GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ParameterStorageParameter) GetOwnerOk() (*ParameterStorageParameterOwner, bool) {
+	if o == nil || IsNil(o.Owner) {
+		return nil, false
+	}
+	return o.Owner, true
+}
+
+// HasOwner returns a boolean if a field has been set.
+func (o *ParameterStorageParameter) HasOwner() bool {
+	if o != nil && !IsNil(o.Owner) {
+		return true
+	}
+
+	return false
+}
+
+// SetOwner gets a reference to the given ParameterStorageParameterOwner and assigns it to the Owner field.
+func (o *ParameterStorageParameter) SetOwner(v ParameterStorageParameterOwner) {
+	o.Owner = &v
 }
 
 func (o ParameterStorageParameter) MarshalJSON() ([]byte, error) {
@@ -422,6 +532,15 @@ func (o ParameterStorageParameter) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.PrivateFieldsLastModifiedBy) {
 		toSerialize["privateFieldsLastModifiedBy"] = o.PrivateFieldsLastModifiedBy
+	}
+	if !IsNil(o.Enabled) {
+		toSerialize["enabled"] = o.Enabled
+	}
+	if !IsNil(o.HasReferences) {
+		toSerialize["hasReferences"] = o.HasReferences
+	}
+	if !IsNil(o.Owner) {
+		toSerialize["owner"] = o.Owner
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -480,6 +599,9 @@ func (o *ParameterStorageParameter) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "lastModifiedBy")
 		delete(additionalProperties, "privateFieldsLastModifiedAt")
 		delete(additionalProperties, "privateFieldsLastModifiedBy")
+		delete(additionalProperties, "enabled")
+		delete(additionalProperties, "hasReferences")
+		delete(additionalProperties, "owner")
 		o.AdditionalProperties = additionalProperties
 	}
 

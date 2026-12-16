@@ -27,7 +27,9 @@ Name | Type | Description | Notes
 **IsManager** | Pointer to **bool** | Whether this identity is a manager of another identity | [optional] [default to false]
 **LastRefresh** | Pointer to **SailPointTime** | The last time the identity was refreshed by the system | [optional] 
 **Attributes** | Pointer to **map[string]interface{}** | A map with the identity attributes for the identity | [optional] 
-**LifecycleState** | Pointer to [**IdentityLifecycleState**](identity-lifecycle-state) |  | [optional] 
+**LifecycleState** | Pointer to [**NullableLifecycleStateDto**](lifecycle-state-dto) | Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set manually. Null when the identity has no lifecycle state. | [optional] 
+**IsProtected** | Pointer to **bool** | Whether the identity is protected from accidental deletion or modification. | [optional] [default to false]
+**ProcessingDetails** | Pointer to [**NullableProcessingDetails**](processing-details) | Details of the last processing failure of the identity: when it failed, in which stage, how many retries were made and the error message. Null when the identity has no processing error. | [optional] 
 
 ## Methods
 
@@ -375,20 +377,20 @@ HasAttributes returns a boolean if a field has been set.
 
 ### GetLifecycleState
 
-`func (o *Identity) GetLifecycleState() IdentityLifecycleState`
+`func (o *Identity) GetLifecycleState() LifecycleStateDto`
 
 GetLifecycleState returns the LifecycleState field if non-nil, zero value otherwise.
 
 ### GetLifecycleStateOk
 
-`func (o *Identity) GetLifecycleStateOk() (*IdentityLifecycleState, bool)`
+`func (o *Identity) GetLifecycleStateOk() (*LifecycleStateDto, bool)`
 
 GetLifecycleStateOk returns a tuple with the LifecycleState field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLifecycleState
 
-`func (o *Identity) SetLifecycleState(v IdentityLifecycleState)`
+`func (o *Identity) SetLifecycleState(v LifecycleStateDto)`
 
 SetLifecycleState sets LifecycleState field to given value.
 
@@ -398,4 +400,74 @@ SetLifecycleState sets LifecycleState field to given value.
 
 HasLifecycleState returns a boolean if a field has been set.
 
+### SetLifecycleStateNil
+
+`func (o *Identity) SetLifecycleStateNil(b bool)`
+
+ SetLifecycleStateNil sets the value for LifecycleState to be an explicit nil
+
+### UnsetLifecycleState
+`func (o *Identity) UnsetLifecycleState()`
+
+UnsetLifecycleState ensures that no value is present for LifecycleState, not even an explicit nil
+### GetIsProtected
+
+`func (o *Identity) GetIsProtected() bool`
+
+GetIsProtected returns the IsProtected field if non-nil, zero value otherwise.
+
+### GetIsProtectedOk
+
+`func (o *Identity) GetIsProtectedOk() (*bool, bool)`
+
+GetIsProtectedOk returns a tuple with the IsProtected field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsProtected
+
+`func (o *Identity) SetIsProtected(v bool)`
+
+SetIsProtected sets IsProtected field to given value.
+
+### HasIsProtected
+
+`func (o *Identity) HasIsProtected() bool`
+
+HasIsProtected returns a boolean if a field has been set.
+
+### GetProcessingDetails
+
+`func (o *Identity) GetProcessingDetails() ProcessingDetails`
+
+GetProcessingDetails returns the ProcessingDetails field if non-nil, zero value otherwise.
+
+### GetProcessingDetailsOk
+
+`func (o *Identity) GetProcessingDetailsOk() (*ProcessingDetails, bool)`
+
+GetProcessingDetailsOk returns a tuple with the ProcessingDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProcessingDetails
+
+`func (o *Identity) SetProcessingDetails(v ProcessingDetails)`
+
+SetProcessingDetails sets ProcessingDetails field to given value.
+
+### HasProcessingDetails
+
+`func (o *Identity) HasProcessingDetails() bool`
+
+HasProcessingDetails returns a boolean if a field has been set.
+
+### SetProcessingDetailsNil
+
+`func (o *Identity) SetProcessingDetailsNil(b bool)`
+
+ SetProcessingDetailsNil sets the value for ProcessingDetails to be an explicit nil
+
+### UnsetProcessingDetails
+`func (o *Identity) UnsetProcessingDetails()`
+
+UnsetProcessingDetails ensures that no value is present for ProcessingDetails, not even an explicit nil
 

@@ -27,11 +27,15 @@ docs/JsonPatchOperation.md
 docs/JsonPatchOperationValue.md
 docs/ListMachineIdentitiesV1401Response.md
 docs/ListMachineIdentitiesV1429Response.md
+docs/ListOwnershipCorrelationConfigsV1200Response.md
 docs/LocaleOrigin.md
 docs/LocalizedMessage.md
 docs/MachineAccount.md
 docs/MachineAccountAllOfCompliance.md
+docs/MachineAccountAllOfOwners.md
+docs/MachineAccountAllOfResource.md
 docs/MachineAccountAllOfRisk.md
+docs/MachineAccountAllOfSubtype.md
 docs/MachineIdentitiesAPI.md
 docs/MachineIdentitiesAPIdeveloperSite_code_examples.yaml
 docs/MachineIdentity.md
@@ -64,6 +68,7 @@ docs/MachineIdentityRiskSeverityCounts.md
 docs/MachineIdentityUserEntitlementResponse.md
 docs/MachineIdentityUserEntitlementResponseEntitlement.md
 docs/MachineIdentityUserEntitlementResponseSource.md
+docs/MachineIdentityV2PendingLifecycleAction.md
 docs/MachineIdentityV2Risk.md
 docs/MachineIdentityV2Source.md
 docs/Machineidentityagentdiscoveredcounts.md
@@ -105,11 +110,15 @@ model_json_patch_operation.go
 model_json_patch_operation_value.go
 model_list_machine_identities_v1_401_response.go
 model_list_machine_identities_v1_429_response.go
+model_list_ownership_correlation_configs_v1_200_response.go
 model_locale_origin.go
 model_localized_message.go
 model_machine_account.go
 model_machine_account_all_of_compliance.go
+model_machine_account_all_of_owners.go
+model_machine_account_all_of_resource.go
 model_machine_account_all_of_risk.go
+model_machine_account_all_of_subtype.go
 model_machine_identity.go
 model_machine_identity_agent_counts.go
 model_machine_identity_agent_counts_ownership.go
@@ -140,6 +149,7 @@ model_machine_identity_risk_severity_counts.go
 model_machine_identity_user_entitlement_response.go
 model_machine_identity_user_entitlement_response_entitlement.go
 model_machine_identity_user_entitlement_response_source.go
+model_machine_identity_v2_pending_lifecycle_action.go
 model_machine_identity_v2_risk.go
 model_machine_identity_v2_source.go
 model_machineidentityagentdiscoveredcounts.go

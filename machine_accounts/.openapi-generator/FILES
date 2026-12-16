@@ -20,7 +20,10 @@ docs/ListMachineAccountsV1429Response.md
 docs/LocaleOrigin.md
 docs/MachineAccount.md
 docs/MachineAccountAllOfCompliance.md
+docs/MachineAccountAllOfOwners.md
+docs/MachineAccountAllOfResource.md
 docs/MachineAccountAllOfRisk.md
+docs/MachineAccountAllOfSubtype.md
 docs/MachineAccountBulkRequest.md
 docs/MachineAccountBulkResult.md
 docs/MachineAccountBulkUpdateRequest.md
@@ -35,10 +38,7 @@ docs/MachineAccountRequestAsyncResult.md
 docs/MachineAccountV2.md
 docs/MachineAccountV2AllOfCompliance.md
 docs/MachineAccountV2AllOfMachineIdentities.md
-docs/MachineAccountV2AllOfOwners.md
-docs/MachineAccountV2AllOfResource.md
 docs/MachineAccountV2AllOfRisk.md
-docs/MachineAccountV2AllOfSubtype.md
 docs/MachineAccountsAPI.md
 docs/MachineAccountsAPIdeveloperSite_code_examples.yaml
 docs/MachineAccountsAsyncResult.md
@@ -60,7 +60,10 @@ model_list_machine_accounts_v1_429_response.go
 model_locale_origin.go
 model_machine_account.go
 model_machine_account_all_of_compliance.go
+model_machine_account_all_of_owners.go
+model_machine_account_all_of_resource.go
 model_machine_account_all_of_risk.go
+model_machine_account_all_of_subtype.go
 model_machine_account_bulk_request.go
 model_machine_account_bulk_result.go
 model_machine_account_bulk_update_request.go
@@ -75,10 +78,7 @@ model_machine_account_request_async_result.go
 model_machine_account_v2.go
 model_machine_account_v2_all_of_compliance.go
 model_machine_account_v2_all_of_machine_identities.go
-model_machine_account_v2_all_of_owners.go
-model_machine_account_v2_all_of_resource.go
 model_machine_account_v2_all_of_risk.go
-model_machine_account_v2_all_of_subtype.go
 model_machine_accounts_async_result.go
 model_machine_accounts_summary.go
 response.go

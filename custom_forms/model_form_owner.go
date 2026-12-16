@@ -23,8 +23,10 @@ type FormOwner struct {
 	Type *string `json:"type,omitempty"`
 	// Unique identifier of the form's owner.
 	Id *string `json:"id,omitempty"`
-	// Name of the form's owner.
+	// Name of the form's owner. Only used by the export and import endpoints, where the owner is a reference with type, id and name.
 	Name *string `json:"name,omitempty"`
+	// Name of the form's owner, read from the identity service. It is returned in responses and ignored in requests.
+	FullName *string `json:"fullName,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -143,6 +145,38 @@ func (o *FormOwner) SetName(v string) {
 	o.Name = &v
 }
 
+// GetFullName returns the FullName field value if set, zero value otherwise.
+func (o *FormOwner) GetFullName() string {
+	if o == nil || IsNil(o.FullName) {
+		var ret string
+		return ret
+	}
+	return *o.FullName
+}
+
+// GetFullNameOk returns a tuple with the FullName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FormOwner) GetFullNameOk() (*string, bool) {
+	if o == nil || IsNil(o.FullName) {
+		return nil, false
+	}
+	return o.FullName, true
+}
+
+// HasFullName returns a boolean if a field has been set.
+func (o *FormOwner) HasFullName() bool {
+	if o != nil && !IsNil(o.FullName) {
+		return true
+	}
+
+	return false
+}
+
+// SetFullName gets a reference to the given string and assigns it to the FullName field.
+func (o *FormOwner) SetFullName(v string) {
+	o.FullName = &v
+}
+
 func (o FormOwner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -161,6 +195,9 @@ func (o FormOwner) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.FullName) {
+		toSerialize["fullName"] = o.FullName
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -187,6 +224,7 @@ func (o *FormOwner) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
+		delete(additionalProperties, "fullName")
 		o.AdditionalProperties = additionalProperties
 	}
 

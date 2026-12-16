@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'GetPersonalAccessTokenResponse', 'V1G
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | The ID of the personal access token (to be used as the username for Basic Auth). | 
-**Name** | **string** | The name of the personal access token. Cannot be the same as other personal access tokens owned by a user. | 
+**Name** | **NullableString** | The name of the personal access token. Cannot be the same as other personal access tokens owned by a user. Null for old tokens that were created without a name. | 
 **Scope** | **[]string** | Scopes of the personal  access token. | 
 **Owner** | [**PatOwner**](pat-owner) |  | 
 **Created** | **SailPointTime** | The date and time, down to the millisecond, when this personal access token was created. | 
@@ -25,12 +25,14 @@ Name | Type | Description | Notes
 **AccessTokenValiditySeconds** | Pointer to **int32** | Number of seconds an access token is valid when generated using this Personal Access Token. If no value is specified, the token will be created with the default value of 43200. | [optional] [default to 43200]
 **ExpirationDate** | Pointer to **NullableTime** | Date and time, down to the millisecond, when this personal access token will expire. **Important:** When `expirationDate` is `null` or empty, the token will never expire (and `userAwareTokenNeverExpires` will be `true`). When `expirationDate` is provided, this value must be a future date. There is no upper limit on how far in the future the expiration date can be set. | [optional] 
 **UserAwareTokenNeverExpires** | Pointer to **bool** | Indicates that the user who created or updated this Personal Access Token is aware of and acknowledges the security implications of creating a token that will never expire. When `true`, this flag confirms that the user understood the security risks associated with non-expiring tokens at the time of creation or update. **Security Awareness:** This field serves as a record that the user acknowledged: * Tokens that never expire pose a greater security risk if compromised * Non-expiring tokens should be used only when necessary and with appropriate security measures * Regular rotation and monitoring of non-expiring tokens is recommended **Behavior:** * When `true`: Indicates that the user acknowledged they were creating a token that will never expire. When `expirationDate` is `null`, the token will never expire. * When `false`: The token follows normal expiration rules based on the `expirationDate` field and `accessTokenValiditySeconds` setting. | [optional] [default to false]
+**IntegrationId** | Pointer to **NullableString** | ID of the vendor integration that the personal access token belongs to. Null when the token does not belong to a vendor integration. | [optional] 
+**SendNotifications** | Pointer to **bool** | Indicates whether notifications are sent about this personal access token, for example before it expires. | [optional] [default to false]
 
 ## Methods
 
 ### NewGetPersonalAccessTokenResponse
 
-`func NewGetPersonalAccessTokenResponse(id string, name string, scope []string, owner PatOwner, created SailPointTime, ) *GetPersonalAccessTokenResponse`
+`func NewGetPersonalAccessTokenResponse(id string, name NullableString, scope []string, owner PatOwner, created SailPointTime, ) *GetPersonalAccessTokenResponse`
 
 NewGetPersonalAccessTokenResponse instantiates a new GetPersonalAccessTokenResponse object
 This constructor will assign default values to properties that have it defined,
@@ -85,6 +87,16 @@ and a boolean to check if the value has been set.
 SetName sets Name field to given value.
 
 
+### SetNameNil
+
+`func (o *GetPersonalAccessTokenResponse) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *GetPersonalAccessTokenResponse) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 ### GetScope
 
 `func (o *GetPersonalAccessTokenResponse) GetScope() []string`
@@ -299,5 +311,65 @@ SetUserAwareTokenNeverExpires sets UserAwareTokenNeverExpires field to given val
 `func (o *GetPersonalAccessTokenResponse) HasUserAwareTokenNeverExpires() bool`
 
 HasUserAwareTokenNeverExpires returns a boolean if a field has been set.
+
+### GetIntegrationId
+
+`func (o *GetPersonalAccessTokenResponse) GetIntegrationId() string`
+
+GetIntegrationId returns the IntegrationId field if non-nil, zero value otherwise.
+
+### GetIntegrationIdOk
+
+`func (o *GetPersonalAccessTokenResponse) GetIntegrationIdOk() (*string, bool)`
+
+GetIntegrationIdOk returns a tuple with the IntegrationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIntegrationId
+
+`func (o *GetPersonalAccessTokenResponse) SetIntegrationId(v string)`
+
+SetIntegrationId sets IntegrationId field to given value.
+
+### HasIntegrationId
+
+`func (o *GetPersonalAccessTokenResponse) HasIntegrationId() bool`
+
+HasIntegrationId returns a boolean if a field has been set.
+
+### SetIntegrationIdNil
+
+`func (o *GetPersonalAccessTokenResponse) SetIntegrationIdNil(b bool)`
+
+ SetIntegrationIdNil sets the value for IntegrationId to be an explicit nil
+
+### UnsetIntegrationId
+`func (o *GetPersonalAccessTokenResponse) UnsetIntegrationId()`
+
+UnsetIntegrationId ensures that no value is present for IntegrationId, not even an explicit nil
+### GetSendNotifications
+
+`func (o *GetPersonalAccessTokenResponse) GetSendNotifications() bool`
+
+GetSendNotifications returns the SendNotifications field if non-nil, zero value otherwise.
+
+### GetSendNotificationsOk
+
+`func (o *GetPersonalAccessTokenResponse) GetSendNotificationsOk() (*bool, bool)`
+
+GetSendNotificationsOk returns a tuple with the SendNotifications field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSendNotifications
+
+`func (o *GetPersonalAccessTokenResponse) SetSendNotifications(v bool)`
+
+SetSendNotifications sets SendNotifications field to given value.
+
+### HasSendNotifications
+
+`func (o *GetPersonalAccessTokenResponse) HasSendNotifications() bool`
+
+HasSendNotifications returns a boolean if a field has been set.
 
 

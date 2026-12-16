@@ -493,7 +493,7 @@
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
         }
-- path: /non-employee-sources/v1/{id}/schema-attributes-template/download
+- path: /non-employee-sources/v1/{id}/schema-attribute-template/download
   method: Get
   xCodeSample:
     - lang: Go

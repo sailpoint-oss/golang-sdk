@@ -26,6 +26,8 @@ type MultiHostIntegrationTemplateType struct {
 	Type string `json:"type"`
 	// This is the scriptName attribute value for the type.
 	ScriptName string `json:"scriptName"`
+	// True if the type is a generic connector (for example JDBC or AIX) that can be used as a Multi-Host Integration, false if it is a dedicated Multi-Host connector.
+	Generic *bool `json:"generic,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -39,6 +41,8 @@ func NewMultiHostIntegrationTemplateType(type_ string, scriptName string) *Multi
 	this := MultiHostIntegrationTemplateType{}
 	this.Type = type_
 	this.ScriptName = scriptName
+	var generic bool = false
+	this.Generic = &generic
 	return &this
 }
 
@@ -47,6 +51,8 @@ func NewMultiHostIntegrationTemplateType(type_ string, scriptName string) *Multi
 // but it doesn't guarantee that properties required by API are set
 func NewMultiHostIntegrationTemplateTypeWithDefaults() *MultiHostIntegrationTemplateType {
 	this := MultiHostIntegrationTemplateType{}
+	var generic bool = false
+	this.Generic = &generic
 	return &this
 }
 
@@ -130,6 +136,38 @@ func (o *MultiHostIntegrationTemplateType) SetScriptName(v string) {
 	o.ScriptName = v
 }
 
+// GetGeneric returns the Generic field value if set, zero value otherwise.
+func (o *MultiHostIntegrationTemplateType) GetGeneric() bool {
+	if o == nil || IsNil(o.Generic) {
+		var ret bool
+		return ret
+	}
+	return *o.Generic
+}
+
+// GetGenericOk returns a tuple with the Generic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MultiHostIntegrationTemplateType) GetGenericOk() (*bool, bool) {
+	if o == nil || IsNil(o.Generic) {
+		return nil, false
+	}
+	return o.Generic, true
+}
+
+// HasGeneric returns a boolean if a field has been set.
+func (o *MultiHostIntegrationTemplateType) HasGeneric() bool {
+	if o != nil && !IsNil(o.Generic) {
+		return true
+	}
+
+	return false
+}
+
+// SetGeneric gets a reference to the given bool and assigns it to the Generic field.
+func (o *MultiHostIntegrationTemplateType) SetGeneric(v bool) {
+	o.Generic = &v
+}
+
 func (o MultiHostIntegrationTemplateType) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -145,6 +183,9 @@ func (o MultiHostIntegrationTemplateType) ToMap() (map[string]interface{}, error
 	}
 	toSerialize["type"] = o.Type
 	toSerialize["scriptName"] = o.ScriptName
+	if !IsNil(o.Generic) {
+		toSerialize["generic"] = o.Generic
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -192,6 +233,7 @@ func (o *MultiHostIntegrationTemplateType) UnmarshalJSON(data []byte) (err error
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "scriptName")
+		delete(additionalProperties, "generic")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -23,6 +23,8 @@ type RecommendationConfigDto struct {
 	RecommenderFeatures []string `json:"recommenderFeatures,omitempty"`
 	// The percent value that the recommendation calculation must surpass to produce a YES recommendation
 	PeerGroupPercentageThreshold *float32 `json:"peerGroupPercentageThreshold,omitempty"`
+	// The number of days that an entitlement can stay unused before the recommendation calculation recommends that it is revoked.
+	RevokeOverDaysNotUsed NullableInt32 `json:"revokeOverDaysNotUsed,omitempty"`
 	// If true, rulesRecommenderConfig will be refreshed with new programatically selected attribute and threshold values on the next pipeline run
 	RunAutoSelectOnce *bool `json:"runAutoSelectOnce,omitempty"`
 	// If true, rulesRecommenderConfig will be refreshed with new programatically selected threshold values on the next pipeline run
@@ -121,6 +123,48 @@ func (o *RecommendationConfigDto) SetPeerGroupPercentageThreshold(v float32) {
 	o.PeerGroupPercentageThreshold = &v
 }
 
+// GetRevokeOverDaysNotUsed returns the RevokeOverDaysNotUsed field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RecommendationConfigDto) GetRevokeOverDaysNotUsed() int32 {
+	if o == nil || IsNil(o.RevokeOverDaysNotUsed.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.RevokeOverDaysNotUsed.Get()
+}
+
+// GetRevokeOverDaysNotUsedOk returns a tuple with the RevokeOverDaysNotUsed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RecommendationConfigDto) GetRevokeOverDaysNotUsedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RevokeOverDaysNotUsed.Get(), o.RevokeOverDaysNotUsed.IsSet()
+}
+
+// HasRevokeOverDaysNotUsed returns a boolean if a field has been set.
+func (o *RecommendationConfigDto) HasRevokeOverDaysNotUsed() bool {
+	if o != nil && o.RevokeOverDaysNotUsed.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRevokeOverDaysNotUsed gets a reference to the given NullableInt32 and assigns it to the RevokeOverDaysNotUsed field.
+func (o *RecommendationConfigDto) SetRevokeOverDaysNotUsed(v int32) {
+	o.RevokeOverDaysNotUsed.Set(&v)
+}
+// SetRevokeOverDaysNotUsedNil sets the value for RevokeOverDaysNotUsed to be an explicit nil
+func (o *RecommendationConfigDto) SetRevokeOverDaysNotUsedNil() {
+	o.RevokeOverDaysNotUsed.Set(nil)
+}
+
+// UnsetRevokeOverDaysNotUsed ensures that no value is present for RevokeOverDaysNotUsed, not even an explicit nil
+func (o *RecommendationConfigDto) UnsetRevokeOverDaysNotUsed() {
+	o.RevokeOverDaysNotUsed.Unset()
+}
+
 // GetRunAutoSelectOnce returns the RunAutoSelectOnce field value if set, zero value otherwise.
 func (o *RecommendationConfigDto) GetRunAutoSelectOnce() bool {
 	if o == nil || IsNil(o.RunAutoSelectOnce) {
@@ -201,6 +245,9 @@ func (o RecommendationConfigDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.PeerGroupPercentageThreshold) {
 		toSerialize["peerGroupPercentageThreshold"] = o.PeerGroupPercentageThreshold
 	}
+	if o.RevokeOverDaysNotUsed.IsSet() {
+		toSerialize["revokeOverDaysNotUsed"] = o.RevokeOverDaysNotUsed.Get()
+	}
 	if !IsNil(o.RunAutoSelectOnce) {
 		toSerialize["runAutoSelectOnce"] = o.RunAutoSelectOnce
 	}
@@ -231,6 +278,7 @@ func (o *RecommendationConfigDto) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "recommenderFeatures")
 		delete(additionalProperties, "peerGroupPercentageThreshold")
+		delete(additionalProperties, "revokeOverDaysNotUsed")
 		delete(additionalProperties, "runAutoSelectOnce")
 		delete(additionalProperties, "onlyTuneThreshold")
 		o.AdditionalProperties = additionalProperties

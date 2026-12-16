@@ -34,7 +34,7 @@ type AccessRequestPostApprovalRequestedItemsStatusInner struct {
 	Comment NullableString `json:"comment,omitempty"`
 	// Additional customer defined metadata about the access item.
 	ClientMetadata map[string]interface{} `json:"clientMetadata,omitempty"`
-	Form *AccessRequestDynamicApproverRequestedItemsInnerForm `json:"form,omitempty"`
+	Form *AccessRequestPostApprovalRequestedItemsStatusInnerForm `json:"form,omitempty"`
 	// A list of one or more approvers for the access request.
 	ApprovalInfo []AccessRequestPostApprovalRequestedItemsStatusInnerApprovalInfoInner `json:"approvalInfo"`
 	AdditionalProperties map[string]interface{}
@@ -278,9 +278,9 @@ func (o *AccessRequestPostApprovalRequestedItemsStatusInner) SetClientMetadata(v
 }
 
 // GetForm returns the Form field value if set, zero value otherwise.
-func (o *AccessRequestPostApprovalRequestedItemsStatusInner) GetForm() AccessRequestDynamicApproverRequestedItemsInnerForm {
+func (o *AccessRequestPostApprovalRequestedItemsStatusInner) GetForm() AccessRequestPostApprovalRequestedItemsStatusInnerForm {
 	if o == nil || IsNil(o.Form) {
-		var ret AccessRequestDynamicApproverRequestedItemsInnerForm
+		var ret AccessRequestPostApprovalRequestedItemsStatusInnerForm
 		return ret
 	}
 	return *o.Form
@@ -288,7 +288,7 @@ func (o *AccessRequestPostApprovalRequestedItemsStatusInner) GetForm() AccessReq
 
 // GetFormOk returns a tuple with the Form field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AccessRequestPostApprovalRequestedItemsStatusInner) GetFormOk() (*AccessRequestDynamicApproverRequestedItemsInnerForm, bool) {
+func (o *AccessRequestPostApprovalRequestedItemsStatusInner) GetFormOk() (*AccessRequestPostApprovalRequestedItemsStatusInnerForm, bool) {
 	if o == nil || IsNil(o.Form) {
 		return nil, false
 	}
@@ -304,8 +304,8 @@ func (o *AccessRequestPostApprovalRequestedItemsStatusInner) HasForm() bool {
 	return false
 }
 
-// SetForm gets a reference to the given AccessRequestDynamicApproverRequestedItemsInnerForm and assigns it to the Form field.
-func (o *AccessRequestPostApprovalRequestedItemsStatusInner) SetForm(v AccessRequestDynamicApproverRequestedItemsInnerForm) {
+// SetForm gets a reference to the given AccessRequestPostApprovalRequestedItemsStatusInnerForm and assigns it to the Form field.
+func (o *AccessRequestPostApprovalRequestedItemsStatusInner) SetForm(v AccessRequestPostApprovalRequestedItemsStatusInnerForm) {
 	o.Form = &v
 }
 

@@ -15,10 +15,11 @@ tags: ['SDK', 'Software Development Kit', 'MachineClassificationConfig', 'V1Mach
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**SourceId** | Pointer to **NullableString** | ID of the source the config belongs to. Null when no config is saved for the source yet and the API returns the default config. | [optional] [readonly] 
 **Enabled** | Pointer to **bool** | Indicates whether Classification is enabled for a Source | [optional] [default to false]
 **ClassificationMethod** | Pointer to **string** | Classification Method | [optional] 
-**Criteria** | Pointer to [**MachineClassificationCriteriaLevel1**](machine-classification-criteria-level1) |  | [optional] 
-**Created** | Pointer to **SailPointTime** | Date the config was created | [optional] 
+**Criteria** | Pointer to [**NullableMachineClassificationCriteriaLevel1**](machine-classification-criteria-level1) |  | [optional] 
+**Created** | Pointer to **NullableTime** | Date the config was created. Null when no config is saved for the source yet. | [optional] 
 **Modified** | Pointer to **NullableTime** | Date the config was last updated | [optional] 
 
 ## Methods
@@ -40,6 +41,41 @@ NewMachineClassificationConfigWithDefaults instantiates a new MachineClassificat
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
+### GetSourceId
+
+`func (o *MachineClassificationConfig) GetSourceId() string`
+
+GetSourceId returns the SourceId field if non-nil, zero value otherwise.
+
+### GetSourceIdOk
+
+`func (o *MachineClassificationConfig) GetSourceIdOk() (*string, bool)`
+
+GetSourceIdOk returns a tuple with the SourceId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSourceId
+
+`func (o *MachineClassificationConfig) SetSourceId(v string)`
+
+SetSourceId sets SourceId field to given value.
+
+### HasSourceId
+
+`func (o *MachineClassificationConfig) HasSourceId() bool`
+
+HasSourceId returns a boolean if a field has been set.
+
+### SetSourceIdNil
+
+`func (o *MachineClassificationConfig) SetSourceIdNil(b bool)`
+
+ SetSourceIdNil sets the value for SourceId to be an explicit nil
+
+### UnsetSourceId
+`func (o *MachineClassificationConfig) UnsetSourceId()`
+
+UnsetSourceId ensures that no value is present for SourceId, not even an explicit nil
 ### GetEnabled
 
 `func (o *MachineClassificationConfig) GetEnabled() bool`
@@ -115,6 +151,16 @@ SetCriteria sets Criteria field to given value.
 
 HasCriteria returns a boolean if a field has been set.
 
+### SetCriteriaNil
+
+`func (o *MachineClassificationConfig) SetCriteriaNil(b bool)`
+
+ SetCriteriaNil sets the value for Criteria to be an explicit nil
+
+### UnsetCriteria
+`func (o *MachineClassificationConfig) UnsetCriteria()`
+
+UnsetCriteria ensures that no value is present for Criteria, not even an explicit nil
 ### GetCreated
 
 `func (o *MachineClassificationConfig) GetCreated() SailPointTime`
@@ -140,6 +186,16 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### SetCreatedNil
+
+`func (o *MachineClassificationConfig) SetCreatedNil(b bool)`
+
+ SetCreatedNil sets the value for Created to be an explicit nil
+
+### UnsetCreated
+`func (o *MachineClassificationConfig) UnsetCreated()`
+
+UnsetCreated ensures that no value is present for Created, not even an explicit nil
 ### GetModified
 
 `func (o *MachineClassificationConfig) GetModified() SailPointTime`

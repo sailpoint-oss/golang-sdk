@@ -15,10 +15,10 @@ tags: ['SDK', 'Software Development Kit', 'ServiceDeskIntegrationTemplateDto', '
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **string** | System-generated unique ID of the Object | [optional] [readonly] 
+**Id** | Pointer to **NullableString** | System-generated unique ID of the Object. Templates have no ID, so this is null for a template. | [optional] [readonly] 
 **Name** | **NullableString** | Name of the Object | 
-**Created** | Pointer to **SailPointTime** | Creation date of the Object | [optional] [readonly] 
-**Modified** | Pointer to **SailPointTime** | Last modification date of the Object | [optional] [readonly] 
+**Created** | Pointer to **NullableTime** | Creation date of the Object. This is null for a template. | [optional] [readonly] 
+**Modified** | Pointer to **NullableTime** | Last modification date of the Object. This is null for a template. | [optional] [readonly] 
 **Type** | **string** | The 'type' property specifies the type of the Service Desk integration template. | [default to "Web Service SDIM"]
 **Attributes** | **map[string]interface{}** | The 'attributes' property value is a map of attributes available for integrations using this Service Desk integration template. | 
 **ProvisioningConfig** | [**ProvisioningConfig**](provisioning-config) |  | 
@@ -67,6 +67,16 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### SetIdNil
+
+`func (o *ServiceDeskIntegrationTemplateDto) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *ServiceDeskIntegrationTemplateDto) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetName
 
 `func (o *ServiceDeskIntegrationTemplateDto) GetName() string`
@@ -122,6 +132,16 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### SetCreatedNil
+
+`func (o *ServiceDeskIntegrationTemplateDto) SetCreatedNil(b bool)`
+
+ SetCreatedNil sets the value for Created to be an explicit nil
+
+### UnsetCreated
+`func (o *ServiceDeskIntegrationTemplateDto) UnsetCreated()`
+
+UnsetCreated ensures that no value is present for Created, not even an explicit nil
 ### GetModified
 
 `func (o *ServiceDeskIntegrationTemplateDto) GetModified() SailPointTime`
@@ -147,6 +167,16 @@ SetModified sets Modified field to given value.
 
 HasModified returns a boolean if a field has been set.
 
+### SetModifiedNil
+
+`func (o *ServiceDeskIntegrationTemplateDto) SetModifiedNil(b bool)`
+
+ SetModifiedNil sets the value for Modified to be an explicit nil
+
+### UnsetModified
+`func (o *ServiceDeskIntegrationTemplateDto) UnsetModified()`
+
+UnsetModified ensures that no value is present for Modified, not even an explicit nil
 ### GetType
 
 `func (o *ServiceDeskIntegrationTemplateDto) GetType() string`

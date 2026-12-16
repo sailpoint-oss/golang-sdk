@@ -13,6 +13,7 @@ docs/AccessItemReviewedBy.md
 docs/AccessRequestApprovalsAPI.md
 docs/AccessRequestApprovalsAPIdeveloperSite_code_examples.yaml
 docs/AccessRequestApproversListResponse.md
+docs/AccessRequestContext.md
 docs/AccessRequestItemForm.md
 docs/AccessRequestType.md
 docs/ApprovalForwardHistory.md
@@ -23,8 +24,9 @@ docs/CompletedApproval.md
 docs/CompletedApprovalPreApprovalTriggerResult.md
 docs/CompletedApprovalRequestedFor.md
 docs/CompletedApprovalRequesterComment.md
-docs/CompletedApprovalReviewerComment.md
 docs/CompletedApprovalState.md
+docs/ContextAttributeDto.md
+docs/ContextAttributeDtoValue.md
 docs/DtoType.md
 docs/EntitlementStateSnapshotJitDetail.md
 docs/ErrorMessageDto.md
@@ -37,6 +39,7 @@ docs/Methods/Index.md
 docs/OwnerDto.md
 docs/PendingApproval.md
 docs/PendingApprovalAction.md
+docs/PendingApprovalAssignmentContext.md
 docs/PendingApprovalForm.md
 docs/PendingApprovalMaxPermittedAccessDuration.md
 docs/PendingApprovalOwner.md
@@ -57,6 +60,7 @@ model_access_item_requested_for.go
 model_access_item_requester.go
 model_access_item_reviewed_by.go
 model_access_request_approvers_list_response.go
+model_access_request_context.go
 model_access_request_item_form.go
 model_access_request_type.go
 model_approval_forward_history.go
@@ -67,8 +71,9 @@ model_completed_approval.go
 model_completed_approval_pre_approval_trigger_result.go
 model_completed_approval_requested_for.go
 model_completed_approval_requester_comment.go
-model_completed_approval_reviewer_comment.go
 model_completed_approval_state.go
+model_context_attribute_dto.go
+model_context_attribute_dto_value.go
 model_dto_type.go
 model_entitlement_state_snapshot_jit_detail.go
 model_error_message_dto.go
@@ -80,6 +85,7 @@ model_locale_origin.go
 model_owner_dto.go
 model_pending_approval.go
 model_pending_approval_action.go
+model_pending_approval_assignment_context.go
 model_pending_approval_form.go
 model_pending_approval_max_permitted_access_duration.go
 model_pending_approval_owner.go

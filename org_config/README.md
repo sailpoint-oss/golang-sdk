@@ -96,6 +96,8 @@ Class | Method | HTTP request | Description
  - [JsonPatchOperationValue](docs/JsonPatchOperationValue.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)
  - [OrgConfig](docs/OrgConfig.md)
+ - [OrgConfigRequestableAccessDefaultFilterConfig](docs/OrgConfigRequestableAccessDefaultFilterConfig.md)
+ - [OrgConfigSegmentationScopesInner](docs/OrgConfigSegmentationScopesInner.md)
  - [ReportConfigDTO](docs/ReportConfigDTO.md)
 
 

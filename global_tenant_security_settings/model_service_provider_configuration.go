@@ -22,7 +22,7 @@ type ServiceProviderConfiguration struct {
 	// This determines whether or not the SAML authentication flow is enabled for an org
 	Enabled *bool `json:"enabled,omitempty"`
 	// This allows basic login with the parameter prompt=true. This is often toggled on when debugging SAML authentication setup. When false, only org admins with MFA-enabled can bypass the IDP.
-	BypassIdp *bool `json:"bypassIdp,omitempty"`
+	BypassIDP *bool `json:"bypassIDP,omitempty"`
 	// This indicates whether or not the SAML configuration is valid.
 	SamlConfigurationValid *bool `json:"samlConfigurationValid,omitempty"`
 	// A list of the abstract implementations of the Federation Protocol details. Typically, this will include on SpDetails object and one IdpDetails object used in tandem to define a SAML integration between a customer's identity provider and a customer's SailPoint instance (i.e., the service provider).
@@ -40,8 +40,8 @@ func NewServiceProviderConfiguration() *ServiceProviderConfiguration {
 	this := ServiceProviderConfiguration{}
 	var enabled bool = false
 	this.Enabled = &enabled
-	var bypassIdp bool = false
-	this.BypassIdp = &bypassIdp
+	var bypassIDP bool = false
+	this.BypassIDP = &bypassIDP
 	var samlConfigurationValid bool = false
 	this.SamlConfigurationValid = &samlConfigurationValid
 	return &this
@@ -54,8 +54,8 @@ func NewServiceProviderConfigurationWithDefaults() *ServiceProviderConfiguration
 	this := ServiceProviderConfiguration{}
 	var enabled bool = false
 	this.Enabled = &enabled
-	var bypassIdp bool = false
-	this.BypassIdp = &bypassIdp
+	var bypassIDP bool = false
+	this.BypassIDP = &bypassIDP
 	var samlConfigurationValid bool = false
 	this.SamlConfigurationValid = &samlConfigurationValid
 	return &this
@@ -93,36 +93,36 @@ func (o *ServiceProviderConfiguration) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
-// GetBypassIdp returns the BypassIdp field value if set, zero value otherwise.
-func (o *ServiceProviderConfiguration) GetBypassIdp() bool {
-	if o == nil || IsNil(o.BypassIdp) {
+// GetBypassIDP returns the BypassIDP field value if set, zero value otherwise.
+func (o *ServiceProviderConfiguration) GetBypassIDP() bool {
+	if o == nil || IsNil(o.BypassIDP) {
 		var ret bool
 		return ret
 	}
-	return *o.BypassIdp
+	return *o.BypassIDP
 }
 
-// GetBypassIdpOk returns a tuple with the BypassIdp field value if set, nil otherwise
+// GetBypassIDPOk returns a tuple with the BypassIDP field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ServiceProviderConfiguration) GetBypassIdpOk() (*bool, bool) {
-	if o == nil || IsNil(o.BypassIdp) {
+func (o *ServiceProviderConfiguration) GetBypassIDPOk() (*bool, bool) {
+	if o == nil || IsNil(o.BypassIDP) {
 		return nil, false
 	}
-	return o.BypassIdp, true
+	return o.BypassIDP, true
 }
 
-// HasBypassIdp returns a boolean if a field has been set.
-func (o *ServiceProviderConfiguration) HasBypassIdp() bool {
-	if o != nil && !IsNil(o.BypassIdp) {
+// HasBypassIDP returns a boolean if a field has been set.
+func (o *ServiceProviderConfiguration) HasBypassIDP() bool {
+	if o != nil && !IsNil(o.BypassIDP) {
 		return true
 	}
 
 	return false
 }
 
-// SetBypassIdp gets a reference to the given bool and assigns it to the BypassIdp field.
-func (o *ServiceProviderConfiguration) SetBypassIdp(v bool) {
-	o.BypassIdp = &v
+// SetBypassIDP gets a reference to the given bool and assigns it to the BypassIDP field.
+func (o *ServiceProviderConfiguration) SetBypassIDP(v bool) {
+	o.BypassIDP = &v
 }
 
 // GetSamlConfigurationValid returns the SamlConfigurationValid field value if set, zero value otherwise.
@@ -202,8 +202,8 @@ func (o ServiceProviderConfiguration) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
 	}
-	if !IsNil(o.BypassIdp) {
-		toSerialize["bypassIdp"] = o.BypassIdp
+	if !IsNil(o.BypassIDP) {
+		toSerialize["bypassIDP"] = o.BypassIDP
 	}
 	if !IsNil(o.SamlConfigurationValid) {
 		toSerialize["samlConfigurationValid"] = o.SamlConfigurationValid
@@ -234,7 +234,7 @@ func (o *ServiceProviderConfiguration) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "enabled")
-		delete(additionalProperties, "bypassIdp")
+		delete(additionalProperties, "bypassIDP")
 		delete(additionalProperties, "samlConfigurationValid")
 		delete(additionalProperties, "federationProtocolDetails")
 		o.AdditionalProperties = additionalProperties

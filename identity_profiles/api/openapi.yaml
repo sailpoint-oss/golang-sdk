@@ -305,7 +305,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TaskResultSimplified'
+                $ref: '#/components/schemas/TaskResultReference'
           description: Accepted - Returns a TaskResult object referencing the bulk
             delete job created.
         "400":
@@ -624,6 +624,9 @@ paths:
       description: |-
         Delete an identity profile by ID.
         On success, this endpoint will return a reference to the bulk delete task result.
+
+        The request does not check that the identity profile exists. An unknown ID also returns 202 with a task
+        reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
       operationId: deleteIdentityProfileV1
       parameters:
       - description: Identity profile ID.
@@ -641,7 +644,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TaskResultSimplified'
+                $ref: '#/components/schemas/TaskResultReference'
           description: Accepted - Returns a TaskResult object referencing the bulk
             delete job created.
         "400":
@@ -1109,18 +1112,16 @@ paths:
         x-sailpoint-resource-operation-id: listIdentityProfilesV1
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted - the processing of the identities of the profile
+            has started. The response has no body.
         "400":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: "Client Error - Returned if the request is invalid. An unknown\
+            \ identity profile ID also gives 400, with detailCode \"400.1.404 Referenced\
+            \ object not found\"."
         "401":
           content:
             application/json:
@@ -1146,24 +1147,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -1288,6 +1271,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - API
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     limit:
@@ -1338,13 +1327,6 @@ components:
         type: boolean
       style: form
   responses:
-    "202":
-      content:
-        application/json:
-          schema:
-            type: object
-      description: Accepted - Returned if the request was successfully accepted into
-        the system.
     "400":
       content:
         application/json:
@@ -1706,53 +1688,29 @@ components:
       items:
         type: string
       type: array
-    TaskResultSimplified:
+    TaskResultReference:
+      description: Reference to the task result of the delete job.
       example:
-        name: Background Object Terminator c8f030f2-b1a6-4e33-99e8-6935bc18735d
-        description: "Generic task for terminating data in the overlay, used by the\
-          \ TerminationService."
+        name: Identity Profile Deletion c8f030f2-b1a6-4e33-99e8-6935bc18735d
         id: ff8081814d977c21014da056804a0af3
-        completed: 2000-01-23T04:56:07.000+00:00
-        completionStatus: Success
-        launched: 2000-01-23T04:56:07.000+00:00
-        launcher: support
+        type: TASK_RESULT
       properties:
+        type:
+          description: DTO type. Always TASK_RESULT.
+          enum:
+          - TASK_RESULT
+          example: TASK_RESULT
+          type: string
         id:
-          description: Task identifier
+          description: ID of the task result.
           example: ff8081814d977c21014da056804a0af3
           type: string
         name:
-          description: Task name
-          example: Background Object Terminator c8f030f2-b1a6-4e33-99e8-6935bc18735d
+          description: Name of the task result.
+          example: Identity Profile Deletion c8f030f2-b1a6-4e33-99e8-6935bc18735d
+          nullable: true
           type: string
-        description:
-          description: Task description
-          example: "Generic task for terminating data in the overlay, used by the\
-            \ TerminationService."
-          type: string
-        launcher:
-          description: User or process who launched the task
-          example: support
-          type: string
-        completed:
-          description: Date time of completion
-          format: date-time
-          type: string
-        launched:
-          description: Date time when the task was launched
-          format: date-time
-          type: string
-        completionStatus:
-          description: Task result status
-          enum:
-          - Success
-          - Warning
-          - Error
-          - Terminated
-          - TempError
-          example: Success
-          type: string
-      title: Task Result Simplified
+      title: Task Result Reference
       type: object
     IdentityProfileExportedObject:
       description: Identity profile exported object.
@@ -2015,10 +1973,7 @@ components:
       type: array
     IdentityAttributePreview:
       example:
-        errorMessages:
-          locale: en-US
-          localeOrigin: DEFAULT
-          text: Error Message
+        errorMessages: ""
         name: email
         value: email@mail.com
         previousValue: oldEmail@mail.com
@@ -2028,22 +1983,15 @@ components:
           example: email
           type: string
         value:
-          description: Value that was derived during the preview.
-          example: email@mail.com
-          type: string
+          $ref: '#/components/schemas/IdentityAttributePreview_value'
         previousValue:
-          description: The value of the attribute before the preview.
-          example: oldEmail@mail.com
-          type: string
+          $ref: '#/components/schemas/IdentityAttributePreview_previousValue'
         errorMessages:
-          description: List of error messages
-          example:
-            locale: en-US
-            localeOrigin: DEFAULT
-            text: Error Message
-          items:
-            $ref: '#/components/schemas/ErrorMessageDto'
-          type: array
+          allOf:
+          - $ref: '#/components/schemas/ErrorMessageDtoList'
+          description: A list of errors that may have been encountered. Null when
+            there were no errors.
+          nullable: true
       title: Identity Attribute Preview
       type: object
     IdentityPreviewResponse:
@@ -2053,17 +2001,11 @@ components:
           id: 2c7180a46faadee4016fb4e018c20642
           type: IDENTITY
         previewAttributes:
-        - errorMessages:
-            locale: en-US
-            localeOrigin: DEFAULT
-            text: Error Message
+        - errorMessages: ""
           name: email
           value: email@mail.com
           previousValue: oldEmail@mail.com
-        - errorMessages:
-            locale: en-US
-            localeOrigin: DEFAULT
-            text: Error Message
+        - errorMessages: ""
           name: email
           value: email@mail.com
           previousValue: oldEmail@mail.com
@@ -2078,11 +2020,16 @@ components:
       type: object
     listIdentityProfilesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listIdentityProfilesV1_429_response:
       example:
@@ -2194,6 +2141,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -2212,6 +2160,26 @@ components:
       - items:
           $ref: '#/components/schemas/array_inner'
         title: array
+        type: array
+    IdentityAttributePreview_value:
+      description: Value that was derived during the preview. A multi-valued attribute
+        has a list of strings. Null when no value was derived.
+      example: email@mail.com
+      nullable: true
+      oneOf:
+      - type: string
+      - items:
+          type: string
+        type: array
+    IdentityAttributePreview_previousValue:
+      description: The value of the attribute before the preview. A multi-valued attribute
+        has a list of strings. Null when the attribute had no value.
+      example: oldEmail@mail.com
+      nullable: true
+      oneOf:
+      - type: string
+      - items:
+          type: string
         type: array
     IdentityPreviewResponse_identity:
       description: Identity's basic details.

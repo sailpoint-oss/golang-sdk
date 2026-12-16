@@ -97,7 +97,6 @@ Class | Method | HTTP request | Description
  - [LocaleOrigin](docs/LocaleOrigin.md)
  - [OwnerReferenceSegments](docs/OwnerReferenceSegments.md)
  - [Segment](docs/Segment.md)
- - [SegmentVisibilityCriteria](docs/SegmentVisibilityCriteria.md)
  - [Value](docs/Value.md)
  - [VisibilityCriteria](docs/VisibilityCriteria.md)
 

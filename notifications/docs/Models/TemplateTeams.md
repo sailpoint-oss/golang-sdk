@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Key** | Pointer to **NullableString** | The template key | [optional] 
 **Title** | Pointer to **NullableString** | The title of the Teams message | [optional] 
 **Text** | Pointer to **string** | The main text content of the Teams message | [optional] 
-**MessageJSON** | Pointer to **NullableString** | JSON string of the Teams adaptive card | [optional] 
+**MessageJson** | Pointer to **NullableString** | JSON string (a Velocity template) of the Teams adaptive card | [optional] 
 **IsSubscription** | Pointer to **NullableBool** | Whether this is a subscription notification | [optional] [default to false]
 **ApprovalId** | Pointer to **NullableString** | The approval request ID | [optional] 
 **RequestId** | Pointer to **NullableString** | The request ID | [optional] 
@@ -141,41 +141,41 @@ SetText sets Text field to given value.
 
 HasText returns a boolean if a field has been set.
 
-### GetMessageJSON
+### GetMessageJson
 
-`func (o *TemplateTeams) GetMessageJSON() string`
+`func (o *TemplateTeams) GetMessageJson() string`
 
-GetMessageJSON returns the MessageJSON field if non-nil, zero value otherwise.
+GetMessageJson returns the MessageJson field if non-nil, zero value otherwise.
 
-### GetMessageJSONOk
+### GetMessageJsonOk
 
-`func (o *TemplateTeams) GetMessageJSONOk() (*string, bool)`
+`func (o *TemplateTeams) GetMessageJsonOk() (*string, bool)`
 
-GetMessageJSONOk returns a tuple with the MessageJSON field if it's non-nil, zero value otherwise
+GetMessageJsonOk returns a tuple with the MessageJson field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMessageJSON
+### SetMessageJson
 
-`func (o *TemplateTeams) SetMessageJSON(v string)`
+`func (o *TemplateTeams) SetMessageJson(v string)`
 
-SetMessageJSON sets MessageJSON field to given value.
+SetMessageJson sets MessageJson field to given value.
 
-### HasMessageJSON
+### HasMessageJson
 
-`func (o *TemplateTeams) HasMessageJSON() bool`
+`func (o *TemplateTeams) HasMessageJson() bool`
 
-HasMessageJSON returns a boolean if a field has been set.
+HasMessageJson returns a boolean if a field has been set.
 
-### SetMessageJSONNil
+### SetMessageJsonNil
 
-`func (o *TemplateTeams) SetMessageJSONNil(b bool)`
+`func (o *TemplateTeams) SetMessageJsonNil(b bool)`
 
- SetMessageJSONNil sets the value for MessageJSON to be an explicit nil
+ SetMessageJsonNil sets the value for MessageJson to be an explicit nil
 
-### UnsetMessageJSON
-`func (o *TemplateTeams) UnsetMessageJSON()`
+### UnsetMessageJson
+`func (o *TemplateTeams) UnsetMessageJson()`
 
-UnsetMessageJSON ensures that no value is present for MessageJSON, not even an explicit nil
+UnsetMessageJson ensures that no value is present for MessageJson, not even an explicit nil
 ### GetIsSubscription
 
 `func (o *TemplateTeams) GetIsSubscription() bool`

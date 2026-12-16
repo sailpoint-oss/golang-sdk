@@ -25,8 +25,8 @@ type TemplateTeams struct {
 	Title NullableString `json:"title,omitempty"`
 	// The main text content of the Teams message
 	Text *string `json:"text,omitempty"`
-	// JSON string of the Teams adaptive card
-	MessageJSON NullableString `json:"messageJSON,omitempty"`
+	// JSON string (a Velocity template) of the Teams adaptive card
+	MessageJson NullableString `json:"messageJson,omitempty"`
 	// Whether this is a subscription notification
 	IsSubscription NullableBool `json:"isSubscription,omitempty"`
 	// The approval request ID
@@ -181,46 +181,46 @@ func (o *TemplateTeams) SetText(v string) {
 	o.Text = &v
 }
 
-// GetMessageJSON returns the MessageJSON field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *TemplateTeams) GetMessageJSON() string {
-	if o == nil || IsNil(o.MessageJSON.Get()) {
+// GetMessageJson returns the MessageJson field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TemplateTeams) GetMessageJson() string {
+	if o == nil || IsNil(o.MessageJson.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.MessageJSON.Get()
+	return *o.MessageJson.Get()
 }
 
-// GetMessageJSONOk returns a tuple with the MessageJSON field value if set, nil otherwise
+// GetMessageJsonOk returns a tuple with the MessageJson field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *TemplateTeams) GetMessageJSONOk() (*string, bool) {
+func (o *TemplateTeams) GetMessageJsonOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.MessageJSON.Get(), o.MessageJSON.IsSet()
+	return o.MessageJson.Get(), o.MessageJson.IsSet()
 }
 
-// HasMessageJSON returns a boolean if a field has been set.
-func (o *TemplateTeams) HasMessageJSON() bool {
-	if o != nil && o.MessageJSON.IsSet() {
+// HasMessageJson returns a boolean if a field has been set.
+func (o *TemplateTeams) HasMessageJson() bool {
+	if o != nil && o.MessageJson.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMessageJSON gets a reference to the given NullableString and assigns it to the MessageJSON field.
-func (o *TemplateTeams) SetMessageJSON(v string) {
-	o.MessageJSON.Set(&v)
+// SetMessageJson gets a reference to the given NullableString and assigns it to the MessageJson field.
+func (o *TemplateTeams) SetMessageJson(v string) {
+	o.MessageJson.Set(&v)
 }
-// SetMessageJSONNil sets the value for MessageJSON to be an explicit nil
-func (o *TemplateTeams) SetMessageJSONNil() {
-	o.MessageJSON.Set(nil)
+// SetMessageJsonNil sets the value for MessageJson to be an explicit nil
+func (o *TemplateTeams) SetMessageJsonNil() {
+	o.MessageJson.Set(nil)
 }
 
-// UnsetMessageJSON ensures that no value is present for MessageJSON, not even an explicit nil
-func (o *TemplateTeams) UnsetMessageJSON() {
-	o.MessageJSON.Unset()
+// UnsetMessageJson ensures that no value is present for MessageJson, not even an explicit nil
+func (o *TemplateTeams) UnsetMessageJson() {
+	o.MessageJson.Unset()
 }
 
 // GetIsSubscription returns the IsSubscription field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -536,8 +536,8 @@ func (o TemplateTeams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Text) {
 		toSerialize["text"] = o.Text
 	}
-	if o.MessageJSON.IsSet() {
-		toSerialize["messageJSON"] = o.MessageJSON.Get()
+	if o.MessageJson.IsSet() {
+		toSerialize["messageJson"] = o.MessageJson.Get()
 	}
 	if o.IsSubscription.IsSet() {
 		toSerialize["isSubscription"] = o.IsSubscription.Get()
@@ -585,7 +585,7 @@ func (o *TemplateTeams) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "key")
 		delete(additionalProperties, "title")
 		delete(additionalProperties, "text")
-		delete(additionalProperties, "messageJSON")
+		delete(additionalProperties, "messageJson")
 		delete(additionalProperties, "isSubscription")
 		delete(additionalProperties, "approvalId")
 		delete(additionalProperties, "requestId")

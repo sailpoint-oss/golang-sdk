@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **Modified** | Pointer to **SailPointTime** | The time when the segment is modified. | [optional] 
 **Description** | Pointer to **string** | The segment's optional description. | [optional] 
 **Owner** | Pointer to [**NullableOwnerReferenceSegments**](owner-reference-segments) |  | [optional] 
-**VisibilityCriteria** | Pointer to [**SegmentVisibilityCriteria**](segment-visibility-criteria) |  | [optional] 
+**VisibilityCriteria** | Pointer to [**NullableVisibilityCriteria**](visibility-criteria) |  | [optional] 
 **Active** | Pointer to **bool** | This boolean indicates whether the segment is currently active. Inactive segments have no effect. | [optional] [default to false]
 
 ## Methods
@@ -205,20 +205,20 @@ HasOwner returns a boolean if a field has been set.
 UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetVisibilityCriteria
 
-`func (o *Segment) GetVisibilityCriteria() SegmentVisibilityCriteria`
+`func (o *Segment) GetVisibilityCriteria() VisibilityCriteria`
 
 GetVisibilityCriteria returns the VisibilityCriteria field if non-nil, zero value otherwise.
 
 ### GetVisibilityCriteriaOk
 
-`func (o *Segment) GetVisibilityCriteriaOk() (*SegmentVisibilityCriteria, bool)`
+`func (o *Segment) GetVisibilityCriteriaOk() (*VisibilityCriteria, bool)`
 
 GetVisibilityCriteriaOk returns a tuple with the VisibilityCriteria field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetVisibilityCriteria
 
-`func (o *Segment) SetVisibilityCriteria(v SegmentVisibilityCriteria)`
+`func (o *Segment) SetVisibilityCriteria(v VisibilityCriteria)`
 
 SetVisibilityCriteria sets VisibilityCriteria field to given value.
 
@@ -228,6 +228,16 @@ SetVisibilityCriteria sets VisibilityCriteria field to given value.
 
 HasVisibilityCriteria returns a boolean if a field has been set.
 
+### SetVisibilityCriteriaNil
+
+`func (o *Segment) SetVisibilityCriteriaNil(b bool)`
+
+ SetVisibilityCriteriaNil sets the value for VisibilityCriteria to be an explicit nil
+
+### UnsetVisibilityCriteria
+`func (o *Segment) UnsetVisibilityCriteria()`
+
+UnsetVisibilityCriteria ensures that no value is present for VisibilityCriteria, not even an explicit nil
 ### GetActive
 
 `func (o *Segment) GetActive() bool`

@@ -119,17 +119,11 @@ paths:
 
           **id**: *eq, in*
 
-          **name**: *eq, in, sw, co*
+          **name**: *eq, in*
 
           **state**: *eq, in*
 
-          **level**: *eq, in*
-
           **type**: *eq*
-
-          **description**: *eq, co, sw*
-
-          **ownerRef.name**: *eq, sw*
         example: id eq "bc693f07e7b645539626c25954c58554"
         explode: true
         in: query
@@ -1505,6 +1499,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -1563,7 +1575,15 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SodPolicySchedule'
-          description: Created or updated SOD policy schedule.
+          description: Updated SOD policy schedule. Returned when the policy already
+            had a schedule.
+        "201":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SodPolicySchedule'
+          description: Created SOD policy schedule. Returned when the policy had no
+            schedule before.
         "400":
           content:
             application/json:
@@ -2487,6 +2507,56 @@ components:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: Internal Server Error - Returned if there is an unexpected error.
   schemas:
+    DtoType:
+      description: An enumeration of the types of DTOs supported within the IdentityNow
+        infrastructure.
+      enum:
+      - ACCOUNT_CORRELATION_CONFIG
+      - ACCESS_PROFILE
+      - ACCESS_REQUEST_APPROVAL
+      - ACCOUNT
+      - APPLICATION
+      - CAMPAIGN
+      - CAMPAIGN_FILTER
+      - CERTIFICATION
+      - CLUSTER
+      - CONNECTOR_SCHEMA
+      - ENTITLEMENT
+      - GOVERNANCE_GROUP
+      - IDENTITY
+      - IDENTITY_PROFILE
+      - IDENTITY_REQUEST
+      - MACHINE_IDENTITY
+      - LIFECYCLE_STATE
+      - PASSWORD_POLICY
+      - ROLE
+      - RULE
+      - SOD_POLICY
+      - SOURCE
+      - TAG
+      - TAG_CATEGORY
+      - TASK_RESULT
+      - REPORT_RESULT
+      - SOD_VIOLATION
+      - ACCOUNT_ACTIVITY
+      - WORKGROUP
+      example: IDENTITY
+      type: string
+    BaseReferenceDto:
+      properties:
+        type:
+          $ref: '#/components/schemas/DtoType'
+        id:
+          description: ID of the object to which this reference applies
+          example: 2c91808568c529c60168cca6f90c1313
+          type: string
+        name:
+          description: Human-readable display name of the object to which this reference
+            applies
+          example: William Wilson
+          type: string
+      title: Base Reference Dto
+      type: object
     ViolationOwnerAssignmentConfig:
       example:
         assignmentRule: MANAGER
@@ -2615,6 +2685,8 @@ components:
         - type: COMPENSATING_CONTROL
           id: 2c9180a46faadee4016fb4e018c20639
           name: Mitigating Control 1
+        approvalGuidance: Approve only when the requester has a documented business
+          need for both access items.
         type: GENERAL
         secondaryOwnerRefs:
         - type: IDENTITY
@@ -2623,6 +2695,10 @@ components:
         tags:
         - TAG1
         - TAG2
+        creatorRef:
+          name: William Wilson
+          id: 2c91808568c529c60168cca6f90c1313
+          type: IDENTITY
         name: policy-xyz
         modified: 2020-01-01T00:00:00Z
         policyQuery: '@access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdg) AND @access(id:0f11f2a4-7c94-4bf3-a2bd-742580fe3bdf)'
@@ -2630,6 +2706,7 @@ components:
           their "out of compliance" employee
         id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
         state: ENFORCED
+        preventSetting: ALLOW_WITH_JUSTIFICATION
         externalPolicyReference: XYZ policy
       properties:
         id:
@@ -2660,6 +2737,8 @@ components:
           type: string
         ownerRef:
           $ref: '#/components/schemas/SodPolicy_ownerRef'
+        creatorRef:
+          $ref: '#/components/schemas/SodPolicy_creatorRef'
         secondaryOwnerRefs:
           description: Additional owners of the SOD policy.(Max 10). Applicable only
             to Conflicting Access Based policies.
@@ -2755,6 +2834,22 @@ components:
           type: string
         conflictingAccessCriteria:
           $ref: '#/components/schemas/ConflictingAccessCriteria'
+        preventSetting:
+          description: "Preventive setting of the policy. It controls what happens\
+            \ to an access request that would cause a violation of this policy, for\
+            \ example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. `null` when no preventive\
+            \ setting is configured for the policy."
+          example: ALLOW_WITH_JUSTIFICATION
+          nullable: true
+          type: string
+        approvalGuidance:
+          description: Guidance text that is shown to approvers of an access request
+            that would cause a violation of this policy. `null` when no guidance is
+            configured.
+          example: Approve only when the requester has a documented business need
+            for both access items.
+          nullable: true
+          type: string
       title: Sod Policy
       type: object
     LocaleOrigin:
@@ -3029,8 +3124,11 @@ components:
           example: 2c7180a46faadee4016fb4e018c20642
           type: string
         name:
-          description: SOD policy recipient's display name.
+          description: "SOD policy recipient's display name. Can be `null` in schedule\
+            \ responses, because the schedule endpoints do not always resolve the\
+            \ display name."
           example: Michael Michaels
+          nullable: true
           type: string
       title: Sod Recipient
       type: object
@@ -3110,8 +3208,10 @@ components:
           readOnly: true
           type: string
         modifierId:
-          description: Policy's modifier ID
+          description: ID of the identity that last changed the schedule. It is null
+            when the schedule was never changed.
           example: 0f11f2a47c944bf3a2bd742580fe3bde
+          nullable: true
           readOnly: true
           type: string
       title: Sod Policy Schedule
@@ -3135,11 +3235,16 @@ components:
       type: object
     listSodPoliciesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listSodPoliciesV1_429_response:
       example:
@@ -3219,6 +3324,21 @@ components:
           example: Support
           type: string
       type: object
+    SodPolicy_creatorRef:
+      allOf:
+      - $ref: '#/components/schemas/BaseReferenceDto'
+      - example:
+          type: IDENTITY
+          id: 2c9180a46faadee4016fb4e018c20639
+          name: Support
+      description: "Reference to the identity that created the SOD policy. Can be\
+        \ `null`, for example for older policies."
+      example:
+        name: William Wilson
+        id: 2c91808568c529c60168cca6f90c1313
+        type: IDENTITY
+      nullable: true
+      readOnly: true
     SodPolicy_secondaryOwnerRefs_inner:
       properties:
         type:
@@ -3267,6 +3387,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -3298,13 +3419,13 @@ components:
           - "6"
           - "9"
           - "12"
-        nullable: true
       example:
         values:
         - MON
         - WED
         interval: 3
         type: LIST
+      nullable: true
     Schedule_days:
       allOf:
       - $ref: '#/components/schemas/Selector'
@@ -3320,13 +3441,13 @@ components:
           - MON
           - WED
           - FRI
-        nullable: true
       example:
         values:
         - MON
         - WED
         interval: 3
         type: LIST
+      nullable: true
     Schedule_hours:
       allOf:
       - $ref: '#/components/schemas/Selector'

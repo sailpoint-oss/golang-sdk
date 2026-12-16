@@ -87,6 +87,7 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](docs/ArrayInner.md)
  - [AuthUser](docs/AuthUser.md)
+ - [AuthUserCapabilityDetailsInner](docs/AuthUserCapabilityDetailsInner.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [GetAuthUserV1401Response](docs/GetAuthUserV1401Response.md)

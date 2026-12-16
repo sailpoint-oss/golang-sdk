@@ -23,7 +23,7 @@ type BulkApproveEntitlementRecommendationResult struct {
 	Id *string `json:"id,omitempty"`
 	// The outcome of the approval for this item.
 	Status *string `json:"status,omitempty"`
-	// The reason for failure if status is FAILURE; null on success.
+	// The reason for failure if status is FAILED; null on success.
 	FailedReason NullableString `json:"failedReason,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

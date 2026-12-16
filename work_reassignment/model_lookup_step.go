@@ -21,8 +21,12 @@ var _ MappedNullable = &LookupStep{}
 type LookupStep struct {
 	// The ID of the Identity who work is reassigned to
 	ReassignedToId *string `json:"reassignedToId,omitempty"`
+	// The name of the Identity who work is reassigned to. Empty when the name is not known.
+	ReassignedToName *string `json:"reassignedToName,omitempty"`
 	// The ID of the Identity who work is reassigned from
 	ReassignedFromId *string `json:"reassignedFromId,omitempty"`
+	// The name of the Identity who work is reassigned from. Empty when the name is not known.
+	ReassignedFromName *string `json:"reassignedFromName,omitempty"`
 	ReassignmentType *ReassignmentTypeEnum `json:"reassignmentType,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -78,6 +82,38 @@ func (o *LookupStep) SetReassignedToId(v string) {
 	o.ReassignedToId = &v
 }
 
+// GetReassignedToName returns the ReassignedToName field value if set, zero value otherwise.
+func (o *LookupStep) GetReassignedToName() string {
+	if o == nil || IsNil(o.ReassignedToName) {
+		var ret string
+		return ret
+	}
+	return *o.ReassignedToName
+}
+
+// GetReassignedToNameOk returns a tuple with the ReassignedToName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LookupStep) GetReassignedToNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ReassignedToName) {
+		return nil, false
+	}
+	return o.ReassignedToName, true
+}
+
+// HasReassignedToName returns a boolean if a field has been set.
+func (o *LookupStep) HasReassignedToName() bool {
+	if o != nil && !IsNil(o.ReassignedToName) {
+		return true
+	}
+
+	return false
+}
+
+// SetReassignedToName gets a reference to the given string and assigns it to the ReassignedToName field.
+func (o *LookupStep) SetReassignedToName(v string) {
+	o.ReassignedToName = &v
+}
+
 // GetReassignedFromId returns the ReassignedFromId field value if set, zero value otherwise.
 func (o *LookupStep) GetReassignedFromId() string {
 	if o == nil || IsNil(o.ReassignedFromId) {
@@ -108,6 +144,38 @@ func (o *LookupStep) HasReassignedFromId() bool {
 // SetReassignedFromId gets a reference to the given string and assigns it to the ReassignedFromId field.
 func (o *LookupStep) SetReassignedFromId(v string) {
 	o.ReassignedFromId = &v
+}
+
+// GetReassignedFromName returns the ReassignedFromName field value if set, zero value otherwise.
+func (o *LookupStep) GetReassignedFromName() string {
+	if o == nil || IsNil(o.ReassignedFromName) {
+		var ret string
+		return ret
+	}
+	return *o.ReassignedFromName
+}
+
+// GetReassignedFromNameOk returns a tuple with the ReassignedFromName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LookupStep) GetReassignedFromNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ReassignedFromName) {
+		return nil, false
+	}
+	return o.ReassignedFromName, true
+}
+
+// HasReassignedFromName returns a boolean if a field has been set.
+func (o *LookupStep) HasReassignedFromName() bool {
+	if o != nil && !IsNil(o.ReassignedFromName) {
+		return true
+	}
+
+	return false
+}
+
+// SetReassignedFromName gets a reference to the given string and assigns it to the ReassignedFromName field.
+func (o *LookupStep) SetReassignedFromName(v string) {
+	o.ReassignedFromName = &v
 }
 
 // GetReassignmentType returns the ReassignmentType field value if set, zero value otherwise.
@@ -155,8 +223,14 @@ func (o LookupStep) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ReassignedToId) {
 		toSerialize["reassignedToId"] = o.ReassignedToId
 	}
+	if !IsNil(o.ReassignedToName) {
+		toSerialize["reassignedToName"] = o.ReassignedToName
+	}
 	if !IsNil(o.ReassignedFromId) {
 		toSerialize["reassignedFromId"] = o.ReassignedFromId
+	}
+	if !IsNil(o.ReassignedFromName) {
+		toSerialize["reassignedFromName"] = o.ReassignedFromName
 	}
 	if !IsNil(o.ReassignmentType) {
 		toSerialize["reassignmentType"] = o.ReassignmentType
@@ -184,7 +258,9 @@ func (o *LookupStep) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "reassignedToId")
+		delete(additionalProperties, "reassignedToName")
 		delete(additionalProperties, "reassignedFromId")
+		delete(additionalProperties, "reassignedFromName")
 		delete(additionalProperties, "reassignmentType")
 		o.AdditionalProperties = additionalProperties
 	}

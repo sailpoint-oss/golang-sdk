@@ -1074,7 +1074,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -1110,14 +1110,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.NextGenerationCertificationCampaignsAPI.DeleteGovCertificationCampaignsV1(context.Background()).XSailPointExperimental(xSailPointExperimental).CampaignsDeleteRequest(campaignsDeleteRequest).Execute()
-	  //resp, r, err := apiClient.NextGenerationCertificationCampaignsAPI.DeleteGovCertificationCampaignsV1(context.Background()).XSailPointExperimental(xSailPointExperimental).CampaignsDeleteRequest(campaignsDeleteRequest).Execute()
+    r, err := apiClient.NextGenerationCertificationCampaignsAPI.DeleteGovCertificationCampaignsV1(context.Background()).XSailPointExperimental(xSailPointExperimental).CampaignsDeleteRequest(campaignsDeleteRequest).Execute()
+	  //r, err := apiClient.NextGenerationCertificationCampaignsAPI.DeleteGovCertificationCampaignsV1(context.Background()).XSailPointExperimental(xSailPointExperimental).CampaignsDeleteRequest(campaignsDeleteRequest).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `NextGenerationCertificationCampaignsAPI.DeleteGovCertificationCampaignsV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteGovCertificationCampaignsV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `NextGenerationCertificationCampaignsAPI.DeleteGovCertificationCampaignsV1`: %v\n", resp)
+    
 }
 ```
 

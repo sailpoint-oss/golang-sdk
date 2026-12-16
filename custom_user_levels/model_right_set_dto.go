@@ -35,6 +35,8 @@ type RightSetDTO struct {
 	UiAssignableChildRightSetIds []string `json:"uiAssignableChildRightSetIds,omitempty"`
 	// Indicates whether the RightSet is UI-assignable.
 	UiAssignable *bool `json:"uiAssignable,omitempty"`
+	// Indicates whether the RightSet is deprecated. A deprecated RightSet should not be assigned to new user levels.
+	Deprecate *bool `json:"deprecate,omitempty"`
 	// The translated name of the RightSet.
 	TranslatedName *string `json:"translatedName,omitempty"`
 	// The translated description of the RightSet.
@@ -54,6 +56,8 @@ func NewRightSetDTO() *RightSetDTO {
 	this := RightSetDTO{}
 	var uiAssignable bool = false
 	this.UiAssignable = &uiAssignable
+	var deprecate bool = false
+	this.Deprecate = &deprecate
 	return &this
 }
 
@@ -64,6 +68,8 @@ func NewRightSetDTOWithDefaults() *RightSetDTO {
 	this := RightSetDTO{}
 	var uiAssignable bool = false
 	this.UiAssignable = &uiAssignable
+	var deprecate bool = false
+	this.Deprecate = &deprecate
 	return &this
 }
 
@@ -323,6 +329,38 @@ func (o *RightSetDTO) SetUiAssignable(v bool) {
 	o.UiAssignable = &v
 }
 
+// GetDeprecate returns the Deprecate field value if set, zero value otherwise.
+func (o *RightSetDTO) GetDeprecate() bool {
+	if o == nil || IsNil(o.Deprecate) {
+		var ret bool
+		return ret
+	}
+	return *o.Deprecate
+}
+
+// GetDeprecateOk returns a tuple with the Deprecate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RightSetDTO) GetDeprecateOk() (*bool, bool) {
+	if o == nil || IsNil(o.Deprecate) {
+		return nil, false
+	}
+	return o.Deprecate, true
+}
+
+// HasDeprecate returns a boolean if a field has been set.
+func (o *RightSetDTO) HasDeprecate() bool {
+	if o != nil && !IsNil(o.Deprecate) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeprecate gets a reference to the given bool and assigns it to the Deprecate field.
+func (o *RightSetDTO) SetDeprecate(v bool) {
+	o.Deprecate = &v
+}
+
 // GetTranslatedName returns the TranslatedName field value if set, zero value otherwise.
 func (o *RightSetDTO) GetTranslatedName() string {
 	if o == nil || IsNil(o.TranslatedName) {
@@ -473,6 +511,9 @@ func (o RightSetDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.UiAssignable) {
 		toSerialize["uiAssignable"] = o.UiAssignable
 	}
+	if !IsNil(o.Deprecate) {
+		toSerialize["deprecate"] = o.Deprecate
+	}
 	if !IsNil(o.TranslatedName) {
 		toSerialize["translatedName"] = o.TranslatedName
 	}
@@ -512,6 +553,7 @@ func (o *RightSetDTO) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "rightSetIds")
 		delete(additionalProperties, "uiAssignableChildRightSetIds")
 		delete(additionalProperties, "uiAssignable")
+		delete(additionalProperties, "deprecate")
 		delete(additionalProperties, "translatedName")
 		delete(additionalProperties, "translatedDescription")
 		delete(additionalProperties, "parentId")

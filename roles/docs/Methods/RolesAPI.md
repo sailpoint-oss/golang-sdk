@@ -56,7 +56,7 @@ Method | HTTP request | Description
 [**delete-bulk-roles-v1**](#delete-bulk-roles-v1) | **Post** `/roles/v1/bulk-delete` | Delete role(s)
 [**delete-metadata-from-role-by-key-and-value-v1**](#delete-metadata-from-role-by-key-and-value-v1) | **Delete** `/roles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue}` | Remove a metadata from role.
 [**delete-role-v1**](#delete-role-v1) | **Delete** `/roles/v1/{id}` | Delete a role
-[**get-bulk-update-status-by-id-v1**](#get-bulk-update-status-by-id-v1) | **Get** `/roles/v1/access-model-metadata/bulk-update/id` | Get bulk-update status by id
+[**get-bulk-update-status-by-id-v1**](#get-bulk-update-status-by-id-v1) | **Get** `/roles/v1/access-model-metadata/bulk-update/{id}` | Get bulk-update status by id
 [**get-bulk-update-status-v1**](#get-bulk-update-status-v1) | **Get** `/roles/v1/access-model-metadata/bulk-update` | Get bulk-update statuses
 [**get-role-assigned-identities-v1**](#get-role-assigned-identities-v1) | **Get** `/roles/v1/{id}/assigned-identities` | List identities assigned a role
 [**get-role-entitlements-v1**](#get-role-entitlements-v1) | **Get** `/roles/v1/{id}/entitlements` | List role&#39;s entitlements
@@ -169,6 +169,8 @@ func main() {
                 "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
                 "children" : [ {
                   "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                  "children" : [ "{}", "{}" ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -177,6 +179,8 @@ func main() {
                   }
                 }, {
                   "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                  "children" : [ "{}", "{}" ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -184,6 +188,7 @@ func main() {
                     "type" : "ACCOUNT"
                   }
                 } ],
+                "values" : [ "Engineering", "Product" ],
                 "operation" : "EQUALS",
                 "key" : {
                   "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -194,6 +199,8 @@ func main() {
                 "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
                 "children" : [ {
                   "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                  "children" : [ "{}", "{}" ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -202,6 +209,8 @@ func main() {
                   }
                 }, {
                   "stringValue" : "carlee.cert1c9f9b6fd@mailinator.com",
+                  "children" : [ "{}", "{}" ],
+                  "values" : [ "Engineering", "Product" ],
                   "operation" : "EQUALS",
                   "key" : {
                     "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -209,6 +218,7 @@ func main() {
                     "type" : "ACCOUNT"
                   }
                 } ],
+                "values" : [ "Engineering", "Product" ],
                 "operation" : "EQUALS",
                 "key" : {
                   "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -216,6 +226,7 @@ func main() {
                   "type" : "ACCOUNT"
                 }
               } ],
+              "values" : [ "Engineering", "Product" ],
               "operation" : "EQUALS",
               "key" : {
                 "sourceId" : "2c9180867427f3a301745aec18211519",
@@ -223,7 +234,7 @@ func main() {
                 "type" : "ACCOUNT"
               }
             },
-            "type" : "IDENTITY_LIST"
+            "type" : ""
           },
           "additionalOwners" : [ {
             "name" : "support",
@@ -556,7 +567,7 @@ A token with ORG_ADMIN, ROLE_ADMIN ROLE_SUBADMIN authority is required to call t
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | The Id of the bulk update task. | 
+**id** | **string** | The Id of the bulk update task. It must be a UUID, otherwise the API returns 400. | 
 
 ### Other Parameters
 
@@ -591,7 +602,7 @@ import (
 )
 
 func main() {
-    id := `c24359c389374d0fb8585698a2189e3d` // string | The Id of the bulk update task. # string | The Id of the bulk update task.
+    id := `2d82ac17-eb0d-4ba6-9918-dcad6ee0294d` // string | The Id of the bulk update task. It must be a UUID, otherwise the API returns 400. # string | The Id of the bulk update task. It must be a UUID, otherwise the API returns 400.
 
     
 
@@ -1798,24 +1809,22 @@ import (
 func main() {
     rolemetadatabulkupdatebyqueryrequestJson := []byte(`{
           "query" : {
-            "query\"" : {
-              "indices" : [ "roles" ],
-              "queryType" : "TEXT",
-              "textQuery" : {
-                "terms" : [ "test123" ],
-                "fields" : [ "id" ],
-                "matchAny" : false,
-                "contains" : true
-              },
-              "includeNested" : false
-            }
+            "indices" : [ "roles" ],
+            "queryType" : "TEXT",
+            "textQuery" : {
+              "terms" : [ "test123" ],
+              "fields" : [ "id" ],
+              "matchAny" : false,
+              "contains" : true
+            },
+            "includeNested" : false
           },
           "values" : [ {
-            "attributeValue" : [ "topSecret" ],
-            "attributeKey" : "iscFederalClassifications"
+            "values" : [ "topSecret" ],
+            "attribute" : "iscFederalClassifications"
           }, {
-            "attributeValue" : [ "topSecret" ],
-            "attributeKey" : "iscFederalClassifications"
+            "values" : [ "topSecret" ],
+            "attribute" : "iscFederalClassifications"
           } ],
           "replaceScope" : "ALL",
           "operation" : "REPLACE"

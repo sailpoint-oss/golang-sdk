@@ -532,6 +532,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -952,20 +970,54 @@ components:
       required:
       - field
       type: object
-    FilterType:
-      description: |-
-        Enum representing the currently supported filter types.
-        Additional values may be added in the future without notice.
-      enum:
-      - EXISTS
-      - RANGE
-      - TERMS
-      example: RANGE
-      type: string
+    Savedsearchfilter:
+      description: A filter on one field of a saved search.
+      properties:
+        type:
+          description: |-
+            Type of the filter.
+            Additional values may be added in the future without notice.
+          enum:
+          - OR
+          - EXISTS
+          - RANGE
+          - TERMS
+          - TEXT
+          example: RANGE
+          type: string
+        filters:
+          description: Filters that are combined by an `OR` filter. This is null for
+            other filter types.
+          items:
+            $ref: '#/components/schemas/Savedsearchfilter'
+          nullable: true
+          type: array
+          example: null
+        range:
+          $ref: '#/components/schemas/Savedsearchfilter_range'
+        terms:
+          description: The terms to be filtered. This is null when the filter type
+            is not `TERMS`.
+          example:
+          - HR Employees
+          - Corporate Active Directory
+          items:
+            type: string
+          nullable: true
+          type: array
+        matchAny:
+          default: false
+          description: Indicates whether a document matches when it matches any of
+            the terms.
+          example: false
+          type: boolean
+        exclude:
+          default: false
+          description: Indicates if the filter excludes results.
+          example: false
+          type: boolean
+      type: object
     Bound:
-      example:
-        inclusive: false
-        value: "1"
       properties:
         value:
           description: The value of the range's endpoint.
@@ -978,39 +1030,6 @@ components:
           type: boolean
       required:
       - value
-      type: object
-    Range:
-      description: The range of values to be filtered.
-      example:
-        lower:
-          inclusive: false
-          value: "1"
-        upper:
-          inclusive: false
-          value: "1"
-      properties:
-        lower:
-          $ref: '#/components/schemas/Bound'
-        upper:
-          $ref: '#/components/schemas/Bound'
-      type: object
-    Filter:
-      properties:
-        type:
-          $ref: '#/components/schemas/FilterType'
-        range:
-          $ref: '#/components/schemas/Range'
-        terms:
-          description: The terms to be filtered.
-          items:
-            example: account_count
-            type: string
-          type: array
-        exclude:
-          default: false
-          description: Indicates if the filter excludes results.
-          example: false
-          type: boolean
       type: object
     SavedSearchDetail:
       properties:
@@ -1089,7 +1108,39 @@ components:
           nullable: true
           type: array
         filters:
-          $ref: '#/components/schemas/SavedSearchDetail_filters'
+          additionalProperties:
+            $ref: '#/components/schemas/Savedsearchfilter'
+          description: The filters to be applied for each filtered field name. The
+            key is the field name.
+          example:
+            attributes.cloudAuthoritativeSource:
+              type: EXISTS
+              exclude: true
+            accessCount:
+              type: RANGE
+              range:
+                lower:
+                  value: "3"
+            created:
+              type: RANGE
+              range:
+                lower:
+                  value: 2019-12-01
+                  inclusive: true
+                upper:
+                  value: 2020-01-01
+            source.name:
+              type: TERMS
+              terms:
+              - HR Employees
+              - Corporate Active Directory
+              exclude: true
+            protected:
+              type: TERMS
+              terms:
+              - "true"
+          nullable: true
+          type: object
       required:
       - indices
       - query
@@ -1140,18 +1191,32 @@ components:
         sort:
         - displayName
         filters:
-          terms:
-          - account_count
-          - account_count
-          range:
-            lower:
-              inclusive: false
-              value: "1"
-            upper:
-              inclusive: false
-              value: "1"
-          exclude: false
-          type: RANGE
+          attributes.cloudAuthoritativeSource:
+            type: EXISTS
+            exclude: true
+          accessCount:
+            type: RANGE
+            range:
+              lower:
+                value: "3"
+          created:
+            type: RANGE
+            range:
+              lower:
+                value: 2019-12-01
+                inclusive: true
+              upper:
+                value: 2020-01-01
+          source.name:
+            type: TERMS
+            terms:
+            - HR Employees
+            - Corporate Active Directory
+            exclude: true
+          protected:
+            type: TERMS
+            terms:
+            - "true"
         ownerId: 2c91808568c529c60168cca6f90c1313
         indices:
         - identities
@@ -1268,11 +1333,16 @@ components:
       type: object
     listSavedSearchesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listSavedSearchesV1_429_response:
       example:
@@ -1286,49 +1356,21 @@ components:
       allOf:
       - $ref: '#/components/schemas/SavedSearchName'
       - $ref: '#/components/schemas/SavedSearchDetail'
-    SavedSearchDetail_filters:
-      allOf:
-      - description: The filters to be applied for each filtered field name.
-        example:
-          attributes.cloudAuthoritativeSource:
-            type: EXISTS
-            exclude: true
-          accessCount:
-            type: RANGE
-            range:
-              lower:
-                value: "3"
-          created:
-            type: RANGE
-            range:
-              lower:
-                value: 2019-12-01
-                inclusive: true
-              upper:
-                value: 2020-01-01
-          source.name:
-            type: TERMS
-            terms:
-            - HR Employees
-            - Corporate Active Directory
-            exclude: true
-          protected:
-            type: TERMS
-            terms:
-            - "true"
-        type: object
-      - $ref: '#/components/schemas/Filter'
-      example:
-        terms:
-        - account_count
-        - account_count
-        range:
-          lower:
-            inclusive: false
-            value: "1"
-          upper:
-            inclusive: false
-            value: "1"
-        exclude: false
-        type: RANGE
+    Savedsearchfilter_range:
+      description: The range of values to be filtered. This is null when the filter
+        type is not `RANGE`.
       nullable: true
+      properties:
+        lower:
+          allOf:
+          - $ref: '#/components/schemas/Bound'
+          description: The lower bound of the range. This is null when the range has
+            no lower bound.
+          nullable: true
+        upper:
+          allOf:
+          - $ref: '#/components/schemas/Bound'
+          description: The upper bound of the range. This is null when the range has
+            no upper bound.
+          nullable: true
+      type: object

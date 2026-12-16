@@ -308,10 +308,8 @@ func main() {
             "enabled" : true,
             "identityAttribute" : "identityAttribute"
           },
-          "apiKey" : "sk123Y3QlA5UqocYpdU3rEkzrK2D497O",
-          "mfaMethod" : "clear1",
-          "enabled" : true,
-          "establishedIdentityFlowConfig" : {
+          "apiKey" : "s******O",
+          "establishIdentityFlowConfig" : {
             "projectId" : "projectId",
             "enabled" : true,
             "userProfileMatchingAttributes" : {
@@ -327,7 +325,9 @@ func main() {
               "email" : "email",
               "line1" : "line1"
             }
-          }
+          },
+          "mfaMethod" : "clear1",
+          "enabled" : true
         }`) // MfaClear1Config | 
 
     var mfaClear1Config mfa_configuration.MfaClear1Config
@@ -396,15 +396,13 @@ import (
 
 func main() {
     mfaduoconfigJson := []byte(`{
-          "accessKey" : "qw123Y3QlA5UqocYpdU3rEkzrK2D497y",
+          "secretKey" : "1******B",
+          "accessKey" : "q******y",
           "host" : "example.com",
-          "configProperties" : {
-            "skey" : "qwERttyZx1CdlQye2Vwtbsjr3HKddy4BAiCXjc5x",
-            "ikey" : "Q123WE45R6TY7890ZXCV"
-          },
           "mfaMethod" : "duo-web",
           "enabled" : true,
-          "identityAttribute" : "email"
+          "identityAttribute" : "email",
+          "integrationKey" : "DI1234567890ABCDEFGH"
         }`) // MfaDuoConfig | 
 
     var mfaDuoConfig mfa_configuration.MfaDuoConfig

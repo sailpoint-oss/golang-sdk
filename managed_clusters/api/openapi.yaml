@@ -321,6 +321,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -572,7 +590,9 @@ paths:
       - ORG_ADMIN
   /managed-clusters/v1/{id}/log-config:
     get:
-      description: Get a managed cluster's log configuration.
+      description: "Get a managed cluster's log configuration. The API returns 204\
+        \ when the cluster has no log configuration. If no managed cluster with the\
+        \ given ID exists, the API returns 400 (not 404)."
       operationId: getClientLogConfigurationV1
       parameters:
       - description: ID of managed cluster to get log configuration for.
@@ -683,7 +703,8 @@ paths:
       description: "Update a managed cluster's log configuration. You may only specify\
         \ one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours)\
         \ in the future. If neither is specified, the default value for `durationMinutes`\
-        \ is 240."
+        \ is 240. If no managed cluster with the given ID exists, the API returns\
+        \ 400 (not 404)."
       operationId: putClientLogConfigurationV1
       parameters:
       - description: ID of the managed cluster to update the log configuration for.
@@ -1194,8 +1215,10 @@ components:
       nullable: true
       properties:
         clientId:
-          description: Log configuration's client ID
+          description: Log configuration's client ID. Null when the log configuration
+            applies to all clients of the cluster.
           example: 3a38a51992e8445ab51a549c0a70ee66
+          nullable: true
           type: string
         durationMinutes:
           default: 240
@@ -1344,8 +1367,10 @@ components:
         clientType:
           $ref: '#/components/schemas/ManagedClientType'
         ccgVersion:
-          description: CCG version used by the ManagedCluster
+          description: CCG version used by the ManagedCluster. Null for a new cluster
+            that has no clients yet.
           example: v01
+          nullable: true
           type: string
         pinnedConfig:
           default: false
@@ -1361,14 +1386,17 @@ components:
           example: false
           type: boolean
         status:
-          description: Cluster status
+          description: Cluster status. Null for a new cluster that has no clients
+            yet.
           enum:
           - CONFIGURING
           - FAILED
           - NO_CLIENTS
           - NORMAL
           - WARNING
+          - null
           example: NORMAL
+          nullable: true
           type: string
         publicKeyCertificate:
           description: Public key certificate
@@ -1390,8 +1418,10 @@ components:
         encryptionConfiguration:
           $ref: '#/components/schemas/ManagedClusterEncryptionConfig'
         alertKey:
-          description: Key describing any immediate cluster alerts
+          description: Key describing any immediate cluster alerts. Null for a new
+            cluster that has no clients yet.
           example: LIMITED_RESOURCES
+          nullable: true
           type: string
         clientIds:
           description: List of clients in a cluster
@@ -1614,8 +1644,10 @@ components:
       nullable: true
       properties:
         clientId:
-          description: Log configuration's client ID
+          description: Log configuration's client ID. Null when the log configuration
+            applies to all clients of the cluster.
           example: 3a38a51992e8445ab51a549c0a70ee66
+          nullable: true
           type: string
         durationMinutes:
           default: 240
@@ -1644,8 +1676,10 @@ components:
       nullable: true
       properties:
         clientId:
-          description: Log configuration's client ID
+          description: Log configuration's client ID. Null when the log configuration
+            applies to all clients of the cluster.
           example: 3a38a51992e8445ab51a549c0a70ee66
+          nullable: true
           type: string
         expiration:
           description: Expiration date-time of the log configuration request.  Can
@@ -1775,11 +1809,16 @@ components:
       type: object
     getManagedClustersV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getManagedClustersV1_429_response:
       example:
@@ -1790,7 +1829,7 @@ components:
           example: ' Rate Limit Exceeded '
       type: object
     putClientLogConfigurationV1_request:
-      oneOf:
+      anyOf:
       - $ref: '#/components/schemas/ClientLogConfigurationDurationMinutes'
       - $ref: '#/components/schemas/ClientLogConfigurationExpiration'
     ManagedCluster_updatePreferences:
@@ -1842,6 +1881,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

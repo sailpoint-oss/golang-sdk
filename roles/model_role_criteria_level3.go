@@ -23,6 +23,10 @@ type RoleCriteriaLevel3 struct {
 	Key NullableRoleCriteriaKey `json:"key,omitempty"`
 	// String value to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. If this criteria is a leaf node, that is, if the operation is one of EQUALS, NOT_EQUALS, CONTAINS, DOES_NOT_CONTAIN, STARTS_WITH, or ENDS_WITH, this field is required. Otherwise, specifying it is an error.
 	StringValue NullableString `json:"stringValue,omitempty"`
+	// List of values to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. Use either this field or stringValue for a leaf node, not both. More than one value is allowed only with the EQUALS operation, and the criteria then matches any of the values. It is null when stringValue is used and for AND and OR nodes.
+	Values []string `json:"values,omitempty"`
+	// Always null. Criteria at the third level must be leaf nodes, because a maximum of three levels of criteria is supported.
+	Children []map[string]interface{} `json:"children,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -161,6 +165,72 @@ func (o *RoleCriteriaLevel3) UnsetStringValue() {
 	o.StringValue.Unset()
 }
 
+// GetValues returns the Values field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RoleCriteriaLevel3) GetValues() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.Values
+}
+
+// GetValuesOk returns a tuple with the Values field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RoleCriteriaLevel3) GetValuesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Values) {
+		return nil, false
+	}
+	return o.Values, true
+}
+
+// HasValues returns a boolean if a field has been set.
+func (o *RoleCriteriaLevel3) HasValues() bool {
+	if o != nil && !IsNil(o.Values) {
+		return true
+	}
+
+	return false
+}
+
+// SetValues gets a reference to the given []string and assigns it to the Values field.
+func (o *RoleCriteriaLevel3) SetValues(v []string) {
+	o.Values = v
+}
+
+// GetChildren returns the Children field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RoleCriteriaLevel3) GetChildren() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Children
+}
+
+// GetChildrenOk returns a tuple with the Children field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RoleCriteriaLevel3) GetChildrenOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Children) {
+		return nil, false
+	}
+	return o.Children, true
+}
+
+// HasChildren returns a boolean if a field has been set.
+func (o *RoleCriteriaLevel3) HasChildren() bool {
+	if o != nil && !IsNil(o.Children) {
+		return true
+	}
+
+	return false
+}
+
+// SetChildren gets a reference to the given []map[string]interface{} and assigns it to the Children field.
+func (o *RoleCriteriaLevel3) SetChildren(v []map[string]interface{}) {
+	o.Children = v
+}
+
 func (o RoleCriteriaLevel3) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -179,6 +249,12 @@ func (o RoleCriteriaLevel3) ToMap() (map[string]interface{}, error) {
 	}
 	if o.StringValue.IsSet() {
 		toSerialize["stringValue"] = o.StringValue.Get()
+	}
+	if o.Values != nil {
+		toSerialize["values"] = o.Values
+	}
+	if o.Children != nil {
+		toSerialize["children"] = o.Children
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -205,6 +281,8 @@ func (o *RoleCriteriaLevel3) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "operation")
 		delete(additionalProperties, "key")
 		delete(additionalProperties, "stringValue")
+		delete(additionalProperties, "values")
+		delete(additionalProperties, "children")
 		o.AdditionalProperties = additionalProperties
 	}
 

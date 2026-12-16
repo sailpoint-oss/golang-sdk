@@ -15,14 +15,14 @@ tags: ['SDK', 'Software Development Kit', 'Entitlement', 'V1Entitlement']
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **string** | The id for the entitlement | [optional] 
+**Id** | Pointer to **NullableString** | The id for the entitlement | [optional] 
 **Name** | Pointer to **string** | The name of the entitlement | [optional] 
-**Description** | Pointer to **string** | Information about the entitlement | [optional] 
+**Description** | Pointer to **NullableString** | Information about the entitlement | [optional] 
 **Privileged** | Pointer to **bool** | Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the entitlement is a privileged entitlement. Retained for backward compatibility. | [optional] [default to false]
-**Owner** | Pointer to [**IdentityReference**](identity-reference) |  | [optional] 
+**Owner** | Pointer to [**NullableIdentityReference**](identity-reference) |  | [optional] 
 **AttributeName** | Pointer to **string** | The name of the attribute on the source | [optional] 
 **AttributeValue** | Pointer to **string** | The value of the attribute on the source | [optional] 
-**SourceSchemaObjectType** | Pointer to **string** | The schema object type on the source used to represent the entitlement and its attributes | [optional] 
+**SourceSchemaObjectType** | Pointer to **NullableString** | The schema object type on the source used to represent the entitlement and its attributes | [optional] 
 **SourceName** | Pointer to **string** | The name of the source for which this entitlement belongs | [optional] 
 **SourceType** | Pointer to **string** | The type of the source for which the entitlement belongs | [optional] 
 **SourceId** | Pointer to **string** | The ID of the source for which the entitlement belongs | [optional] 
@@ -31,9 +31,9 @@ Name | Type | Description | Notes
 **Revocable** | Pointer to **bool** | Indicates whether the entitlement can be revoked | [optional] [default to true]
 **CloudGoverned** | Pointer to **bool** | True if the entitlement is cloud governed | [optional] [default to false]
 **Account** | Pointer to [**AccountReference**](account-reference) |  | [optional] 
-**DataAccess** | Pointer to [**DataAccess**](data-access) |  | [optional] 
+**DataAccess** | Pointer to [**NullableDataAccess**](data-access) |  | [optional] 
 **ContainsDataAccess** | Pointer to **bool** | Will be true if the dataAccess property is populated. | [optional] [default to false]
-**ActivityInsights** | Pointer to [**ActivityInsights**](activity-insights) |  | [optional] 
+**ActivityInsights** | Pointer to [**NullableActivityInsights**](activity-insights) |  | [optional] 
 **ProvisioningType** | Pointer to **string** | Whether the entitlement assignment is just-in-time or standing | [optional] 
 
 ## Methods
@@ -80,6 +80,16 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### SetIdNil
+
+`func (o *Entitlement) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *Entitlement) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetName
 
 `func (o *Entitlement) GetName() string`
@@ -130,6 +140,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *Entitlement) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *Entitlement) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetPrivileged
 
 `func (o *Entitlement) GetPrivileged() bool`
@@ -180,6 +200,16 @@ SetOwner sets Owner field to given value.
 
 HasOwner returns a boolean if a field has been set.
 
+### SetOwnerNil
+
+`func (o *Entitlement) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *Entitlement) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetAttributeName
 
 `func (o *Entitlement) GetAttributeName() string`
@@ -255,6 +285,16 @@ SetSourceSchemaObjectType sets SourceSchemaObjectType field to given value.
 
 HasSourceSchemaObjectType returns a boolean if a field has been set.
 
+### SetSourceSchemaObjectTypeNil
+
+`func (o *Entitlement) SetSourceSchemaObjectTypeNil(b bool)`
+
+ SetSourceSchemaObjectTypeNil sets the value for SourceSchemaObjectType to be an explicit nil
+
+### UnsetSourceSchemaObjectType
+`func (o *Entitlement) UnsetSourceSchemaObjectType()`
+
+UnsetSourceSchemaObjectType ensures that no value is present for SourceSchemaObjectType, not even an explicit nil
 ### GetSourceName
 
 `func (o *Entitlement) GetSourceName() string`
@@ -480,6 +520,16 @@ SetDataAccess sets DataAccess field to given value.
 
 HasDataAccess returns a boolean if a field has been set.
 
+### SetDataAccessNil
+
+`func (o *Entitlement) SetDataAccessNil(b bool)`
+
+ SetDataAccessNil sets the value for DataAccess to be an explicit nil
+
+### UnsetDataAccess
+`func (o *Entitlement) UnsetDataAccess()`
+
+UnsetDataAccess ensures that no value is present for DataAccess, not even an explicit nil
 ### GetContainsDataAccess
 
 `func (o *Entitlement) GetContainsDataAccess() bool`
@@ -530,6 +580,16 @@ SetActivityInsights sets ActivityInsights field to given value.
 
 HasActivityInsights returns a boolean if a field has been set.
 
+### SetActivityInsightsNil
+
+`func (o *Entitlement) SetActivityInsightsNil(b bool)`
+
+ SetActivityInsightsNil sets the value for ActivityInsights to be an explicit nil
+
+### UnsetActivityInsights
+`func (o *Entitlement) UnsetActivityInsights()`
+
+UnsetActivityInsights ensures that no value is present for ActivityInsights, not even an explicit nil
 ### GetProvisioningType
 
 `func (o *Entitlement) GetProvisioningType() string`

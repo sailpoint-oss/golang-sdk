@@ -12,15 +12,15 @@ package suggested_entitlement_description
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the SedApproval type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &SedApproval{}
 
-// SedApproval Sed Approval Request Body
+// SedApproval Sed Approval Request Body. The shape of **items** depends on the tenant: when SED admin approval validation is on, **items** is a map of SED ID to the description being approved; otherwise it is a list of SED IDs.
 type SedApproval struct {
-	// List of SED id's
-	Items []string `json:"items,omitempty"`
+	Items SedApprovalItems `json:"items"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -30,8 +30,9 @@ type _SedApproval SedApproval
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSedApproval() *SedApproval {
+func NewSedApproval(items SedApprovalItems) *SedApproval {
 	this := SedApproval{}
+	this.Items = items
 	return &this
 }
 
@@ -43,35 +44,27 @@ func NewSedApprovalWithDefaults() *SedApproval {
 	return &this
 }
 
-// GetItems returns the Items field value if set, zero value otherwise.
-func (o *SedApproval) GetItems() []string {
-	if o == nil || IsNil(o.Items) {
-		var ret []string
+// GetItems returns the Items field value
+func (o *SedApproval) GetItems() SedApprovalItems {
+	if o == nil {
+		var ret SedApprovalItems
 		return ret
 	}
+
 	return o.Items
 }
 
-// GetItemsOk returns a tuple with the Items field value if set, nil otherwise
+// GetItemsOk returns a tuple with the Items field value
 // and a boolean to check if the value has been set.
-func (o *SedApproval) GetItemsOk() ([]string, bool) {
-	if o == nil || IsNil(o.Items) {
+func (o *SedApproval) GetItemsOk() (*SedApprovalItems, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Items, true
+	return &o.Items, true
 }
 
-// HasItems returns a boolean if a field has been set.
-func (o *SedApproval) HasItems() bool {
-	if o != nil && !IsNil(o.Items) {
-		return true
-	}
-
-	return false
-}
-
-// SetItems gets a reference to the given []string and assigns it to the Items field.
-func (o *SedApproval) SetItems(v []string) {
+// SetItems sets field value
+func (o *SedApproval) SetItems(v SedApprovalItems) {
 	o.Items = v
 }
 
@@ -85,9 +78,7 @@ func (o SedApproval) MarshalJSON() ([]byte, error) {
 
 func (o SedApproval) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Items) {
-		toSerialize["items"] = o.Items
-	}
+	toSerialize["items"] = o.Items
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -97,6 +88,27 @@ func (o SedApproval) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *SedApproval) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"items",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varSedApproval := _SedApproval{}
 
 	err = json.Unmarshal(data, &varSedApproval)

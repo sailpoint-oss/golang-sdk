@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'GetLaunchersV1200Response', 'V1GetLau
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Next** | Pointer to **string** | Pagination marker | [optional] 
-**Items** | Pointer to [**[]Launcher**](launcher) |  | [optional] 
+**Items** | Pointer to [**[]Launcher**](launcher) | The launchers. `null` when no launcher matches. | [optional] 
 
 ## Methods
 
@@ -87,4 +87,14 @@ SetItems sets Items field to given value.
 
 HasItems returns a boolean if a field has been set.
 
+### SetItemsNil
+
+`func (o *GetLaunchersV1200Response) SetItemsNil(b bool)`
+
+ SetItemsNil sets the value for Items to be an explicit nil
+
+### UnsetItems
+`func (o *GetLaunchersV1200Response) UnsetItems()`
+
+UnsetItems ensures that no value is present for Items, not even an explicit nil
 

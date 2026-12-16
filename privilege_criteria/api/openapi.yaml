@@ -702,28 +702,32 @@ components:
             values:
             - admin
             - superuser
+            property: displayName
             targetType: group
-            operator: displayName
+            operator: EQUALS
           - ignoreCase: true
             values:
             - admin
             - superuser
+            property: displayName
             targetType: group
-            operator: displayName
+            operator: EQUALS
           operator: AND
         - criteriaItems:
           - ignoreCase: true
             values:
             - admin
             - superuser
+            property: displayName
             targetType: group
-            operator: displayName
+            operator: EQUALS
           - ignoreCase: true
             values:
             - admin
             - superuser
+            property: displayName
             targetType: group
-            operator: displayName
+            operator: EQUALS
           operator: AND
         type: CUSTOM
         operator: AND
@@ -762,11 +766,16 @@ components:
       type: object
     listPrivilegeCriteriaV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listPrivilegeCriteriaV1_429_response:
       example:
@@ -867,8 +876,9 @@ components:
         values:
         - admin
         - superuser
+        property: displayName
         targetType: group
-        operator: displayName
+        operator: EQUALS
       properties:
         targetType:
           description: The target type of the criteria item.
@@ -877,6 +887,18 @@ components:
           example: group
           type: string
         operator:
+          description: The operator to apply to the property and values.
+          enum:
+          - IN
+          - EQUALS
+          - NOT_EQUALS
+          - CONTAINS
+          - DOES_NOT_CONTAIN
+          - STARTS_WITH
+          - ENDS_WITH
+          example: EQUALS
+          type: string
+        property:
           enum:
           - displayName
           - description
@@ -908,14 +930,16 @@ components:
           values:
           - admin
           - superuser
+          property: displayName
           targetType: group
-          operator: displayName
+          operator: EQUALS
         - ignoreCase: true
           values:
           - admin
           - superuser
+          property: displayName
           targetType: group
-          operator: displayName
+          operator: EQUALS
         operator: AND
       properties:
         operator:

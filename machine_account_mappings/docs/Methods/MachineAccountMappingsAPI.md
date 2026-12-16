@@ -56,7 +56,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **xSailPointExperimental** | **string** | Use this header to enable this experimental API. | [default to &quot;true&quot;]
- **attributeMappings** | [**AttributeMappings**](../models/attribute-mappings) |  | 
+ **attributeMappings** | [**[]AttributeMappings**](../models/attribute-mappings) | The list of machine account attribute mappings for the source. | 
 
 ### Return type
 
@@ -84,29 +84,9 @@ import (
 func main() {
     sourceId := `ef38f94347e94562b5bb8424a56397d8` // string | Source ID. # string | Source ID.
     xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
-    attributemappingsJson := []byte(`{
-          "transformDefinition" : {
-            "attributes" : {
-              "input" : {
-                "attributes" : {
-                  "name" : "8d3e0094e99445de98eef6c75e25jc04",
-                  "attributeName" : "givenName",
-                  "sourceName" : "delimited-src"
-                },
-                "type" : "accountAttribute"
-              }
-            },
-            "id" : "ToUpper",
-            "type" : "reference"
-          },
-          "target" : {
-            "sourceId" : "2c9180835d2e5168015d32f890ca1581",
-            "attributeName" : "businessApplication",
-            "type" : "IDENTITY"
-          }
-        }`) // AttributeMappings | 
+    attributemappingsJson := []byte(``) // []AttributeMappings | The list of machine account attribute mappings for the source.
 
-    var attributeMappings machine_account_mappings.AttributeMappings
+    var attributeMappings []machine_account_mappings.AttributeMappings
     if err := json.Unmarshal(attributemappingsJson, &attributeMappings); err != nil {
       fmt.Println("Error:", err)
       return
@@ -324,7 +304,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
  **xSailPointExperimental** | **string** | Use this header to enable this experimental API. | [default to &quot;true&quot;]
- **attributeMappings** | [**AttributeMappings**](../models/attribute-mappings) |  | 
+ **attributeMappings** | [**[]AttributeMappings**](../models/attribute-mappings) | The list of machine account attribute mappings for the source. | 
 
 ### Return type
 
@@ -352,29 +332,9 @@ import (
 func main() {
     sourceId := `ef38f94347e94562b5bb8424a56397d8` // string | Source ID. # string | Source ID.
     xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
-    attributemappingsJson := []byte(`{
-          "transformDefinition" : {
-            "attributes" : {
-              "input" : {
-                "attributes" : {
-                  "name" : "8d3e0094e99445de98eef6c75e25jc04",
-                  "attributeName" : "givenName",
-                  "sourceName" : "delimited-src"
-                },
-                "type" : "accountAttribute"
-              }
-            },
-            "id" : "ToUpper",
-            "type" : "reference"
-          },
-          "target" : {
-            "sourceId" : "2c9180835d2e5168015d32f890ca1581",
-            "attributeName" : "businessApplication",
-            "type" : "IDENTITY"
-          }
-        }`) // AttributeMappings | 
+    attributemappingsJson := []byte(``) // []AttributeMappings | The list of machine account attribute mappings for the source.
 
-    var attributeMappings machine_account_mappings.AttributeMappings
+    var attributeMappings []machine_account_mappings.AttributeMappings
     if err := json.Unmarshal(attributemappingsJson, &attributeMappings); err != nil {
       fmt.Println("Error:", err)
       return

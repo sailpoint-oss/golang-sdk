@@ -62,6 +62,8 @@ paths:
           **startDate**: *gt, eq*
 
           **endDate**: *lt, eq*
+
+          The **endDate** filter can be used only together with a **startDate** filter, for example `startDate gt "2025-08-01" and endDate lt "2025-08-15"`. An **endDate** filter without a **startDate** filter returns 400.
         example: "method eq \"GET\", startDate gt \"2025-08-01\""
         explode: true
         in: query
@@ -172,6 +174,8 @@ paths:
           **startDate**: *gt, eq*
 
           **endDate**: *lt, eq*
+
+          The **endDate** filter can be used only together with a **startDate** filter, for example `startDate gt "2025-08-01" and endDate lt "2025-08-15"`. An **endDate** filter without a **startDate** filter returns 400.
         example: "method eq \"GET\", startDate gt \"2025-08-01\""
         explode: true
         in: query
@@ -437,11 +441,16 @@ components:
       type: object
     getTotalCountV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getTotalCountV1_429_response:
       example:

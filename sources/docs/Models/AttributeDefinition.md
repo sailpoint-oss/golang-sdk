@@ -19,10 +19,11 @@ Name | Type | Description | Notes
 **NativeName** | Pointer to **NullableString** | Attribute name in the native system. | [optional] 
 **Type** | Pointer to **AttributeDefinitionType** |  | [optional] 
 **Schema** | Pointer to [**NullableAttributeDefinitionSchema**](attribute-definition-schema) |  | [optional] 
-**Description** | Pointer to **string** | A human-readable description of the attribute. | [optional] 
+**Description** | Pointer to **NullableString** | A human-readable description of the attribute. This is null when the attribute has no description. | [optional] 
 **IsMulti** | Pointer to **bool** | Flag indicating whether or not the attribute is multi-valued. | [optional] [default to false]
 **IsEntitlement** | Pointer to **bool** | Flag indicating whether or not the attribute is an entitlement. | [optional] [default to false]
 **IsGroup** | Pointer to **bool** | Flag indicating whether or not the attribute represents a group. This can only be `true` if `isEntitlement` is also `true` **and** there is a schema defined for the attribute..  | [optional] [default to false]
+**IsManaged** | Pointer to **bool** | Flag indicating whether or not the attribute is a managed attribute (its values are kept as entitlements). | [optional] [default to false]
 
 ## Methods
 
@@ -188,6 +189,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *AttributeDefinition) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *AttributeDefinition) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetIsMulti
 
 `func (o *AttributeDefinition) GetIsMulti() bool`
@@ -262,5 +273,30 @@ SetIsGroup sets IsGroup field to given value.
 `func (o *AttributeDefinition) HasIsGroup() bool`
 
 HasIsGroup returns a boolean if a field has been set.
+
+### GetIsManaged
+
+`func (o *AttributeDefinition) GetIsManaged() bool`
+
+GetIsManaged returns the IsManaged field if non-nil, zero value otherwise.
+
+### GetIsManagedOk
+
+`func (o *AttributeDefinition) GetIsManagedOk() (*bool, bool)`
+
+GetIsManagedOk returns a tuple with the IsManaged field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsManaged
+
+`func (o *AttributeDefinition) SetIsManaged(v bool)`
+
+SetIsManaged sets IsManaged field to given value.
+
+### HasIsManaged
+
+`func (o *AttributeDefinition) HasIsManaged() bool`
+
+HasIsManaged returns a boolean if a field has been set.
 
 

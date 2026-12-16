@@ -18,15 +18,18 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | The name of the workflow | [optional] 
 **Owner** | Pointer to [**WorkflowBodyOwner**](workflow-body-owner) |  | [optional] 
 **Description** | Pointer to **string** | Description of what the workflow accomplishes | [optional] 
-**Definition** | Pointer to [**WorkflowDefinition**](workflow-definition) |  | [optional] 
+**Definition** | Pointer to [**NullableWorkflowDefinition**](workflow-definition) |  | [optional] 
 **Enabled** | Pointer to **bool** | Enable or disable the workflow.  Workflows cannot be created in an enabled state. | [optional] [default to false]
-**Trigger** | Pointer to [**WorkflowTrigger**](workflow-trigger) |  | [optional] 
+**Trigger** | Pointer to [**NullableWorkflowTrigger**](workflow-trigger) |  | [optional] 
 **Id** | Pointer to **string** | Workflow ID. This is a UUID generated upon creation. | [optional] 
 **ExecutionCount** | Pointer to **int32** | The number of times this workflow has been executed. | [optional] 
 **FailureCount** | Pointer to **int32** | The number of times this workflow has failed during execution. | [optional] 
 **Created** | Pointer to **SailPointTime** | The date and time the workflow was created. | [optional] 
 **Modified** | Pointer to **SailPointTime** | The date and time the workflow was modified. | [optional] 
 **ModifiedBy** | Pointer to [**WorkflowModifiedBy**](workflow-modified-by) |  | [optional] 
+**DailyExecutionCount** | Pointer to **int64** | The number of times this workflow has been executed today. Only returned by the list endpoint, unless `includeExecCount` is `false`. | [optional] 
+**DailyExecutionCountWarningThreshold** | Pointer to **int64** | The daily execution count at which a runaway-workflow warning is raised. Only returned by the list endpoint, unless `includeExecCount` is `false`. | [optional] 
+**DailyExecutionCountLimitThreshold** | Pointer to **int64** | The daily execution count at which the workflow is stopped. Only returned by the list endpoint, unless `includeExecCount` is `false`. | [optional] 
 **Creator** | Pointer to [**WorkflowAllOfCreator**](workflow-all-of-creator) |  | [optional] 
 
 ## Methods
@@ -148,6 +151,16 @@ SetDefinition sets Definition field to given value.
 
 HasDefinition returns a boolean if a field has been set.
 
+### SetDefinitionNil
+
+`func (o *Workflow) SetDefinitionNil(b bool)`
+
+ SetDefinitionNil sets the value for Definition to be an explicit nil
+
+### UnsetDefinition
+`func (o *Workflow) UnsetDefinition()`
+
+UnsetDefinition ensures that no value is present for Definition, not even an explicit nil
 ### GetEnabled
 
 `func (o *Workflow) GetEnabled() bool`
@@ -198,6 +211,16 @@ SetTrigger sets Trigger field to given value.
 
 HasTrigger returns a boolean if a field has been set.
 
+### SetTriggerNil
+
+`func (o *Workflow) SetTriggerNil(b bool)`
+
+ SetTriggerNil sets the value for Trigger to be an explicit nil
+
+### UnsetTrigger
+`func (o *Workflow) UnsetTrigger()`
+
+UnsetTrigger ensures that no value is present for Trigger, not even an explicit nil
 ### GetId
 
 `func (o *Workflow) GetId() string`
@@ -347,6 +370,81 @@ SetModifiedBy sets ModifiedBy field to given value.
 `func (o *Workflow) HasModifiedBy() bool`
 
 HasModifiedBy returns a boolean if a field has been set.
+
+### GetDailyExecutionCount
+
+`func (o *Workflow) GetDailyExecutionCount() int64`
+
+GetDailyExecutionCount returns the DailyExecutionCount field if non-nil, zero value otherwise.
+
+### GetDailyExecutionCountOk
+
+`func (o *Workflow) GetDailyExecutionCountOk() (*int64, bool)`
+
+GetDailyExecutionCountOk returns a tuple with the DailyExecutionCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDailyExecutionCount
+
+`func (o *Workflow) SetDailyExecutionCount(v int64)`
+
+SetDailyExecutionCount sets DailyExecutionCount field to given value.
+
+### HasDailyExecutionCount
+
+`func (o *Workflow) HasDailyExecutionCount() bool`
+
+HasDailyExecutionCount returns a boolean if a field has been set.
+
+### GetDailyExecutionCountWarningThreshold
+
+`func (o *Workflow) GetDailyExecutionCountWarningThreshold() int64`
+
+GetDailyExecutionCountWarningThreshold returns the DailyExecutionCountWarningThreshold field if non-nil, zero value otherwise.
+
+### GetDailyExecutionCountWarningThresholdOk
+
+`func (o *Workflow) GetDailyExecutionCountWarningThresholdOk() (*int64, bool)`
+
+GetDailyExecutionCountWarningThresholdOk returns a tuple with the DailyExecutionCountWarningThreshold field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDailyExecutionCountWarningThreshold
+
+`func (o *Workflow) SetDailyExecutionCountWarningThreshold(v int64)`
+
+SetDailyExecutionCountWarningThreshold sets DailyExecutionCountWarningThreshold field to given value.
+
+### HasDailyExecutionCountWarningThreshold
+
+`func (o *Workflow) HasDailyExecutionCountWarningThreshold() bool`
+
+HasDailyExecutionCountWarningThreshold returns a boolean if a field has been set.
+
+### GetDailyExecutionCountLimitThreshold
+
+`func (o *Workflow) GetDailyExecutionCountLimitThreshold() int64`
+
+GetDailyExecutionCountLimitThreshold returns the DailyExecutionCountLimitThreshold field if non-nil, zero value otherwise.
+
+### GetDailyExecutionCountLimitThresholdOk
+
+`func (o *Workflow) GetDailyExecutionCountLimitThresholdOk() (*int64, bool)`
+
+GetDailyExecutionCountLimitThresholdOk returns a tuple with the DailyExecutionCountLimitThreshold field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDailyExecutionCountLimitThreshold
+
+`func (o *Workflow) SetDailyExecutionCountLimitThreshold(v int64)`
+
+SetDailyExecutionCountLimitThreshold sets DailyExecutionCountLimitThreshold field to given value.
+
+### HasDailyExecutionCountLimitThreshold
+
+`func (o *Workflow) HasDailyExecutionCountLimitThreshold() bool`
+
+HasDailyExecutionCountLimitThreshold returns a boolean if a field has been set.
 
 ### GetCreator
 

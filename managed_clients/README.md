@@ -91,6 +91,7 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [ArrayInner](docs/ArrayInner.md)
+ - [DeployedProcess](docs/DeployedProcess.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [GetManagedClientsV1401Response](docs/GetManagedClientsV1401Response.md)

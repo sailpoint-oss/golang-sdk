@@ -78,10 +78,9 @@ func Test_custom_forms_CustomFormsAPIService(t *testing.T) {
 
 		var formDefinitionID string
 
-		resp, httpRes, err := apiClient.CustomFormsAPI.DeleteFormDefinitionV1(context.Background(), formDefinitionID).Execute()
+		httpRes, err := apiClient.CustomFormsAPI.DeleteFormDefinitionV1(context.Background(), formDefinitionID).Execute()
 
 		require.Nil(t, err)
-		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

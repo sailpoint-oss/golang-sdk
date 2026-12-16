@@ -225,10 +225,11 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
     post:
-      description: |-
-        Creates a new transform object immediately. By default, the internal flag is set to false to indicate that this is a custom transform. Only SailPoint employees have the ability to create a transform with internal set to true. Newly created Transforms can be used in the Identity Profile mappings within the UI.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
+      description: "Creates a new transform object immediately. By default, the internal\
+        \ flag is set to false to indicate that this is a custom transform. Only SailPoint\
+        \ employees have the ability to create a transform with internal set to true.\
+        \ Newly created Transforms can be used in the Identity Profile mappings within\
+        \ the UI."
       operationId: createTransformV1
       requestBody:
         content:
@@ -338,6 +339,12 @@ paths:
           the created resource in the response body without a Location header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 300
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per
+          5 minutes.
   /transforms/v1/{id}:
     delete:
       description: "Deletes the transform specified by the given ID. Attempting to\
@@ -444,6 +451,12 @@ paths:
       - Transforms
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds
+          for each client ID.
     get:
       description: This API returns the transform specified by the given ID.
       operationId: getTransformV1
@@ -551,11 +564,16 @@ paths:
       - Transforms
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds
+          for each client ID.
     put:
-      description: |-
-        Replaces the transform specified by the given ID with the transform provided in the request body. Only the "attributes" field is mutable. Attempting to change other properties (ex. "name" and "type") will result in an error.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 5 minutes.**
+      description: Replaces the transform specified by the given ID with the transform
+        provided in the request body. Only the "attributes" field is mutable. Attempting
+        to change other properties (ex. "name" and "type") will result in an error.
       operationId: updateTransformV1
       parameters:
       - description: ID of the transform to update
@@ -684,6 +702,12 @@ paths:
           rate-limit documentation.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 300
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per
+          5 minutes.
 components:
   parameters:
     offset:
@@ -815,7 +839,8 @@ components:
       description: The representation of an internally- or customer-defined transform.
       example:
         name: Timestamp To Date
-        attributes: "{}"
+        attributes:
+          key: ""
         type: dateFormat
       properties:
         name:
@@ -868,8 +893,14 @@ components:
             url: https://developer.sailpoint.com/docs/extensibility/transforms/operations
           type: string
         attributes:
-          description: Meta-data about the transform. Values in this list are specific
-            to the type of transform to be executed.
+          additionalProperties: true
+          description: "Meta-data about the transform. Values in this map are specific\
+            \ to the type of transform to be executed. The service stores this map\
+            \ as given (a free-form JSON object), so it can also contain extra keys,\
+            \ for example the named variables of a `static` transform. The schemas\
+            \ below document the known attributes for each transform type. Types that\
+            \ need no attributes (for example `lower`, `upper`, `trim` or `iso3166`)\
+            \ can have null attributes."
           nullable: true
           type: object
       required:
@@ -899,7 +930,8 @@ components:
       example:
         internal: false
         name: Timestamp To Date
-        attributes: "{}"
+        attributes:
+          key: ""
         id: 2cd78adghjkja34jh2b1hkjhasuecd
         type: dateFormat
     LocaleOrigin:
@@ -981,11 +1013,16 @@ components:
       type: object
     listTransformsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listTransformsV1_429_response:
       example:

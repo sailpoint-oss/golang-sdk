@@ -35,6 +35,7 @@ const (
 	USAGETYPE_EDIT_GROUP UsageType = "EDIT_GROUP"
 	USAGETYPE_UNLOCK UsageType = "UNLOCK"
 	USAGETYPE_CHANGE_PASSWORD UsageType = "CHANGE_PASSWORD"
+	USAGETYPE_CREATE_MACHINE_ACCOUNT UsageType = "CREATE_MACHINE_ACCOUNT"
 )
 
 // All allowed values of UsageType enum
@@ -55,6 +56,7 @@ var AllowedUsageTypeEnumValues = []UsageType{
 	"EDIT_GROUP",
 	"UNLOCK",
 	"CHANGE_PASSWORD",
+	"CREATE_MACHINE_ACCOUNT",
 }
 
 func (v *UsageType) UnmarshalJSON(src []byte) error {

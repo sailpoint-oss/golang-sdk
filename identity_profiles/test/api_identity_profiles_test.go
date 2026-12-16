@@ -142,10 +142,9 @@ func Test_identity_profiles_IdentityProfilesAPIService(t *testing.T) {
 
 		var identityProfileId string
 
-		resp, httpRes, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
+		httpRes, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
 
 		require.Nil(t, err)
-		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

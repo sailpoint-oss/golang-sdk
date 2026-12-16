@@ -25,10 +25,10 @@ type Workflow struct {
 	Owner *WorkflowBodyOwner `json:"owner,omitempty"`
 	// Description of what the workflow accomplishes
 	Description *string `json:"description,omitempty"`
-	Definition *WorkflowDefinition `json:"definition,omitempty"`
+	Definition NullableWorkflowDefinition `json:"definition,omitempty"`
 	// Enable or disable the workflow.  Workflows cannot be created in an enabled state.
 	Enabled *bool `json:"enabled,omitempty"`
-	Trigger *WorkflowTrigger `json:"trigger,omitempty"`
+	Trigger NullableWorkflowTrigger `json:"trigger,omitempty"`
 	// Workflow ID. This is a UUID generated upon creation.
 	Id *string `json:"id,omitempty"`
 	// The number of times this workflow has been executed.
@@ -40,6 +40,12 @@ type Workflow struct {
 	// The date and time the workflow was modified.
 	Modified *SailPointTime `json:"modified,omitempty"`
 	ModifiedBy *WorkflowModifiedBy `json:"modifiedBy,omitempty"`
+	// The number of times this workflow has been executed today. Only returned by the list endpoint, unless `includeExecCount` is `false`.
+	DailyExecutionCount *int64 `json:"dailyExecutionCount,omitempty"`
+	// The daily execution count at which a runaway-workflow warning is raised. Only returned by the list endpoint, unless `includeExecCount` is `false`.
+	DailyExecutionCountWarningThreshold *int64 `json:"dailyExecutionCountWarningThreshold,omitempty"`
+	// The daily execution count at which the workflow is stopped. Only returned by the list endpoint, unless `includeExecCount` is `false`.
+	DailyExecutionCountLimitThreshold *int64 `json:"dailyExecutionCountLimitThreshold,omitempty"`
 	Creator *WorkflowAllOfCreator `json:"creator,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -163,36 +169,46 @@ func (o *Workflow) SetDescription(v string) {
 	o.Description = &v
 }
 
-// GetDefinition returns the Definition field value if set, zero value otherwise.
+// GetDefinition returns the Definition field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Workflow) GetDefinition() WorkflowDefinition {
-	if o == nil || IsNil(o.Definition) {
+	if o == nil || IsNil(o.Definition.Get()) {
 		var ret WorkflowDefinition
 		return ret
 	}
-	return *o.Definition
+	return *o.Definition.Get()
 }
 
 // GetDefinitionOk returns a tuple with the Definition field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Workflow) GetDefinitionOk() (*WorkflowDefinition, bool) {
-	if o == nil || IsNil(o.Definition) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Definition, true
+	return o.Definition.Get(), o.Definition.IsSet()
 }
 
 // HasDefinition returns a boolean if a field has been set.
 func (o *Workflow) HasDefinition() bool {
-	if o != nil && !IsNil(o.Definition) {
+	if o != nil && o.Definition.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDefinition gets a reference to the given WorkflowDefinition and assigns it to the Definition field.
+// SetDefinition gets a reference to the given NullableWorkflowDefinition and assigns it to the Definition field.
 func (o *Workflow) SetDefinition(v WorkflowDefinition) {
-	o.Definition = &v
+	o.Definition.Set(&v)
+}
+// SetDefinitionNil sets the value for Definition to be an explicit nil
+func (o *Workflow) SetDefinitionNil() {
+	o.Definition.Set(nil)
+}
+
+// UnsetDefinition ensures that no value is present for Definition, not even an explicit nil
+func (o *Workflow) UnsetDefinition() {
+	o.Definition.Unset()
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
@@ -227,36 +243,46 @@ func (o *Workflow) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
-// GetTrigger returns the Trigger field value if set, zero value otherwise.
+// GetTrigger returns the Trigger field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Workflow) GetTrigger() WorkflowTrigger {
-	if o == nil || IsNil(o.Trigger) {
+	if o == nil || IsNil(o.Trigger.Get()) {
 		var ret WorkflowTrigger
 		return ret
 	}
-	return *o.Trigger
+	return *o.Trigger.Get()
 }
 
 // GetTriggerOk returns a tuple with the Trigger field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Workflow) GetTriggerOk() (*WorkflowTrigger, bool) {
-	if o == nil || IsNil(o.Trigger) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Trigger, true
+	return o.Trigger.Get(), o.Trigger.IsSet()
 }
 
 // HasTrigger returns a boolean if a field has been set.
 func (o *Workflow) HasTrigger() bool {
-	if o != nil && !IsNil(o.Trigger) {
+	if o != nil && o.Trigger.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTrigger gets a reference to the given WorkflowTrigger and assigns it to the Trigger field.
+// SetTrigger gets a reference to the given NullableWorkflowTrigger and assigns it to the Trigger field.
 func (o *Workflow) SetTrigger(v WorkflowTrigger) {
-	o.Trigger = &v
+	o.Trigger.Set(&v)
+}
+// SetTriggerNil sets the value for Trigger to be an explicit nil
+func (o *Workflow) SetTriggerNil() {
+	o.Trigger.Set(nil)
+}
+
+// UnsetTrigger ensures that no value is present for Trigger, not even an explicit nil
+func (o *Workflow) UnsetTrigger() {
+	o.Trigger.Unset()
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -451,6 +477,102 @@ func (o *Workflow) SetModifiedBy(v WorkflowModifiedBy) {
 	o.ModifiedBy = &v
 }
 
+// GetDailyExecutionCount returns the DailyExecutionCount field value if set, zero value otherwise.
+func (o *Workflow) GetDailyExecutionCount() int64 {
+	if o == nil || IsNil(o.DailyExecutionCount) {
+		var ret int64
+		return ret
+	}
+	return *o.DailyExecutionCount
+}
+
+// GetDailyExecutionCountOk returns a tuple with the DailyExecutionCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Workflow) GetDailyExecutionCountOk() (*int64, bool) {
+	if o == nil || IsNil(o.DailyExecutionCount) {
+		return nil, false
+	}
+	return o.DailyExecutionCount, true
+}
+
+// HasDailyExecutionCount returns a boolean if a field has been set.
+func (o *Workflow) HasDailyExecutionCount() bool {
+	if o != nil && !IsNil(o.DailyExecutionCount) {
+		return true
+	}
+
+	return false
+}
+
+// SetDailyExecutionCount gets a reference to the given int64 and assigns it to the DailyExecutionCount field.
+func (o *Workflow) SetDailyExecutionCount(v int64) {
+	o.DailyExecutionCount = &v
+}
+
+// GetDailyExecutionCountWarningThreshold returns the DailyExecutionCountWarningThreshold field value if set, zero value otherwise.
+func (o *Workflow) GetDailyExecutionCountWarningThreshold() int64 {
+	if o == nil || IsNil(o.DailyExecutionCountWarningThreshold) {
+		var ret int64
+		return ret
+	}
+	return *o.DailyExecutionCountWarningThreshold
+}
+
+// GetDailyExecutionCountWarningThresholdOk returns a tuple with the DailyExecutionCountWarningThreshold field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Workflow) GetDailyExecutionCountWarningThresholdOk() (*int64, bool) {
+	if o == nil || IsNil(o.DailyExecutionCountWarningThreshold) {
+		return nil, false
+	}
+	return o.DailyExecutionCountWarningThreshold, true
+}
+
+// HasDailyExecutionCountWarningThreshold returns a boolean if a field has been set.
+func (o *Workflow) HasDailyExecutionCountWarningThreshold() bool {
+	if o != nil && !IsNil(o.DailyExecutionCountWarningThreshold) {
+		return true
+	}
+
+	return false
+}
+
+// SetDailyExecutionCountWarningThreshold gets a reference to the given int64 and assigns it to the DailyExecutionCountWarningThreshold field.
+func (o *Workflow) SetDailyExecutionCountWarningThreshold(v int64) {
+	o.DailyExecutionCountWarningThreshold = &v
+}
+
+// GetDailyExecutionCountLimitThreshold returns the DailyExecutionCountLimitThreshold field value if set, zero value otherwise.
+func (o *Workflow) GetDailyExecutionCountLimitThreshold() int64 {
+	if o == nil || IsNil(o.DailyExecutionCountLimitThreshold) {
+		var ret int64
+		return ret
+	}
+	return *o.DailyExecutionCountLimitThreshold
+}
+
+// GetDailyExecutionCountLimitThresholdOk returns a tuple with the DailyExecutionCountLimitThreshold field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Workflow) GetDailyExecutionCountLimitThresholdOk() (*int64, bool) {
+	if o == nil || IsNil(o.DailyExecutionCountLimitThreshold) {
+		return nil, false
+	}
+	return o.DailyExecutionCountLimitThreshold, true
+}
+
+// HasDailyExecutionCountLimitThreshold returns a boolean if a field has been set.
+func (o *Workflow) HasDailyExecutionCountLimitThreshold() bool {
+	if o != nil && !IsNil(o.DailyExecutionCountLimitThreshold) {
+		return true
+	}
+
+	return false
+}
+
+// SetDailyExecutionCountLimitThreshold gets a reference to the given int64 and assigns it to the DailyExecutionCountLimitThreshold field.
+func (o *Workflow) SetDailyExecutionCountLimitThreshold(v int64) {
+	o.DailyExecutionCountLimitThreshold = &v
+}
+
 // GetCreator returns the Creator field value if set, zero value otherwise.
 func (o *Workflow) GetCreator() WorkflowAllOfCreator {
 	if o == nil || IsNil(o.Creator) {
@@ -502,14 +624,14 @@ func (o Workflow) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
-	if !IsNil(o.Definition) {
-		toSerialize["definition"] = o.Definition
+	if o.Definition.IsSet() {
+		toSerialize["definition"] = o.Definition.Get()
 	}
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
 	}
-	if !IsNil(o.Trigger) {
-		toSerialize["trigger"] = o.Trigger
+	if o.Trigger.IsSet() {
+		toSerialize["trigger"] = o.Trigger.Get()
 	}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
@@ -528,6 +650,15 @@ func (o Workflow) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ModifiedBy) {
 		toSerialize["modifiedBy"] = o.ModifiedBy
+	}
+	if !IsNil(o.DailyExecutionCount) {
+		toSerialize["dailyExecutionCount"] = o.DailyExecutionCount
+	}
+	if !IsNil(o.DailyExecutionCountWarningThreshold) {
+		toSerialize["dailyExecutionCountWarningThreshold"] = o.DailyExecutionCountWarningThreshold
+	}
+	if !IsNil(o.DailyExecutionCountLimitThreshold) {
+		toSerialize["dailyExecutionCountLimitThreshold"] = o.DailyExecutionCountLimitThreshold
 	}
 	if !IsNil(o.Creator) {
 		toSerialize["creator"] = o.Creator
@@ -566,6 +697,9 @@ func (o *Workflow) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "created")
 		delete(additionalProperties, "modified")
 		delete(additionalProperties, "modifiedBy")
+		delete(additionalProperties, "dailyExecutionCount")
+		delete(additionalProperties, "dailyExecutionCountWarningThreshold")
+		delete(additionalProperties, "dailyExecutionCountLimitThreshold")
 		delete(additionalProperties, "creator")
 		o.AdditionalProperties = additionalProperties
 	}

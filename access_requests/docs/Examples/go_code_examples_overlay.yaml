@@ -32,14 +32,12 @@
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.AccessRequestsAPI.ApproveBulkAccessRequestV1(context.Background()).BulkApproveAccessRequest(bulkApproveAccessRequest).Execute()
-          //resp, r, err := apiClient.AccessRequestsAPI.ApproveBulkAccessRequestV1(context.Background()).BulkApproveAccessRequest(bulkApproveAccessRequest).Execute()
+          r, err := apiClient.AccessRequestsAPI.ApproveBulkAccessRequestV1(context.Background()).BulkApproveAccessRequest(bulkApproveAccessRequest).Execute()
+          //r, err := apiClient.AccessRequestsAPI.ApproveBulkAccessRequestV1(context.Background()).BulkApproveAccessRequest(bulkApproveAccessRequest).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `AccessRequestsAPI.ApproveBulkAccessRequestV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `ApproveBulkAccessRequestV1`: map[string]interface{}
-          fmt.Fprintf(os.Stdout, "Response from `AccessRequestsAPI.ApproveBulkAccessRequestV1`: %v\n", resp)
         }
 - path: /access-requests/v1/bulk-cancel
   method: Post
@@ -75,14 +73,12 @@
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.AccessRequestsAPI.CancelAccessRequestInBulkV1(context.Background()).BulkCancelAccessRequest(bulkCancelAccessRequest).Execute()
-          //resp, r, err := apiClient.AccessRequestsAPI.CancelAccessRequestInBulkV1(context.Background()).BulkCancelAccessRequest(bulkCancelAccessRequest).Execute()
+          r, err := apiClient.AccessRequestsAPI.CancelAccessRequestInBulkV1(context.Background()).BulkCancelAccessRequest(bulkCancelAccessRequest).Execute()
+          //r, err := apiClient.AccessRequestsAPI.CancelAccessRequestInBulkV1(context.Background()).BulkCancelAccessRequest(bulkCancelAccessRequest).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `AccessRequestsAPI.CancelAccessRequestInBulkV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `CancelAccessRequestInBulkV1`: map[string]interface{}
-          fmt.Fprintf(os.Stdout, "Response from `AccessRequestsAPI.CancelAccessRequestInBulkV1`: %v\n", resp)
         }
 - path: /access-requests/v1/cancel
   method: Post
@@ -118,14 +114,12 @@
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.AccessRequestsAPI.CancelAccessRequestV1(context.Background()).CancelAccessRequest(cancelAccessRequest).Execute()
-          //resp, r, err := apiClient.AccessRequestsAPI.CancelAccessRequestV1(context.Background()).CancelAccessRequest(cancelAccessRequest).Execute()
+          r, err := apiClient.AccessRequestsAPI.CancelAccessRequestV1(context.Background()).CancelAccessRequest(cancelAccessRequest).Execute()
+          //r, err := apiClient.AccessRequestsAPI.CancelAccessRequestV1(context.Background()).CancelAccessRequest(cancelAccessRequest).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `AccessRequestsAPI.CancelAccessRequestV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `CancelAccessRequestV1`: map[string]interface{}
-          fmt.Fprintf(os.Stdout, "Response from `AccessRequestsAPI.CancelAccessRequestV1`: %v\n", resp)
         }
 - path: /access-requests/v1/close
   method: Post
@@ -441,7 +435,7 @@
           // response from `GetAccessRequestConfigV2`: AccessRequestConfig2
           fmt.Fprintf(os.Stdout, "Response from `AccessRequestsAPI.GetAccessRequestConfigV2`: %v\n", resp)
         }
-- path: /revocable-objects/v1
+- path: /revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}
   method: Get
   xCodeSample:
     - lang: Go
@@ -834,6 +828,8 @@
 
         func main() {
            accessrequestconfigJson := []byte(`{
+          "govGroupVisibilityEnabled" : true,
+          "fallbackAccessDurationInDays" : 30,
           "requestOnBehalfOfConfig" : {
             "allowRequestOnBehalfOfEmployeeByManager" : true,
             "allowRequestOnBehalfOfForMachineIdentity" : true,
@@ -853,33 +849,11 @@
           },
           "autoApprovalEnabled" : true,
           "entitlementRequestConfig" : {
-            "accessRequestConfig" : {
-              "denialCommentRequired" : false,
-              "approvalSchemes" : [ {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              }, {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              } ],
-              "reauthorizationRequired" : false,
-              "formDefinitionId" : "78258e80-e9e2-4e1a-a11f-ce0b7c62f25d",
-              "requestCommentRequired" : true,
-              "requireEndDate" : true,
-              "maxPermittedAccessDuration" : {
-                "value" : 5,
-                "timeUnit" : "DAYS"
-              }
-            },
-            "revocationRequestConfig" : {
-              "approvalSchemes" : [ {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              }, {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              } ]
-            }
+            "requestCommentsRequired" : false,
+            "deniedCommentsRequired" : false,
+            "revokeRequestApprovalSchemes" : "sourceOwner",
+            "allowEntitlementRequest" : true,
+            "grantRequestApprovalSchemes" : "sourceOwner"
           },
           "reauthorizationEnabled" : true,
           "approvalsMustBeExternal" : true

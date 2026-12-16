@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'ClientLogConfiguration', 'V1ClientLog
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientId** | Pointer to **string** | Log configuration's client ID | [optional] 
+**ClientId** | Pointer to **NullableString** | Log configuration's client ID. Null when the log configuration applies to all clients of the cluster. | [optional] 
 **DurationMinutes** | Pointer to **int32** | Duration in minutes for log configuration to remain in effect before resetting to defaults. | [optional] [default to 240]
 **Expiration** | Pointer to **SailPointTime** | Expiration date-time of the log configuration request.  Can be no greater than 24 hours from current date-time. | [optional] 
 **RootLevel** | **StandardLevel** |  | 
@@ -65,6 +65,16 @@ SetClientId sets ClientId field to given value.
 
 HasClientId returns a boolean if a field has been set.
 
+### SetClientIdNil
+
+`func (o *ClientLogConfiguration) SetClientIdNil(b bool)`
+
+ SetClientIdNil sets the value for ClientId to be an explicit nil
+
+### UnsetClientId
+`func (o *ClientLogConfiguration) UnsetClientId()`
+
+UnsetClientId ensures that no value is present for ClientId, not even an explicit nil
 ### GetDurationMinutes
 
 `func (o *ClientLogConfiguration) GetDurationMinutes() int32`

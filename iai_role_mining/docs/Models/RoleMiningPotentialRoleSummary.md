@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **IdentityCount** | Pointer to **int32** | The number of identities in a potential role. | [optional] 
 **EntitlementCount** | Pointer to **int32** | The number of entitlements in a potential role. | [optional] 
 **IdentityGroupStatus** | Pointer to **string** | The status for this identity group which can be \"REQUESTED\" or \"OBTAINED\" | [optional] 
-**ProvisionState** | Pointer to **RoleMiningPotentialRoleProvisionState** |  | [optional] 
+**ProvisionState** | Pointer to **NullableRoleMiningPotentialRoleProvisionState** |  | [optional] 
 **RoleId** | Pointer to **NullableString** | ID of the provisioned role in IIQ or IDN.  Null if this potential role has not been provisioned. | [optional] 
 **Density** | Pointer to **int32** | The density metric (0-100) of this potential role. Higher density values indicate higher similarity amongst the identities. | [optional] 
 **Freshness** | Pointer to **int32** | The freshness metric (0-100) of this potential role. Higher freshness values indicate this potential role is more distinctive compared to existing roles. | [optional] 
@@ -227,6 +227,16 @@ SetProvisionState sets ProvisionState field to given value.
 
 HasProvisionState returns a boolean if a field has been set.
 
+### SetProvisionStateNil
+
+`func (o *RoleMiningPotentialRoleSummary) SetProvisionStateNil(b bool)`
+
+ SetProvisionStateNil sets the value for ProvisionState to be an explicit nil
+
+### UnsetProvisionState
+`func (o *RoleMiningPotentialRoleSummary) UnsetProvisionState()`
+
+UnsetProvisionState ensures that no value is present for ProvisionState, not even an explicit nil
 ### GetRoleId
 
 `func (o *RoleMiningPotentialRoleSummary) GetRoleId() string`

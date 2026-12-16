@@ -23,6 +23,8 @@ type License struct {
 	LicenseId *string `json:"licenseId,omitempty"`
 	// Legacy name of the license
 	LegacyFeatureName *string `json:"legacyFeatureName,omitempty"`
+	// Identifier of the license tier. Present only for licenses that have a tier.
+	TierId *string `json:"tierId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -109,6 +111,38 @@ func (o *License) SetLegacyFeatureName(v string) {
 	o.LegacyFeatureName = &v
 }
 
+// GetTierId returns the TierId field value if set, zero value otherwise.
+func (o *License) GetTierId() string {
+	if o == nil || IsNil(o.TierId) {
+		var ret string
+		return ret
+	}
+	return *o.TierId
+}
+
+// GetTierIdOk returns a tuple with the TierId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *License) GetTierIdOk() (*string, bool) {
+	if o == nil || IsNil(o.TierId) {
+		return nil, false
+	}
+	return o.TierId, true
+}
+
+// HasTierId returns a boolean if a field has been set.
+func (o *License) HasTierId() bool {
+	if o != nil && !IsNil(o.TierId) {
+		return true
+	}
+
+	return false
+}
+
+// SetTierId gets a reference to the given string and assigns it to the TierId field.
+func (o *License) SetTierId(v string) {
+	o.TierId = &v
+}
+
 func (o License) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -124,6 +158,9 @@ func (o License) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.LegacyFeatureName) {
 		toSerialize["legacyFeatureName"] = o.LegacyFeatureName
+	}
+	if !IsNil(o.TierId) {
+		toSerialize["tierId"] = o.TierId
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -149,6 +186,7 @@ func (o *License) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "licenseId")
 		delete(additionalProperties, "legacyFeatureName")
+		delete(additionalProperties, "tierId")
 		o.AdditionalProperties = additionalProperties
 	}
 

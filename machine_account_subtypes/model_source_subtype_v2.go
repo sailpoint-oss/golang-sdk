@@ -29,8 +29,8 @@ type SourceSubtypeV2 struct {
 	DisplayName string `json:"displayName"`
 	// Description of the subtype.
 	Description string `json:"description"`
-	// Entity type of the subtype. Defaults to `MACHINE` when omitted.
-	Type *string `json:"type,omitempty"`
+	// Entity type of the subtype. Defaults to `MACHINE` when omitted on create. Responses can return null for subtypes that have no entity type.
+	Type NullableString `json:"type,omitempty"`
 	TargetType *SubtypeTargetType `json:"targetType,omitempty"`
 	// Scope key for the subtype. Source id when `targetType` is `SOURCE`. Connector type or connector specification id when `targetType` is `CONNECTOR`.
 	TargetId string `json:"targetId"`
@@ -61,7 +61,7 @@ func NewSourceSubtypeV2(technicalName string, displayName string, description st
 	this.DisplayName = displayName
 	this.Description = description
 	var type_ string = "MACHINE"
-	this.Type = &type_
+	this.Type = *NewNullableString(&type_)
 	this.TargetId = targetId
 	var targetName string = ""
 	this.TargetName = &targetName
@@ -74,7 +74,7 @@ func NewSourceSubtypeV2(technicalName string, displayName string, description st
 func NewSourceSubtypeV2WithDefaults() *SourceSubtypeV2 {
 	this := SourceSubtypeV2{}
 	var type_ string = "MACHINE"
-	this.Type = &type_
+	this.Type = *NewNullableString(&type_)
 	var targetName string = ""
 	this.TargetName = &targetName
 	return &this
@@ -184,36 +184,46 @@ func (o *SourceSubtypeV2) SetDescription(v string) {
 	o.Description = v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SourceSubtypeV2) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil || IsNil(o.Type.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Type
+	return *o.Type.Get()
 }
 
 // GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SourceSubtypeV2) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return o.Type.Get(), o.Type.IsSet()
 }
 
 // HasType returns a boolean if a field has been set.
 func (o *SourceSubtypeV2) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
+	if o != nil && o.Type.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType gets a reference to the given NullableString and assigns it to the Type field.
 func (o *SourceSubtypeV2) SetType(v string) {
-	o.Type = &v
+	o.Type.Set(&v)
+}
+// SetTypeNil sets the value for Type to be an explicit nil
+func (o *SourceSubtypeV2) SetTypeNil() {
+	o.Type.Set(nil)
+}
+
+// UnsetType ensures that no value is present for Type, not even an explicit nil
+func (o *SourceSubtypeV2) UnsetType() {
+	o.Type.Unset()
 }
 
 // GetTargetType returns the TargetType field value if set, zero value otherwise.
@@ -552,8 +562,8 @@ func (o SourceSubtypeV2) ToMap() (map[string]interface{}, error) {
 	toSerialize["technicalName"] = o.TechnicalName
 	toSerialize["displayName"] = o.DisplayName
 	toSerialize["description"] = o.Description
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
+	if o.Type.IsSet() {
+		toSerialize["type"] = o.Type.Get()
 	}
 	if !IsNil(o.TargetType) {
 		toSerialize["targetType"] = o.TargetType

@@ -40,8 +40,8 @@ type MachineIdentity struct {
 	Owners NullableMachineIdentityDtoOwners `json:"owners,omitempty"`
 	// The source id associated to the machine identity
 	SourceId *string `json:"sourceId,omitempty"`
-	// The UUID associated to the machine identity directly aggregated from a source
-	Uuid *string `json:"uuid,omitempty"`
+	// The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
+	Uuid NullableString `json:"uuid,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -375,36 +375,46 @@ func (o *MachineIdentity) SetSourceId(v string) {
 	o.SourceId = &v
 }
 
-// GetUuid returns the Uuid field value if set, zero value otherwise.
+// GetUuid returns the Uuid field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentity) GetUuid() string {
-	if o == nil || IsNil(o.Uuid) {
+	if o == nil || IsNil(o.Uuid.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Uuid
+	return *o.Uuid.Get()
 }
 
 // GetUuidOk returns a tuple with the Uuid field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentity) GetUuidOk() (*string, bool) {
-	if o == nil || IsNil(o.Uuid) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Uuid, true
+	return o.Uuid.Get(), o.Uuid.IsSet()
 }
 
 // HasUuid returns a boolean if a field has been set.
 func (o *MachineIdentity) HasUuid() bool {
-	if o != nil && !IsNil(o.Uuid) {
+	if o != nil && o.Uuid.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetUuid gets a reference to the given string and assigns it to the Uuid field.
+// SetUuid gets a reference to the given NullableString and assigns it to the Uuid field.
 func (o *MachineIdentity) SetUuid(v string) {
-	o.Uuid = &v
+	o.Uuid.Set(&v)
+}
+// SetUuidNil sets the value for Uuid to be an explicit nil
+func (o *MachineIdentity) SetUuidNil() {
+	o.Uuid.Set(nil)
+}
+
+// UnsetUuid ensures that no value is present for Uuid, not even an explicit nil
+func (o *MachineIdentity) UnsetUuid() {
+	o.Uuid.Unset()
 }
 
 func (o MachineIdentity) MarshalJSON() ([]byte, error) {
@@ -441,8 +451,8 @@ func (o MachineIdentity) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SourceId) {
 		toSerialize["sourceId"] = o.SourceId
 	}
-	if !IsNil(o.Uuid) {
-		toSerialize["uuid"] = o.Uuid
+	if o.Uuid.IsSet() {
+		toSerialize["uuid"] = o.Uuid.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

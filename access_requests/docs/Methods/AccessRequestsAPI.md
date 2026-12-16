@@ -22,7 +22,7 @@ Method | HTTP request | Description
 [**create-access-request-v1**](#create-access-request-v1) | **Post** `/access-requests/v1` | Submit access request
 [**get-access-request-config-v1**](#get-access-request-config-v1) | **Get** `/access-request-config/v1` | Get access request configuration
 [**get-access-request-config-v2**](#get-access-request-config-v2) | **Get** `/access-request-config/v2` | Get access request configuration
-[**get-entitlement-details-for-identity-v1**](#get-entitlement-details-for-identity-v1) | **Get** `/revocable-objects/v1` | Identity entitlement details
+[**get-entitlement-details-for-identity-v1**](#get-entitlement-details-for-identity-v1) | **Get** `/revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}` | Identity entitlement details
 [**list-access-request-status-v1**](#list-access-request-status-v1) | **Get** `/access-request-status/v1` | Access request status
 [**list-administrators-access-request-status-v1**](#list-administrators-access-request-status-v1) | **Get** `/access-request-administration/v1` | Access request status for administrators
 [**load-account-selections-v1**](#load-account-selections-v1) | **Post** `/access-requests/v1/accounts-selection` | Get accounts selections for identity
@@ -51,7 +51,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -87,14 +87,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccessRequestsAPI.ApproveBulkAccessRequestV1(context.Background()).BulkApproveAccessRequest(bulkApproveAccessRequest).Execute()
-	  //resp, r, err := apiClient.AccessRequestsAPI.ApproveBulkAccessRequestV1(context.Background()).BulkApproveAccessRequest(bulkApproveAccessRequest).Execute()
+    r, err := apiClient.AccessRequestsAPI.ApproveBulkAccessRequestV1(context.Background()).BulkApproveAccessRequest(bulkApproveAccessRequest).Execute()
+	  //r, err := apiClient.AccessRequestsAPI.ApproveBulkAccessRequestV1(context.Background()).BulkApproveAccessRequest(bulkApproveAccessRequest).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `AccessRequestsAPI.ApproveBulkAccessRequestV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `ApproveBulkAccessRequestV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `AccessRequestsAPI.ApproveBulkAccessRequestV1`: %v\n", resp)
+    
 }
 ```
 
@@ -122,7 +121,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -158,14 +157,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccessRequestsAPI.CancelAccessRequestInBulkV1(context.Background()).BulkCancelAccessRequest(bulkCancelAccessRequest).Execute()
-	  //resp, r, err := apiClient.AccessRequestsAPI.CancelAccessRequestInBulkV1(context.Background()).BulkCancelAccessRequest(bulkCancelAccessRequest).Execute()
+    r, err := apiClient.AccessRequestsAPI.CancelAccessRequestInBulkV1(context.Background()).BulkCancelAccessRequest(bulkCancelAccessRequest).Execute()
+	  //r, err := apiClient.AccessRequestsAPI.CancelAccessRequestInBulkV1(context.Background()).BulkCancelAccessRequest(bulkCancelAccessRequest).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `AccessRequestsAPI.CancelAccessRequestInBulkV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CancelAccessRequestInBulkV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `AccessRequestsAPI.CancelAccessRequestInBulkV1`: %v\n", resp)
+    
 }
 ```
 
@@ -193,7 +191,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -229,14 +227,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.AccessRequestsAPI.CancelAccessRequestV1(context.Background()).CancelAccessRequest(cancelAccessRequest).Execute()
-	  //resp, r, err := apiClient.AccessRequestsAPI.CancelAccessRequestV1(context.Background()).CancelAccessRequest(cancelAccessRequest).Execute()
+    r, err := apiClient.AccessRequestsAPI.CancelAccessRequestV1(context.Background()).CancelAccessRequest(cancelAccessRequest).Execute()
+	  //r, err := apiClient.AccessRequestsAPI.CancelAccessRequestV1(context.Background()).CancelAccessRequest(cancelAccessRequest).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `AccessRequestsAPI.CancelAccessRequestV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CancelAccessRequestV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `AccessRequestsAPI.CancelAccessRequestV1`: %v\n", resp)
+    
 }
 ```
 
@@ -1029,7 +1026,7 @@ __Machine identities__
 values when submitting the access request; invalid or mismatched account details are rejected on create.
 
 * If the machine has no account on a requested source, the item may be returned with
-`accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
+`accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
 response in that blocked case is expected).
 
 * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request
@@ -1361,6 +1358,8 @@ import (
 
 func main() {
     accessrequestconfigJson := []byte(`{
+          "govGroupVisibilityEnabled" : true,
+          "fallbackAccessDurationInDays" : 30,
           "requestOnBehalfOfConfig" : {
             "allowRequestOnBehalfOfEmployeeByManager" : true,
             "allowRequestOnBehalfOfForMachineIdentity" : true,
@@ -1380,33 +1379,11 @@ func main() {
           },
           "autoApprovalEnabled" : true,
           "entitlementRequestConfig" : {
-            "accessRequestConfig" : {
-              "denialCommentRequired" : false,
-              "approvalSchemes" : [ {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              }, {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              } ],
-              "reauthorizationRequired" : false,
-              "formDefinitionId" : "78258e80-e9e2-4e1a-a11f-ce0b7c62f25d",
-              "requestCommentRequired" : true,
-              "requireEndDate" : true,
-              "maxPermittedAccessDuration" : {
-                "value" : 5,
-                "timeUnit" : "DAYS"
-              }
-            },
-            "revocationRequestConfig" : {
-              "approvalSchemes" : [ {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              }, {
-                "approverId" : "e3eab852-8315-467f-9de7-70eda97f63c8",
-                "approverType" : "GOVERNANCE_GROUP"
-              } ]
-            }
+            "requestCommentsRequired" : false,
+            "deniedCommentsRequired" : false,
+            "revokeRequestApprovalSchemes" : "sourceOwner",
+            "allowEntitlementRequest" : true,
+            "grantRequestApprovalSchemes" : "sourceOwner"
           },
           "reauthorizationEnabled" : true,
           "approvalsMustBeExternal" : true

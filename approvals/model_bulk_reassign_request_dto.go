@@ -12,6 +12,7 @@ package approvals
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the BulkReassignRequestDTO type satisfies the MappedNullable interface at compile time
@@ -19,10 +20,10 @@ var _ MappedNullable = &BulkReassignRequestDTO{}
 
 // BulkReassignRequestDTO BulkReassignRequestDTO is the input struct that represents the request body required to facilitate a bulk reassignment action for a set of generic approval requests.
 type BulkReassignRequestDTO struct {
-	// Array of Approval IDs to be bulk reassigned
-	ApprovalIds []string `json:"approvalIds,omitempty"`
-	// Optional comment to include with the bulk reassignment request
-	Comment *string `json:"comment,omitempty"`
+	// Array of Approval IDs (UUIDs) to be bulk reassigned. At least one ID is required (400 otherwise).
+	ApprovalIds []string `json:"approvalIds"`
+	// Comment to include with the bulk reassignment request. Required; an empty or blank comment is rejected with 400.
+	Comment string `json:"comment"`
 	// Identity ID from which the approval requests are being reassigned
 	ReassignFrom *string `json:"reassignFrom,omitempty"`
 	// ReassignTo signifies the Identity ID that the approval request is being reassigned to
@@ -36,8 +37,10 @@ type _BulkReassignRequestDTO BulkReassignRequestDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkReassignRequestDTO() *BulkReassignRequestDTO {
+func NewBulkReassignRequestDTO(approvalIds []string, comment string) *BulkReassignRequestDTO {
 	this := BulkReassignRequestDTO{}
+	this.ApprovalIds = approvalIds
+	this.Comment = comment
 	return &this
 }
 
@@ -49,68 +52,52 @@ func NewBulkReassignRequestDTOWithDefaults() *BulkReassignRequestDTO {
 	return &this
 }
 
-// GetApprovalIds returns the ApprovalIds field value if set, zero value otherwise.
+// GetApprovalIds returns the ApprovalIds field value
 func (o *BulkReassignRequestDTO) GetApprovalIds() []string {
-	if o == nil || IsNil(o.ApprovalIds) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.ApprovalIds
 }
 
-// GetApprovalIdsOk returns a tuple with the ApprovalIds field value if set, nil otherwise
+// GetApprovalIdsOk returns a tuple with the ApprovalIds field value
 // and a boolean to check if the value has been set.
 func (o *BulkReassignRequestDTO) GetApprovalIdsOk() ([]string, bool) {
-	if o == nil || IsNil(o.ApprovalIds) {
+	if o == nil {
 		return nil, false
 	}
 	return o.ApprovalIds, true
 }
 
-// HasApprovalIds returns a boolean if a field has been set.
-func (o *BulkReassignRequestDTO) HasApprovalIds() bool {
-	if o != nil && !IsNil(o.ApprovalIds) {
-		return true
-	}
-
-	return false
-}
-
-// SetApprovalIds gets a reference to the given []string and assigns it to the ApprovalIds field.
+// SetApprovalIds sets field value
 func (o *BulkReassignRequestDTO) SetApprovalIds(v []string) {
 	o.ApprovalIds = v
 }
 
-// GetComment returns the Comment field value if set, zero value otherwise.
+// GetComment returns the Comment field value
 func (o *BulkReassignRequestDTO) GetComment() string {
-	if o == nil || IsNil(o.Comment) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Comment
+
+	return o.Comment
 }
 
-// GetCommentOk returns a tuple with the Comment field value if set, nil otherwise
+// GetCommentOk returns a tuple with the Comment field value
 // and a boolean to check if the value has been set.
 func (o *BulkReassignRequestDTO) GetCommentOk() (*string, bool) {
-	if o == nil || IsNil(o.Comment) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Comment, true
+	return &o.Comment, true
 }
 
-// HasComment returns a boolean if a field has been set.
-func (o *BulkReassignRequestDTO) HasComment() bool {
-	if o != nil && !IsNil(o.Comment) {
-		return true
-	}
-
-	return false
-}
-
-// SetComment gets a reference to the given string and assigns it to the Comment field.
+// SetComment sets field value
 func (o *BulkReassignRequestDTO) SetComment(v string) {
-	o.Comment = &v
+	o.Comment = v
 }
 
 // GetReassignFrom returns the ReassignFrom field value if set, zero value otherwise.
@@ -187,12 +174,8 @@ func (o BulkReassignRequestDTO) MarshalJSON() ([]byte, error) {
 
 func (o BulkReassignRequestDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ApprovalIds) {
-		toSerialize["approvalIds"] = o.ApprovalIds
-	}
-	if !IsNil(o.Comment) {
-		toSerialize["comment"] = o.Comment
-	}
+	toSerialize["approvalIds"] = o.ApprovalIds
+	toSerialize["comment"] = o.Comment
 	if !IsNil(o.ReassignFrom) {
 		toSerialize["reassignFrom"] = o.ReassignFrom
 	}
@@ -208,6 +191,28 @@ func (o BulkReassignRequestDTO) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *BulkReassignRequestDTO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"approvalIds",
+		"comment",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varBulkReassignRequestDTO := _BulkReassignRequestDTO{}
 
 	err = json.Unmarshal(data, &varBulkReassignRequestDTO)

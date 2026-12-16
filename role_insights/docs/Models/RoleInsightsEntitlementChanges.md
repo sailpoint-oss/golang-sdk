@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **NullableString** | Description for the entitlement | [optional] 
 **Attribute** | Pointer to **string** | Attribute for the entitlement | [optional] 
 **Value** | Pointer to **string** | Attribute value for the entitlement | [optional] 
+**PrivilegeLevel** | Pointer to **NullableString** | The privilege level of the entitlement. | [optional] 
 **Source** | Pointer to **string** | Source or the application for the entitlement | [optional] 
 **Insight** | Pointer to [**RoleInsightsInsight**](role-insights-insight) |  | [optional] 
 
@@ -177,6 +178,41 @@ SetValue sets Value field to given value.
 
 HasValue returns a boolean if a field has been set.
 
+### GetPrivilegeLevel
+
+`func (o *RoleInsightsEntitlementChanges) GetPrivilegeLevel() string`
+
+GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
+
+### GetPrivilegeLevelOk
+
+`func (o *RoleInsightsEntitlementChanges) GetPrivilegeLevelOk() (*string, bool)`
+
+GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeLevel
+
+`func (o *RoleInsightsEntitlementChanges) SetPrivilegeLevel(v string)`
+
+SetPrivilegeLevel sets PrivilegeLevel field to given value.
+
+### HasPrivilegeLevel
+
+`func (o *RoleInsightsEntitlementChanges) HasPrivilegeLevel() bool`
+
+HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *RoleInsightsEntitlementChanges) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *RoleInsightsEntitlementChanges) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 ### GetSource
 
 `func (o *RoleInsightsEntitlementChanges) GetSource() string`

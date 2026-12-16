@@ -56,7 +56,10 @@ type Accessprofileentitlementv2 struct {
 	DirectPermissions []PermissionDTO `json:"directPermissions,omitempty"`
 	// List of tags assigned to the entitlement
 	Tags []string `json:"tags,omitempty"`
-	PrivilegeLevel *AccessProfileEntitlementPrivilegeLevel `json:"privilegeLevel,omitempty"`
+	// Privilege level of the entitlement. Read-only. It is null when no privilege level is set.
+	PrivilegeLevel NullableEntitlementPrivilegeLevel `json:"privilegeLevel,omitempty"`
+	// Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not available.
+	Jit *bool `json:"jit,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -74,6 +77,8 @@ func NewAccessprofileentitlementv2() *Accessprofileentitlementv2 {
 	this.CloudGoverned = &cloudGoverned
 	var requestable bool = false
 	this.Requestable = &requestable
+	var jit bool = false
+	this.Jit = &jit
 	return &this
 }
 
@@ -88,6 +93,8 @@ func NewAccessprofileentitlementv2WithDefaults() *Accessprofileentitlementv2 {
 	this.CloudGoverned = &cloudGoverned
 	var requestable bool = false
 	this.Requestable = &requestable
+	var jit bool = false
+	this.Jit = &jit
 	return &this
 }
 
@@ -755,36 +762,78 @@ func (o *Accessprofileentitlementv2) SetTags(v []string) {
 	o.Tags = v
 }
 
-// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise.
-func (o *Accessprofileentitlementv2) GetPrivilegeLevel() AccessProfileEntitlementPrivilegeLevel {
-	if o == nil || IsNil(o.PrivilegeLevel) {
-		var ret AccessProfileEntitlementPrivilegeLevel
+// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Accessprofileentitlementv2) GetPrivilegeLevel() EntitlementPrivilegeLevel {
+	if o == nil || IsNil(o.PrivilegeLevel.Get()) {
+		var ret EntitlementPrivilegeLevel
 		return ret
 	}
-	return *o.PrivilegeLevel
+	return *o.PrivilegeLevel.Get()
 }
 
 // GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Accessprofileentitlementv2) GetPrivilegeLevelOk() (*AccessProfileEntitlementPrivilegeLevel, bool) {
-	if o == nil || IsNil(o.PrivilegeLevel) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Accessprofileentitlementv2) GetPrivilegeLevelOk() (*EntitlementPrivilegeLevel, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PrivilegeLevel, true
+	return o.PrivilegeLevel.Get(), o.PrivilegeLevel.IsSet()
 }
 
 // HasPrivilegeLevel returns a boolean if a field has been set.
 func (o *Accessprofileentitlementv2) HasPrivilegeLevel() bool {
-	if o != nil && !IsNil(o.PrivilegeLevel) {
+	if o != nil && o.PrivilegeLevel.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPrivilegeLevel gets a reference to the given AccessProfileEntitlementPrivilegeLevel and assigns it to the PrivilegeLevel field.
-func (o *Accessprofileentitlementv2) SetPrivilegeLevel(v AccessProfileEntitlementPrivilegeLevel) {
-	o.PrivilegeLevel = &v
+// SetPrivilegeLevel gets a reference to the given NullableEntitlementPrivilegeLevel and assigns it to the PrivilegeLevel field.
+func (o *Accessprofileentitlementv2) SetPrivilegeLevel(v EntitlementPrivilegeLevel) {
+	o.PrivilegeLevel.Set(&v)
+}
+// SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+func (o *Accessprofileentitlementv2) SetPrivilegeLevelNil() {
+	o.PrivilegeLevel.Set(nil)
+}
+
+// UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+func (o *Accessprofileentitlementv2) UnsetPrivilegeLevel() {
+	o.PrivilegeLevel.Unset()
+}
+
+// GetJit returns the Jit field value if set, zero value otherwise.
+func (o *Accessprofileentitlementv2) GetJit() bool {
+	if o == nil || IsNil(o.Jit) {
+		var ret bool
+		return ret
+	}
+	return *o.Jit
+}
+
+// GetJitOk returns a tuple with the Jit field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Accessprofileentitlementv2) GetJitOk() (*bool, bool) {
+	if o == nil || IsNil(o.Jit) {
+		return nil, false
+	}
+	return o.Jit, true
+}
+
+// HasJit returns a boolean if a field has been set.
+func (o *Accessprofileentitlementv2) HasJit() bool {
+	if o != nil && !IsNil(o.Jit) {
+		return true
+	}
+
+	return false
+}
+
+// SetJit gets a reference to the given bool and assigns it to the Jit field.
+func (o *Accessprofileentitlementv2) SetJit(v bool) {
+	o.Jit = &v
 }
 
 func (o Accessprofileentitlementv2) MarshalJSON() ([]byte, error) {
@@ -857,8 +906,11 @@ func (o Accessprofileentitlementv2) ToMap() (map[string]interface{}, error) {
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
-	if !IsNil(o.PrivilegeLevel) {
-		toSerialize["privilegeLevel"] = o.PrivilegeLevel
+	if o.PrivilegeLevel.IsSet() {
+		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
+	}
+	if !IsNil(o.Jit) {
+		toSerialize["jit"] = o.Jit
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -903,6 +955,7 @@ func (o *Accessprofileentitlementv2) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "directPermissions")
 		delete(additionalProperties, "tags")
 		delete(additionalProperties, "privilegeLevel")
+		delete(additionalProperties, "jit")
 		o.AdditionalProperties = additionalProperties
 	}
 

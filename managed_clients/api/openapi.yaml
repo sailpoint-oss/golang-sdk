@@ -314,6 +314,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -917,30 +935,168 @@ components:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: Internal Server Error - Returned if there is an unexpected error.
   schemas:
+    HealthEvent:
+      description: Individual error or warning event
+      example:
+        detailedMessage: CPU utilization is high
+        cpuUtilizationPercentage: 80
+        uuid: "5"
+        freeSpacePercentage: 8
+        url: https://example.com:80/
+        timestamp: 2025-03-25T14:46:58.605Z
+        lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
+      properties:
+        detailedMessage:
+          description: Description of the issue
+          example: CPU utilization is high
+          type: string
+        uuid:
+          description: Unique identifier for the health event
+          example: "5"
+          type: string
+        url:
+          description: Optional URL associated with the issue
+          example: https://example.com:80/
+          nullable: true
+          type: string
+        timestamp:
+          description: Time when the event occurred
+          example: 2025-03-25T14:46:58.605Z
+          format: date-time
+          type: string
+        lastNotifiedTimeStamp:
+          description: Last time notification was sent for this issue
+          example: 2025-08-06T06:53:22.206956Z
+          format: date-time
+          type: string
+        cpuUtilizationPercentage:
+          description: CPU usage percentage
+          example: 80
+          nullable: true
+          type: number
+        freeSpacePercentage:
+          description: Free memory percentage
+          example: 8
+          nullable: true
+          type: number
+      type: object
+    HealthIndicatorCategory:
+      description: Health indicator category data with errors and warnings
+      example:
+        warnings:
+        - detailedMessage: CPU utilization is high
+          cpuUtilizationPercentage: 80
+          uuid: "5"
+          freeSpacePercentage: 8
+          url: https://example.com:80/
+          timestamp: 2025-03-25T14:46:58.605Z
+          lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
+        - detailedMessage: CPU utilization is high
+          cpuUtilizationPercentage: 80
+          uuid: "5"
+          freeSpacePercentage: 8
+          url: https://example.com:80/
+          timestamp: 2025-03-25T14:46:58.605Z
+          lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
+        errors:
+        - detailedMessage: CPU utilization is high
+          cpuUtilizationPercentage: 80
+          uuid: "5"
+          freeSpacePercentage: 8
+          url: https://example.com:80/
+          timestamp: 2025-03-25T14:46:58.605Z
+          lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
+        - detailedMessage: CPU utilization is high
+          cpuUtilizationPercentage: 80
+          uuid: "5"
+          freeSpacePercentage: 8
+          url: https://example.com:80/
+          timestamp: 2025-03-25T14:46:58.605Z
+          lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
+      properties:
+        errors:
+          description: List of error events for this category
+          items:
+            $ref: '#/components/schemas/HealthEvent'
+          type: array
+        warnings:
+          description: List of warning events for this category
+          items:
+            $ref: '#/components/schemas/HealthEvent'
+          type: array
+      type: object
+    DeployedProcess:
+      additionalProperties: true
+      description: A process that is deployed on the Managed Client. The client reports
+        these values; extra keys reported by the client are returned as they are.
+      example:
+        updateVersion: "1069"
+        name: ccg
+        version: "1068"
+        status: RUNNING
+      properties:
+        name:
+          description: Name of the deployed process.
+          example: ccg
+          type: string
+        version:
+          description: Version of the deployed process.
+          example: "1068"
+          type: string
+        status:
+          description: "Status of the deployed process, as reported by the client."
+          example: RUNNING
+          type: string
+        updateVersion:
+          description: "Version that the process is being updated to, if an update\
+            \ is pending."
+          example: "1069"
+          nullable: true
+          type: string
+      title: Deployed Process
+      type: object
     ManagedClient:
       description: Managed Client
       example:
-        clusterType: idn
-        clientId: 00be54a2-bb6d-402f-9159-beb2d5319347
+        healthIndicators:
+          cpu:
+            errors: []
+            warnings:
+            - uuid: "5"
+              detailedMessage: CPU utilization is high
+              timestamp: 2025-03-25T14:46:58.605Z
         apiGatewayBaseUrl: apiGatewayBaseUrl
-        vaVersion: va-megapod-useast1-610-1621372012
-        ipAddress: 123.456.78.90
         description: A short description of the ManagedClient
         sinceLastSeen: "15000"
-        alertKey: CLIENT_STATUS_NOT_CONFIGURED
         clusterId: e1ff7bb24c934240bbf55e1aa39e41c5
         secret: ef878e15eaa8c8d3e2fa52f41125e2a0eeadadc6a14f931a33ad3e1b62d56381
         type: VA
-        vaDownloadUrl: aUrl
         createdAt: 2023-08-04T20:48:01.865Z
+        cookbook: cookbook
+        id: 2c9180878eaf4204018eb019c3570003
+        updatedAt: 2023-08-04T20:48:01.865Z
+        clusterType: idn
+        clientId: 00be54a2-bb6d-402f-9159-beb2d5319347
+        consolidatedHealthIndicatorsStatus: NORMAL
+        vaVersion: va-megapod-useast1-610-1621372012
+        ipAddress: 123.456.78.90
+        alertKey: CLIENT_STATUS_NOT_CONFIGURED
+        deployedProcesses:
+        - updateVersion: "1069"
+          name: ccg
+          version: "1068"
+          status: RUNNING
+        - updateVersion: "1069"
+          name: ccg
+          version: "1068"
+          status: RUNNING
+        vaDownloadUrl: aUrl
         lastSeen: 2020-01-01T00:00:00Z
         provisionStatus: PROVISIONED
-        cookbook: cookbook
         ccId: 2248
         name: aName
-        id: 2c9180878eaf4204018eb019c3570003
         status: NORMAL
-        updatedAt: 2023-08-04T20:48:01.865Z
+        cpos: false
       properties:
         id:
           description: ManagedClient ID
@@ -1021,8 +1177,10 @@ components:
           readOnly: true
           type: string
         type:
-          description: "Type of the ManagedClient (VA, CCG)"
+          description: "Type of the ManagedClient (VA, CCG). Null when the client\
+            \ was created without a type."
           example: VA
+          nullable: true
           type: string
         clusterType:
           description: Cluster Type of the ManagedClient
@@ -1078,6 +1236,55 @@ components:
           nullable: true
           readOnly: true
           type: string
+        healthIndicators:
+          additionalProperties:
+            $ref: '#/components/schemas/HealthIndicatorCategory'
+          description: "Health indicators reported by the Managed Client, grouped\
+            \ by category (for example `container`, `memory` or `cpu`). Null when\
+            \ the client has reported no health indicators."
+          example:
+            cpu:
+              errors: []
+              warnings:
+              - uuid: "5"
+                detailedMessage: CPU utilization is high
+                timestamp: 2025-03-25T14:46:58.605Z
+          nullable: true
+          readOnly: true
+          type: object
+        consolidatedHealthIndicatorsStatus:
+          description: The consolidated status of all health indicators of the Managed
+            Client. Null when there are no health indicators.
+          enum:
+          - NORMAL
+          - UNDEFINED
+          - NOT_CONFIGURED
+          - NO_CLIENTS
+          - CONFIGURING
+          - WARNING
+          - ERROR
+          - FAILED
+          - BUSY
+          - null
+          example: NORMAL
+          nullable: true
+          readOnly: true
+          type: string
+        cpos:
+          default: false
+          description: Indicates whether the Managed Client runs CPOS (the containerized
+            platform).
+          example: false
+          readOnly: true
+          type: boolean
+        deployedProcesses:
+          description: The processes deployed on the Managed Client. Null when the
+            client has reported none.
+          items:
+            $ref: '#/components/schemas/DeployedProcess'
+          nullable: true
+          readOnly: true
+          type: array
       required:
       - clientId
       - clusterId
@@ -1318,101 +1525,10 @@ components:
       - type
       title: Managed Client Status
       type: object
-    HealthEvent:
-      description: Individual error or warning event
-      example:
-        detailedMessage: CPU utilization is high
-        cpuUtilizationPercentage: 80
-        uuid: "5"
-        freeSpacePercentage: 8
-        url: https://example.com:80/
-        timestamp: 2025-03-25T14:46:58.605Z
-        lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
-      properties:
-        detailedMessage:
-          description: Description of the issue
-          example: CPU utilization is high
-          type: string
-        uuid:
-          description: Unique identifier for the health event
-          example: "5"
-          type: string
-        url:
-          description: Optional URL associated with the issue
-          example: https://example.com:80/
-          nullable: true
-          type: string
-        timestamp:
-          description: Time when the event occurred
-          example: 2025-03-25T14:46:58.605Z
-          format: date-time
-          type: string
-        lastNotifiedTimeStamp:
-          description: Last time notification was sent for this issue
-          example: 2025-08-06T06:53:22.206956Z
-          format: date-time
-          type: string
-        cpuUtilizationPercentage:
-          description: CPU usage percentage
-          example: 80
-          nullable: true
-          type: number
-        freeSpacePercentage:
-          description: Free memory percentage
-          example: 8
-          nullable: true
-          type: number
-      type: object
-    HealthIndicatorCategory:
-      description: Health indicator category data with errors and warnings
-      example:
-        warnings:
-        - detailedMessage: CPU utilization is high
-          cpuUtilizationPercentage: 80
-          uuid: "5"
-          freeSpacePercentage: 8
-          url: https://example.com:80/
-          timestamp: 2025-03-25T14:46:58.605Z
-          lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
-        - detailedMessage: CPU utilization is high
-          cpuUtilizationPercentage: 80
-          uuid: "5"
-          freeSpacePercentage: 8
-          url: https://example.com:80/
-          timestamp: 2025-03-25T14:46:58.605Z
-          lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
-        errors:
-        - detailedMessage: CPU utilization is high
-          cpuUtilizationPercentage: 80
-          uuid: "5"
-          freeSpacePercentage: 8
-          url: https://example.com:80/
-          timestamp: 2025-03-25T14:46:58.605Z
-          lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
-        - detailedMessage: CPU utilization is high
-          cpuUtilizationPercentage: 80
-          uuid: "5"
-          freeSpacePercentage: 8
-          url: https://example.com:80/
-          timestamp: 2025-03-25T14:46:58.605Z
-          lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
-      properties:
-        errors:
-          description: List of error events for this category
-          items:
-            $ref: '#/components/schemas/HealthEvent'
-          type: array
-        warnings:
-          description: List of warning events for this category
-          items:
-            $ref: '#/components/schemas/HealthEvent'
-          type: array
-      type: object
     ManagedClientHealthIndicators:
       description: Health Indicators for a Managed Client
       example:
         body:
-          deployed_processes: deployed_processes
           ccg_etag: c95e5c4417952dbcc9b4974999ece14e
           va_version: va_version
           lastNotifiedCcgVersion: "1068"
@@ -1527,6 +1643,15 @@ components:
           consolidatedHealthIndicatorsStatus: ERROR
           os_version: 4230.2.1
           alertKey: ""
+          deployedProcesses:
+          - updateVersion: "1069"
+            name: ccg
+            version: "1068"
+            status: RUNNING
+          - updateVersion: "1069"
+            name: ccg
+            version: "1068"
+            status: RUNNING
           lastSeen: "1754465728720"
           stacktrace: stacktrace
           os_type: flatcar
@@ -1543,9 +1668,13 @@ components:
           enum:
           - NORMAL
           - UNDEFINED
+          - NOT_CONFIGURED
+          - NO_CLIENTS
+          - CONFIGURING
           - WARNING
           - ERROR
           - FAILED
+          - BUSY
           example: NORMAL
           type: string
         type:
@@ -1569,11 +1698,16 @@ components:
       type: object
     getManagedClientsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getManagedClientsV1_429_response:
       example:
@@ -1596,6 +1730,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -1616,7 +1751,11 @@ components:
         title: array
         type: array
     ManagedClientHealthIndicators_body_health_indicators:
-      description: Health indicators grouped by category
+      additionalProperties:
+        $ref: '#/components/schemas/HealthIndicatorCategory'
+      description: "Health indicators grouped by category. The categories are keys\
+        \ reported by the client (for example `container`, `memory` or `cpu`). Null\
+        \ when the client has reported no health indicators."
       example:
         container:
           warnings:
@@ -1711,6 +1850,7 @@ components:
             url: https://example.com:80/
             timestamp: 2025-03-25T14:46:58.605Z
             lastNotifiedTimeStamp: 2025-08-06T06:53:22.206956Z
+      nullable: true
       properties:
         container:
           $ref: '#/components/schemas/HealthIndicatorCategory'
@@ -1722,7 +1862,6 @@ components:
     ManagedClientHealthIndicators_body:
       description: Health indicator details from the Managed Client
       example:
-        deployed_processes: deployed_processes
         ccg_etag: c95e5c4417952dbcc9b4974999ece14e
         va_version: va_version
         lastNotifiedCcgVersion: "1068"
@@ -1837,6 +1976,15 @@ components:
         consolidatedHealthIndicatorsStatus: ERROR
         os_version: 4230.2.1
         alertKey: ""
+        deployedProcesses:
+        - updateVersion: "1069"
+          name: ccg
+          version: "1068"
+          status: RUNNING
+        - updateVersion: "1069"
+          name: ccg
+          version: "1068"
+          status: RUNNING
         lastSeen: "1754465728720"
         stacktrace: stacktrace
         os_type: flatcar
@@ -1852,14 +2000,17 @@ components:
         id:
           description: Unique identifier for the health report
           example: 9fe8f1cc-2fd2-4675-a8cf-af4b43488ca2
+          nullable: true
           type: string
         clusterId:
           description: Cluster ID the health report belongs to
           example: c2a2139cbc754e42b4279a69ec5f58ec
+          nullable: true
           type: string
         apiUser:
           description: API user ID sending the health data
           example: 9fe8f1cc-2fd2-4675-a8cf-af4b43488ca2
+          nullable: true
           type: string
         ccg_etag:
           description: ETag value for CCG version control
@@ -1879,22 +2030,27 @@ components:
         hostname:
           description: Hostname of the Managed Client
           example: Testing1
+          nullable: true
           type: string
         internal_ip:
           description: Internal IP address of the Managed Client
           example: 172.18.54.5
+          nullable: true
           type: string
         lastSeen:
           description: Epoch timestamp (in millis) when last seen
           example: "1754465728720"
+          nullable: true
           type: string
         sinceSeen:
           description: Seconds since last seen
           example: "23195"
+          nullable: true
           type: string
         sinceSeenMillis:
           description: Milliseconds since last seen
           example: "23195"
+          nullable: true
           type: string
         localDev:
           default: false
@@ -1914,9 +2070,13 @@ components:
           enum:
           - NORMAL
           - UNDEFINED
+          - NOT_CONFIGURED
+          - NO_CLIENTS
+          - CONFIGURING
           - WARNING
           - ERROR
           - FAILED
+          - BUSY
           example: NORMAL
           type: string
         uuid:
@@ -1926,6 +2086,7 @@ components:
         product:
           description: "Product type (e.g., idn)"
           example: idn
+          nullable: true
           type: string
         va_version:
           description: VA version installed on the client
@@ -1934,35 +2095,52 @@ components:
         platform_version:
           description: Version of the platform on which VA is running
           example: "2"
+          nullable: true
           type: string
         os_version:
           description: Operating system version
           example: 4230.2.1
+          nullable: true
           type: string
         os_type:
           description: Operating system type
           example: flatcar
+          nullable: true
           type: string
         hypervisor:
           description: Virtualization platform used
           example: vmware
+          nullable: true
           type: string
         consolidatedHealthIndicatorsStatus:
-          description: Consolidated health indicator status
+          description: Consolidated health indicator status. Null when the client
+            has reported no health indicators.
           enum:
           - NORMAL
+          - UNDEFINED
+          - NOT_CONFIGURED
+          - NO_CLIENTS
+          - CONFIGURING
           - WARNING
           - ERROR
+          - FAILED
+          - BUSY
+          - null
           example: ERROR
+          nullable: true
           type: string
         lastNotifiedCcgVersion:
           description: The last CCG version for which notification was sent
           example: "1068"
-          type: string
-        deployed_processes:
-          description: Information about deployed processes
           nullable: true
           type: string
+        deployedProcesses:
+          description: Information about deployed processes. Null when the client
+            has reported none.
+          items:
+            $ref: '#/components/schemas/DeployedProcess'
+          nullable: true
+          type: array
         health_indicators:
           $ref: '#/components/schemas/ManagedClientHealthIndicators_body_health_indicators'
       required:

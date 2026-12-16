@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **DisplayName** | Pointer to **string** | display name | [optional] 
 **Value** | Pointer to **string** | value | [optional] 
-**ValueType** | Pointer to [**OutlierValueType**](outlier-value-type) |  | [optional] 
+**ValueType** | Pointer to **OutlierValueType** |  | [optional] 
 
 ## Methods
 

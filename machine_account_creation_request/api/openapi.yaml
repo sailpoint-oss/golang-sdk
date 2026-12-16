@@ -557,6 +557,12 @@ paths:
           Callers poll the v1 status path for the result.
       x-sailpoint-userLevels:
       - USER
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /source-subtypes/v1/machine-account-create-access:
     get:
       description: |-
@@ -1263,11 +1269,16 @@ components:
       type: object
     createMachineAccountRequestV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     createMachineAccountRequestV1_429_response:
       example:

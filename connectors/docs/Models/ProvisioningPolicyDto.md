@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'ProvisioningPolicyDto', 'V1Provisioni
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | **NullableString** | the provisioning policy name | 
-**Description** | Pointer to **string** | the description of the provisioning policy | [optional] 
+**Description** | Pointer to **NullableString** | the description of the provisioning policy. This is null when the policy has no description. | [optional] 
 **UsageType** | Pointer to **UsageType** |  | [optional] 
 **Fields** | Pointer to [**[]FieldDetailsDto**](field-details-dto) |  | [optional] 
 
@@ -94,6 +94,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *ProvisioningPolicyDto) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *ProvisioningPolicyDto) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetUsageType
 
 `func (o *ProvisioningPolicyDto) GetUsageType() UsageType`

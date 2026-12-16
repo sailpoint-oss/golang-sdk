@@ -201,9 +201,10 @@ func Test_multi_host_integration_MultiHostIntegrationAPIService(t *testing.T) {
 
 		var multihostId string
 
-		httpRes, err := apiClient.MultiHostIntegrationAPI.UpdateMultiHostSourcesV1(context.Background(), multihostId).Execute()
+		resp, httpRes, err := apiClient.MultiHostIntegrationAPI.UpdateMultiHostSourcesV1(context.Background(), multihostId).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

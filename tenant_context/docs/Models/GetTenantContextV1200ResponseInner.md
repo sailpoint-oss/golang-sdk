@@ -15,8 +15,8 @@ tags: ['SDK', 'Software Development Kit', 'GetTenantContextV1200ResponseInner', 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Key** | Pointer to **string** |  | [optional] 
-**Value** | Pointer to **string** |  | [optional] 
+**Key** | Pointer to **string** | The name of the context key. | [optional] 
+**Value** | Pointer to **string** | The value of the context key. | [optional] 
 
 ## Methods
 

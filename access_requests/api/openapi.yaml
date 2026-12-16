@@ -592,12 +592,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The cancellation is processed asynchronously. The
+            response has no body.
         "400":
           content:
             application/json:
@@ -798,12 +794,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The request is processed asynchronously. The response
+            has no body.
         "400":
           content:
             application/json:
@@ -907,7 +899,7 @@ paths:
         values when submitting the access request; invalid or mismatched account details are rejected on create.
 
         * If the machine has no account on a requested source, the item may be returned with
-        `accountsSelectionBlocked: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
+        `accountsSelectionBlockedForItem: true` and `accountsSelectionBlockedReason: NO_ACCOUNT_ON_SOURCE` (empty accounts on the
         response in that blocked case is expected).
 
         * Same licensing, `machineIdentityAccessRequestEnabled`, and request-on-behalf-of rules as create access request
@@ -1432,7 +1424,7 @@ paths:
         content:
           application/json:
             example:
-              accessRequestIds:
+              approvalIds:
               - 2c91808568c529c60168cca6f90c1313
               - 2c91808568c529c60168cca6f90c1314
               comment: I approve these request items
@@ -1441,12 +1433,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The request is processed asynchronously. The response
+            has no body.
         "400":
           content:
             application/json:
@@ -1529,7 +1517,7 @@ paths:
       - Access Requests
       x-sailpoint-userLevels:
       - ORG_ADMIN
-  /revocable-objects/v1:
+  /revocable-objects/v1/identityId/{identityId}/entitlementId/{entitlementId}:
     get:
       description: Use this API to return the details for a entitlement on an identity
         including specific data relating to remove date and the ability to revoke
@@ -1921,148 +1909,53 @@ components:
           $ref: '#/components/schemas/IdentityReferenceWithNameAndEmail'
       title: Approval Reminder And Escalation Config
       type: object
-    EntitlementApprovalScheme:
-      example:
-        approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-        approverType: GOVERNANCE_GROUP
-      properties:
-        approverType:
-          description: |-
-            Describes the individual or group that is responsible for an approval step. Values are as follows.
-
-            **ENTITLEMENT_OWNER**: Owner of the associated Entitlement
-
-            **SOURCE_OWNER**: Owner of the associated Source
-
-            **MANAGER**: Manager of the Identity for whom the request is being made
-
-            **GOVERNANCE_GROUP**: A Governance Group, the ID of which is specified by the **approverId** field
-
-            **WORKFLOW**: A Workflow, the ID of which is specified by the **approverId** field. A workflow approver has these requirements.
-
-            - The Adaptive Approvals feature must be enabled for the tenant.
-            - The workflow given in **approverId** must use the `idn:access-request-trigger` trigger.
-            - `WORKFLOW` is exclusive of the other approver types. If you use it, it must be the only entry in **approvalSchemes**.
-            - `WORKFLOW` is supported only in entitlement-level configuration. The source-level [Update source entitlement request configuration](https://developer.sailpoint.com/docs/api/update-source-entitlement-request-config-v-1) endpoint rejects it with a 400.
-          enum:
-          - ENTITLEMENT_OWNER
-          - SOURCE_OWNER
-          - MANAGER
-          - GOVERNANCE_GROUP
-          - WORKFLOW
-          example: GOVERNANCE_GROUP
-          type: string
-        approverId:
-          description: "Id of the specific approver, used only when approverType is\
-            \ GOVERNANCE_GROUP or WORKFLOW. For WORKFLOW this is the ID of the workflow\
-            \ to run."
-          example: e3eab852-8315-467f-9de7-70eda97f63c8
-          nullable: true
-          type: string
-      title: Entitlement Approval Scheme
-      type: object
-    EntitlementAccessRequestConfig:
-      example:
-        denialCommentRequired: false
-        approvalSchemes:
-        - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-          approverType: GOVERNANCE_GROUP
-        - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-          approverType: GOVERNANCE_GROUP
-        reauthorizationRequired: false
-        formDefinitionId: 78258e80-e9e2-4e1a-a11f-ce0b7c62f25d
-        requestCommentRequired: true
-        requireEndDate: true
-        maxPermittedAccessDuration:
-          value: 5
-          timeUnit: DAYS
-      properties:
-        approvalSchemes:
-          description: Ordered list of approval steps for the access request. Empty
-            when no approval is required.
-          items:
-            $ref: '#/components/schemas/EntitlementApprovalScheme'
-          type: array
-        requestCommentRequired:
-          default: false
-          description: If the requester must provide a comment during access request.
-          example: true
-          type: boolean
-        denialCommentRequired:
-          default: false
-          description: If the reviewer must provide a comment when denying the access
-            request.
-          example: false
-          type: boolean
-        reauthorizationRequired:
-          default: false
-          description: Is Reauthorization Required
-          example: false
-          type: boolean
-        requireEndDate:
-          default: false
-          description: "If true, then remove date or sunset date is required in access\
-            \ request of the entitlement."
-          example: true
-          type: boolean
-        maxPermittedAccessDuration:
-          $ref: '#/components/schemas/EntitlementAccessRequestConfig_maxPermittedAccessDuration'
-        formDefinitionId:
-          description: "The ID of the form definition used for the access request.\
-            \ If specified, the form is presented to the requester during the access\
-            \ request process."
-          example: 78258e80-e9e2-4e1a-a11f-ce0b7c62f25d
-          nullable: true
-          type: string
-      title: Entitlement Access Request Config
-      type: object
-    EntitlementRevocationRequestConfig:
-      example:
-        approvalSchemes:
-        - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-          approverType: GOVERNANCE_GROUP
-        - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-          approverType: GOVERNANCE_GROUP
-      properties:
-        approvalSchemes:
-          description: Ordered list of approval steps for the revocation request.
-            Empty when no approval is required.
-          items:
-            $ref: '#/components/schemas/EntitlementApprovalScheme'
-          type: array
-      title: Entitlement Revocation Request Config
-      type: object
     EntitlementRequestConfig:
+      description: Tenant-wide defaults for entitlement access requests and revocation
+        requests.
       example:
-        accessRequestConfig:
-          denialCommentRequired: false
-          approvalSchemes:
-          - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-            approverType: GOVERNANCE_GROUP
-          - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-            approverType: GOVERNANCE_GROUP
-          reauthorizationRequired: false
-          formDefinitionId: 78258e80-e9e2-4e1a-a11f-ce0b7c62f25d
-          requestCommentRequired: true
-          requireEndDate: true
-          maxPermittedAccessDuration:
-            value: 5
-            timeUnit: DAYS
-        revocationRequestConfig:
-          approvalSchemes:
-          - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-            approverType: GOVERNANCE_GROUP
-          - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-            approverType: GOVERNANCE_GROUP
+        requestCommentsRequired: false
+        deniedCommentsRequired: false
+        revokeRequestApprovalSchemes: sourceOwner
+        allowEntitlementRequest: true
+        grantRequestApprovalSchemes: sourceOwner
       properties:
-        accessRequestConfig:
-          $ref: '#/components/schemas/EntitlementAccessRequestConfig'
-        revocationRequestConfig:
-          $ref: '#/components/schemas/EntitlementRevocationRequestConfig'
+        allowEntitlementRequest:
+          default: false
+          description: "If this is true, users can request entitlements."
+          example: true
+          type: boolean
+        requestCommentsRequired:
+          default: false
+          description: "If this is true, the requester must add a comment when requesting\
+            \ an entitlement."
+          example: false
+          type: boolean
+        deniedCommentsRequired:
+          default: false
+          description: "If this is true, the reviewer must add a comment when denying\
+            \ an entitlement request."
+          example: false
+          type: boolean
+        grantRequestApprovalSchemes:
+          description: |-
+            Comma-separated list of approval steps for entitlement grant requests, in order. Valid values are `sourceOwner`,
+            `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+          example: sourceOwner
+          nullable: true
+          type: string
+        revokeRequestApprovalSchemes:
+          description: |-
+            Comma-separated list of approval steps for entitlement revocation requests, in order. Valid values are `sourceOwner`,
+            `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+          example: sourceOwner
+          nullable: true
+          type: string
       title: Entitlement Request Config
       type: object
     AccessRequestConfig:
       example:
+        govGroupVisibilityEnabled: true
+        fallbackAccessDurationInDays: 30
         requestOnBehalfOfConfig:
           allowRequestOnBehalfOfEmployeeByManager: true
           allowRequestOnBehalfOfForMachineIdentity: true
@@ -2079,26 +1972,11 @@ components:
           daysBetweenReminders: 0
         autoApprovalEnabled: true
         entitlementRequestConfig:
-          accessRequestConfig:
-            denialCommentRequired: false
-            approvalSchemes:
-            - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-              approverType: GOVERNANCE_GROUP
-            - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-              approverType: GOVERNANCE_GROUP
-            reauthorizationRequired: false
-            formDefinitionId: 78258e80-e9e2-4e1a-a11f-ce0b7c62f25d
-            requestCommentRequired: true
-            requireEndDate: true
-            maxPermittedAccessDuration:
-              value: 5
-              timeUnit: DAYS
-          revocationRequestConfig:
-            approvalSchemes:
-            - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-              approverType: GOVERNANCE_GROUP
-            - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-              approverType: GOVERNANCE_GROUP
+          requestCommentsRequired: false
+          deniedCommentsRequired: false
+          revokeRequestApprovalSchemes: sourceOwner
+          allowEntitlementRequest: true
+          grantRequestApprovalSchemes: sourceOwner
         reauthorizationEnabled: true
         approvalsMustBeExternal: true
       properties:
@@ -2130,6 +2008,22 @@ components:
           $ref: '#/components/schemas/ApprovalReminderAndEscalationConfig'
         entitlementRequestConfig:
           $ref: '#/components/schemas/EntitlementRequestConfig'
+        govGroupVisibilityEnabled:
+          default: false
+          description: "If this is true, requesters and requested-for users will be\
+            \ able to see the names of governance group members when a request is\
+            \ awaiting the group's approval. Up to the first 10 members of the group\
+            \ will be listed."
+          example: true
+          type: boolean
+        fallbackAccessDurationInDays:
+          description: Number of days after which access is removed when a requested
+            item needs a remove date and the request does not give one. Null means
+            that no fallback duration is set.
+          example: 30
+          format: int32
+          nullable: true
+          type: integer
       title: Access Request Config
       type: object
     LocaleOrigin:
@@ -2242,63 +2136,67 @@ components:
       title: Request On Behalf Of Config
       type: object
     EntitlementRequestConfig_2:
+      description: Tenant-wide defaults for entitlement access requests and revocation
+        requests.
       example:
-        accessRequestConfig:
-          denialCommentRequired: false
-          approvalSchemes:
-          - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-            approverType: GOVERNANCE_GROUP
-          - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-            approverType: GOVERNANCE_GROUP
-          reauthorizationRequired: false
-          formDefinitionId: 78258e80-e9e2-4e1a-a11f-ce0b7c62f25d
-          requestCommentRequired: true
-          requireEndDate: true
-          maxPermittedAccessDuration:
-            value: 5
-            timeUnit: DAYS
-        revocationRequestConfig:
-          approvalSchemes:
-          - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-            approverType: GOVERNANCE_GROUP
-          - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-            approverType: GOVERNANCE_GROUP
+        requestCommentsRequired: false
+        deniedCommentsRequired: false
+        revokeRequestApprovalSchemes: sourceOwner
+        allowEntitlementRequest: true
+        grantRequestApprovalSchemes: sourceOwner
       properties:
-        accessRequestConfig:
-          $ref: '#/components/schemas/EntitlementAccessRequestConfig'
-        revocationRequestConfig:
-          $ref: '#/components/schemas/EntitlementRevocationRequestConfig'
+        allowEntitlementRequest:
+          default: false
+          description: "If this is true, users can request entitlements."
+          example: true
+          type: boolean
+        requestCommentsRequired:
+          default: false
+          description: "If this is true, the requester must add a comment when requesting\
+            \ an entitlement."
+          example: false
+          type: boolean
+        deniedCommentsRequired:
+          default: false
+          description: "If this is true, the reviewer must add a comment when denying\
+            \ an entitlement request."
+          example: false
+          type: boolean
+        grantRequestApprovalSchemes:
+          description: |-
+            Comma-separated list of approval steps for entitlement grant requests, in order. Valid values are `sourceOwner`,
+            `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+          example: sourceOwner
+          nullable: true
+          type: string
+        revokeRequestApprovalSchemes:
+          description: |-
+            Comma-separated list of approval steps for entitlement revocation requests, in order. Valid values are `sourceOwner`,
+            `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+          example: sourceOwner
+          nullable: true
+          type: string
       title: Entitlement Request Config
       type: object
     AccessRequestConfig_2:
       example:
         govGroupVisibilityEnabled: true
+        fallbackAccessDurationInDays: 30
         requestOnBehalfOfConfig:
           allowRequestOnBehalfOfEmployeeByManager: true
           allowRequestOnBehalfOfForMachineIdentity: true
           allowRequestOnBehalfOfAnyoneByAnyone: true
           allowRequestForMachineByOwner: false
+        sodConfig:
+          blockRequestOnISCViolations: false
+          blockRequestOnARMViolations: false
+          blockRequestOnSAPGRCViolations: false
         entitlementRequestConfig:
-          accessRequestConfig:
-            denialCommentRequired: false
-            approvalSchemes:
-            - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-              approverType: GOVERNANCE_GROUP
-            - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-              approverType: GOVERNANCE_GROUP
-            reauthorizationRequired: false
-            formDefinitionId: 78258e80-e9e2-4e1a-a11f-ce0b7c62f25d
-            requestCommentRequired: true
-            requireEndDate: true
-            maxPermittedAccessDuration:
-              value: 5
-              timeUnit: DAYS
-          revocationRequestConfig:
-            approvalSchemes:
-            - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-              approverType: GOVERNANCE_GROUP
-            - approverId: e3eab852-8315-467f-9de7-70eda97f63c8
-              approverType: GOVERNANCE_GROUP
+          requestCommentsRequired: false
+          deniedCommentsRequired: false
+          revokeRequestApprovalSchemes: sourceOwner
+          allowEntitlementRequest: true
+          grantRequestApprovalSchemes: sourceOwner
         reauthorizationEnabled: true
         machineIdentityAccessRequestEnabled: true
         approvalsMustBeExternal: true
@@ -2335,6 +2233,16 @@ components:
             If this is false, machine identity access requests and machine accounts-selection are rejected with 403 (for example, "Machine identity access request is disabled in access request configuration."). Defaults to true. Exposed on access-request-config v2 only.
           example: true
           type: boolean
+        fallbackAccessDurationInDays:
+          description: Number of days after which access is removed when a requested
+            item needs a remove date and the request does not give one. Null means
+            that no fallback duration is set.
+          example: 30
+          format: int32
+          nullable: true
+          type: integer
+        sodConfig:
+          $ref: '#/components/schemas/AccessRequestConfig_2_sodConfig'
       title: Access Request Config
       type: object
     AccessRequestType:
@@ -3445,7 +3353,6 @@ components:
       type: object
     RequestedItemAccountSelections:
       example:
-        accountsSelectionBlocked: false
         sources:
         - name: Test Source_Name
           id: 3ac3c43785a845fa9820b0c1ac767cd5
@@ -3480,12 +3387,15 @@ components:
         description: An access profile for the admins
         id: 720fd239701344aea76c93ba91376aec
         type: ACCESS_PROFILE
+        accountsSelectionBlockedForItem: false
       properties:
         description:
-          description: The description for this requested item
+          description: The description for this requested item. Null when the item
+            has no description.
           example: An access profile for the admins
+          nullable: true
           type: string
-        accountsSelectionBlocked:
+        accountsSelectionBlockedForItem:
           default: false
           description: |
             This field indicates if account selections are not allowed for this requested item.
@@ -3527,11 +3437,11 @@ components:
       type: object
     IdentityAccountSelections:
       example:
-        accountsSelectionRequired: false
+        accountsSelectionRequiredForUser: false
+        accessRequestBlocked: false
         name: User name
         requestedItems:
-        - accountsSelectionBlocked: false
-          sources:
+        - sources:
           - name: Test Source_Name
             id: 3ac3c43785a845fa9820b0c1ac767cd5
             accounts:
@@ -3565,8 +3475,8 @@ components:
           description: An access profile for the admins
           id: 720fd239701344aea76c93ba91376aec
           type: ACCESS_PROFILE
-        - accountsSelectionBlocked: false
-          sources:
+          accountsSelectionBlockedForItem: false
+        - sources:
           - name: Test Source_Name
             id: 3ac3c43785a845fa9820b0c1ac767cd5
             accounts:
@@ -3600,6 +3510,7 @@ components:
           description: An access profile for the admins
           id: 720fd239701344aea76c93ba91376aec
           type: ACCESS_PROFILE
+          accountsSelectionBlockedForItem: false
         id: 70016590f2df4b879bdb1313a9e4e19e
         type: IDENTITY
       properties:
@@ -3609,11 +3520,18 @@ components:
           items:
             $ref: '#/components/schemas/RequestedItemAccountSelections'
           type: array
-        accountsSelectionRequired:
+        accountsSelectionRequiredForUser:
           default: false
           description: A boolean indicating whether any account selections will be
             required for the user to raise an access request
           example: false
+          type: boolean
+        accessRequestBlocked:
+          default: false
+          description: |
+            True when at least one requested item is blocked for this identity with reason `NO_ACCOUNT_ON_SOURCE` (machine identities only). An access request for this identity and these items cannot be submitted.
+          example: false
+          nullable: true
           type: boolean
         type:
           $ref: '#/components/schemas/DtoType'
@@ -3630,11 +3548,11 @@ components:
     AccountsSelectionResponse:
       example:
         identities:
-        - accountsSelectionRequired: false
+        - accountsSelectionRequiredForUser: false
+          accessRequestBlocked: false
           name: User name
           requestedItems:
-          - accountsSelectionBlocked: false
-            sources:
+          - sources:
             - name: Test Source_Name
               id: 3ac3c43785a845fa9820b0c1ac767cd5
               accounts:
@@ -3668,8 +3586,8 @@ components:
             description: An access profile for the admins
             id: 720fd239701344aea76c93ba91376aec
             type: ACCESS_PROFILE
-          - accountsSelectionBlocked: false
-            sources:
+            accountsSelectionBlockedForItem: false
+          - sources:
             - name: Test Source_Name
               id: 3ac3c43785a845fa9820b0c1ac767cd5
               accounts:
@@ -3703,13 +3621,14 @@ components:
             description: An access profile for the admins
             id: 720fd239701344aea76c93ba91376aec
             type: ACCESS_PROFILE
+            accountsSelectionBlockedForItem: false
           id: 70016590f2df4b879bdb1313a9e4e19e
           type: IDENTITY
-        - accountsSelectionRequired: false
+        - accountsSelectionRequiredForUser: false
+          accessRequestBlocked: false
           name: User name
           requestedItems:
-          - accountsSelectionBlocked: false
-            sources:
+          - sources:
             - name: Test Source_Name
               id: 3ac3c43785a845fa9820b0c1ac767cd5
               accounts:
@@ -3743,8 +3662,8 @@ components:
             description: An access profile for the admins
             id: 720fd239701344aea76c93ba91376aec
             type: ACCESS_PROFILE
-          - accountsSelectionBlocked: false
-            sources:
+            accountsSelectionBlockedForItem: false
+          - sources:
             - name: Test Source_Name
               id: 3ac3c43785a845fa9820b0c1ac767cd5
               accounts:
@@ -3778,6 +3697,7 @@ components:
             description: An access profile for the admins
             id: 720fd239701344aea76c93ba91376aec
             type: ACCESS_PROFILE
+            accountsSelectionBlockedForItem: false
           id: 70016590f2df4b879bdb1313a9e4e19e
           type: IDENTITY
       properties:
@@ -3788,38 +3708,54 @@ components:
             $ref: '#/components/schemas/IdentityAccountSelections'
           type: array
       type: object
-    OwnerDto:
-      description: Owner's identity.
+    IdentityReferenceWithEmail:
+      description: Reference to an identity or governance group.
       example:
-        name: Support
-        id: 2c9180a46faadee4016fb4e018c20639
+        name: Allen Albertson
+        id: 2c3780a46faadee4016fb4e018c20652
         type: IDENTITY
+        email: allen.albertson@example.com
       properties:
         type:
-          description: Owner's DTO type.
+          description: DTO type of the referenced object.
           enum:
           - IDENTITY
+          - GOVERNANCE_GROUP
           example: IDENTITY
           type: string
         id:
-          description: Owner's identity ID.
-          example: 2c9180a46faadee4016fb4e018c20639
+          description: ID of the referenced object.
+          example: 2c3780a46faadee4016fb4e018c20652
           type: string
         name:
-          description: Owner's name.
-          example: Support
+          description: Display name of the referenced object.
+          example: Allen Albertson
           type: string
-      title: Owner Dto
+        email:
+          description: Email address of the referenced identity. Null for governance
+            groups or when the identity has no email address.
+          example: allen.albertson@example.com
+          nullable: true
+          type: string
+      title: Identity Reference With Email
       type: object
     CancelledRequestDetails:
       description: Provides additional details for a request that has been cancelled.
+      example:
+        owner:
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+          email: allen.albertson@example.com
+        modified: 2019-12-20T09:17:12.192Z
+        comment: This request must be cancelled.
       properties:
         comment:
           description: Comment made by the owner when cancelling the associated request.
           example: This request must be cancelled.
           type: string
         owner:
-          $ref: '#/components/schemas/OwnerDto'
+          $ref: '#/components/schemas/IdentityReferenceWithEmail'
         modified:
           description: Date comment was added by the owner when cancelling the associated
             request.
@@ -3861,131 +3797,6 @@ components:
       - ERROR
       example: EXECUTING
       type: string
-    AccessItemReviewedBy:
-      description: Identity who reviewed the access item request.
-      properties:
-        type:
-          description: DTO type of identity who reviewed the access item request.
-          enum:
-          - IDENTITY
-          example: IDENTITY
-          type: string
-        id:
-          description: ID of identity who reviewed the access item request.
-          example: 2c3780a46faadee4016fb4e018c20652
-          type: string
-        name:
-          description: Human-readable display name of identity who reviewed the access
-            item request.
-          example: Allen Albertson
-          type: string
-      title: Access Item Reviewed By
-      type: object
-    ManualWorkItemState:
-      description: |-
-        Indicates the state of the request processing for this item:
-        * PENDING: The request for this item is awaiting processing.
-        * APPROVED: The request for this item has been approved.
-        * REJECTED: The request for this item was rejected.
-        * EXPIRED: The request for this item expired with no action taken.
-        * CANCELLED: The request for this item was cancelled with no user action.
-        * ARCHIVED: The request for this item has been archived after completion.
-      enum:
-      - PENDING
-      - APPROVED
-      - REJECTED
-      - EXPIRED
-      - CANCELLED
-      - ARCHIVED
-      example: PENDING
-      type: string
-    ApprovalScheme:
-      description: Describes the individual or group that is responsible for an approval
-        step.
-      enum:
-      - APP_OWNER
-      - SOURCE_OWNER
-      - MANAGER
-      - ROLE_OWNER
-      - ACCESS_PROFILE_OWNER
-      - ENTITLEMENT_OWNER
-      - GOVERNANCE_GROUP
-      example: MANAGER
-      type: string
-    ApprovalStatusDto:
-      example:
-        errorMessages:
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        removeDate: 2020-07-11T00:00:00Z
-        originalOwner:
-          name: Michael Michaels
-          id: 2c7180a46faadee4016fb4e018c20642
-          type: IDENTITY
-        scheme: MANAGER
-        currentOwner:
-          name: Allen Albertson
-          id: 2c3780a46faadee4016fb4e018c20652
-          type: IDENTITY
-        modified: 2019-08-23T18:52:57.398Z
-        approvalId: 2c9180877b2b6ea4017b2c545f971429
-        comment: I approve this request
-        forwarded: false
-        status: PENDING
-      properties:
-        approvalId:
-          description: Unique identifier for the approval. May be null; use the `approvalIds`
-            list on the item status to get the populated approval IDs.
-          example: 2c9180877b2b6ea4017b2c545f971429
-          nullable: true
-          type: string
-        forwarded:
-          default: false
-          description: True if the request for this item was forwarded from one owner
-            to another.
-          example: false
-          type: boolean
-        originalOwner:
-          $ref: '#/components/schemas/ApprovalStatusDto_originalOwner'
-        currentOwner:
-          $ref: '#/components/schemas/ApprovalStatusDto_currentOwner'
-        modified:
-          description: Time at which item was modified.
-          example: 2019-08-23T18:52:57.398Z
-          format: date-time
-          nullable: true
-          type: string
-        status:
-          $ref: '#/components/schemas/ManualWorkItemState'
-        scheme:
-          $ref: '#/components/schemas/ApprovalScheme'
-        errorMessages:
-          description: "If the request failed, includes any error messages that were\
-            \ generated."
-          items:
-            $ref: '#/components/schemas/ErrorMessageDto'
-          nullable: true
-          type: array
-        comment:
-          description: "Comment, if any, provided by the approver."
-          example: I approve this request
-          nullable: true
-          type: string
-        removeDate:
-          description: The date the role or access profile or entitlement is no longer
-            assigned to the specified identity.
-          example: 2020-07-11T00:00:00Z
-          format: date-time
-          nullable: true
-          type: string
-      title: Approval Status Dto
-      type: object
     ReassignmentType:
       description: "The approval reassignment type. \n* MANUAL_REASSIGNMENT: An approval\
         \ with this reassignment type has been specifically reassigned by the approval\
@@ -4047,16 +3858,363 @@ components:
           $ref: '#/components/schemas/ReassignmentType'
       title: Approval Forward History
       type: object
-    ManualWorkItemDetails:
+    ApprovalOwnerGroupReference:
+      description: "An owner of the approval step. For a governance group or owner\
+        \ group, `members` lists the identities in the group."
       example:
-        originalOwner:
-          name: Michael Michaels
-          id: 2c7180a46faadee4016fb4e018c20642
+        members:
+        - name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
           type: IDENTITY
+          email: allen.albertson@example.com
+        - name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+          email: allen.albertson@example.com
+        name: Finance Approvers
+        id: 2c9180835d2e5168015d32f890ca1581
+        serialOrder: 0
+        type: GOVERNANCE_GROUP
+      properties:
+        type:
+          description: Type of the owner.
+          example: GOVERNANCE_GROUP
+          type: string
+        id:
+          description: ID of the owner.
+          example: 2c9180835d2e5168015d32f890ca1581
+          type: string
+        name:
+          description: Display name of the owner.
+          example: Finance Approvers
+          type: string
+        serialOrder:
+          description: Position of this owner in a serial approval chain.
+          example: 0
+          format: int32
+          type: integer
+        members:
+          description: Members of the owner group.
+          items:
+            $ref: '#/components/schemas/IdentityReferenceWithEmail'
+          nullable: true
+          type: array
+      title: Approval Owner Group Reference
+      type: object
+    ManualWorkItemState:
+      description: |-
+        Indicates the state of the request processing for this item:
+        * PENDING: The request for this item is awaiting processing.
+        * APPROVED: The request for this item has been approved.
+        * REJECTED: The request for this item was rejected.
+        * EXPIRED: The request for this item expired with no action taken.
+        * CANCELLED: The request for this item was cancelled with no user action.
+        * ARCHIVED: The request for this item has been archived after completion.
+      enum:
+      - PENDING
+      - APPROVED
+      - REJECTED
+      - EXPIRED
+      - CANCELLED
+      - ARCHIVED
+      example: PENDING
+      type: string
+    ApprovalDecisionReference:
+      description: "An identity or group that reviewed the approval step, with its\
+        \ decision."
+      example:
+        decision: PENDING
+        members:
+        - name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+        - name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+        name: Allen Albertson
+        id: 2c3780a46faadee4016fb4e018c20652
+        type: IDENTITY
+      properties:
+        type:
+          description: Type of the reviewer.
+          example: IDENTITY
+          type: string
+        id:
+          description: ID of the reviewer.
+          example: 2c3780a46faadee4016fb4e018c20652
+          type: string
+        name:
+          description: Display name of the reviewer.
+          example: Allen Albertson
+          type: string
+        decision:
+          $ref: '#/components/schemas/ManualWorkItemState'
+        members:
+          description: Members of the reviewer group that took part in the decision.
+          items:
+            $ref: '#/components/schemas/ApprovalDecisionReference_members_inner'
+          nullable: true
+          type: array
+      title: Approval Decision Reference
+      type: object
+    ApprovalScheme:
+      description: Describes the individual or group that is responsible for an approval
+        step.
+      enum:
+      - APP_OWNER
+      - SOURCE_OWNER
+      - MANAGER
+      - ROLE_OWNER
+      - ACCESS_PROFILE_OWNER
+      - ENTITLEMENT_OWNER
+      - GOVERNANCE_GROUP
+      example: MANAGER
+      type: string
+    ApprovalStatusDto:
+      example:
+        removeDate: 2020-07-11T00:00:00Z
+        timeoutConfig:
+          daysUntilTimeout: 2
+          enabled: true
+          timeoutResult: EXPIRED
+        approverComments:
+        - createdDate: 2024-03-07T05:00:00Z
+          author:
+            identityID: 2c3780a46faadee4016fb4e018c20652
+            name: Allen Albertson
+          comment: Approved for the Q3 project.
+        - createdDate: 2024-03-07T05:00:00Z
+          author:
+            identityID: 2c3780a46faadee4016fb4e018c20652
+            name: Allen Albertson
+          comment: Approved for the Q3 project.
+        scheme: MANAGER
+        reviewedBy:
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+          email: allen.albertson@example.com
+        forwarded: false
+        errorMessages:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        originalOwner:
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+          email: allen.albertson@example.com
+        currentOwners:
+        - members:
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          name: Finance Approvers
+          id: 2c9180835d2e5168015d32f890ca1581
+          serialOrder: 0
+          type: GOVERNANCE_GROUP
+        - members:
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          name: Finance Approvers
+          id: 2c9180835d2e5168015d32f890ca1581
+          serialOrder: 0
+          type: GOVERNANCE_GROUP
         currentOwner:
           name: Allen Albertson
           id: 2c3780a46faadee4016fb4e018c20652
           type: IDENTITY
+          email: allen.albertson@example.com
+        modified: 2019-08-23T18:52:57.398Z
+        approvalId: 2c9180877b2b6ea4017b2c545f971429
+        comment: I approve this request
+        forwardHistory:
+        - forwarderName: William Wilson
+          reassignmentType: AUTOMATIC_REASSIGNMENT
+          modified: 2019-08-23T18:52:57.398Z
+          oldApproverName: Frank Mir
+          newApproverName: Al Volta
+          comment: Forwarding from Frank to Al
+        - forwarderName: William Wilson
+          reassignmentType: AUTOMATIC_REASSIGNMENT
+          modified: 2019-08-23T18:52:57.398Z
+          oldApproverName: Frank Mir
+          newApproverName: Al Volta
+          comment: Forwarding from Frank to Al
+        reviewedByIdentities:
+        - decision: PENDING
+          members:
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+        - decision: PENDING
+          members:
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+        startDate: 2020-07-01T00:00:00Z
+        approvalCriteria:
+          approval:
+            calculationType: COUNT
+            value: 1
+          type: SERIAL
+          rejection:
+            calculationType: COUNT
+            value: 1
+        status: PENDING
+      properties:
+        approvalId:
+          description: Unique identifier for the approval. May be null; use the `approvalIds`
+            list on the item status to get the populated approval IDs.
+          example: 2c9180877b2b6ea4017b2c545f971429
+          nullable: true
+          type: string
+        forwarded:
+          default: false
+          description: True if the request for this item was forwarded from one owner
+            to another.
+          example: false
+          type: boolean
+        forwardHistory:
+          description: The history of approval forward action.
+          items:
+            $ref: '#/components/schemas/ApprovalForwardHistory'
+          nullable: true
+          type: array
+        originalOwner:
+          $ref: '#/components/schemas/IdentityReferenceWithEmail'
+        currentOwner:
+          $ref: '#/components/schemas/IdentityReferenceWithEmail'
+        currentOwners:
+          description: "Current owners of the work item, when it is assigned to several\
+            \ owners or owner groups."
+          items:
+            $ref: '#/components/schemas/ApprovalOwnerGroupReference'
+          nullable: true
+          type: array
+        reviewedBy:
+          $ref: '#/components/schemas/IdentityReferenceWithEmail'
+        reviewedByIdentities:
+          description: "Identities or groups that reviewed the item, with their decisions."
+          items:
+            $ref: '#/components/schemas/ApprovalDecisionReference'
+          nullable: true
+          type: array
+        modified:
+          description: Time at which item was modified.
+          example: 2019-08-23T18:52:57.398Z
+          format: date-time
+          nullable: true
+          type: string
+        status:
+          $ref: '#/components/schemas/ManualWorkItemState'
+        scheme:
+          $ref: '#/components/schemas/ApprovalScheme'
+        errorMessages:
+          description: "If the request failed, includes any error messages that were\
+            \ generated."
+          items:
+            $ref: '#/components/schemas/ErrorMessageDto'
+          nullable: true
+          type: array
+        comment:
+          description: "Comment, if any, provided by the approver."
+          example: I approve this request
+          nullable: true
+          type: string
+        approverComments:
+          description: Comments added by approvers on this approval step.
+          items:
+            $ref: '#/components/schemas/ApprovalStatusDto_approverComments_inner'
+          nullable: true
+          type: array
+        startDate:
+          description: "The date the access is scheduled to be provisioned (sunrise\
+            \ date), if one was requested."
+          example: 2020-07-01T00:00:00Z
+          format: date-time
+          nullable: true
+          type: string
+        removeDate:
+          description: The date the role or access profile or entitlement is no longer
+            assigned to the specified identity.
+          example: 2020-07-11T00:00:00Z
+          format: date-time
+          nullable: true
+          type: string
+        timeoutConfig:
+          $ref: '#/components/schemas/ApprovalStatusDto_timeoutConfig'
+        approvalCriteria:
+          $ref: '#/components/schemas/ApprovalStatusDto_approvalCriteria'
+      title: Approval Status Dto
+      type: object
+    ManualWorkItemDetails:
+      example:
+        originalOwner:
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+          email: allen.albertson@example.com
+        currentOwners:
+        - members:
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          name: Finance Approvers
+          id: 2c9180835d2e5168015d32f890ca1581
+          serialOrder: 0
+          type: GOVERNANCE_GROUP
+        - members:
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          name: Finance Approvers
+          id: 2c9180835d2e5168015d32f890ca1581
+          serialOrder: 0
+          type: GOVERNANCE_GROUP
+        currentOwner:
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+          email: allen.albertson@example.com
         modified: 2019-08-23T18:52:57.398Z
         forwardHistory:
         - forwarderName: William Wilson
@@ -4071,7 +4229,35 @@ components:
           oldApproverName: Frank Mir
           newApproverName: Al Volta
           comment: Forwarding from Frank to Al
+        reviewedBy:
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+          email: allen.albertson@example.com
         forwarded: true
+        reviewedByIdentities:
+        - decision: PENDING
+          members:
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
+        - decision: PENDING
+          members:
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          name: Allen Albertson
+          id: 2c3780a46faadee4016fb4e018c20652
+          type: IDENTITY
         status: PENDING
       properties:
         forwarded:
@@ -4081,13 +4267,14 @@ components:
           example: true
           type: boolean
         originalOwner:
-          $ref: '#/components/schemas/ManualWorkItemDetails_originalOwner'
+          $ref: '#/components/schemas/IdentityReferenceWithEmail'
         currentOwner:
-          $ref: '#/components/schemas/ManualWorkItemDetails_currentOwner'
+          $ref: '#/components/schemas/IdentityReferenceWithEmail'
         modified:
           description: Time at which item was modified.
           example: 2019-08-23T18:52:57.398Z
           format: date-time
+          nullable: true
           type: string
         status:
           $ref: '#/components/schemas/ManualWorkItemState'
@@ -4095,6 +4282,21 @@ components:
           description: The history of approval forward action.
           items:
             $ref: '#/components/schemas/ApprovalForwardHistory'
+          nullable: true
+          type: array
+        currentOwners:
+          description: "Current owners of the work item, when it is assigned to several\
+            \ owners or owner groups."
+          items:
+            $ref: '#/components/schemas/ApprovalOwnerGroupReference'
+          nullable: true
+          type: array
+        reviewedBy:
+          $ref: '#/components/schemas/IdentityReferenceWithEmail'
+        reviewedByIdentities:
+          description: "Identities or groups that reviewed the item, with their decisions."
+          items:
+            $ref: '#/components/schemas/ApprovalDecisionReference'
           nullable: true
           type: array
       title: Manual Work Item Details
@@ -4123,6 +4325,13 @@ components:
       title: Access Item Requester
       type: object
     CommentDto:
+      example:
+        created: 2017-07-11T18:45:37.098Z
+        author:
+          name: john.doe
+          id: 2c9180847e25f377017e2ae8cae4650b
+          type: IDENTITY
+        comment: This is a comment.
       properties:
         comment:
           description: Comment content.
@@ -4319,6 +4528,76 @@ components:
       type: object
     SodViolationContextCheckCompleted:
       description: An object referencing a completed SOD violation check
+      example:
+        violationCheckResult:
+          clientMetadata:
+            requestedAppName: test-app
+            requestedAppId: 2c91808f7892918f0178b78da4a305a1
+          violationContexts:
+          - conflictingAccessCriteria:
+              leftCriteria:
+                criteriaList:
+                - existing: true
+                  name: My HR Entitlement
+                  id: 2c918085771e9d3301773b3cb66f6398
+                  type: IDENTITY
+                - existing: true
+                  name: My HR Entitlement
+                  id: 2c918085771e9d3301773b3cb66f6398
+                  type: IDENTITY
+              rightCriteria:
+                criteriaList:
+                - existing: true
+                  name: My HR Entitlement
+                  id: 2c918085771e9d3301773b3cb66f6398
+                  type: IDENTITY
+                - existing: true
+                  name: My HR Entitlement
+                  id: 2c918085771e9d3301773b3cb66f6398
+                  type: IDENTITY
+            policy:
+              name: Business SOD Policy
+              id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
+              type: SOD_POLICY
+          - conflictingAccessCriteria:
+              leftCriteria:
+                criteriaList:
+                - existing: true
+                  name: My HR Entitlement
+                  id: 2c918085771e9d3301773b3cb66f6398
+                  type: IDENTITY
+                - existing: true
+                  name: My HR Entitlement
+                  id: 2c918085771e9d3301773b3cb66f6398
+                  type: IDENTITY
+              rightCriteria:
+                criteriaList:
+                - existing: true
+                  name: My HR Entitlement
+                  id: 2c918085771e9d3301773b3cb66f6398
+                  type: IDENTITY
+                - existing: true
+                  name: My HR Entitlement
+                  id: 2c918085771e9d3301773b3cb66f6398
+                  type: IDENTITY
+            policy:
+              name: Business SOD Policy
+              id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
+              type: SOD_POLICY
+          violatedPolicies:
+          - name: Business SOD Policy
+            id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
+            type: SOD_POLICY
+          - name: Business SOD Policy
+            id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
+            type: SOD_POLICY
+          message:
+            localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+        state: SUCCESS
+        uuid: f73d16e9-a038-46c5-b217-1246e15fdbdd
       nullable: true
       properties:
         state:
@@ -4341,6 +4620,8 @@ components:
       type: object
     ProvisioningDetails:
       description: Provides additional details about provisioning for this request.
+      example:
+        orderedSubPhaseReferences: manualWorkItemDetails
       properties:
         orderedSubPhaseReferences:
           description: "Ordered CSV of sub phase references to objects that contain\
@@ -4354,6 +4635,11 @@ components:
     PreApprovalTriggerDetails:
       description: Provides additional details about the pre-approval trigger for
         this request.
+      example:
+        date: 2023-04-11T17:42:25.613Z
+        decision: APPROVED
+        comment: Access is Approved
+        reviewer: John Doe
       properties:
         comment:
           description: Comment left for the pre-approval decision
@@ -4369,6 +4655,12 @@ components:
           - APPROVED
           - REJECTED
           example: APPROVED
+          type: string
+        date:
+          description: When the pre-approval decision was made.
+          example: 2023-04-11T17:42:25.613Z
+          format: date-time
+          nullable: true
           type: string
       title: Pre Approval Trigger Details
       type: object
@@ -4556,6 +4848,25 @@ components:
           type: object
       title: Access Request Item Form
       type: object
+    AccessRequestContext:
+      description: Context attributes of the requested-for identity that were used
+        to evaluate the access request.
+      example:
+        contextAttributes:
+        - attribute: location
+          value: Austin
+          derived: false
+        - attribute: location
+          value: Austin
+          derived: false
+      properties:
+        contextAttributes:
+          description: List of context attributes.
+          items:
+            $ref: '#/components/schemas/Context_Attribute_Dto'
+          type: array
+      title: Access Request Context
+      type: object
     RequestedItemStatus:
       example:
         requestedFor:
@@ -4616,60 +4927,253 @@ components:
           key1: value1
           key2: value2
         approvalDetails:
-        - errorMessages:
-          - localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-          - localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-          removeDate: 2020-07-11T00:00:00Z
-          originalOwner:
-            name: Michael Michaels
-            id: 2c7180a46faadee4016fb4e018c20642
-            type: IDENTITY
+        - removeDate: 2020-07-11T00:00:00Z
+          timeoutConfig:
+            daysUntilTimeout: 2
+            enabled: true
+            timeoutResult: EXPIRED
+          approverComments:
+          - createdDate: 2024-03-07T05:00:00Z
+            author:
+              identityID: 2c3780a46faadee4016fb4e018c20652
+              name: Allen Albertson
+            comment: Approved for the Q3 project.
+          - createdDate: 2024-03-07T05:00:00Z
+            author:
+              identityID: 2c3780a46faadee4016fb4e018c20652
+              name: Allen Albertson
+            comment: Approved for the Q3 project.
           scheme: MANAGER
+          reviewedBy:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          forwarded: false
+          errorMessages:
+          - localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+          - localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+          originalOwner:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          currentOwners:
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
           currentOwner:
             name: Allen Albertson
             id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-08-23T18:52:57.398Z
           approvalId: 2c9180877b2b6ea4017b2c545f971429
           comment: I approve this request
-          forwarded: false
+          forwardHistory:
+          - forwarderName: William Wilson
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+            modified: 2019-08-23T18:52:57.398Z
+            oldApproverName: Frank Mir
+            newApproverName: Al Volta
+            comment: Forwarding from Frank to Al
+          - forwarderName: William Wilson
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+            modified: 2019-08-23T18:52:57.398Z
+            oldApproverName: Frank Mir
+            newApproverName: Al Volta
+            comment: Forwarding from Frank to Al
+          reviewedByIdentities:
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          startDate: 2020-07-01T00:00:00Z
+          approvalCriteria:
+            approval:
+              calculationType: COUNT
+              value: 1
+            type: SERIAL
+            rejection:
+              calculationType: COUNT
+              value: 1
           status: PENDING
-        - errorMessages:
-          - localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-          - localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-          removeDate: 2020-07-11T00:00:00Z
-          originalOwner:
-            name: Michael Michaels
-            id: 2c7180a46faadee4016fb4e018c20642
-            type: IDENTITY
+        - removeDate: 2020-07-11T00:00:00Z
+          timeoutConfig:
+            daysUntilTimeout: 2
+            enabled: true
+            timeoutResult: EXPIRED
+          approverComments:
+          - createdDate: 2024-03-07T05:00:00Z
+            author:
+              identityID: 2c3780a46faadee4016fb4e018c20652
+              name: Allen Albertson
+            comment: Approved for the Q3 project.
+          - createdDate: 2024-03-07T05:00:00Z
+            author:
+              identityID: 2c3780a46faadee4016fb4e018c20652
+              name: Allen Albertson
+            comment: Approved for the Q3 project.
           scheme: MANAGER
+          reviewedBy:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          forwarded: false
+          errorMessages:
+          - localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+          - localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+          originalOwner:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          currentOwners:
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
           currentOwner:
             name: Allen Albertson
             id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-08-23T18:52:57.398Z
           approvalId: 2c9180877b2b6ea4017b2c545f971429
           comment: I approve this request
-          forwarded: false
+          forwardHistory:
+          - forwarderName: William Wilson
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+            modified: 2019-08-23T18:52:57.398Z
+            oldApproverName: Frank Mir
+            newApproverName: Al Volta
+            comment: Forwarding from Frank to Al
+          - forwarderName: William Wilson
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+            modified: 2019-08-23T18:52:57.398Z
+            oldApproverName: Frank Mir
+            newApproverName: Al Volta
+            comment: Forwarding from Frank to Al
+          reviewedByIdentities:
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          startDate: 2020-07-01T00:00:00Z
+          approvalCriteria:
+            approval:
+              calculationType: COUNT
+              value: 1
+            type: SERIAL
+            rejection:
+              calculationType: COUNT
+              value: 1
           status: PENDING
         requestType: GRANT_ACCESS
         created: 2019-08-23T18:40:35.772Z
+        sodViolationId: 2c9180835d2e5168015d32f890ca1581
         preApprovalTriggerDetails:
+          date: 2023-04-11T17:42:25.613Z
           decision: APPROVED
           comment: Access is Approved
           reviewer: John Doe
+        accessRequestPolicyCheckDetails:
+          outcome: PASSED
+        privileged: "true"
         errorMessages:
         - locale: en-US
           localeOrigin: DEFAULT
@@ -4749,11 +5253,20 @@ components:
           uuid: f73d16e9-a038-46c5-b217-1246e15fdbdd
         cancelledRequestDetails:
           owner:
-            name: Support
-            id: 2c9180a46faadee4016fb4e018c20639
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-12-20T09:17:12.192Z
           comment: This request must be cancelled.
+        accessRequestContext:
+          contextAttributes:
+          - attribute: location
+            value: Austin
+            derived: false
+          - attribute: location
+            value: Austin
+            derived: false
         accessRequestId: 2b838de9-db9b-abcf-e646-d4f274ad4238
         form:
           formConditions:
@@ -4776,13 +5289,42 @@ components:
         name: AccessProfile1
         manualWorkItemDetails:
         - originalOwner:
-            name: Michael Michaels
-            id: 2c7180a46faadee4016fb4e018c20642
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
+          currentOwners:
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
           currentOwner:
             name: Allen Albertson
             id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-08-23T18:52:57.398Z
           forwardHistory:
           - forwarderName: William Wilson
@@ -4797,16 +5339,73 @@ components:
             oldApproverName: Frank Mir
             newApproverName: Al Volta
             comment: Forwarding from Frank to Al
+          reviewedBy:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
           forwarded: true
+          reviewedByIdentities:
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
           status: PENDING
         - originalOwner:
-            name: Michael Michaels
-            id: 2c7180a46faadee4016fb4e018c20642
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
+          currentOwners:
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
           currentOwner:
             name: Allen Albertson
             id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-08-23T18:52:57.398Z
           forwardHistory:
           - forwarderName: William Wilson
@@ -4821,7 +5420,35 @@ components:
             oldApproverName: Frank Mir
             newApproverName: Al Volta
             comment: Forwarding from Frank to Al
+          reviewedBy:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
           forwarded: true
+          reviewedByIdentities:
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
           status: PENDING
         jitDetails:
         - attributeValues:
@@ -4832,6 +5459,9 @@ components:
           - "CN=Engineering,OU=Groups,DC=example,DC=com"
           attributeName: groups
           applicationId: 2c9180835d2e5168015d32f890ca1581
+        sodPoliciesViolated:
+        - key: ""
+        - key: ""
         startDate: 2019-10-21T00:00:00Z
       properties:
         id:
@@ -4856,7 +5486,7 @@ components:
           nullable: true
           type: string
         cancelledRequestDetails:
-          $ref: '#/components/schemas/RequestedItemStatus_cancelledRequestDetails'
+          $ref: '#/components/schemas/CancelledRequestDetails'
         errorMessages:
           description: "List of list of localized error messages, if any, encountered\
             \ during the approval/provisioning process."
@@ -4916,13 +5546,13 @@ components:
           example: HUMAN
           type: string
         requesterComment:
-          $ref: '#/components/schemas/RequestedItemStatus_requesterComment'
+          $ref: '#/components/schemas/CommentDto'
         sodViolationContext:
-          $ref: '#/components/schemas/RequestedItemStatus_sodViolationContext'
+          $ref: '#/components/schemas/SodViolationContextCheckCompleted'
         provisioningDetails:
-          $ref: '#/components/schemas/RequestedItemStatus_provisioningDetails'
+          $ref: '#/components/schemas/ProvisioningDetails'
         preApprovalTriggerDetails:
-          $ref: '#/components/schemas/RequestedItemStatus_preApprovalTriggerDetails'
+          $ref: '#/components/schemas/PreApprovalTriggerDetails'
         accessRequestPhases:
           description: "A list of Phases that the Access Request has gone through\
             \ in order, to help determine the status of the request."
@@ -4988,6 +5618,30 @@ components:
           type: array
         form:
           $ref: '#/components/schemas/RequestedItemStatus_form'
+        sodViolationId:
+          description: "ID of the separation of duties (SoD) violation record of this\
+            \ request item, if any."
+          example: 2c9180835d2e5168015d32f890ca1581
+          nullable: true
+          type: string
+        sodPoliciesViolated:
+          description: "Separation of duties (SoD) policies that this request item\
+            \ violates, if any."
+          items:
+            additionalProperties: true
+            type: object
+          nullable: true
+          type: array
+        accessRequestPolicyCheckDetails:
+          $ref: '#/components/schemas/RequestedItemStatus_accessRequestPolicyCheckDetails'
+        accessRequestContext:
+          $ref: '#/components/schemas/AccessRequestContext'
+        privileged:
+          description: "Indicates whether the requested access item is privileged,\
+            \ if known."
+          example: "true"
+          nullable: true
+          type: string
       title: Requested Item Status
       type: object
     AccessRequestAdminItemStatus:
@@ -4996,8 +5650,20 @@ components:
           name: William Wilson
           id: 2c9180835d191a86015d28455b4b232a
           type: IDENTITY
+        requestedAccounts:
+        - accountId: "CN=Glen 067da3248e914,OU=YOUROU,OU=org-data-service,DC=YOURDC,DC=local"
+          name: Glen.067da3248e914
+          accountUuid: "{fab7119e-004f-4822-9c33-b8d570d6c6a6}"
+          sourceName: Multi Account AD source name
+          type: IDENTITY
+        - accountId: "CN=Glen 067da3248e914,OU=YOUROU,OU=org-data-service,DC=YOURDC,DC=local"
+          name: Glen.067da3248e914
+          accountUuid: "{fab7119e-004f-4822-9c33-b8d570d6c6a6}"
+          sourceName: Multi Account AD source name
+          type: IDENTITY
         cancelable: true
         reauthorizationRequired: true
+        privilegeLevel: High
         requesterComment:
           created: 2017-07-11T18:45:37.098Z
           author:
@@ -5039,60 +5705,253 @@ components:
           key1: value1
           key2: value2
         approvalDetails:
-        - errorMessages:
-          - localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-          - localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-          removeDate: 2020-07-11T00:00:00Z
-          originalOwner:
-            name: Michael Michaels
-            id: 2c7180a46faadee4016fb4e018c20642
-            type: IDENTITY
+        - removeDate: 2020-07-11T00:00:00Z
+          timeoutConfig:
+            daysUntilTimeout: 2
+            enabled: true
+            timeoutResult: EXPIRED
+          approverComments:
+          - createdDate: 2024-03-07T05:00:00Z
+            author:
+              identityID: 2c3780a46faadee4016fb4e018c20652
+              name: Allen Albertson
+            comment: Approved for the Q3 project.
+          - createdDate: 2024-03-07T05:00:00Z
+            author:
+              identityID: 2c3780a46faadee4016fb4e018c20652
+              name: Allen Albertson
+            comment: Approved for the Q3 project.
           scheme: MANAGER
+          reviewedBy:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          forwarded: false
+          errorMessages:
+          - localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+          - localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+          originalOwner:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          currentOwners:
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
           currentOwner:
             name: Allen Albertson
             id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-08-23T18:52:57.398Z
           approvalId: 2c9180877b2b6ea4017b2c545f971429
           comment: I approve this request
-          forwarded: false
+          forwardHistory:
+          - forwarderName: William Wilson
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+            modified: 2019-08-23T18:52:57.398Z
+            oldApproverName: Frank Mir
+            newApproverName: Al Volta
+            comment: Forwarding from Frank to Al
+          - forwarderName: William Wilson
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+            modified: 2019-08-23T18:52:57.398Z
+            oldApproverName: Frank Mir
+            newApproverName: Al Volta
+            comment: Forwarding from Frank to Al
+          reviewedByIdentities:
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          startDate: 2020-07-01T00:00:00Z
+          approvalCriteria:
+            approval:
+              calculationType: COUNT
+              value: 1
+            type: SERIAL
+            rejection:
+              calculationType: COUNT
+              value: 1
           status: PENDING
-        - errorMessages:
-          - localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-          - localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-          removeDate: 2020-07-11T00:00:00Z
-          originalOwner:
-            name: Michael Michaels
-            id: 2c7180a46faadee4016fb4e018c20642
-            type: IDENTITY
+        - removeDate: 2020-07-11T00:00:00Z
+          timeoutConfig:
+            daysUntilTimeout: 2
+            enabled: true
+            timeoutResult: EXPIRED
+          approverComments:
+          - createdDate: 2024-03-07T05:00:00Z
+            author:
+              identityID: 2c3780a46faadee4016fb4e018c20652
+              name: Allen Albertson
+            comment: Approved for the Q3 project.
+          - createdDate: 2024-03-07T05:00:00Z
+            author:
+              identityID: 2c3780a46faadee4016fb4e018c20652
+              name: Allen Albertson
+            comment: Approved for the Q3 project.
           scheme: MANAGER
+          reviewedBy:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          forwarded: false
+          errorMessages:
+          - localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+          - localeOrigin: DEFAULT
+            text: The request was syntactically correct but its content is semantically
+              invalid.
+            locale: en-US
+          originalOwner:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
+          currentOwners:
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
           currentOwner:
             name: Allen Albertson
             id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-08-23T18:52:57.398Z
           approvalId: 2c9180877b2b6ea4017b2c545f971429
           comment: I approve this request
-          forwarded: false
+          forwardHistory:
+          - forwarderName: William Wilson
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+            modified: 2019-08-23T18:52:57.398Z
+            oldApproverName: Frank Mir
+            newApproverName: Al Volta
+            comment: Forwarding from Frank to Al
+          - forwarderName: William Wilson
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+            modified: 2019-08-23T18:52:57.398Z
+            oldApproverName: Frank Mir
+            newApproverName: Al Volta
+            comment: Forwarding from Frank to Al
+          reviewedByIdentities:
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          startDate: 2020-07-01T00:00:00Z
+          approvalCriteria:
+            approval:
+              calculationType: COUNT
+              value: 1
+            type: SERIAL
+            rejection:
+              calculationType: COUNT
+              value: 1
           status: PENDING
         requestType: GRANT_ACCESS
         created: 2019-08-23T18:40:35.772Z
+        sodViolationId: 2c9180835d2e5168015d32f890ca1581
         preApprovalTriggerDetails:
+          date: 2023-04-11T17:42:25.613Z
           decision: APPROVED
           comment: Access is Approved
           reviewer: John Doe
+        accessRequestPolicyCheckDetails:
+          outcome: PASSED
+        privileged: "true"
         errorMessages:
         - locale: en-US
           localeOrigin: DEFAULT
@@ -5172,11 +6031,20 @@ components:
           uuid: f73d16e9-a038-46c5-b217-1246e15fdbdd
         cancelledRequestDetails:
           owner:
-            name: Support
-            id: 2c9180a46faadee4016fb4e018c20639
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-12-20T09:17:12.192Z
           comment: This request must be cancelled.
+        accessRequestContext:
+          contextAttributes:
+          - attribute: location
+            value: Austin
+            derived: false
+          - attribute: location
+            value: Austin
+            derived: false
         accessRequestId: 2b838de9-db9b-abcf-e646-d4f274ad4238
         form:
           formConditions:
@@ -5199,13 +6067,42 @@ components:
         name: AccessProfile1
         manualWorkItemDetails:
         - originalOwner:
-            name: Michael Michaels
-            id: 2c7180a46faadee4016fb4e018c20642
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
+          currentOwners:
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
           currentOwner:
             name: Allen Albertson
             id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-08-23T18:52:57.398Z
           forwardHistory:
           - forwarderName: William Wilson
@@ -5220,16 +6117,73 @@ components:
             oldApproverName: Frank Mir
             newApproverName: Al Volta
             comment: Forwarding from Frank to Al
+          reviewedBy:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
           forwarded: true
+          reviewedByIdentities:
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
           status: PENDING
         - originalOwner:
-            name: Michael Michaels
-            id: 2c7180a46faadee4016fb4e018c20642
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
+          currentOwners:
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
+          - members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+              email: allen.albertson@example.com
+            name: Finance Approvers
+            id: 2c9180835d2e5168015d32f890ca1581
+            serialOrder: 0
+            type: GOVERNANCE_GROUP
           currentOwner:
             name: Allen Albertson
             id: 2c3780a46faadee4016fb4e018c20652
             type: IDENTITY
+            email: allen.albertson@example.com
           modified: 2019-08-23T18:52:57.398Z
           forwardHistory:
           - forwarderName: William Wilson
@@ -5244,8 +6198,48 @@ components:
             oldApproverName: Frank Mir
             newApproverName: Al Volta
             comment: Forwarding from Frank to Al
+          reviewedBy:
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+            email: allen.albertson@example.com
           forwarded: true
+          reviewedByIdentities:
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
+          - decision: PENDING
+            members:
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            - name: Allen Albertson
+              id: 2c3780a46faadee4016fb4e018c20652
+              type: IDENTITY
+            name: Allen Albertson
+            id: 2c3780a46faadee4016fb4e018c20652
+            type: IDENTITY
           status: PENDING
+        jitDetails:
+        - attributeValues:
+          - "CN=Engineering,OU=Groups,DC=example,DC=com"
+          attributeName: groups
+          applicationId: 2c9180835d2e5168015d32f890ca1581
+        - attributeValues:
+          - "CN=Engineering,OU=Groups,DC=example,DC=com"
+          attributeName: groups
+          applicationId: 2c9180835d2e5168015d32f890ca1581
+        sodPoliciesViolated:
+        - key: ""
+        - key: ""
         startDate: 2019-10-21T00:00:00Z
       properties:
         id:
@@ -5270,7 +6264,7 @@ components:
           nullable: true
           type: string
         cancelledRequestDetails:
-          $ref: '#/components/schemas/RequestedItemStatus_cancelledRequestDetails'
+          $ref: '#/components/schemas/CancelledRequestDetails'
         errorMessages:
           description: "List of localized error messages, if any, encountered during\
             \ the approval/provisioning process."
@@ -5330,13 +6324,13 @@ components:
           example: HUMAN
           type: string
         requesterComment:
-          $ref: '#/components/schemas/RequestedItemStatus_requesterComment'
+          $ref: '#/components/schemas/CommentDto'
         sodViolationContext:
-          $ref: '#/components/schemas/RequestedItemStatus_sodViolationContext'
+          $ref: '#/components/schemas/SodViolationContextCheckCompleted'
         provisioningDetails:
-          $ref: '#/components/schemas/RequestedItemStatus_provisioningDetails'
+          $ref: '#/components/schemas/ProvisioningDetails'
         preApprovalTriggerDetails:
-          $ref: '#/components/schemas/RequestedItemStatus_preApprovalTriggerDetails'
+          $ref: '#/components/schemas/PreApprovalTriggerDetails'
         accessRequestPhases:
           description: "A list of Phases that the Access Request has gone through\
             \ in order, to help determine the status of the request."
@@ -5387,6 +6381,50 @@ components:
           type: object
         form:
           $ref: '#/components/schemas/RequestedItemStatus_form'
+        sodViolationId:
+          description: "ID of the separation of duties (SoD) violation record of this\
+            \ request item, if any."
+          example: 2c9180835d2e5168015d32f890ca1581
+          nullable: true
+          type: string
+        sodPoliciesViolated:
+          description: "Separation of duties (SoD) policies that this request item\
+            \ violates, if any."
+          items:
+            additionalProperties: true
+            type: object
+          nullable: true
+          type: array
+        accessRequestPolicyCheckDetails:
+          $ref: '#/components/schemas/RequestedItemStatus_accessRequestPolicyCheckDetails'
+        accessRequestContext:
+          $ref: '#/components/schemas/AccessRequestContext'
+        privileged:
+          description: "Indicates whether the requested access item is privileged,\
+            \ if known."
+          example: "true"
+          nullable: true
+          type: string
+        requestedAccounts:
+          description: "The accounts selected for the access to be provisioned on,\
+            \ in case the requested-for identity has multiple accounts on one or more\
+            \ sources."
+          items:
+            $ref: '#/components/schemas/RequestedAccountRef'
+          nullable: true
+          type: array
+        privilegeLevel:
+          description: "The privilege level of the requested access item, if applicable."
+          example: High
+          nullable: true
+          type: string
+        jitDetails:
+          description: "JIT (Just-In-Time) details for the requested access item,\
+            \ if applicable."
+          items:
+            $ref: '#/components/schemas/EntitlementStateSnapshotJitDetail'
+          nullable: true
+          type: array
       title: Access Request Admin Item Status
       type: object
     BulkApproveAccessRequest:
@@ -5413,6 +6451,29 @@ components:
       - approvalIds
       - comment
       title: Bulk Approve Access Request
+      type: object
+    OwnerDto:
+      description: Owner's identity.
+      example:
+        name: Support
+        id: 2c9180a46faadee4016fb4e018c20639
+        type: IDENTITY
+      properties:
+        type:
+          description: Owner's DTO type.
+          enum:
+          - IDENTITY
+          example: IDENTITY
+          type: string
+        id:
+          description: Owner's identity ID.
+          example: 2c9180a46faadee4016fb4e018c20639
+          type: string
+        name:
+          description: Owner's name.
+          example: Support
+          type: string
+      title: Owner Dto
       type: object
     IdentityEntitlementDetailsEntitlementDto:
       example:
@@ -5581,11 +6642,16 @@ components:
       type: object
     getAccessRequestConfigV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getAccessRequestConfigV1_429_response:
       example:
@@ -5595,107 +6661,167 @@ components:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
       type: object
-    EntitlementAccessRequestConfig_maxPermittedAccessDuration:
-      description: The maximum duration for which the access is permitted.
+    AccessRequestConfig_2_sodConfig:
+      description: Separation of Duties (SoD) request-blocking configuration. This
+        object is omitted when it is not set or when the SoD blocking feature is not
+        enabled for the tenant.
       example:
-        value: 5
-        timeUnit: DAYS
-      nullable: true
+        blockRequestOnISCViolations: false
+        blockRequestOnARMViolations: false
+        blockRequestOnSAPGRCViolations: false
       properties:
-        value:
-          description: The numeric value of the duration.
-          example: 5
-          format: int32
-          type: integer
-        timeUnit:
-          description: The time unit for the duration.
-          enum:
-          - HOURS
-          - DAYS
-          - WEEKS
-          - MONTHS
-          example: DAYS
-          type: string
+        blockRequestOnISCViolations:
+          default: false
+          description: "If this is true, access requests that cause an Identity Security\
+            \ Cloud SoD policy violation are blocked."
+          example: false
+          type: boolean
+        blockRequestOnARMViolations:
+          default: false
+          description: "If this is true, access requests that cause an Access Risk\
+            \ Management (ARM) SoD violation are blocked."
+          example: false
+          type: boolean
+        blockRequestOnSAPGRCViolations:
+          default: false
+          description: "If this is true, access requests that cause an SAP GRC SoD\
+            \ violation are blocked."
+          example: false
+          type: boolean
       type: object
-    ApprovalStatusDto_originalOwner:
-      description: Identity of orginal approval owner.
-      example:
-        name: Michael Michaels
-        id: 2c7180a46faadee4016fb4e018c20642
-        type: IDENTITY
-      properties:
-        type:
-          description: DTO type of original approval owner's identity.
-          enum:
-          - GOVERNANCE_GROUP
-          - IDENTITY
-          example: IDENTITY
-          type: string
-        id:
-          description: ID of original approval owner's identity.
-          example: 2c7180a46faadee4016fb4e018c20642
-          type: string
-        name:
-          description: Display name of original approval owner.
-          example: Michael Michaels
-          type: string
-      type: object
-    ApprovalStatusDto_currentOwner:
-      allOf:
-      - $ref: '#/components/schemas/AccessItemReviewedBy'
-      - nullable: true
+    ApprovalDecisionReference_members_inner:
       example:
         name: Allen Albertson
         id: 2c3780a46faadee4016fb4e018c20652
         type: IDENTITY
-    ManualWorkItemDetails_originalOwner:
-      description: "Identity of original work item owner, if the work item has been\
-        \ forwarded."
-      example:
-        name: Michael Michaels
-        id: 2c7180a46faadee4016fb4e018c20642
-        type: IDENTITY
-      nullable: true
       properties:
         type:
-          description: DTO type of original work item owner's identity.
-          enum:
-          - GOVERNANCE_GROUP
-          - IDENTITY
+          description: Type of the member.
           example: IDENTITY
           type: string
         id:
-          description: ID of original work item owner's identity.
-          example: 2c7180a46faadee4016fb4e018c20642
-          type: string
-        name:
-          description: Display name of original work item owner.
-          example: Michael Michaels
-          type: string
-      type: object
-    ManualWorkItemDetails_currentOwner:
-      description: Identity of current work item owner.
-      example:
-        name: Allen Albertson
-        id: 2c3780a46faadee4016fb4e018c20652
-        type: IDENTITY
-      nullable: true
-      properties:
-        type:
-          description: DTO type of current work item owner's identity.
-          enum:
-          - GOVERNANCE_GROUP
-          - IDENTITY
-          example: IDENTITY
-          type: string
-        id:
-          description: ID of current work item owner's identity.
+          description: ID of the member.
           example: 2c3780a46faadee4016fb4e018c20652
           type: string
         name:
-          description: Display name of current work item owner.
+          description: Display name of the member.
           example: Allen Albertson
           type: string
+      type: object
+    ApprovalStatusDto_approverComments_inner_author:
+      description: Author of the comment.
+      example:
+        identityID: 2c3780a46faadee4016fb4e018c20652
+        name: Allen Albertson
+      properties:
+        identityID:
+          description: Identity ID of the author.
+          example: 2c3780a46faadee4016fb4e018c20652
+          type: string
+        name:
+          description: Display name of the author.
+          example: Allen Albertson
+          type: string
+      type: object
+    ApprovalStatusDto_approverComments_inner:
+      example:
+        createdDate: 2024-03-07T05:00:00Z
+        author:
+          identityID: 2c3780a46faadee4016fb4e018c20652
+          name: Allen Albertson
+        comment: Approved for the Q3 project.
+      properties:
+        comment:
+          description: The comment text.
+          example: Approved for the Q3 project.
+          type: string
+        author:
+          $ref: '#/components/schemas/ApprovalStatusDto_approverComments_inner_author'
+        createdDate:
+          description: When the comment was added.
+          example: 2024-03-07T05:00:00Z
+          format: date-time
+          type: string
+      type: object
+    ApprovalStatusDto_timeoutConfig:
+      description: "Timeout configuration of the approval step, when the approval\
+        \ is handled by the generic approvals service."
+      example:
+        daysUntilTimeout: 2
+        enabled: true
+        timeoutResult: EXPIRED
+      nullable: true
+      properties:
+        enabled:
+          default: false
+          description: Indicates if timeout is enabled.
+          example: true
+          type: boolean
+        daysUntilTimeout:
+          description: Number of days until the approval request times out.
+          example: 2
+          format: int64
+          type: integer
+        timeoutResult:
+          description: Result of the approval when it times out.
+          example: EXPIRED
+          type: string
+      type: object
+    ApprovalStatusDto_approvalCriteria_approval:
+      description: Criteria for approval.
+      example:
+        calculationType: COUNT
+        value: 1
+      nullable: true
+      properties:
+        calculationType:
+          description: How the value is calculated.
+          example: COUNT
+          type: string
+        value:
+          description: Number or percentage of approvers needed.
+          example: 1
+          format: int64
+          type: integer
+      type: object
+    ApprovalStatusDto_approvalCriteria_rejection:
+      description: Criteria for rejection.
+      example:
+        calculationType: COUNT
+        value: 1
+      nullable: true
+      properties:
+        calculationType:
+          description: How the value is calculated.
+          example: COUNT
+          type: string
+        value:
+          description: Number or percentage of rejecters needed.
+          example: 1
+          format: int64
+          type: integer
+      type: object
+    ApprovalStatusDto_approvalCriteria:
+      description: "Criteria that decide when the approval step is approved or rejected,\
+        \ when the approval is handled by the generic approvals service."
+      example:
+        approval:
+          calculationType: COUNT
+          value: 1
+        type: SERIAL
+        rejection:
+          calculationType: COUNT
+          value: 1
+      nullable: true
+      properties:
+        type:
+          description: Type of the approval criteria.
+          example: SERIAL
+          type: string
+        approval:
+          $ref: '#/components/schemas/ApprovalStatusDto_approvalCriteria_approval'
+        rejection:
+          $ref: '#/components/schemas/ApprovalStatusDto_approvalCriteria_rejection'
       type: object
     CommentDto_author:
       description: Author of the comment
@@ -5767,17 +6893,38 @@ components:
         rightCriteria:
           $ref: '#/components/schemas/SodViolationContext_conflictingAccessCriteria_leftCriteria'
       type: object
-    RequestedItemStatus_cancelledRequestDetails:
-      allOf:
-      - $ref: '#/components/schemas/CancelledRequestDetails'
-      - nullable: true
+    Context_Attribute_Dto_value:
+      description: The value of the attribute. This can be either a string or a multi-valued
+        string.
+      example: Austin
+      oneOf:
+      - example: Austin
+        type: string
+      - example:
+        - Austin
+        - Houston
+        items:
+          type: string
+        type: array
+    Context_Attribute_Dto:
       example:
-        owner:
-          name: Support
-          id: 2c9180a46faadee4016fb4e018c20639
-          type: IDENTITY
-        modified: 2019-12-20T09:17:12.192Z
-        comment: This request must be cancelled.
+        attribute: location
+        value: Austin
+        derived: false
+      properties:
+        attribute:
+          description: The name of the attribute.
+          example: location
+          type: string
+        value:
+          $ref: '#/components/schemas/Context_Attribute_Dto_value'
+        derived:
+          default: false
+          description: True if the attribute was derived.
+          example: false
+          type: boolean
+      title: Context Attribute Dto
+      type: object
     RequestedItemStatus_requestedFor:
       description: "Identity access was requested for. For machine identity requests,\
         \ `type` is `MACHINE_IDENTITY` and `id` is the machine identity id."
@@ -5803,107 +6950,6 @@ components:
           example: William Wilson
           type: string
       type: object
-    RequestedItemStatus_requesterComment:
-      allOf:
-      - $ref: '#/components/schemas/CommentDto'
-      - description: The requester's comment.
-        nullable: true
-      example:
-        created: 2017-07-11T18:45:37.098Z
-        author:
-          name: john.doe
-          id: 2c9180847e25f377017e2ae8cae4650b
-          type: IDENTITY
-        comment: This is a comment.
-    RequestedItemStatus_sodViolationContext:
-      allOf:
-      - $ref: '#/components/schemas/SodViolationContextCheckCompleted'
-      - description: The details of the SOD violations for the associated approval.
-        nullable: true
-      example:
-        violationCheckResult:
-          clientMetadata:
-            requestedAppName: test-app
-            requestedAppId: 2c91808f7892918f0178b78da4a305a1
-          violationContexts:
-          - conflictingAccessCriteria:
-              leftCriteria:
-                criteriaList:
-                - existing: true
-                  name: My HR Entitlement
-                  id: 2c918085771e9d3301773b3cb66f6398
-                  type: IDENTITY
-                - existing: true
-                  name: My HR Entitlement
-                  id: 2c918085771e9d3301773b3cb66f6398
-                  type: IDENTITY
-              rightCriteria:
-                criteriaList:
-                - existing: true
-                  name: My HR Entitlement
-                  id: 2c918085771e9d3301773b3cb66f6398
-                  type: IDENTITY
-                - existing: true
-                  name: My HR Entitlement
-                  id: 2c918085771e9d3301773b3cb66f6398
-                  type: IDENTITY
-            policy:
-              name: Business SOD Policy
-              id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
-              type: SOD_POLICY
-          - conflictingAccessCriteria:
-              leftCriteria:
-                criteriaList:
-                - existing: true
-                  name: My HR Entitlement
-                  id: 2c918085771e9d3301773b3cb66f6398
-                  type: IDENTITY
-                - existing: true
-                  name: My HR Entitlement
-                  id: 2c918085771e9d3301773b3cb66f6398
-                  type: IDENTITY
-              rightCriteria:
-                criteriaList:
-                - existing: true
-                  name: My HR Entitlement
-                  id: 2c918085771e9d3301773b3cb66f6398
-                  type: IDENTITY
-                - existing: true
-                  name: My HR Entitlement
-                  id: 2c918085771e9d3301773b3cb66f6398
-                  type: IDENTITY
-            policy:
-              name: Business SOD Policy
-              id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
-              type: SOD_POLICY
-          violatedPolicies:
-          - name: Business SOD Policy
-            id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
-            type: SOD_POLICY
-          - name: Business SOD Policy
-            id: 0f11f2a4-7c94-4bf3-a2bd-742580fe3bde
-            type: SOD_POLICY
-          message:
-            localeOrigin: DEFAULT
-            text: The request was syntactically correct but its content is semantically
-              invalid.
-            locale: en-US
-        state: SUCCESS
-        uuid: f73d16e9-a038-46c5-b217-1246e15fdbdd
-    RequestedItemStatus_provisioningDetails:
-      allOf:
-      - $ref: '#/components/schemas/ProvisioningDetails'
-      - nullable: true
-      example:
-        orderedSubPhaseReferences: manualWorkItemDetails
-    RequestedItemStatus_preApprovalTriggerDetails:
-      allOf:
-      - $ref: '#/components/schemas/PreApprovalTriggerDetails'
-      - nullable: true
-      example:
-        decision: APPROVED
-        comment: Access is Approved
-        reviewer: John Doe
     RequestedItemStatus_form:
       allOf:
       - $ref: '#/components/schemas/AccessRequestItemForm'
@@ -5928,3 +6974,15 @@ components:
         formElements:
         - id: 00000000-0000-0000-0000-000000000000
           elementType: TEXT
+    RequestedItemStatus_accessRequestPolicyCheckDetails:
+      description: "Result of the access request policy check for this item, if a\
+        \ policy check ran."
+      example:
+        outcome: PASSED
+      nullable: true
+      properties:
+        outcome:
+          description: Outcome of the policy check.
+          example: PASSED
+          type: string
+      type: object

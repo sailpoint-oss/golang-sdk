@@ -19,10 +19,10 @@ var _ MappedNullable = &RequestedItemAccountSelections{}
 
 // RequestedItemAccountSelections struct for RequestedItemAccountSelections
 type RequestedItemAccountSelections struct {
-	// The description for this requested item
-	Description *string `json:"description,omitempty"`
+	// The description for this requested item. Null when the item has no description.
+	Description NullableString `json:"description,omitempty"`
 	// This field indicates if account selections are not allowed for this requested item. * If true, this field indicates that account selections will not be available for this item and identity combination. In this case, no account selections should be provided in the access request for this item and identity combination, irrespective of whether the identity has single or multiple accounts on a source. * An example is where a user is requesting an access profile that is already assigned to one of their accounts. * For machine identities, this can be true with reason `NO_ACCOUNT_ON_SOURCE` when the machine has no account on a requested source. Empty `sources[].accounts` on the accounts-selection response is valid in that blocked case; submitting empty accounts on create is not valid. 
-	AccountsSelectionBlocked *bool `json:"accountsSelectionBlocked,omitempty"`
+	AccountsSelectionBlockedForItem *bool `json:"accountsSelectionBlockedForItem,omitempty"`
 	// If account selections are not allowed for an item, this field will denote the reason. * `ACCESS_PROFILE_ALREADY_ASSIGNED_TO_AN_ACCOUNT` - access profile already assigned on an account. * `NO_ACCOUNT_ON_SOURCE` - no account found on at least one requested source (only for machine identities). 
 	AccountsSelectionBlockedReason NullableString `json:"accountsSelectionBlockedReason,omitempty"`
 	// The type of the item being requested.
@@ -44,8 +44,8 @@ type _RequestedItemAccountSelections RequestedItemAccountSelections
 // will change when the set of required properties is changed
 func NewRequestedItemAccountSelections() *RequestedItemAccountSelections {
 	this := RequestedItemAccountSelections{}
-	var accountsSelectionBlocked bool = false
-	this.AccountsSelectionBlocked = &accountsSelectionBlocked
+	var accountsSelectionBlockedForItem bool = false
+	this.AccountsSelectionBlockedForItem = &accountsSelectionBlockedForItem
 	return &this
 }
 
@@ -54,73 +54,83 @@ func NewRequestedItemAccountSelections() *RequestedItemAccountSelections {
 // but it doesn't guarantee that properties required by API are set
 func NewRequestedItemAccountSelectionsWithDefaults() *RequestedItemAccountSelections {
 	this := RequestedItemAccountSelections{}
-	var accountsSelectionBlocked bool = false
-	this.AccountsSelectionBlocked = &accountsSelectionBlocked
+	var accountsSelectionBlockedForItem bool = false
+	this.AccountsSelectionBlockedForItem = &accountsSelectionBlockedForItem
 	return &this
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RequestedItemAccountSelections) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RequestedItemAccountSelections) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *RequestedItemAccountSelections) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *RequestedItemAccountSelections) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *RequestedItemAccountSelections) SetDescriptionNil() {
+	o.Description.Set(nil)
 }
 
-// GetAccountsSelectionBlocked returns the AccountsSelectionBlocked field value if set, zero value otherwise.
-func (o *RequestedItemAccountSelections) GetAccountsSelectionBlocked() bool {
-	if o == nil || IsNil(o.AccountsSelectionBlocked) {
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *RequestedItemAccountSelections) UnsetDescription() {
+	o.Description.Unset()
+}
+
+// GetAccountsSelectionBlockedForItem returns the AccountsSelectionBlockedForItem field value if set, zero value otherwise.
+func (o *RequestedItemAccountSelections) GetAccountsSelectionBlockedForItem() bool {
+	if o == nil || IsNil(o.AccountsSelectionBlockedForItem) {
 		var ret bool
 		return ret
 	}
-	return *o.AccountsSelectionBlocked
+	return *o.AccountsSelectionBlockedForItem
 }
 
-// GetAccountsSelectionBlockedOk returns a tuple with the AccountsSelectionBlocked field value if set, nil otherwise
+// GetAccountsSelectionBlockedForItemOk returns a tuple with the AccountsSelectionBlockedForItem field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RequestedItemAccountSelections) GetAccountsSelectionBlockedOk() (*bool, bool) {
-	if o == nil || IsNil(o.AccountsSelectionBlocked) {
+func (o *RequestedItemAccountSelections) GetAccountsSelectionBlockedForItemOk() (*bool, bool) {
+	if o == nil || IsNil(o.AccountsSelectionBlockedForItem) {
 		return nil, false
 	}
-	return o.AccountsSelectionBlocked, true
+	return o.AccountsSelectionBlockedForItem, true
 }
 
-// HasAccountsSelectionBlocked returns a boolean if a field has been set.
-func (o *RequestedItemAccountSelections) HasAccountsSelectionBlocked() bool {
-	if o != nil && !IsNil(o.AccountsSelectionBlocked) {
+// HasAccountsSelectionBlockedForItem returns a boolean if a field has been set.
+func (o *RequestedItemAccountSelections) HasAccountsSelectionBlockedForItem() bool {
+	if o != nil && !IsNil(o.AccountsSelectionBlockedForItem) {
 		return true
 	}
 
 	return false
 }
 
-// SetAccountsSelectionBlocked gets a reference to the given bool and assigns it to the AccountsSelectionBlocked field.
-func (o *RequestedItemAccountSelections) SetAccountsSelectionBlocked(v bool) {
-	o.AccountsSelectionBlocked = &v
+// SetAccountsSelectionBlockedForItem gets a reference to the given bool and assigns it to the AccountsSelectionBlockedForItem field.
+func (o *RequestedItemAccountSelections) SetAccountsSelectionBlockedForItem(v bool) {
+	o.AccountsSelectionBlockedForItem = &v
 }
 
 // GetAccountsSelectionBlockedReason returns the AccountsSelectionBlockedReason field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -303,11 +313,11 @@ func (o RequestedItemAccountSelections) MarshalJSON() ([]byte, error) {
 
 func (o RequestedItemAccountSelections) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
-	if !IsNil(o.AccountsSelectionBlocked) {
-		toSerialize["accountsSelectionBlocked"] = o.AccountsSelectionBlocked
+	if !IsNil(o.AccountsSelectionBlockedForItem) {
+		toSerialize["accountsSelectionBlockedForItem"] = o.AccountsSelectionBlockedForItem
 	}
 	if o.AccountsSelectionBlockedReason.IsSet() {
 		toSerialize["accountsSelectionBlockedReason"] = o.AccountsSelectionBlockedReason.Get()
@@ -347,7 +357,7 @@ func (o *RequestedItemAccountSelections) UnmarshalJSON(data []byte) (err error) 
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "description")
-		delete(additionalProperties, "accountsSelectionBlocked")
+		delete(additionalProperties, "accountsSelectionBlockedForItem")
 		delete(additionalProperties, "accountsSelectionBlockedReason")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "id")

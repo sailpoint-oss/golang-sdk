@@ -32,6 +32,7 @@ This API is currently in an experimental state. The API is subject to change bas
 :::
 Declassify source's all accounts
 Use this API to declassify all the accounts from a source.
+The API returns 404 when the source has no machine account classification configuration.
 A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
 
 [API Spec](https://developer.sailpoint.com/docs/api/send-declassify-machine-account-from-source-v-1)

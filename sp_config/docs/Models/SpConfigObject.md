@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **ObjectType** | Pointer to **string** | Object type the configuration is for. | [optional] 
 **ReferenceExtractors** | Pointer to **[]string** | List of JSON paths within an exported object of this type, representing references that must be resolved. | [optional] 
 **SignatureRequired** | Pointer to **bool** | Indicates whether this type of object will be JWS signed and cannot be modified before import. | [optional] [default to false]
+**InternalImportAllowed** | Pointer to **bool** | Indicates whether internal import is allowed for this object type. | [optional] [default to false]
 **AlwaysResolveById** | Pointer to **bool** | Indicates whether this object type must be always be resolved by ID. | [optional] [default to false]
 **LegacyObject** | Pointer to **bool** | Indicates whether this is a legacy object. | [optional] [default to false]
 **OnePerTenant** | Pointer to **bool** | Indicates whether there is only one object of this type. | [optional] [default to false]
@@ -127,6 +128,31 @@ SetSignatureRequired sets SignatureRequired field to given value.
 `func (o *SpConfigObject) HasSignatureRequired() bool`
 
 HasSignatureRequired returns a boolean if a field has been set.
+
+### GetInternalImportAllowed
+
+`func (o *SpConfigObject) GetInternalImportAllowed() bool`
+
+GetInternalImportAllowed returns the InternalImportAllowed field if non-nil, zero value otherwise.
+
+### GetInternalImportAllowedOk
+
+`func (o *SpConfigObject) GetInternalImportAllowedOk() (*bool, bool)`
+
+GetInternalImportAllowedOk returns a tuple with the InternalImportAllowed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInternalImportAllowed
+
+`func (o *SpConfigObject) SetInternalImportAllowed(v bool)`
+
+SetInternalImportAllowed sets InternalImportAllowed field to given value.
+
+### HasInternalImportAllowed
+
+`func (o *SpConfigObject) HasInternalImportAllowed() bool`
+
+HasInternalImportAllowed returns a boolean if a field has been set.
 
 ### GetAlwaysResolveById
 

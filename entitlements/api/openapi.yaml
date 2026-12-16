@@ -414,9 +414,22 @@ paths:
         "400":
           content:
             application/json:
+              examples:
+                "400.1.404 Referenced object not found":
+                  description: Response when no account has the given ID
+                  value:
+                    detailCode: 400.1.404 Referenced object not found
+                    trackingId: 1ea1adcb84da4dcb890145e05745774e
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Referenced account "ef38f94347e94562b5bb8424a56397d8"
+                        was not found.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+          description: Client Error - Returned if the request is invalid. This API
+            returns 400 (not 404) with detail code "400.1.404 Referenced object not
+            found" when no account has the given ID.
         "401":
           content:
             application/json:
@@ -442,24 +455,6 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
         "429":
           content:
             application/json:
@@ -500,6 +495,9 @@ paths:
 
 
         The number of entitlements to update is limited to 50 items maximum.
+
+
+        IDs that do not match an entitlement are skipped. The call still returns 204.
 
 
         The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard.
@@ -1121,7 +1119,8 @@ paths:
                 items:
                   $ref: '#/components/schemas/EntitlementV2'
                 type: array
-          description: List of entitlements parents from an entitlement
+          description: List of entitlements parents from an entitlement. An empty
+            list is returned when no entitlement has the given ID.
         "400":
           content:
             application/json:
@@ -1156,21 +1155,11 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found - Returned when data segmentation is enabled and
+            the entitlement is not visible to the caller. An unknown ID returns 200
+            with an empty list.
         "429":
           content:
             application/json:
@@ -1384,7 +1373,8 @@ paths:
                 items:
                   $ref: '#/components/schemas/EntitlementV2'
                 type: array
-          description: List of entitlements children from an entitlement
+          description: List of entitlements children from an entitlement. An empty
+            list is returned when no entitlement has the given ID.
         "400":
           content:
             application/json:
@@ -1419,21 +1409,11 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
               schema:
                 $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found - Returned when data segmentation is enabled and
+            the entitlement is not visible to the caller. An unknown ID returns 200
+            with an empty list.
         "429":
           content:
             application/json:
@@ -1930,6 +1910,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -2175,6 +2173,12 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /entitlements/v1/access-model-metadata/bulk-update/filter:
     post:
       description: |-
@@ -2281,6 +2285,12 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /entitlements/v1/access-model-metadata/bulk-update/query:
     post:
       description: |-
@@ -2398,6 +2408,12 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+      x-sailpoint-rate-limit:
+        limit: 10000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 10000 requests per 10 seconds
+          for each client ID.
   /entitlements/v1/aggregate/sources/{id}:
     post:
       deprecated: true
@@ -2659,6 +2675,25 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: Internal Server Error - Returned if there is an unexpected error.
+    "400-account-not-found":
+      content:
+        application/json:
+          examples:
+            "400.1.404 Referenced object not found":
+              description: Response when no account has the given ID
+              value:
+                detailCode: 400.1.404 Referenced object not found
+                trackingId: 1ea1adcb84da4dcb890145e05745774e
+                messages:
+                - locale: en-US
+                  localeOrigin: DEFAULT
+                  text: Referenced account "ef38f94347e94562b5bb8424a56397d8" was
+                    not found.
+          schema:
+            $ref: '#/components/schemas/ErrorResponseDto'
+      description: Client Error - Returned if the request is invalid. This API returns
+        400 (not 404) with detail code "400.1.404 Referenced object not found" when
+        no account has the given ID.
   schemas:
     EntitlementPrivilegeLevel:
       properties:
@@ -2795,12 +2830,7 @@ components:
           name: john.doe
           id: 2c9180827ca885d7017ca8ce28a000eb
           type: IDENTITY
-        privilegeLevel:
-          effective: HIGH
-          inherited: HIGH
-          direct: HIGH
-          setByType: OVERRIDE
-          setBy: SAILPOINT_MIGRATION
+        privilegeLevel: ""
         created: 2020-10-08T18:33:52.029Z
         description: "This entitlement allows users to access the accounts payable\
           \ module of the organization's financial management system. Users can view,\
@@ -2878,8 +2908,10 @@ components:
           example: Account Payable
           type: string
         attribute:
-          description: The entitlement attribute name
+          description: The entitlement attribute name. It can be null for entitlements
+            that have no attribute name.
           example: memberOf
+          nullable: true
           type: string
         value:
           description: The value of the entitlement
@@ -2898,7 +2930,11 @@ components:
           nullable: true
           type: string
         privilegeLevel:
-          $ref: '#/components/schemas/EntitlementV2_privilegeLevel'
+          allOf:
+          - $ref: '#/components/schemas/EntitlementPrivilegeLevel'
+          description: Privilege level of the entitlement. It is null when no privilege
+            level is set.
+          nullable: true
         tags:
           description: List of tags assigned to the entitlement
           example:
@@ -3758,11 +3794,16 @@ components:
       type: object
     listEntitlementsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listEntitlementsV1_429_response:
       example:
@@ -3799,17 +3840,6 @@ components:
           example: active
           type: string
       type: object
-    EntitlementV2_privilegeLevel:
-      allOf:
-      - $ref: '#/components/schemas/EntitlementPrivilegeLevel'
-      - description: Privilege level of the entitlement
-        nullable: true
-      example:
-        effective: HIGH
-        inherited: HIGH
-        direct: HIGH
-        setByType: OVERRIDE
-        setBy: SAILPOINT_MIGRATION
     EntitlementV2_owner:
       description: The identity that owns the entitlement
       example:
@@ -3905,6 +3935,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

@@ -16,8 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'Schedule', 'V1Schedule']
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **ScheduleType** |  | 
-**Months** | Pointer to [**ScheduleMonths**](schedule-months) |  | [optional] 
-**Days** | Pointer to [**ScheduleDays**](schedule-days) |  | [optional] 
+**Months** | Pointer to [**NullableScheduleMonths**](schedule-months) |  | [optional] 
+**Days** | Pointer to [**NullableScheduleDays**](schedule-days) |  | [optional] 
 **Hours** | [**ScheduleHours**](schedule-hours) |  | 
 **Expiration** | Pointer to **NullableTime** | A date-time in ISO-8601 format | [optional] 
 **TimeZoneId** | Pointer to **NullableString** | The canonical TZ identifier the schedule will run in (ex. America/New_York).  If no timezone is specified, the org's default timezone is used. | [optional] 
@@ -86,6 +86,16 @@ SetMonths sets Months field to given value.
 
 HasMonths returns a boolean if a field has been set.
 
+### SetMonthsNil
+
+`func (o *Schedule) SetMonthsNil(b bool)`
+
+ SetMonthsNil sets the value for Months to be an explicit nil
+
+### UnsetMonths
+`func (o *Schedule) UnsetMonths()`
+
+UnsetMonths ensures that no value is present for Months, not even an explicit nil
 ### GetDays
 
 `func (o *Schedule) GetDays() ScheduleDays`
@@ -111,6 +121,16 @@ SetDays sets Days field to given value.
 
 HasDays returns a boolean if a field has been set.
 
+### SetDaysNil
+
+`func (o *Schedule) SetDaysNil(b bool)`
+
+ SetDaysNil sets the value for Days to be an explicit nil
+
+### UnsetDays
+`func (o *Schedule) UnsetDays()`
+
+UnsetDays ensures that no value is present for Days, not even an explicit nil
 ### GetHours
 
 `func (o *Schedule) GetHours() ScheduleHours`

@@ -33,6 +33,9 @@ Name | Type | Description | Notes
 **ApprovedType** | Pointer to **NullableString** | How the recommendation was approved (e.g. \"direct\"). | [optional] 
 **ApprovedWhen** | Pointer to **NullableTime** | The timestamp when the recommendation was approved. | [optional] 
 **LlmBatchCreatedAt** | Pointer to **NullableTime** | The timestamp when the LLM batch that generated this recommendation was created. | [optional] 
+**OrgCount** | Pointer to **NullableInt32** | The number of organizations in which this entitlement was found to be privileged (privilege records only). It is null for SED records. | [optional] 
+**RecommendationScore** | Pointer to **NullableFloat64** | The confidence score of the privilege recommendation, from 0 to 1 (privilege records only). It is null for SED records. | [optional] 
+**IsPrivilegeLevelEdited** | Pointer to **NullableBool** | Indicates whether the privilege level was changed from the suggested value when the recommendation was approved. It is null when the recommendation has not been approved or for SED records. | [optional] [default to false]
 
 ## Methods
 
@@ -623,4 +626,109 @@ HasLlmBatchCreatedAt returns a boolean if a field has been set.
 `func (o *EntitlementRecommendationRecord) UnsetLlmBatchCreatedAt()`
 
 UnsetLlmBatchCreatedAt ensures that no value is present for LlmBatchCreatedAt, not even an explicit nil
+### GetOrgCount
+
+`func (o *EntitlementRecommendationRecord) GetOrgCount() int32`
+
+GetOrgCount returns the OrgCount field if non-nil, zero value otherwise.
+
+### GetOrgCountOk
+
+`func (o *EntitlementRecommendationRecord) GetOrgCountOk() (*int32, bool)`
+
+GetOrgCountOk returns a tuple with the OrgCount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOrgCount
+
+`func (o *EntitlementRecommendationRecord) SetOrgCount(v int32)`
+
+SetOrgCount sets OrgCount field to given value.
+
+### HasOrgCount
+
+`func (o *EntitlementRecommendationRecord) HasOrgCount() bool`
+
+HasOrgCount returns a boolean if a field has been set.
+
+### SetOrgCountNil
+
+`func (o *EntitlementRecommendationRecord) SetOrgCountNil(b bool)`
+
+ SetOrgCountNil sets the value for OrgCount to be an explicit nil
+
+### UnsetOrgCount
+`func (o *EntitlementRecommendationRecord) UnsetOrgCount()`
+
+UnsetOrgCount ensures that no value is present for OrgCount, not even an explicit nil
+### GetRecommendationScore
+
+`func (o *EntitlementRecommendationRecord) GetRecommendationScore() float64`
+
+GetRecommendationScore returns the RecommendationScore field if non-nil, zero value otherwise.
+
+### GetRecommendationScoreOk
+
+`func (o *EntitlementRecommendationRecord) GetRecommendationScoreOk() (*float64, bool)`
+
+GetRecommendationScoreOk returns a tuple with the RecommendationScore field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRecommendationScore
+
+`func (o *EntitlementRecommendationRecord) SetRecommendationScore(v float64)`
+
+SetRecommendationScore sets RecommendationScore field to given value.
+
+### HasRecommendationScore
+
+`func (o *EntitlementRecommendationRecord) HasRecommendationScore() bool`
+
+HasRecommendationScore returns a boolean if a field has been set.
+
+### SetRecommendationScoreNil
+
+`func (o *EntitlementRecommendationRecord) SetRecommendationScoreNil(b bool)`
+
+ SetRecommendationScoreNil sets the value for RecommendationScore to be an explicit nil
+
+### UnsetRecommendationScore
+`func (o *EntitlementRecommendationRecord) UnsetRecommendationScore()`
+
+UnsetRecommendationScore ensures that no value is present for RecommendationScore, not even an explicit nil
+### GetIsPrivilegeLevelEdited
+
+`func (o *EntitlementRecommendationRecord) GetIsPrivilegeLevelEdited() bool`
+
+GetIsPrivilegeLevelEdited returns the IsPrivilegeLevelEdited field if non-nil, zero value otherwise.
+
+### GetIsPrivilegeLevelEditedOk
+
+`func (o *EntitlementRecommendationRecord) GetIsPrivilegeLevelEditedOk() (*bool, bool)`
+
+GetIsPrivilegeLevelEditedOk returns a tuple with the IsPrivilegeLevelEdited field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsPrivilegeLevelEdited
+
+`func (o *EntitlementRecommendationRecord) SetIsPrivilegeLevelEdited(v bool)`
+
+SetIsPrivilegeLevelEdited sets IsPrivilegeLevelEdited field to given value.
+
+### HasIsPrivilegeLevelEdited
+
+`func (o *EntitlementRecommendationRecord) HasIsPrivilegeLevelEdited() bool`
+
+HasIsPrivilegeLevelEdited returns a boolean if a field has been set.
+
+### SetIsPrivilegeLevelEditedNil
+
+`func (o *EntitlementRecommendationRecord) SetIsPrivilegeLevelEditedNil(b bool)`
+
+ SetIsPrivilegeLevelEditedNil sets the value for IsPrivilegeLevelEdited to be an explicit nil
+
+### UnsetIsPrivilegeLevelEdited
+`func (o *EntitlementRecommendationRecord) UnsetIsPrivilegeLevelEdited()`
+
+UnsetIsPrivilegeLevelEdited ensures that no value is present for IsPrivilegeLevelEdited, not even an explicit nil
 

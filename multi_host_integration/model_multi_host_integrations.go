@@ -31,7 +31,8 @@ type MultiHostIntegrations struct {
 	Cluster NullableMultiHostIntegrationsCluster `json:"cluster,omitempty"`
 	AccountCorrelationConfig NullableMultiHostIntegrationsAccountCorrelationConfig `json:"accountCorrelationConfig,omitempty"`
 	AccountCorrelationRule NullableMultiHostIntegrationsAccountCorrelationRule `json:"accountCorrelationRule,omitempty"`
-	ManagerCorrelationMapping *MultiHostIntegrationsManagerCorrelationMapping `json:"managerCorrelationMapping,omitempty"`
+	// Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. Null when no manager correlation is configured.
+	ManagerCorrelationMapping NullableManagerCorrelationMapping `json:"managerCorrelationMapping,omitempty"`
 	ManagerCorrelationRule NullableMultiHostIntegrationsManagerCorrelationRule `json:"managerCorrelationRule,omitempty"`
 	BeforeProvisioningRule NullableMultiHostIntegrationsBeforeProvisioningRule `json:"beforeProvisioningRule,omitempty"`
 	// List of references to schema objects.
@@ -53,8 +54,8 @@ type MultiHostIntegrations struct {
 	Authoritative *bool `json:"authoritative,omitempty"`
 	ManagementWorkgroup NullableMultiHostIntegrationsManagementWorkgroup `json:"managementWorkgroup,omitempty"`
 	// When this is true, it indicates that the source is healthy.
-	Healthy *bool `json:"healthy,omitempty"`
-	// Status identifier that gives specific information about why a source is or isn't healthy.
+	Healthy NullableBool `json:"healthy,omitempty"`
+	// Status of the Multi-Host Integration. The service sets the Multi-Host status (for example `READY`, `PROCESSING` or `DELETE_IN_PROGRESS`); the `SOURCE_STATE_*` values are source health status identifiers.
 	Status *string `json:"status,omitempty"`
 	// Timestamp that shows when a source health check was last performed.
 	Since *SailPointTime `json:"since,omitempty"`
@@ -75,6 +76,9 @@ type MultiHostIntegrations struct {
 	// Source category (e.g. null, CredentialProvider).
 	Category NullableString `json:"category,omitempty"`
 	AccountsFile NullableMultiHostIntegrationsAccountsFile `json:"accountsFile,omitempty"`
+	// The last entitlements files that were uploaded for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded.
+	EntitlementFiles map[string]AggregationFile `json:"entitlementFiles,omitempty"`
+	Meta NullableMultiHostIntegrationsMeta `json:"meta,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -94,7 +98,7 @@ func NewMultiHostIntegrations(id string, name string, description string, owner 
 	var authoritative bool = false
 	this.Authoritative = &authoritative
 	var healthy bool = false
-	this.Healthy = &healthy
+	this.Healthy = *NewNullableBool(&healthy)
 	var credentialProviderEnabled bool = false
 	this.CredentialProviderEnabled = &credentialProviderEnabled
 	return &this
@@ -108,7 +112,7 @@ func NewMultiHostIntegrationsWithDefaults() *MultiHostIntegrations {
 	var authoritative bool = false
 	this.Authoritative = &authoritative
 	var healthy bool = false
-	this.Healthy = &healthy
+	this.Healthy = *NewNullableBool(&healthy)
 	var credentialProviderEnabled bool = false
 	this.CredentialProviderEnabled = &credentialProviderEnabled
 	return &this
@@ -336,36 +340,46 @@ func (o *MultiHostIntegrations) UnsetAccountCorrelationRule() {
 	o.AccountCorrelationRule.Unset()
 }
 
-// GetManagerCorrelationMapping returns the ManagerCorrelationMapping field value if set, zero value otherwise.
-func (o *MultiHostIntegrations) GetManagerCorrelationMapping() MultiHostIntegrationsManagerCorrelationMapping {
-	if o == nil || IsNil(o.ManagerCorrelationMapping) {
-		var ret MultiHostIntegrationsManagerCorrelationMapping
+// GetManagerCorrelationMapping returns the ManagerCorrelationMapping field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MultiHostIntegrations) GetManagerCorrelationMapping() ManagerCorrelationMapping {
+	if o == nil || IsNil(o.ManagerCorrelationMapping.Get()) {
+		var ret ManagerCorrelationMapping
 		return ret
 	}
-	return *o.ManagerCorrelationMapping
+	return *o.ManagerCorrelationMapping.Get()
 }
 
 // GetManagerCorrelationMappingOk returns a tuple with the ManagerCorrelationMapping field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MultiHostIntegrations) GetManagerCorrelationMappingOk() (*MultiHostIntegrationsManagerCorrelationMapping, bool) {
-	if o == nil || IsNil(o.ManagerCorrelationMapping) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MultiHostIntegrations) GetManagerCorrelationMappingOk() (*ManagerCorrelationMapping, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ManagerCorrelationMapping, true
+	return o.ManagerCorrelationMapping.Get(), o.ManagerCorrelationMapping.IsSet()
 }
 
 // HasManagerCorrelationMapping returns a boolean if a field has been set.
 func (o *MultiHostIntegrations) HasManagerCorrelationMapping() bool {
-	if o != nil && !IsNil(o.ManagerCorrelationMapping) {
+	if o != nil && o.ManagerCorrelationMapping.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetManagerCorrelationMapping gets a reference to the given MultiHostIntegrationsManagerCorrelationMapping and assigns it to the ManagerCorrelationMapping field.
-func (o *MultiHostIntegrations) SetManagerCorrelationMapping(v MultiHostIntegrationsManagerCorrelationMapping) {
-	o.ManagerCorrelationMapping = &v
+// SetManagerCorrelationMapping gets a reference to the given NullableManagerCorrelationMapping and assigns it to the ManagerCorrelationMapping field.
+func (o *MultiHostIntegrations) SetManagerCorrelationMapping(v ManagerCorrelationMapping) {
+	o.ManagerCorrelationMapping.Set(&v)
+}
+// SetManagerCorrelationMappingNil sets the value for ManagerCorrelationMapping to be an explicit nil
+func (o *MultiHostIntegrations) SetManagerCorrelationMappingNil() {
+	o.ManagerCorrelationMapping.Set(nil)
+}
+
+// UnsetManagerCorrelationMapping ensures that no value is present for ManagerCorrelationMapping, not even an explicit nil
+func (o *MultiHostIntegrations) UnsetManagerCorrelationMapping() {
+	o.ManagerCorrelationMapping.Unset()
 }
 
 // GetManagerCorrelationRule returns the ManagerCorrelationRule field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -775,36 +789,46 @@ func (o *MultiHostIntegrations) UnsetManagementWorkgroup() {
 	o.ManagementWorkgroup.Unset()
 }
 
-// GetHealthy returns the Healthy field value if set, zero value otherwise.
+// GetHealthy returns the Healthy field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MultiHostIntegrations) GetHealthy() bool {
-	if o == nil || IsNil(o.Healthy) {
+	if o == nil || IsNil(o.Healthy.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.Healthy
+	return *o.Healthy.Get()
 }
 
 // GetHealthyOk returns a tuple with the Healthy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MultiHostIntegrations) GetHealthyOk() (*bool, bool) {
-	if o == nil || IsNil(o.Healthy) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Healthy, true
+	return o.Healthy.Get(), o.Healthy.IsSet()
 }
 
 // HasHealthy returns a boolean if a field has been set.
 func (o *MultiHostIntegrations) HasHealthy() bool {
-	if o != nil && !IsNil(o.Healthy) {
+	if o != nil && o.Healthy.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetHealthy gets a reference to the given bool and assigns it to the Healthy field.
+// SetHealthy gets a reference to the given NullableBool and assigns it to the Healthy field.
 func (o *MultiHostIntegrations) SetHealthy(v bool) {
-	o.Healthy = &v
+	o.Healthy.Set(&v)
+}
+// SetHealthyNil sets the value for Healthy to be an explicit nil
+func (o *MultiHostIntegrations) SetHealthyNil() {
+	o.Healthy.Set(nil)
+}
+
+// UnsetHealthy ensures that no value is present for Healthy, not even an explicit nil
+func (o *MultiHostIntegrations) UnsetHealthy() {
+	o.Healthy.Unset()
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -1179,6 +1203,81 @@ func (o *MultiHostIntegrations) UnsetAccountsFile() {
 	o.AccountsFile.Unset()
 }
 
+// GetEntitlementFiles returns the EntitlementFiles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MultiHostIntegrations) GetEntitlementFiles() map[string]AggregationFile {
+	if o == nil {
+		var ret map[string]AggregationFile
+		return ret
+	}
+	return o.EntitlementFiles
+}
+
+// GetEntitlementFilesOk returns a tuple with the EntitlementFiles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MultiHostIntegrations) GetEntitlementFilesOk() (*map[string]AggregationFile, bool) {
+	if o == nil || IsNil(o.EntitlementFiles) {
+		return nil, false
+	}
+	return &o.EntitlementFiles, true
+}
+
+// HasEntitlementFiles returns a boolean if a field has been set.
+func (o *MultiHostIntegrations) HasEntitlementFiles() bool {
+	if o != nil && !IsNil(o.EntitlementFiles) {
+		return true
+	}
+
+	return false
+}
+
+// SetEntitlementFiles gets a reference to the given map[string]AggregationFile and assigns it to the EntitlementFiles field.
+func (o *MultiHostIntegrations) SetEntitlementFiles(v map[string]AggregationFile) {
+	o.EntitlementFiles = v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MultiHostIntegrations) GetMeta() MultiHostIntegrationsMeta {
+	if o == nil || IsNil(o.Meta.Get()) {
+		var ret MultiHostIntegrationsMeta
+		return ret
+	}
+	return *o.Meta.Get()
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MultiHostIntegrations) GetMetaOk() (*MultiHostIntegrationsMeta, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Meta.Get(), o.Meta.IsSet()
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *MultiHostIntegrations) HasMeta() bool {
+	if o != nil && o.Meta.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given NullableMultiHostIntegrationsMeta and assigns it to the Meta field.
+func (o *MultiHostIntegrations) SetMeta(v MultiHostIntegrationsMeta) {
+	o.Meta.Set(&v)
+}
+// SetMetaNil sets the value for Meta to be an explicit nil
+func (o *MultiHostIntegrations) SetMetaNil() {
+	o.Meta.Set(nil)
+}
+
+// UnsetMeta ensures that no value is present for Meta, not even an explicit nil
+func (o *MultiHostIntegrations) UnsetMeta() {
+	o.Meta.Unset()
+}
+
 func (o MultiHostIntegrations) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1202,8 +1301,8 @@ func (o MultiHostIntegrations) ToMap() (map[string]interface{}, error) {
 	if o.AccountCorrelationRule.IsSet() {
 		toSerialize["accountCorrelationRule"] = o.AccountCorrelationRule.Get()
 	}
-	if !IsNil(o.ManagerCorrelationMapping) {
-		toSerialize["managerCorrelationMapping"] = o.ManagerCorrelationMapping
+	if o.ManagerCorrelationMapping.IsSet() {
+		toSerialize["managerCorrelationMapping"] = o.ManagerCorrelationMapping.Get()
 	}
 	if o.ManagerCorrelationRule.IsSet() {
 		toSerialize["managerCorrelationRule"] = o.ManagerCorrelationRule.Get()
@@ -1239,8 +1338,8 @@ func (o MultiHostIntegrations) ToMap() (map[string]interface{}, error) {
 	if o.ManagementWorkgroup.IsSet() {
 		toSerialize["managementWorkgroup"] = o.ManagementWorkgroup.Get()
 	}
-	if !IsNil(o.Healthy) {
-		toSerialize["healthy"] = o.Healthy
+	if o.Healthy.IsSet() {
+		toSerialize["healthy"] = o.Healthy.Get()
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
@@ -1274,6 +1373,12 @@ func (o MultiHostIntegrations) ToMap() (map[string]interface{}, error) {
 	}
 	if o.AccountsFile.IsSet() {
 		toSerialize["accountsFile"] = o.AccountsFile.Get()
+	}
+	if o.EntitlementFiles != nil {
+		toSerialize["entitlementFiles"] = o.EntitlementFiles
+	}
+	if o.Meta.IsSet() {
+		toSerialize["meta"] = o.Meta.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -1354,6 +1459,8 @@ func (o *MultiHostIntegrations) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "credentialProviderEnabled")
 		delete(additionalProperties, "category")
 		delete(additionalProperties, "accountsFile")
+		delete(additionalProperties, "entitlementFiles")
+		delete(additionalProperties, "meta")
 		o.AdditionalProperties = additionalProperties
 	}
 

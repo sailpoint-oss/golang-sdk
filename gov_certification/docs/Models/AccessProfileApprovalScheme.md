@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'AccessProfileApprovalScheme', 'V1Acce
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApproverType** | Pointer to **string** | Describes the individual or group that is responsible for an approval step. Values are as follows. **APP_OWNER**: The owner of the Application  **OWNER**: Owner of the associated Access Profile or Role  **SOURCE_OWNER**: Owner of the Source associated with an Access Profile  **MANAGER**: Manager of the Identity making the request  **GOVERNANCE_GROUP**: A Governance Group, the ID of which is specified by the **approverId** field | [optional] 
-**ApproverId** | Pointer to **string** | ID of the specific approver, used only when approverType is GOVERNANCE_GROUP | [optional] 
+**ApproverId** | Pointer to **NullableString** | ID of the specific approver, used only when approverType is GOVERNANCE_GROUP. Null for the other approver types. | [optional] 
 
 ## Methods
 
@@ -87,4 +87,14 @@ SetApproverId sets ApproverId field to given value.
 
 HasApproverId returns a boolean if a field has been set.
 
+### SetApproverIdNil
+
+`func (o *AccessProfileApprovalScheme) SetApproverIdNil(b bool)`
+
+ SetApproverIdNil sets the value for ApproverId to be an explicit nil
+
+### UnsetApproverId
+`func (o *AccessProfileApprovalScheme) UnsetApproverId()`
+
+UnsetApproverId ensures that no value is present for ApproverId, not even an explicit nil
 

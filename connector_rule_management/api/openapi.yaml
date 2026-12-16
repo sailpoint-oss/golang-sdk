@@ -166,10 +166,7 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
     post:
-      description: |-
-        Create a connector rule from the available types.
-
-        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+      description: Create a connector rule from the available types.
       operationId: createConnectorRuleV1
       requestBody:
         content:
@@ -252,12 +249,15 @@ paths:
           the created resource in the response body without a Location header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 10 requests per
+          20 minutes.
   /connector-rules/v1/{id}:
     delete:
-      description: |-
-        Delete the connector rule for the given ID.
-
-        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
+      description: Delete the connector rule for the given ID.
       operationId: deleteConnectorRuleV1
       parameters:
       - description: ID of the connector rule to delete.
@@ -356,6 +356,12 @@ paths:
       - Connector Rule Management
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 10
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 10 requests per
+          20 minutes.
     get:
       description: Get a connector rule by ID.
       operationId: getConnectorRuleV1
@@ -460,11 +466,15 @@ paths:
       - Connector Rule Management
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 100
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 100 requests per 10 seconds
+          for each client ID.
     put:
-      description: |-
-        Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
-
-        **This endpoint has a tenant-level rate limit of 15 requests per 10 minutes.**
+      description: "Update an existing connector rule with the one provided in the\
+        \ request body. These fields are immutable: `id`, `name`, `type`"
       operationId: putConnectorRuleV1
       parameters:
       - description: ID of the connector rule to update.
@@ -572,6 +582,12 @@ paths:
       - Connector Rule Management
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 15
+        intervalSeconds: 600
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 15 requests per
+          10 minutes.
   /connector-rules/v1/validate:
     post:
       description: Detect issues within the connector rule's code to fix and list
@@ -1066,10 +1082,10 @@ components:
         details:
         - line: 2
           column: 5
-          messsage: Remove reference to .decrypt(
+          message: Remove reference to .decrypt(
         - line: 2
           column: 5
-          messsage: Remove reference to .decrypt(
+          message: Remove reference to .decrypt(
         state: ERROR
       properties:
         state:
@@ -1089,11 +1105,16 @@ components:
       type: object
     getConnectorRuleListV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getConnectorRuleListV1_429_response:
       example:
@@ -1133,7 +1154,7 @@ components:
       example:
         line: 2
         column: 5
-        messsage: Remove reference to .decrypt(
+        message: Remove reference to .decrypt(
       properties:
         line:
           description: The line number where the issue occurred
@@ -1143,7 +1164,7 @@ components:
           description: the column number where the issue occurred
           example: 5
           type: integer
-        messsage:
+        message:
           description: a description of the issue in the code
           example: Remove reference to .decrypt(
           type: string

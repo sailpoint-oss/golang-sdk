@@ -205,6 +205,7 @@ components:
     License:
       example:
         legacyFeatureName: ACCESS_REQUEST
+        tierId: idn:saas-workflows-atlasent
         licenseId: idn:access-request
       properties:
         licenseId:
@@ -214,6 +215,11 @@ components:
         legacyFeatureName:
           description: Legacy name of the license
           example: ACCESS_REQUEST
+          type: string
+        tierId:
+          description: Identifier of the license tier. Present only for licenses that
+            have a tier.
+          example: idn:saas-workflows-atlasent
           type: string
       title: License
       type: object
@@ -230,8 +236,10 @@ components:
         orgType: test
         licenses:
         - legacyFeatureName: ACCESS_REQUEST
+          tierId: idn:saas-workflows-atlasent
           licenseId: idn:access-request
         - legacyFeatureName: ACCESS_REQUEST
+          tierId: idn:saas-workflows-atlasent
           licenseId: idn:access-request
         dateCreated: 2020-05-19T13:49:37.385Z
         apiUrl: https://tenant-name.api.identitynow.com
@@ -247,8 +255,10 @@ components:
           example: idn
           type: string
         url:
-          description: URL of the Product
+          description: URL of the Product. Null for products that have no user interface
+            URL.
           example: https://tenant-name.identitynow.com
+          nullable: true
           type: string
         productTenantId:
           description: An identifier for a specific product-tenant combination
@@ -261,6 +271,7 @@ components:
         productRight:
           description: Right needed for the Product
           example: idn:ui:view
+          nullable: true
           type: string
         apiUrl:
           description: API URL of the Product
@@ -273,10 +284,12 @@ components:
           type: array
         attributes:
           additionalProperties: true
-          description: Additional attributes for a product
+          description: Additional attributes for a product. Null when the product
+            has no attributes.
           example:
             domain: https://tenant-name.identitynow.com
             maxRegisteredUsers: 250
+          nullable: true
           type: object
         zone:
           description: Zone
@@ -349,8 +362,10 @@ components:
           orgType: test
           licenses:
           - legacyFeatureName: ACCESS_REQUEST
+            tierId: idn:saas-workflows-atlasent
             licenseId: idn:access-request
           - legacyFeatureName: ACCESS_REQUEST
+            tierId: idn:saas-workflows-atlasent
             licenseId: idn:access-request
           dateCreated: 2020-05-19T13:49:37.385Z
           apiUrl: https://tenant-name.api.identitynow.com
@@ -371,8 +386,10 @@ components:
           orgType: test
           licenses:
           - legacyFeatureName: ACCESS_REQUEST
+            tierId: idn:saas-workflows-atlasent
             licenseId: idn:access-request
           - legacyFeatureName: ACCESS_REQUEST
+            tierId: idn:saas-workflows-atlasent
             licenseId: idn:access-request
           dateCreated: 2020-05-19T13:49:37.385Z
           apiUrl: https://tenant-name.api.identitynow.com
@@ -493,11 +510,16 @@ components:
       type: object
     getTenantV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getTenantV1_429_response:
       example:

@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'AuthProfileSummary', 'V1AuthProfileSu
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Tenant** | Pointer to **string** | Tenant name. | [optional] 
-**Id** | Pointer to **string** | Identity ID. | [optional] 
+**Id** | Pointer to **string** | ID of the Authentication Profile. | [optional] 
 
 ## Methods
 

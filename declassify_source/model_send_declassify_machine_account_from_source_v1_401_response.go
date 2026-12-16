@@ -21,6 +21,8 @@ var _ MappedNullable = &SendDeclassifyMachineAccountFromSourceV1401Response{}
 type SendDeclassifyMachineAccountFromSourceV1401Response struct {
 	// A message describing the error
 	Error interface{} `json:"error,omitempty"`
+	// A longer description of the error, returned by some services.
+	ErrorDescription *string `json:"error_description,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -76,6 +78,38 @@ func (o *SendDeclassifyMachineAccountFromSourceV1401Response) SetError(v interfa
 	o.Error = v
 }
 
+// GetErrorDescription returns the ErrorDescription field value if set, zero value otherwise.
+func (o *SendDeclassifyMachineAccountFromSourceV1401Response) GetErrorDescription() string {
+	if o == nil || IsNil(o.ErrorDescription) {
+		var ret string
+		return ret
+	}
+	return *o.ErrorDescription
+}
+
+// GetErrorDescriptionOk returns a tuple with the ErrorDescription field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SendDeclassifyMachineAccountFromSourceV1401Response) GetErrorDescriptionOk() (*string, bool) {
+	if o == nil || IsNil(o.ErrorDescription) {
+		return nil, false
+	}
+	return o.ErrorDescription, true
+}
+
+// HasErrorDescription returns a boolean if a field has been set.
+func (o *SendDeclassifyMachineAccountFromSourceV1401Response) HasErrorDescription() bool {
+	if o != nil && !IsNil(o.ErrorDescription) {
+		return true
+	}
+
+	return false
+}
+
+// SetErrorDescription gets a reference to the given string and assigns it to the ErrorDescription field.
+func (o *SendDeclassifyMachineAccountFromSourceV1401Response) SetErrorDescription(v string) {
+	o.ErrorDescription = &v
+}
+
 func (o SendDeclassifyMachineAccountFromSourceV1401Response) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -88,6 +122,9 @@ func (o SendDeclassifyMachineAccountFromSourceV1401Response) ToMap() (map[string
 	toSerialize := map[string]interface{}{}
 	if o.Error != nil {
 		toSerialize["error"] = o.Error
+	}
+	if !IsNil(o.ErrorDescription) {
+		toSerialize["error_description"] = o.ErrorDescription
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -112,6 +149,7 @@ func (o *SendDeclassifyMachineAccountFromSourceV1401Response) UnmarshalJSON(data
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "error")
+		delete(additionalProperties, "error_description")
 		o.AdditionalProperties = additionalProperties
 	}
 

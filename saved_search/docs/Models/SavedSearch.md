@@ -25,7 +25,7 @@ Name | Type | Description | Notes
 **Fields** | Pointer to **[]string** | The fields to be searched against in a multi-field query.  | [optional] 
 **OrderBy** | Pointer to **map[string][]string** | Sort by index. This takes precedence over the `sort` property.  | [optional] 
 **Sort** | Pointer to **[]string** | The fields to be used to sort the search results.  | [optional] 
-**Filters** | Pointer to [**NullableSavedSearchDetailFilters**](saved-search-detail-filters) |  | [optional] 
+**Filters** | Pointer to [**map[string]Savedsearchfilter**](savedsearchfilter) | The filters to be applied for each filtered field name. The key is the field name. | [optional] 
 **Id** | Pointer to **string** | The saved search ID.  | [optional] 
 **Owner** | Pointer to [**TypedReference**](typed-reference) |  | [optional] 
 **OwnerId** | Pointer to **string** | The ID of the identity that owns this saved search. | [optional] 
@@ -352,20 +352,20 @@ HasSort returns a boolean if a field has been set.
 UnsetSort ensures that no value is present for Sort, not even an explicit nil
 ### GetFilters
 
-`func (o *SavedSearch) GetFilters() SavedSearchDetailFilters`
+`func (o *SavedSearch) GetFilters() map[string]Savedsearchfilter`
 
 GetFilters returns the Filters field if non-nil, zero value otherwise.
 
 ### GetFiltersOk
 
-`func (o *SavedSearch) GetFiltersOk() (*SavedSearchDetailFilters, bool)`
+`func (o *SavedSearch) GetFiltersOk() (*map[string]Savedsearchfilter, bool)`
 
 GetFiltersOk returns a tuple with the Filters field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetFilters
 
-`func (o *SavedSearch) SetFilters(v SavedSearchDetailFilters)`
+`func (o *SavedSearch) SetFilters(v map[string]Savedsearchfilter)`
 
 SetFilters sets Filters field to given value.
 

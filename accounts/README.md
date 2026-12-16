@@ -104,6 +104,7 @@ Class | Method | HTTP request | Description
  - [AccessModelMetadataValuesInner](docs/AccessModelMetadataValuesInner.md)
  - [Account](docs/Account.md)
  - [AccountAllOfIdentity](docs/AccountAllOfIdentity.md)
+ - [AccountAllOfOwnerGroup](docs/AccountAllOfOwnerGroup.md)
  - [AccountAllOfOwnerIdentity](docs/AccountAllOfOwnerIdentity.md)
  - [AccountAllOfRecommendation](docs/AccountAllOfRecommendation.md)
  - [AccountAllOfSourceOwner](docs/AccountAllOfSourceOwner.md)

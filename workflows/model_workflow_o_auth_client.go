@@ -23,6 +23,8 @@ type WorkflowOAuthClient struct {
 	Id *string `json:"id,omitempty"`
 	// OAuthClient secret.
 	Secret *string `json:"secret,omitempty"`
+	// Vendor integration ID of the OAuth client, or null for a personal client.
+	IntegrationId NullableString `json:"integrationId,omitempty"`
 	// URL for the external trigger to invoke
 	Url *string `json:"url,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -111,6 +113,48 @@ func (o *WorkflowOAuthClient) SetSecret(v string) {
 	o.Secret = &v
 }
 
+// GetIntegrationId returns the IntegrationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkflowOAuthClient) GetIntegrationId() string {
+	if o == nil || IsNil(o.IntegrationId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IntegrationId.Get()
+}
+
+// GetIntegrationIdOk returns a tuple with the IntegrationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkflowOAuthClient) GetIntegrationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IntegrationId.Get(), o.IntegrationId.IsSet()
+}
+
+// HasIntegrationId returns a boolean if a field has been set.
+func (o *WorkflowOAuthClient) HasIntegrationId() bool {
+	if o != nil && o.IntegrationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIntegrationId gets a reference to the given NullableString and assigns it to the IntegrationId field.
+func (o *WorkflowOAuthClient) SetIntegrationId(v string) {
+	o.IntegrationId.Set(&v)
+}
+// SetIntegrationIdNil sets the value for IntegrationId to be an explicit nil
+func (o *WorkflowOAuthClient) SetIntegrationIdNil() {
+	o.IntegrationId.Set(nil)
+}
+
+// UnsetIntegrationId ensures that no value is present for IntegrationId, not even an explicit nil
+func (o *WorkflowOAuthClient) UnsetIntegrationId() {
+	o.IntegrationId.Unset()
+}
+
 // GetUrl returns the Url field value if set, zero value otherwise.
 func (o *WorkflowOAuthClient) GetUrl() string {
 	if o == nil || IsNil(o.Url) {
@@ -159,6 +203,9 @@ func (o WorkflowOAuthClient) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Secret) {
 		toSerialize["secret"] = o.Secret
 	}
+	if o.IntegrationId.IsSet() {
+		toSerialize["integrationId"] = o.IntegrationId.Get()
+	}
 	if !IsNil(o.Url) {
 		toSerialize["url"] = o.Url
 	}
@@ -186,6 +233,7 @@ func (o *WorkflowOAuthClient) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "secret")
+		delete(additionalProperties, "integrationId")
 		delete(additionalProperties, "url")
 		o.AdditionalProperties = additionalProperties
 	}

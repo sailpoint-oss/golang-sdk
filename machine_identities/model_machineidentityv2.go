@@ -33,30 +33,30 @@ type Machineidentityv2 struct {
 	Description *string `json:"description,omitempty"`
 	// A map of custom machine identity attributes.
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
-	// A map of attributes sourced from the connector during aggregation.
+	// A map of attributes sourced from the connector during aggregation. Null when connector attributes are not returned separately from `attributes`, or when the machine identity was created manually.
 	ConnectorAttributes map[string]interface{} `json:"connectorAttributes,omitempty"`
 	// Indicates if the machine identity has been manually edited.
 	ManuallyEdited *bool `json:"manuallyEdited,omitempty"`
 	// Indicates if the machine identity has been manually created.
 	ManuallyCreated *bool `json:"manuallyCreated,omitempty"`
-	Owners *MachineIdentityOwnersV2 `json:"owners,omitempty"`
+	Owners NullableMachineIdentityOwnersV2 `json:"owners,omitempty"`
 	// The subtype value associated to the machine identity.
 	Subtype *string `json:"subtype,omitempty"`
 	// The source id associated to the machine identity.
 	SourceId *string `json:"sourceId,omitempty"`
-	// The UUID associated to the machine identity directly aggregated from a source.
-	Uuid *string `json:"uuid,omitempty"`
+	// The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
+	Uuid NullableString `json:"uuid,omitempty"`
 	// The native identity associated to the machine identity directly aggregated from a source.
 	NativeIdentity *string `json:"nativeIdentity,omitempty"`
-	// The dataset id associated to the source from which the identity was retrieved.
-	DatasetId *string `json:"datasetId,omitempty"`
-	// The environment the machine identity belongs to.
-	Environment *string `json:"environment,omitempty"`
-	// Indicates whether the machine identity still exists on the source.
-	ExistsOnSource *string `json:"existsOnSource,omitempty"`
+	// The dataset id associated to the source from which the identity was retrieved. Null for machine identities that were created manually.
+	DatasetId NullableString `json:"datasetId,omitempty"`
+	// The environment the machine identity belongs to. Null when the environment is not known.
+	Environment NullableString `json:"environment,omitempty"`
+	// Indicates whether the machine identity still exists on the source. Manually created machine identities return `FALSE`.
+	ExistsOnSource NullableString `json:"existsOnSource,omitempty"`
 	// Operational status read from stored attributes.status; null when absent.
 	Status NullableString `json:"status,omitempty"`
-	Resource *ResourceV2 `json:"resource,omitempty"`
+	Resource NullableResourceV2 `json:"resource,omitempty"`
 	Source *MachineIdentityV2Source `json:"source,omitempty"`
 	// The user entitlements associated to the machine identity.
 	UserEntitlements []UserEntitlementV2 `json:"userEntitlements,omitempty"`
@@ -64,7 +64,7 @@ type Machineidentityv2 struct {
 	BusinessApplicationRefs []BusinessApplicationRef `json:"businessApplicationRefs,omitempty"`
 	// Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present. Available when Business Applications is enabled for the tenant; null when it is not enabled. Read-only on create and patch input.
 	EffectiveSanctionedStatus NullableSanctionedStatus `json:"effectiveSanctionedStatus,omitempty"`
-	Risk *MachineIdentityV2Risk `json:"risk,omitempty"`
+	Risk NullableMachineIdentityV2Risk `json:"risk,omitempty"`
 	// Entro back-reference. Present when Entro enrichment is enabled for the tenant. Null means the identity is not Entro-correlated. Read-only; written only by aggregation. Not returned on older machine-identity versions.
 	EntroId NullableString `json:"entroId,omitempty"`
 	// Entro insights. Null means not Entro-correlated; an empty array means enriched with no insights. Read-only; written only by aggregation. Filter matches a whole element, not a substring.
@@ -73,6 +73,19 @@ type Machineidentityv2 struct {
 	SessionCount NullableInt32 `json:"sessionCount,omitempty"`
 	// Entro suspicious session count. Null means not Entro-correlated and is not the same as 0. Read-only; written only by aggregation.
 	SuspiciousSessionCount NullableInt32 `json:"suspiciousSessionCount,omitempty"`
+	PendingLifecycleAction *MachineIdentityV2PendingLifecycleAction `json:"pendingLifecycleAction,omitempty"`
+	// Indicates whether the agent plugin is installed. Null when the value is not known. Read-only; written only by aggregation.
+	IsPluginInstalled NullableBool `json:"isPluginInstalled,omitempty"`
+	// The kind of endpoint agent. Set only for AI agents; null for other subtypes and when the source does not report a known kind.
+	Kind NullableString `json:"kind,omitempty"`
+	// Install time of an `installation` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and subtypes.
+	InstalledAt NullableString `json:"installedAt,omitempty"`
+	// Start time of a `process` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and subtypes.
+	StartedAt NullableString `json:"startedAt,omitempty"`
+	// Last time the AI agent was seen on the endpoint, in UTC. Set only for AI agents; null when the source does not report it.
+	LastSeen NullableTime `json:"lastSeen,omitempty"`
+	// Privilege level of the machine identity. Null when no privilege level is known.
+	PrivilegeLevel NullableString `json:"privilegeLevel,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -290,9 +303,9 @@ func (o *Machineidentityv2) SetAttributes(v map[string]interface{}) {
 	o.Attributes = v
 }
 
-// GetConnectorAttributes returns the ConnectorAttributes field value if set, zero value otherwise.
+// GetConnectorAttributes returns the ConnectorAttributes field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentityv2) GetConnectorAttributes() map[string]interface{} {
-	if o == nil || IsNil(o.ConnectorAttributes) {
+	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
@@ -301,6 +314,7 @@ func (o *Machineidentityv2) GetConnectorAttributes() map[string]interface{} {
 
 // GetConnectorAttributesOk returns a tuple with the ConnectorAttributes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentityv2) GetConnectorAttributesOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.ConnectorAttributes) {
 		return map[string]interface{}{}, false
@@ -386,36 +400,46 @@ func (o *Machineidentityv2) SetManuallyCreated(v bool) {
 	o.ManuallyCreated = &v
 }
 
-// GetOwners returns the Owners field value if set, zero value otherwise.
+// GetOwners returns the Owners field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentityv2) GetOwners() MachineIdentityOwnersV2 {
-	if o == nil || IsNil(o.Owners) {
+	if o == nil || IsNil(o.Owners.Get()) {
 		var ret MachineIdentityOwnersV2
 		return ret
 	}
-	return *o.Owners
+	return *o.Owners.Get()
 }
 
 // GetOwnersOk returns a tuple with the Owners field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentityv2) GetOwnersOk() (*MachineIdentityOwnersV2, bool) {
-	if o == nil || IsNil(o.Owners) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Owners, true
+	return o.Owners.Get(), o.Owners.IsSet()
 }
 
 // HasOwners returns a boolean if a field has been set.
 func (o *Machineidentityv2) HasOwners() bool {
-	if o != nil && !IsNil(o.Owners) {
+	if o != nil && o.Owners.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOwners gets a reference to the given MachineIdentityOwnersV2 and assigns it to the Owners field.
+// SetOwners gets a reference to the given NullableMachineIdentityOwnersV2 and assigns it to the Owners field.
 func (o *Machineidentityv2) SetOwners(v MachineIdentityOwnersV2) {
-	o.Owners = &v
+	o.Owners.Set(&v)
+}
+// SetOwnersNil sets the value for Owners to be an explicit nil
+func (o *Machineidentityv2) SetOwnersNil() {
+	o.Owners.Set(nil)
+}
+
+// UnsetOwners ensures that no value is present for Owners, not even an explicit nil
+func (o *Machineidentityv2) UnsetOwners() {
+	o.Owners.Unset()
 }
 
 // GetSubtype returns the Subtype field value if set, zero value otherwise.
@@ -482,36 +506,46 @@ func (o *Machineidentityv2) SetSourceId(v string) {
 	o.SourceId = &v
 }
 
-// GetUuid returns the Uuid field value if set, zero value otherwise.
+// GetUuid returns the Uuid field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentityv2) GetUuid() string {
-	if o == nil || IsNil(o.Uuid) {
+	if o == nil || IsNil(o.Uuid.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Uuid
+	return *o.Uuid.Get()
 }
 
 // GetUuidOk returns a tuple with the Uuid field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentityv2) GetUuidOk() (*string, bool) {
-	if o == nil || IsNil(o.Uuid) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Uuid, true
+	return o.Uuid.Get(), o.Uuid.IsSet()
 }
 
 // HasUuid returns a boolean if a field has been set.
 func (o *Machineidentityv2) HasUuid() bool {
-	if o != nil && !IsNil(o.Uuid) {
+	if o != nil && o.Uuid.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetUuid gets a reference to the given string and assigns it to the Uuid field.
+// SetUuid gets a reference to the given NullableString and assigns it to the Uuid field.
 func (o *Machineidentityv2) SetUuid(v string) {
-	o.Uuid = &v
+	o.Uuid.Set(&v)
+}
+// SetUuidNil sets the value for Uuid to be an explicit nil
+func (o *Machineidentityv2) SetUuidNil() {
+	o.Uuid.Set(nil)
+}
+
+// UnsetUuid ensures that no value is present for Uuid, not even an explicit nil
+func (o *Machineidentityv2) UnsetUuid() {
+	o.Uuid.Unset()
 }
 
 // GetNativeIdentity returns the NativeIdentity field value if set, zero value otherwise.
@@ -546,100 +580,130 @@ func (o *Machineidentityv2) SetNativeIdentity(v string) {
 	o.NativeIdentity = &v
 }
 
-// GetDatasetId returns the DatasetId field value if set, zero value otherwise.
+// GetDatasetId returns the DatasetId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentityv2) GetDatasetId() string {
-	if o == nil || IsNil(o.DatasetId) {
+	if o == nil || IsNil(o.DatasetId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.DatasetId
+	return *o.DatasetId.Get()
 }
 
 // GetDatasetIdOk returns a tuple with the DatasetId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentityv2) GetDatasetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.DatasetId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DatasetId, true
+	return o.DatasetId.Get(), o.DatasetId.IsSet()
 }
 
 // HasDatasetId returns a boolean if a field has been set.
 func (o *Machineidentityv2) HasDatasetId() bool {
-	if o != nil && !IsNil(o.DatasetId) {
+	if o != nil && o.DatasetId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDatasetId gets a reference to the given string and assigns it to the DatasetId field.
+// SetDatasetId gets a reference to the given NullableString and assigns it to the DatasetId field.
 func (o *Machineidentityv2) SetDatasetId(v string) {
-	o.DatasetId = &v
+	o.DatasetId.Set(&v)
+}
+// SetDatasetIdNil sets the value for DatasetId to be an explicit nil
+func (o *Machineidentityv2) SetDatasetIdNil() {
+	o.DatasetId.Set(nil)
 }
 
-// GetEnvironment returns the Environment field value if set, zero value otherwise.
+// UnsetDatasetId ensures that no value is present for DatasetId, not even an explicit nil
+func (o *Machineidentityv2) UnsetDatasetId() {
+	o.DatasetId.Unset()
+}
+
+// GetEnvironment returns the Environment field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentityv2) GetEnvironment() string {
-	if o == nil || IsNil(o.Environment) {
+	if o == nil || IsNil(o.Environment.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Environment
+	return *o.Environment.Get()
 }
 
 // GetEnvironmentOk returns a tuple with the Environment field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentityv2) GetEnvironmentOk() (*string, bool) {
-	if o == nil || IsNil(o.Environment) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Environment, true
+	return o.Environment.Get(), o.Environment.IsSet()
 }
 
 // HasEnvironment returns a boolean if a field has been set.
 func (o *Machineidentityv2) HasEnvironment() bool {
-	if o != nil && !IsNil(o.Environment) {
+	if o != nil && o.Environment.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEnvironment gets a reference to the given string and assigns it to the Environment field.
+// SetEnvironment gets a reference to the given NullableString and assigns it to the Environment field.
 func (o *Machineidentityv2) SetEnvironment(v string) {
-	o.Environment = &v
+	o.Environment.Set(&v)
+}
+// SetEnvironmentNil sets the value for Environment to be an explicit nil
+func (o *Machineidentityv2) SetEnvironmentNil() {
+	o.Environment.Set(nil)
 }
 
-// GetExistsOnSource returns the ExistsOnSource field value if set, zero value otherwise.
+// UnsetEnvironment ensures that no value is present for Environment, not even an explicit nil
+func (o *Machineidentityv2) UnsetEnvironment() {
+	o.Environment.Unset()
+}
+
+// GetExistsOnSource returns the ExistsOnSource field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentityv2) GetExistsOnSource() string {
-	if o == nil || IsNil(o.ExistsOnSource) {
+	if o == nil || IsNil(o.ExistsOnSource.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ExistsOnSource
+	return *o.ExistsOnSource.Get()
 }
 
 // GetExistsOnSourceOk returns a tuple with the ExistsOnSource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentityv2) GetExistsOnSourceOk() (*string, bool) {
-	if o == nil || IsNil(o.ExistsOnSource) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ExistsOnSource, true
+	return o.ExistsOnSource.Get(), o.ExistsOnSource.IsSet()
 }
 
 // HasExistsOnSource returns a boolean if a field has been set.
 func (o *Machineidentityv2) HasExistsOnSource() bool {
-	if o != nil && !IsNil(o.ExistsOnSource) {
+	if o != nil && o.ExistsOnSource.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetExistsOnSource gets a reference to the given string and assigns it to the ExistsOnSource field.
+// SetExistsOnSource gets a reference to the given NullableString and assigns it to the ExistsOnSource field.
 func (o *Machineidentityv2) SetExistsOnSource(v string) {
-	o.ExistsOnSource = &v
+	o.ExistsOnSource.Set(&v)
+}
+// SetExistsOnSourceNil sets the value for ExistsOnSource to be an explicit nil
+func (o *Machineidentityv2) SetExistsOnSourceNil() {
+	o.ExistsOnSource.Set(nil)
+}
+
+// UnsetExistsOnSource ensures that no value is present for ExistsOnSource, not even an explicit nil
+func (o *Machineidentityv2) UnsetExistsOnSource() {
+	o.ExistsOnSource.Unset()
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -684,36 +748,46 @@ func (o *Machineidentityv2) UnsetStatus() {
 	o.Status.Unset()
 }
 
-// GetResource returns the Resource field value if set, zero value otherwise.
+// GetResource returns the Resource field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentityv2) GetResource() ResourceV2 {
-	if o == nil || IsNil(o.Resource) {
+	if o == nil || IsNil(o.Resource.Get()) {
 		var ret ResourceV2
 		return ret
 	}
-	return *o.Resource
+	return *o.Resource.Get()
 }
 
 // GetResourceOk returns a tuple with the Resource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentityv2) GetResourceOk() (*ResourceV2, bool) {
-	if o == nil || IsNil(o.Resource) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Resource, true
+	return o.Resource.Get(), o.Resource.IsSet()
 }
 
 // HasResource returns a boolean if a field has been set.
 func (o *Machineidentityv2) HasResource() bool {
-	if o != nil && !IsNil(o.Resource) {
+	if o != nil && o.Resource.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetResource gets a reference to the given ResourceV2 and assigns it to the Resource field.
+// SetResource gets a reference to the given NullableResourceV2 and assigns it to the Resource field.
 func (o *Machineidentityv2) SetResource(v ResourceV2) {
-	o.Resource = &v
+	o.Resource.Set(&v)
+}
+// SetResourceNil sets the value for Resource to be an explicit nil
+func (o *Machineidentityv2) SetResourceNil() {
+	o.Resource.Set(nil)
+}
+
+// UnsetResource ensures that no value is present for Resource, not even an explicit nil
+func (o *Machineidentityv2) UnsetResource() {
+	o.Resource.Unset()
 }
 
 // GetSource returns the Source field value if set, zero value otherwise.
@@ -855,36 +929,46 @@ func (o *Machineidentityv2) UnsetEffectiveSanctionedStatus() {
 	o.EffectiveSanctionedStatus.Unset()
 }
 
-// GetRisk returns the Risk field value if set, zero value otherwise.
+// GetRisk returns the Risk field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Machineidentityv2) GetRisk() MachineIdentityV2Risk {
-	if o == nil || IsNil(o.Risk) {
+	if o == nil || IsNil(o.Risk.Get()) {
 		var ret MachineIdentityV2Risk
 		return ret
 	}
-	return *o.Risk
+	return *o.Risk.Get()
 }
 
 // GetRiskOk returns a tuple with the Risk field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Machineidentityv2) GetRiskOk() (*MachineIdentityV2Risk, bool) {
-	if o == nil || IsNil(o.Risk) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Risk, true
+	return o.Risk.Get(), o.Risk.IsSet()
 }
 
 // HasRisk returns a boolean if a field has been set.
 func (o *Machineidentityv2) HasRisk() bool {
-	if o != nil && !IsNil(o.Risk) {
+	if o != nil && o.Risk.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRisk gets a reference to the given MachineIdentityV2Risk and assigns it to the Risk field.
+// SetRisk gets a reference to the given NullableMachineIdentityV2Risk and assigns it to the Risk field.
 func (o *Machineidentityv2) SetRisk(v MachineIdentityV2Risk) {
-	o.Risk = &v
+	o.Risk.Set(&v)
+}
+// SetRiskNil sets the value for Risk to be an explicit nil
+func (o *Machineidentityv2) SetRiskNil() {
+	o.Risk.Set(nil)
+}
+
+// UnsetRisk ensures that no value is present for Risk, not even an explicit nil
+func (o *Machineidentityv2) UnsetRisk() {
+	o.Risk.Unset()
 }
 
 // GetEntroId returns the EntroId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1046,6 +1130,290 @@ func (o *Machineidentityv2) UnsetSuspiciousSessionCount() {
 	o.SuspiciousSessionCount.Unset()
 }
 
+// GetPendingLifecycleAction returns the PendingLifecycleAction field value if set, zero value otherwise.
+func (o *Machineidentityv2) GetPendingLifecycleAction() MachineIdentityV2PendingLifecycleAction {
+	if o == nil || IsNil(o.PendingLifecycleAction) {
+		var ret MachineIdentityV2PendingLifecycleAction
+		return ret
+	}
+	return *o.PendingLifecycleAction
+}
+
+// GetPendingLifecycleActionOk returns a tuple with the PendingLifecycleAction field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Machineidentityv2) GetPendingLifecycleActionOk() (*MachineIdentityV2PendingLifecycleAction, bool) {
+	if o == nil || IsNil(o.PendingLifecycleAction) {
+		return nil, false
+	}
+	return o.PendingLifecycleAction, true
+}
+
+// HasPendingLifecycleAction returns a boolean if a field has been set.
+func (o *Machineidentityv2) HasPendingLifecycleAction() bool {
+	if o != nil && !IsNil(o.PendingLifecycleAction) {
+		return true
+	}
+
+	return false
+}
+
+// SetPendingLifecycleAction gets a reference to the given MachineIdentityV2PendingLifecycleAction and assigns it to the PendingLifecycleAction field.
+func (o *Machineidentityv2) SetPendingLifecycleAction(v MachineIdentityV2PendingLifecycleAction) {
+	o.PendingLifecycleAction = &v
+}
+
+// GetIsPluginInstalled returns the IsPluginInstalled field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Machineidentityv2) GetIsPluginInstalled() bool {
+	if o == nil || IsNil(o.IsPluginInstalled.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.IsPluginInstalled.Get()
+}
+
+// GetIsPluginInstalledOk returns a tuple with the IsPluginInstalled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Machineidentityv2) GetIsPluginInstalledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IsPluginInstalled.Get(), o.IsPluginInstalled.IsSet()
+}
+
+// HasIsPluginInstalled returns a boolean if a field has been set.
+func (o *Machineidentityv2) HasIsPluginInstalled() bool {
+	if o != nil && o.IsPluginInstalled.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIsPluginInstalled gets a reference to the given NullableBool and assigns it to the IsPluginInstalled field.
+func (o *Machineidentityv2) SetIsPluginInstalled(v bool) {
+	o.IsPluginInstalled.Set(&v)
+}
+// SetIsPluginInstalledNil sets the value for IsPluginInstalled to be an explicit nil
+func (o *Machineidentityv2) SetIsPluginInstalledNil() {
+	o.IsPluginInstalled.Set(nil)
+}
+
+// UnsetIsPluginInstalled ensures that no value is present for IsPluginInstalled, not even an explicit nil
+func (o *Machineidentityv2) UnsetIsPluginInstalled() {
+	o.IsPluginInstalled.Unset()
+}
+
+// GetKind returns the Kind field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Machineidentityv2) GetKind() string {
+	if o == nil || IsNil(o.Kind.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Kind.Get()
+}
+
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Machineidentityv2) GetKindOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Kind.Get(), o.Kind.IsSet()
+}
+
+// HasKind returns a boolean if a field has been set.
+func (o *Machineidentityv2) HasKind() bool {
+	if o != nil && o.Kind.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetKind gets a reference to the given NullableString and assigns it to the Kind field.
+func (o *Machineidentityv2) SetKind(v string) {
+	o.Kind.Set(&v)
+}
+// SetKindNil sets the value for Kind to be an explicit nil
+func (o *Machineidentityv2) SetKindNil() {
+	o.Kind.Set(nil)
+}
+
+// UnsetKind ensures that no value is present for Kind, not even an explicit nil
+func (o *Machineidentityv2) UnsetKind() {
+	o.Kind.Unset()
+}
+
+// GetInstalledAt returns the InstalledAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Machineidentityv2) GetInstalledAt() string {
+	if o == nil || IsNil(o.InstalledAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.InstalledAt.Get()
+}
+
+// GetInstalledAtOk returns a tuple with the InstalledAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Machineidentityv2) GetInstalledAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.InstalledAt.Get(), o.InstalledAt.IsSet()
+}
+
+// HasInstalledAt returns a boolean if a field has been set.
+func (o *Machineidentityv2) HasInstalledAt() bool {
+	if o != nil && o.InstalledAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetInstalledAt gets a reference to the given NullableString and assigns it to the InstalledAt field.
+func (o *Machineidentityv2) SetInstalledAt(v string) {
+	o.InstalledAt.Set(&v)
+}
+// SetInstalledAtNil sets the value for InstalledAt to be an explicit nil
+func (o *Machineidentityv2) SetInstalledAtNil() {
+	o.InstalledAt.Set(nil)
+}
+
+// UnsetInstalledAt ensures that no value is present for InstalledAt, not even an explicit nil
+func (o *Machineidentityv2) UnsetInstalledAt() {
+	o.InstalledAt.Unset()
+}
+
+// GetStartedAt returns the StartedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Machineidentityv2) GetStartedAt() string {
+	if o == nil || IsNil(o.StartedAt.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.StartedAt.Get()
+}
+
+// GetStartedAtOk returns a tuple with the StartedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Machineidentityv2) GetStartedAtOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StartedAt.Get(), o.StartedAt.IsSet()
+}
+
+// HasStartedAt returns a boolean if a field has been set.
+func (o *Machineidentityv2) HasStartedAt() bool {
+	if o != nil && o.StartedAt.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartedAt gets a reference to the given NullableString and assigns it to the StartedAt field.
+func (o *Machineidentityv2) SetStartedAt(v string) {
+	o.StartedAt.Set(&v)
+}
+// SetStartedAtNil sets the value for StartedAt to be an explicit nil
+func (o *Machineidentityv2) SetStartedAtNil() {
+	o.StartedAt.Set(nil)
+}
+
+// UnsetStartedAt ensures that no value is present for StartedAt, not even an explicit nil
+func (o *Machineidentityv2) UnsetStartedAt() {
+	o.StartedAt.Unset()
+}
+
+// GetLastSeen returns the LastSeen field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Machineidentityv2) GetLastSeen() SailPointTime {
+	if o == nil || IsNil(o.LastSeen.Get()) {
+		var ret SailPointTime
+		return ret
+	}
+	return *o.LastSeen.Get()
+}
+
+// GetLastSeenOk returns a tuple with the LastSeen field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Machineidentityv2) GetLastSeenOk() (*SailPointTime, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LastSeen.Get(), o.LastSeen.IsSet()
+}
+
+// HasLastSeen returns a boolean if a field has been set.
+func (o *Machineidentityv2) HasLastSeen() bool {
+	if o != nil && o.LastSeen.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLastSeen gets a reference to the given NullableTime and assigns it to the LastSeen field.
+func (o *Machineidentityv2) SetLastSeen(v SailPointTime) {
+	o.LastSeen.Set(&v)
+}
+// SetLastSeenNil sets the value for LastSeen to be an explicit nil
+func (o *Machineidentityv2) SetLastSeenNil() {
+	o.LastSeen.Set(nil)
+}
+
+// UnsetLastSeen ensures that no value is present for LastSeen, not even an explicit nil
+func (o *Machineidentityv2) UnsetLastSeen() {
+	o.LastSeen.Unset()
+}
+
+// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Machineidentityv2) GetPrivilegeLevel() string {
+	if o == nil || IsNil(o.PrivilegeLevel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrivilegeLevel.Get()
+}
+
+// GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Machineidentityv2) GetPrivilegeLevelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrivilegeLevel.Get(), o.PrivilegeLevel.IsSet()
+}
+
+// HasPrivilegeLevel returns a boolean if a field has been set.
+func (o *Machineidentityv2) HasPrivilegeLevel() bool {
+	if o != nil && o.PrivilegeLevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivilegeLevel gets a reference to the given NullableString and assigns it to the PrivilegeLevel field.
+func (o *Machineidentityv2) SetPrivilegeLevel(v string) {
+	o.PrivilegeLevel.Set(&v)
+}
+// SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+func (o *Machineidentityv2) SetPrivilegeLevelNil() {
+	o.PrivilegeLevel.Set(nil)
+}
+
+// UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+func (o *Machineidentityv2) UnsetPrivilegeLevel() {
+	o.PrivilegeLevel.Unset()
+}
+
 func (o Machineidentityv2) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1072,7 +1440,7 @@ func (o Machineidentityv2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Attributes) {
 		toSerialize["attributes"] = o.Attributes
 	}
-	if !IsNil(o.ConnectorAttributes) {
+	if o.ConnectorAttributes != nil {
 		toSerialize["connectorAttributes"] = o.ConnectorAttributes
 	}
 	if !IsNil(o.ManuallyEdited) {
@@ -1081,8 +1449,8 @@ func (o Machineidentityv2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ManuallyCreated) {
 		toSerialize["manuallyCreated"] = o.ManuallyCreated
 	}
-	if !IsNil(o.Owners) {
-		toSerialize["owners"] = o.Owners
+	if o.Owners.IsSet() {
+		toSerialize["owners"] = o.Owners.Get()
 	}
 	if !IsNil(o.Subtype) {
 		toSerialize["subtype"] = o.Subtype
@@ -1090,26 +1458,26 @@ func (o Machineidentityv2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SourceId) {
 		toSerialize["sourceId"] = o.SourceId
 	}
-	if !IsNil(o.Uuid) {
-		toSerialize["uuid"] = o.Uuid
+	if o.Uuid.IsSet() {
+		toSerialize["uuid"] = o.Uuid.Get()
 	}
 	if !IsNil(o.NativeIdentity) {
 		toSerialize["nativeIdentity"] = o.NativeIdentity
 	}
-	if !IsNil(o.DatasetId) {
-		toSerialize["datasetId"] = o.DatasetId
+	if o.DatasetId.IsSet() {
+		toSerialize["datasetId"] = o.DatasetId.Get()
 	}
-	if !IsNil(o.Environment) {
-		toSerialize["environment"] = o.Environment
+	if o.Environment.IsSet() {
+		toSerialize["environment"] = o.Environment.Get()
 	}
-	if !IsNil(o.ExistsOnSource) {
-		toSerialize["existsOnSource"] = o.ExistsOnSource
+	if o.ExistsOnSource.IsSet() {
+		toSerialize["existsOnSource"] = o.ExistsOnSource.Get()
 	}
 	if o.Status.IsSet() {
 		toSerialize["status"] = o.Status.Get()
 	}
-	if !IsNil(o.Resource) {
-		toSerialize["resource"] = o.Resource
+	if o.Resource.IsSet() {
+		toSerialize["resource"] = o.Resource.Get()
 	}
 	if !IsNil(o.Source) {
 		toSerialize["source"] = o.Source
@@ -1123,8 +1491,8 @@ func (o Machineidentityv2) ToMap() (map[string]interface{}, error) {
 	if o.EffectiveSanctionedStatus.IsSet() {
 		toSerialize["effectiveSanctionedStatus"] = o.EffectiveSanctionedStatus.Get()
 	}
-	if !IsNil(o.Risk) {
-		toSerialize["risk"] = o.Risk
+	if o.Risk.IsSet() {
+		toSerialize["risk"] = o.Risk.Get()
 	}
 	if o.EntroId.IsSet() {
 		toSerialize["entroId"] = o.EntroId.Get()
@@ -1137,6 +1505,27 @@ func (o Machineidentityv2) ToMap() (map[string]interface{}, error) {
 	}
 	if o.SuspiciousSessionCount.IsSet() {
 		toSerialize["suspiciousSessionCount"] = o.SuspiciousSessionCount.Get()
+	}
+	if !IsNil(o.PendingLifecycleAction) {
+		toSerialize["pendingLifecycleAction"] = o.PendingLifecycleAction
+	}
+	if o.IsPluginInstalled.IsSet() {
+		toSerialize["isPluginInstalled"] = o.IsPluginInstalled.Get()
+	}
+	if o.Kind.IsSet() {
+		toSerialize["kind"] = o.Kind.Get()
+	}
+	if o.InstalledAt.IsSet() {
+		toSerialize["installedAt"] = o.InstalledAt.Get()
+	}
+	if o.StartedAt.IsSet() {
+		toSerialize["startedAt"] = o.StartedAt.Get()
+	}
+	if o.LastSeen.IsSet() {
+		toSerialize["lastSeen"] = o.LastSeen.Get()
+	}
+	if o.PrivilegeLevel.IsSet() {
+		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -1209,6 +1598,13 @@ func (o *Machineidentityv2) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "insights")
 		delete(additionalProperties, "sessionCount")
 		delete(additionalProperties, "suspiciousSessionCount")
+		delete(additionalProperties, "pendingLifecycleAction")
+		delete(additionalProperties, "isPluginInstalled")
+		delete(additionalProperties, "kind")
+		delete(additionalProperties, "installedAt")
+		delete(additionalProperties, "startedAt")
+		delete(additionalProperties, "lastSeen")
+		delete(additionalProperties, "privilegeLevel")
 		o.AdditionalProperties = additionalProperties
 	}
 

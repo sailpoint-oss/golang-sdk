@@ -110,7 +110,6 @@ Class | Method | HTTP request | Description
  - [Error](docs/Error.md)
  - [ErrorMessage](docs/ErrorMessage.md)
  - [ExportFormDefinitionsByTenantV1200ResponseInner](docs/ExportFormDefinitionsByTenantV1200ResponseInner.md)
- - [ExportFormDefinitionsByTenantV1200ResponseInnerSelf](docs/ExportFormDefinitionsByTenantV1200ResponseInnerSelf.md)
  - [FormCondition](docs/FormCondition.md)
  - [FormDefinitionDynamicSchemaRequest](docs/FormDefinitionDynamicSchemaRequest.md)
  - [FormDefinitionDynamicSchemaRequestAttributes](docs/FormDefinitionDynamicSchemaRequestAttributes.md)
@@ -133,13 +132,14 @@ Class | Method | HTTP request | Description
  - [FormUsedBy](docs/FormUsedBy.md)
  - [ImportFormDefinitionsV1202Response](docs/ImportFormDefinitionsV1202Response.md)
  - [ImportFormDefinitionsV1202ResponseErrorsInner](docs/ImportFormDefinitionsV1202ResponseErrorsInner.md)
- - [ImportFormDefinitionsV1RequestInner](docs/ImportFormDefinitionsV1RequestInner.md)
  - [ListFormDefinitionsByTenantResponse](docs/ListFormDefinitionsByTenantResponse.md)
  - [ListFormElementDataByElementIDResponse](docs/ListFormElementDataByElementIDResponse.md)
  - [ListFormInstancesByTenantResponse](docs/ListFormInstancesByTenantResponse.md)
  - [ListPredefinedSelectOptionsResponse](docs/ListPredefinedSelectOptionsResponse.md)
+ - [Operation2](docs/Operation2.md)
  - [PreviewDataSourceResponse](docs/PreviewDataSourceResponse.md)
  - [SearchFormDefinitionsByTenantV1400Response](docs/SearchFormDefinitionsByTenantV1400Response.md)
+ - [SearchFormDefinitionsByTenantV1401Response](docs/SearchFormDefinitionsByTenantV1401Response.md)
 
 
 ## Documentation For Authorization

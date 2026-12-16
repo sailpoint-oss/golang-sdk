@@ -47,6 +47,10 @@ docs/Intelmachineuserentitlement.md
 docs/Intelnhicapabilities.md
 docs/Intelnhicapabilitybucket.md
 docs/Intelnhicapabilitywire.md
+docs/Intelnhichangehistory.md
+docs/Intelnhichangehistoryeventwire.md
+docs/IntelnhichangehistoryeventwireActor.md
+docs/IntelnhichangehistoryeventwireAttributes.md
 docs/Intelnhirisk.md
 docs/Intelnhirisksignals.md
 docs/Intelnhirisksignalwire.md
@@ -105,6 +109,10 @@ model_intelmachineuserentitlement.go
 model_intelnhicapabilities.go
 model_intelnhicapabilitybucket.go
 model_intelnhicapabilitywire.go
+model_intelnhichangehistory.go
+model_intelnhichangehistoryeventwire.go
+model_intelnhichangehistoryeventwire_actor.go
+model_intelnhichangehistoryeventwire_attributes.go
 model_intelnhirisk.go
 model_intelnhirisksignals.go
 model_intelnhirisksignalwire.go

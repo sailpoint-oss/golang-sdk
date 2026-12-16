@@ -98,6 +98,8 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](docs/ArrayInner.md)
  - [ConnectorDetail](docs/ConnectorDetail.md)
+ - [ConnectorDetailDatasetsInner](docs/ConnectorDetailDatasetsInner.md)
+ - [ConnectorDetailPrivilegeCriteriaInner](docs/ConnectorDetailPrivilegeCriteriaInner.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [FieldDetailsDto](docs/FieldDetailsDto.md)

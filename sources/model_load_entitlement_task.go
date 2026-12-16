@@ -25,13 +25,27 @@ type LoadEntitlementTask struct {
 	// Type of task this task represents
 	Type *string `json:"type,omitempty"`
 	// The name of the task
-	UniqueName *string `json:"uniqueName,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// The description of the task
 	Description *string `json:"description,omitempty"`
 	// The user who initiated the task
 	Launcher *string `json:"launcher,omitempty"`
 	// The creation date of the task
 	Created *SailPointTime `json:"created,omitempty"`
+	// The date when the task was started. This is null when the task has not started.
+	Launched NullableTime `json:"launched,omitempty"`
+	// The date when the task completed. This is null when the task has not completed.
+	Completed NullableTime `json:"completed,omitempty"`
+	// Name of the parent task. This is null when the task has no parent.
+	ParentName NullableString `json:"parentName,omitempty"`
+	// Current state of the task. This is null when no progress is reported.
+	Progress NullableString `json:"progress,omitempty"`
+	// Completion status of the task (for example SUCCESS or ERROR). This is null when the task has not completed.
+	CompletionStatus NullableString `json:"completionStatus,omitempty"`
+	// Messages of the task, usually warnings or errors.
+	Messages []map[string]interface{} `json:"messages,omitempty"`
+	// Extra attributes of the task.
+	Attributes map[string]interface{} `json:"attributes,omitempty"`
 	// Return values from the task
 	Returns []LoadEntitlementTaskReturnsInner `json:"returns,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -120,36 +134,36 @@ func (o *LoadEntitlementTask) SetType(v string) {
 	o.Type = &v
 }
 
-// GetUniqueName returns the UniqueName field value if set, zero value otherwise.
-func (o *LoadEntitlementTask) GetUniqueName() string {
-	if o == nil || IsNil(o.UniqueName) {
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *LoadEntitlementTask) GetName() string {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-	return *o.UniqueName
+	return *o.Name
 }
 
-// GetUniqueNameOk returns a tuple with the UniqueName field value if set, nil otherwise
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *LoadEntitlementTask) GetUniqueNameOk() (*string, bool) {
-	if o == nil || IsNil(o.UniqueName) {
+func (o *LoadEntitlementTask) GetNameOk() (*string, bool) {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return o.UniqueName, true
+	return o.Name, true
 }
 
-// HasUniqueName returns a boolean if a field has been set.
-func (o *LoadEntitlementTask) HasUniqueName() bool {
-	if o != nil && !IsNil(o.UniqueName) {
+// HasName returns a boolean if a field has been set.
+func (o *LoadEntitlementTask) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
 		return true
 	}
 
 	return false
 }
 
-// SetUniqueName gets a reference to the given string and assigns it to the UniqueName field.
-func (o *LoadEntitlementTask) SetUniqueName(v string) {
-	o.UniqueName = &v
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *LoadEntitlementTask) SetName(v string) {
+	o.Name = &v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -248,6 +262,282 @@ func (o *LoadEntitlementTask) SetCreated(v SailPointTime) {
 	o.Created = &v
 }
 
+// GetLaunched returns the Launched field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LoadEntitlementTask) GetLaunched() SailPointTime {
+	if o == nil || IsNil(o.Launched.Get()) {
+		var ret SailPointTime
+		return ret
+	}
+	return *o.Launched.Get()
+}
+
+// GetLaunchedOk returns a tuple with the Launched field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LoadEntitlementTask) GetLaunchedOk() (*SailPointTime, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Launched.Get(), o.Launched.IsSet()
+}
+
+// HasLaunched returns a boolean if a field has been set.
+func (o *LoadEntitlementTask) HasLaunched() bool {
+	if o != nil && o.Launched.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLaunched gets a reference to the given NullableTime and assigns it to the Launched field.
+func (o *LoadEntitlementTask) SetLaunched(v SailPointTime) {
+	o.Launched.Set(&v)
+}
+// SetLaunchedNil sets the value for Launched to be an explicit nil
+func (o *LoadEntitlementTask) SetLaunchedNil() {
+	o.Launched.Set(nil)
+}
+
+// UnsetLaunched ensures that no value is present for Launched, not even an explicit nil
+func (o *LoadEntitlementTask) UnsetLaunched() {
+	o.Launched.Unset()
+}
+
+// GetCompleted returns the Completed field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LoadEntitlementTask) GetCompleted() SailPointTime {
+	if o == nil || IsNil(o.Completed.Get()) {
+		var ret SailPointTime
+		return ret
+	}
+	return *o.Completed.Get()
+}
+
+// GetCompletedOk returns a tuple with the Completed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LoadEntitlementTask) GetCompletedOk() (*SailPointTime, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Completed.Get(), o.Completed.IsSet()
+}
+
+// HasCompleted returns a boolean if a field has been set.
+func (o *LoadEntitlementTask) HasCompleted() bool {
+	if o != nil && o.Completed.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCompleted gets a reference to the given NullableTime and assigns it to the Completed field.
+func (o *LoadEntitlementTask) SetCompleted(v SailPointTime) {
+	o.Completed.Set(&v)
+}
+// SetCompletedNil sets the value for Completed to be an explicit nil
+func (o *LoadEntitlementTask) SetCompletedNil() {
+	o.Completed.Set(nil)
+}
+
+// UnsetCompleted ensures that no value is present for Completed, not even an explicit nil
+func (o *LoadEntitlementTask) UnsetCompleted() {
+	o.Completed.Unset()
+}
+
+// GetParentName returns the ParentName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LoadEntitlementTask) GetParentName() string {
+	if o == nil || IsNil(o.ParentName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ParentName.Get()
+}
+
+// GetParentNameOk returns a tuple with the ParentName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LoadEntitlementTask) GetParentNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ParentName.Get(), o.ParentName.IsSet()
+}
+
+// HasParentName returns a boolean if a field has been set.
+func (o *LoadEntitlementTask) HasParentName() bool {
+	if o != nil && o.ParentName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetParentName gets a reference to the given NullableString and assigns it to the ParentName field.
+func (o *LoadEntitlementTask) SetParentName(v string) {
+	o.ParentName.Set(&v)
+}
+// SetParentNameNil sets the value for ParentName to be an explicit nil
+func (o *LoadEntitlementTask) SetParentNameNil() {
+	o.ParentName.Set(nil)
+}
+
+// UnsetParentName ensures that no value is present for ParentName, not even an explicit nil
+func (o *LoadEntitlementTask) UnsetParentName() {
+	o.ParentName.Unset()
+}
+
+// GetProgress returns the Progress field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LoadEntitlementTask) GetProgress() string {
+	if o == nil || IsNil(o.Progress.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Progress.Get()
+}
+
+// GetProgressOk returns a tuple with the Progress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LoadEntitlementTask) GetProgressOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Progress.Get(), o.Progress.IsSet()
+}
+
+// HasProgress returns a boolean if a field has been set.
+func (o *LoadEntitlementTask) HasProgress() bool {
+	if o != nil && o.Progress.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProgress gets a reference to the given NullableString and assigns it to the Progress field.
+func (o *LoadEntitlementTask) SetProgress(v string) {
+	o.Progress.Set(&v)
+}
+// SetProgressNil sets the value for Progress to be an explicit nil
+func (o *LoadEntitlementTask) SetProgressNil() {
+	o.Progress.Set(nil)
+}
+
+// UnsetProgress ensures that no value is present for Progress, not even an explicit nil
+func (o *LoadEntitlementTask) UnsetProgress() {
+	o.Progress.Unset()
+}
+
+// GetCompletionStatus returns the CompletionStatus field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LoadEntitlementTask) GetCompletionStatus() string {
+	if o == nil || IsNil(o.CompletionStatus.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.CompletionStatus.Get()
+}
+
+// GetCompletionStatusOk returns a tuple with the CompletionStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LoadEntitlementTask) GetCompletionStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CompletionStatus.Get(), o.CompletionStatus.IsSet()
+}
+
+// HasCompletionStatus returns a boolean if a field has been set.
+func (o *LoadEntitlementTask) HasCompletionStatus() bool {
+	if o != nil && o.CompletionStatus.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCompletionStatus gets a reference to the given NullableString and assigns it to the CompletionStatus field.
+func (o *LoadEntitlementTask) SetCompletionStatus(v string) {
+	o.CompletionStatus.Set(&v)
+}
+// SetCompletionStatusNil sets the value for CompletionStatus to be an explicit nil
+func (o *LoadEntitlementTask) SetCompletionStatusNil() {
+	o.CompletionStatus.Set(nil)
+}
+
+// UnsetCompletionStatus ensures that no value is present for CompletionStatus, not even an explicit nil
+func (o *LoadEntitlementTask) UnsetCompletionStatus() {
+	o.CompletionStatus.Unset()
+}
+
+// GetMessages returns the Messages field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LoadEntitlementTask) GetMessages() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Messages
+}
+
+// GetMessagesOk returns a tuple with the Messages field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LoadEntitlementTask) GetMessagesOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Messages) {
+		return nil, false
+	}
+	return o.Messages, true
+}
+
+// HasMessages returns a boolean if a field has been set.
+func (o *LoadEntitlementTask) HasMessages() bool {
+	if o != nil && !IsNil(o.Messages) {
+		return true
+	}
+
+	return false
+}
+
+// SetMessages gets a reference to the given []map[string]interface{} and assigns it to the Messages field.
+func (o *LoadEntitlementTask) SetMessages(v []map[string]interface{}) {
+	o.Messages = v
+}
+
+// GetAttributes returns the Attributes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LoadEntitlementTask) GetAttributes() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LoadEntitlementTask) GetAttributesOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Attributes) {
+		return map[string]interface{}{}, false
+	}
+	return o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *LoadEntitlementTask) HasAttributes() bool {
+	if o != nil && !IsNil(o.Attributes) {
+		return true
+	}
+
+	return false
+}
+
+// SetAttributes gets a reference to the given map[string]interface{} and assigns it to the Attributes field.
+func (o *LoadEntitlementTask) SetAttributes(v map[string]interface{}) {
+	o.Attributes = v
+}
+
 // GetReturns returns the Returns field value if set, zero value otherwise.
 func (o *LoadEntitlementTask) GetReturns() []LoadEntitlementTaskReturnsInner {
 	if o == nil || IsNil(o.Returns) {
@@ -296,8 +586,8 @@ func (o LoadEntitlementTask) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
-	if !IsNil(o.UniqueName) {
-		toSerialize["uniqueName"] = o.UniqueName
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
 	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
@@ -307,6 +597,27 @@ func (o LoadEntitlementTask) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Created) {
 		toSerialize["created"] = o.Created
+	}
+	if o.Launched.IsSet() {
+		toSerialize["launched"] = o.Launched.Get()
+	}
+	if o.Completed.IsSet() {
+		toSerialize["completed"] = o.Completed.Get()
+	}
+	if o.ParentName.IsSet() {
+		toSerialize["parentName"] = o.ParentName.Get()
+	}
+	if o.Progress.IsSet() {
+		toSerialize["progress"] = o.Progress.Get()
+	}
+	if o.CompletionStatus.IsSet() {
+		toSerialize["completionStatus"] = o.CompletionStatus.Get()
+	}
+	if o.Messages != nil {
+		toSerialize["messages"] = o.Messages
+	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
 	}
 	if !IsNil(o.Returns) {
 		toSerialize["returns"] = o.Returns
@@ -335,10 +646,17 @@ func (o *LoadEntitlementTask) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "type")
-		delete(additionalProperties, "uniqueName")
+		delete(additionalProperties, "name")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "launcher")
 		delete(additionalProperties, "created")
+		delete(additionalProperties, "launched")
+		delete(additionalProperties, "completed")
+		delete(additionalProperties, "parentName")
+		delete(additionalProperties, "progress")
+		delete(additionalProperties, "completionStatus")
+		delete(additionalProperties, "messages")
+		delete(additionalProperties, "attributes")
 		delete(additionalProperties, "returns")
 		o.AdditionalProperties = additionalProperties
 	}

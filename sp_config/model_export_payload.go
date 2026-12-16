@@ -26,7 +26,7 @@ type ExportPayload struct {
 	// Object type names to be included in an sp-config export command. IncludeTypes takes precedence over excludeTypes.
 	IncludeTypes []string `json:"includeTypes,omitempty"`
 	// Additional options targeting specific objects related to each item in the includeTypes field
-	ObjectOptions *map[string]ObjectExportImportOptions `json:"objectOptions,omitempty"`
+	ObjectOptions map[string]ObjectExportImportOptions `json:"objectOptions,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -145,22 +145,23 @@ func (o *ExportPayload) SetIncludeTypes(v []string) {
 	o.IncludeTypes = v
 }
 
-// GetObjectOptions returns the ObjectOptions field value if set, zero value otherwise.
+// GetObjectOptions returns the ObjectOptions field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ExportPayload) GetObjectOptions() map[string]ObjectExportImportOptions {
-	if o == nil || IsNil(o.ObjectOptions) {
+	if o == nil {
 		var ret map[string]ObjectExportImportOptions
 		return ret
 	}
-	return *o.ObjectOptions
+	return o.ObjectOptions
 }
 
 // GetObjectOptionsOk returns a tuple with the ObjectOptions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ExportPayload) GetObjectOptionsOk() (*map[string]ObjectExportImportOptions, bool) {
 	if o == nil || IsNil(o.ObjectOptions) {
 		return nil, false
 	}
-	return o.ObjectOptions, true
+	return &o.ObjectOptions, true
 }
 
 // HasObjectOptions returns a boolean if a field has been set.
@@ -174,7 +175,7 @@ func (o *ExportPayload) HasObjectOptions() bool {
 
 // SetObjectOptions gets a reference to the given map[string]ObjectExportImportOptions and assigns it to the ObjectOptions field.
 func (o *ExportPayload) SetObjectOptions(v map[string]ObjectExportImportOptions) {
-	o.ObjectOptions = &v
+	o.ObjectOptions = v
 }
 
 func (o ExportPayload) MarshalJSON() ([]byte, error) {
@@ -196,7 +197,7 @@ func (o ExportPayload) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IncludeTypes) {
 		toSerialize["includeTypes"] = o.IncludeTypes
 	}
-	if !IsNil(o.ObjectOptions) {
+	if o.ObjectOptions != nil {
 		toSerialize["objectOptions"] = o.ObjectOptions
 	}
 

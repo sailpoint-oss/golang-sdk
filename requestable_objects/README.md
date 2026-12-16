@@ -86,11 +86,11 @@ Class | Method | HTTP request | Description
 
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
- - [IdentityReferenceWithNameAndEmail](docs/IdentityReferenceWithNameAndEmail.md)
  - [ListRequestableObjectsV1401Response](docs/ListRequestableObjectsV1401Response.md)
  - [ListRequestableObjectsV1429Response](docs/ListRequestableObjectsV1429Response.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)
  - [RequestableObject](docs/RequestableObject.md)
+ - [RequestableObjectOwner](docs/RequestableObjectOwner.md)
  - [RequestableObjectRequestStatus](docs/RequestableObjectRequestStatus.md)
  - [RequestableObjectType](docs/RequestableObjectType.md)
 

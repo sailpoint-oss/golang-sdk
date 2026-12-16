@@ -179,7 +179,7 @@ Other parameters are passed through a pointer to a apiGetReportV1Request struct 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **fileFormat** | **string** | Output format of the requested report file | 
+ **fileFormat** | **string** | Output format of the requested report file. The default is &#x60;csv&#x60;. | [default to &quot;csv&quot;]
  **name** | **string** | preferred Report file name, by default will be used report name from task result. | 
  **auditable** | **bool** | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. | [default to false]
 
@@ -190,7 +190,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/csv, application/pdf, application/json
+- **Accept**: application/csv, application/pdf, application/zip, application/json
 
 ### Example
 
@@ -208,7 +208,7 @@ import (
 
 func main() {
     taskResultId := `ef38f94347e94562b5bb8424a56397d8` // string | Unique identifier of the task result which handled report # string | Unique identifier of the task result which handled report
-    fileFormat := `csv` // string | Output format of the requested report file # string | Output format of the requested report file
+    fileFormat := `csv` // string | Output format of the requested report file. The default is `csv`. (optional) (default to "csv") # string | Output format of the requested report file. The default is `csv`. (optional) (default to "csv")
     name := `Identities Details Report` // string | preferred Report file name, by default will be used report name from task result. (optional) # string | preferred Report file name, by default will be used report name from task result. (optional)
     auditable := true // bool | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. (optional) (default to false) # bool | Enables auditing for current report download. Will create an audit event and sent it to the REPORT cloud-audit kafka topic.  Event will be created if there is any result present by requested taskResultId. (optional) (default to false)
 
@@ -216,7 +216,7 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.ReportsDataExtractionAPI.GetReportV1(context.Background(), taskResultId).FileFormat(fileFormat).Execute()
+    resp, r, err := apiClient.ReportsDataExtractionAPI.GetReportV1(context.Background(), taskResultId).Execute()
 	  //resp, r, err := apiClient.ReportsDataExtractionAPI.GetReportV1(context.Background(), taskResultId).FileFormat(fileFormat).Name(name).Auditable(auditable).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `ReportsDataExtractionAPI.GetReportV1``: %v\n", err)

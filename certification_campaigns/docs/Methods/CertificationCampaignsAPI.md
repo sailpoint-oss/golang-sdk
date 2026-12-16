@@ -296,6 +296,7 @@ func main() {
               "type" : "CAMPAIGN_FILTER"
             },
             "searchCampaignInfo" : {
+              "reviewerId" : "2c91808568c529c60168cca6f90c1313",
               "identityIds" : [ "0fbe863c063c4c88a35fd7f17e8a3df5" ],
               "query" : "Search Campaign query description",
               "description" : "Search Campaign description",
@@ -353,6 +354,7 @@ func main() {
             "status" : "ACTIVE",
             "correlatedStatus" : "CORRELATED"
           },
+          "migrationStatus" : "TO_BE_MIGRATED",
           "id" : "2c9079b270a266a60170a277bb960008"
         }`) // CampaignTemplate | 
 
@@ -603,7 +605,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -638,14 +640,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.CertificationCampaignsAPI.DeleteCampaignsV1(context.Background()).CampaignsDeleteRequest(campaignsDeleteRequest).Execute()
-	  //resp, r, err := apiClient.CertificationCampaignsAPI.DeleteCampaignsV1(context.Background()).CampaignsDeleteRequest(campaignsDeleteRequest).Execute()
+    r, err := apiClient.CertificationCampaignsAPI.DeleteCampaignsV1(context.Background()).CampaignsDeleteRequest(campaignsDeleteRequest).Execute()
+	  //r, err := apiClient.CertificationCampaignsAPI.DeleteCampaignsV1(context.Background()).CampaignsDeleteRequest(campaignsDeleteRequest).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `CertificationCampaignsAPI.DeleteCampaignsV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteCampaignsV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `CertificationCampaignsAPI.DeleteCampaignsV1`: %v\n", resp)
+    
 }
 ```
 
@@ -1599,7 +1600,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -1628,14 +1629,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.CertificationCampaignsAPI.StartCampaignReportV1(context.Background(), id, type_).Execute()
-	  //resp, r, err := apiClient.CertificationCampaignsAPI.StartCampaignReportV1(context.Background(), id, type_).Execute()
+    r, err := apiClient.CertificationCampaignsAPI.StartCampaignReportV1(context.Background(), id, type_).Execute()
+	  //r, err := apiClient.CertificationCampaignsAPI.StartCampaignReportV1(context.Background(), id, type_).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `CertificationCampaignsAPI.StartCampaignReportV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `StartCampaignReportV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `CertificationCampaignsAPI.StartCampaignReportV1`: %v\n", resp)
+    
 }
 ```
 

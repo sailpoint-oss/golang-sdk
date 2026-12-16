@@ -12,147 +12,91 @@ package sources
 
 import (
 	"encoding/json"
+	"fmt"
+	"gopkg.in/validator.v2"
 )
 
-// checks if the SourceManagerCorrelationMapping type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &SourceManagerCorrelationMapping{}
-
-// SourceManagerCorrelationMapping struct for SourceManagerCorrelationMapping
+// SourceManagerCorrelationMapping - Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. This is null when the source has no manager correlation mapping. 
 type SourceManagerCorrelationMapping struct {
-	// Name of the attribute to use for manager correlation. The value found on the account attribute will be used to lookup the manager's identity.
-	AccountAttributeName *string `json:"accountAttributeName,omitempty"`
-	// Name of the identity attribute to search when trying to find a manager using the value from the accountAttribute.
-	IdentityAttributeName *string `json:"identityAttributeName,omitempty"`
-	AdditionalProperties map[string]interface{}
+	ManagerCorrelationMapping *ManagerCorrelationMapping
 }
 
-type _SourceManagerCorrelationMapping SourceManagerCorrelationMapping
-
-// NewSourceManagerCorrelationMapping instantiates a new SourceManagerCorrelationMapping object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewSourceManagerCorrelationMapping() *SourceManagerCorrelationMapping {
-	this := SourceManagerCorrelationMapping{}
-	return &this
-}
-
-// NewSourceManagerCorrelationMappingWithDefaults instantiates a new SourceManagerCorrelationMapping object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewSourceManagerCorrelationMappingWithDefaults() *SourceManagerCorrelationMapping {
-	this := SourceManagerCorrelationMapping{}
-	return &this
-}
-
-// GetAccountAttributeName returns the AccountAttributeName field value if set, zero value otherwise.
-func (o *SourceManagerCorrelationMapping) GetAccountAttributeName() string {
-	if o == nil || IsNil(o.AccountAttributeName) {
-		var ret string
-		return ret
+// ManagerCorrelationMappingAsSourceManagerCorrelationMapping is a convenience function that returns ManagerCorrelationMapping wrapped in SourceManagerCorrelationMapping
+func ManagerCorrelationMappingAsSourceManagerCorrelationMapping(v *ManagerCorrelationMapping) SourceManagerCorrelationMapping {
+	return SourceManagerCorrelationMapping{
+		ManagerCorrelationMapping: v,
 	}
-	return *o.AccountAttributeName
 }
 
-// GetAccountAttributeNameOk returns a tuple with the AccountAttributeName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SourceManagerCorrelationMapping) GetAccountAttributeNameOk() (*string, bool) {
-	if o == nil || IsNil(o.AccountAttributeName) {
-		return nil, false
-	}
-	return o.AccountAttributeName, true
-}
 
-// HasAccountAttributeName returns a boolean if a field has been set.
-func (o *SourceManagerCorrelationMapping) HasAccountAttributeName() bool {
-	if o != nil && !IsNil(o.AccountAttributeName) {
-		return true
+// Unmarshal JSON data into one of the pointers in the struct
+func (dst *SourceManagerCorrelationMapping) UnmarshalJSON(data []byte) error {
+	var err error
+	// this object is nullable so check if the payload is null or empty string
+	if string(data) == "" || string(data) == "{}" {
+		return nil
 	}
 
-	return false
+	match := 0
+	// try to unmarshal data into ManagerCorrelationMapping
+	err = newStrictDecoder(data).Decode(&dst.ManagerCorrelationMapping)
+	if err == nil {
+		jsonManagerCorrelationMapping, _ := json.Marshal(dst.ManagerCorrelationMapping)
+		if string(jsonManagerCorrelationMapping) == "{}" { // empty struct
+			dst.ManagerCorrelationMapping = nil
+		} else {
+			if err = validator.Validate(dst.ManagerCorrelationMapping); err != nil {
+				dst.ManagerCorrelationMapping = nil
+			} else {
+				match++
+			}
+		}
+	} else {
+		dst.ManagerCorrelationMapping = nil
+	}
+
+	if match > 1 { // more than 1 match
+		// reset to nil
+		dst.ManagerCorrelationMapping = nil
+
+		return fmt.Errorf("data matches more than one schema in oneOf(SourceManagerCorrelationMapping)")
+	} else if match == 1 {
+		return nil // exactly one match
+	} else { // no match
+		return fmt.Errorf("data failed to match schemas in oneOf(SourceManagerCorrelationMapping)")
+	}
 }
 
-// SetAccountAttributeName gets a reference to the given string and assigns it to the AccountAttributeName field.
-func (o *SourceManagerCorrelationMapping) SetAccountAttributeName(v string) {
-	o.AccountAttributeName = &v
+// Marshal data from the first non-nil pointers in the struct to JSON
+func (src SourceManagerCorrelationMapping) MarshalJSON() ([]byte, error) {
+	if src.ManagerCorrelationMapping != nil {
+		return json.Marshal(&src.ManagerCorrelationMapping)
+	}
+
+	return nil, nil // no data in oneOf schemas
 }
 
-// GetIdentityAttributeName returns the IdentityAttributeName field value if set, zero value otherwise.
-func (o *SourceManagerCorrelationMapping) GetIdentityAttributeName() string {
-	if o == nil || IsNil(o.IdentityAttributeName) {
-		var ret string
-		return ret
+// Get the actual instance
+func (obj *SourceManagerCorrelationMapping) GetActualInstance() (interface{}) {
+	if obj == nil {
+		return nil
 	}
-	return *o.IdentityAttributeName
+	if obj.ManagerCorrelationMapping != nil {
+		return obj.ManagerCorrelationMapping
+	}
+
+	// all schemas are nil
+	return nil
 }
 
-// GetIdentityAttributeNameOk returns a tuple with the IdentityAttributeName field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *SourceManagerCorrelationMapping) GetIdentityAttributeNameOk() (*string, bool) {
-	if o == nil || IsNil(o.IdentityAttributeName) {
-		return nil, false
-	}
-	return o.IdentityAttributeName, true
-}
-
-// HasIdentityAttributeName returns a boolean if a field has been set.
-func (o *SourceManagerCorrelationMapping) HasIdentityAttributeName() bool {
-	if o != nil && !IsNil(o.IdentityAttributeName) {
-		return true
+// Get the actual instance value
+func (obj SourceManagerCorrelationMapping) GetActualInstanceValue() (interface{}) {
+	if obj.ManagerCorrelationMapping != nil {
+		return *obj.ManagerCorrelationMapping
 	}
 
-	return false
-}
-
-// SetIdentityAttributeName gets a reference to the given string and assigns it to the IdentityAttributeName field.
-func (o *SourceManagerCorrelationMapping) SetIdentityAttributeName(v string) {
-	o.IdentityAttributeName = &v
-}
-
-func (o SourceManagerCorrelationMapping) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
-	if err != nil {
-		return []byte{}, err
-	}
-	return json.Marshal(toSerialize)
-}
-
-func (o SourceManagerCorrelationMapping) ToMap() (map[string]interface{}, error) {
-	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AccountAttributeName) {
-		toSerialize["accountAttributeName"] = o.AccountAttributeName
-	}
-	if !IsNil(o.IdentityAttributeName) {
-		toSerialize["identityAttributeName"] = o.IdentityAttributeName
-	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
-	}
-
-	return toSerialize, nil
-}
-
-func (o *SourceManagerCorrelationMapping) UnmarshalJSON(data []byte) (err error) {
-	varSourceManagerCorrelationMapping := _SourceManagerCorrelationMapping{}
-
-	err = json.Unmarshal(data, &varSourceManagerCorrelationMapping)
-
-	if err != nil {
-		return err
-	}
-
-	*o = SourceManagerCorrelationMapping(varSourceManagerCorrelationMapping)
-
-	additionalProperties := make(map[string]interface{})
-
-	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "accountAttributeName")
-		delete(additionalProperties, "identityAttributeName")
-		o.AdditionalProperties = additionalProperties
-	}
-
-	return err
+	// all schemas are nil
+	return nil
 }
 
 type NullableSourceManagerCorrelationMapping struct {

@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **DirectConnect** | Pointer to **bool** | true if the source is a direct connect source | [optional] [default to false]
 **ConnectorMetadata** | Pointer to **map[string]interface{}** | A map containing metadata pertinent to the connector | [optional] 
 **Status** | Pointer to **string** | The connector status | [optional] 
+**Licenses** | Pointer to **[]map[string]string** | License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`). | [optional] 
 
 ## Methods
 
@@ -263,4 +264,39 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
+### GetLicenses
+
+`func (o *V3ConnectorDto) GetLicenses() []map[string]string`
+
+GetLicenses returns the Licenses field if non-nil, zero value otherwise.
+
+### GetLicensesOk
+
+`func (o *V3ConnectorDto) GetLicensesOk() (*[]map[string]string, bool)`
+
+GetLicensesOk returns a tuple with the Licenses field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLicenses
+
+`func (o *V3ConnectorDto) SetLicenses(v []map[string]string)`
+
+SetLicenses sets Licenses field to given value.
+
+### HasLicenses
+
+`func (o *V3ConnectorDto) HasLicenses() bool`
+
+HasLicenses returns a boolean if a field has been set.
+
+### SetLicensesNil
+
+`func (o *V3ConnectorDto) SetLicensesNil(b bool)`
+
+ SetLicensesNil sets the value for Licenses to be an explicit nil
+
+### UnsetLicenses
+`func (o *V3ConnectorDto) UnsetLicenses()`
+
+UnsetLicenses ensures that no value is present for Licenses, not even an explicit nil
 

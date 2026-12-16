@@ -15,8 +15,8 @@ tags: ['SDK', 'Software Development Kit', 'MachineIdentityV2Risk', 'V1MachineIde
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Score** | Pointer to **float64** | Normalised risk score 0.0-100.0. | [optional] 
-**Severity** | Pointer to **string** | Risk severity bucket. | [optional] 
+**Score** | Pointer to **NullableFloat64** | Normalised risk score 0.0-100.0. Null when the machine identity is not classified yet. | [optional] 
+**Severity** | Pointer to **NullableString** | Risk severity bucket. `UNKNOWN` when the machine identity is not classified yet. | [optional] 
 
 ## Methods
 
@@ -62,6 +62,16 @@ SetScore sets Score field to given value.
 
 HasScore returns a boolean if a field has been set.
 
+### SetScoreNil
+
+`func (o *MachineIdentityV2Risk) SetScoreNil(b bool)`
+
+ SetScoreNil sets the value for Score to be an explicit nil
+
+### UnsetScore
+`func (o *MachineIdentityV2Risk) UnsetScore()`
+
+UnsetScore ensures that no value is present for Score, not even an explicit nil
 ### GetSeverity
 
 `func (o *MachineIdentityV2Risk) GetSeverity() string`
@@ -87,4 +97,14 @@ SetSeverity sets Severity field to given value.
 
 HasSeverity returns a boolean if a field has been set.
 
+### SetSeverityNil
+
+`func (o *MachineIdentityV2Risk) SetSeverityNil(b bool)`
+
+ SetSeverityNil sets the value for Severity to be an explicit nil
+
+### UnsetSeverity
+`func (o *MachineIdentityV2Risk) UnsetSeverity()`
+
+UnsetSeverity ensures that no value is present for Severity, not even an explicit nil
 

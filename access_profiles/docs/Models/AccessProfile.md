@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **AccessModelMetadata** | Pointer to [**AttributeDTOList**](attribute-dto-list) |  | [optional] 
 **ProvisioningCriteria** | Pointer to [**NullableProvisioningCriteriaLevel1**](provisioning-criteria-level1) |  | [optional] 
 **AdditionalOwners** | Pointer to [**[]AdditionalOwnerRef**](additional-owner-ref) | List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP). | [optional] 
+**PrivilegeLevel** | Pointer to [**NullableAccessProfilePrivilegeLevel**](access-profile-privilege-level) | Effective privilege level of the access profile, calculated from the entitlements it contains. Read-only. It is null when the privilege level has not been calculated. | [optional] [readonly] 
 
 ## Methods
 
@@ -516,4 +517,39 @@ HasAdditionalOwners returns a boolean if a field has been set.
 `func (o *AccessProfile) UnsetAdditionalOwners()`
 
 UnsetAdditionalOwners ensures that no value is present for AdditionalOwners, not even an explicit nil
+### GetPrivilegeLevel
+
+`func (o *AccessProfile) GetPrivilegeLevel() AccessProfilePrivilegeLevel`
+
+GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
+
+### GetPrivilegeLevelOk
+
+`func (o *AccessProfile) GetPrivilegeLevelOk() (*AccessProfilePrivilegeLevel, bool)`
+
+GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeLevel
+
+`func (o *AccessProfile) SetPrivilegeLevel(v AccessProfilePrivilegeLevel)`
+
+SetPrivilegeLevel sets PrivilegeLevel field to given value.
+
+### HasPrivilegeLevel
+
+`func (o *AccessProfile) HasPrivilegeLevel() bool`
+
+HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *AccessProfile) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *AccessProfile) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 

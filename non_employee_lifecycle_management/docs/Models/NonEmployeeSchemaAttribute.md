@@ -17,13 +17,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Schema Attribute Id | [optional] 
 **System** | Pointer to **bool** | True if this schema attribute is mandatory on all non-employees sources. | [optional] [default to false]
-**Modified** | Pointer to **SailPointTime** | When the schema attribute was last modified. | [optional] 
-**Created** | Pointer to **SailPointTime** | When the schema attribute was created. | [optional] 
+**Modified** | Pointer to **NullableTime** | When the schema attribute was last modified. | [optional] 
+**Created** | Pointer to **NullableTime** | When the schema attribute was created. | [optional] 
 **Type** | **NonEmployeeSchemaAttributeType** |  | 
 **Label** | **string** | Label displayed on the UI for this schema attribute. | 
 **TechnicalName** | **string** | The technical name of the attribute. Must be unique per source. | 
-**HelpText** | Pointer to **string** | help text displayed by UI. | [optional] 
-**Placeholder** | Pointer to **string** | Hint text that fills UI box. | [optional] 
+**HelpText** | Pointer to **NullableString** | help text displayed by UI. | [optional] 
+**Placeholder** | Pointer to **NullableString** | Hint text that fills UI box. | [optional] 
 **Required** | Pointer to **bool** | If true, the schema attribute is required for all non-employees in the source | [optional] [default to false]
 
 ## Methods
@@ -120,6 +120,16 @@ SetModified sets Modified field to given value.
 
 HasModified returns a boolean if a field has been set.
 
+### SetModifiedNil
+
+`func (o *NonEmployeeSchemaAttribute) SetModifiedNil(b bool)`
+
+ SetModifiedNil sets the value for Modified to be an explicit nil
+
+### UnsetModified
+`func (o *NonEmployeeSchemaAttribute) UnsetModified()`
+
+UnsetModified ensures that no value is present for Modified, not even an explicit nil
 ### GetCreated
 
 `func (o *NonEmployeeSchemaAttribute) GetCreated() SailPointTime`
@@ -145,6 +155,16 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### SetCreatedNil
+
+`func (o *NonEmployeeSchemaAttribute) SetCreatedNil(b bool)`
+
+ SetCreatedNil sets the value for Created to be an explicit nil
+
+### UnsetCreated
+`func (o *NonEmployeeSchemaAttribute) UnsetCreated()`
+
+UnsetCreated ensures that no value is present for Created, not even an explicit nil
 ### GetType
 
 `func (o *NonEmployeeSchemaAttribute) GetType() NonEmployeeSchemaAttributeType`
@@ -230,6 +250,16 @@ SetHelpText sets HelpText field to given value.
 
 HasHelpText returns a boolean if a field has been set.
 
+### SetHelpTextNil
+
+`func (o *NonEmployeeSchemaAttribute) SetHelpTextNil(b bool)`
+
+ SetHelpTextNil sets the value for HelpText to be an explicit nil
+
+### UnsetHelpText
+`func (o *NonEmployeeSchemaAttribute) UnsetHelpText()`
+
+UnsetHelpText ensures that no value is present for HelpText, not even an explicit nil
 ### GetPlaceholder
 
 `func (o *NonEmployeeSchemaAttribute) GetPlaceholder() string`
@@ -255,6 +285,16 @@ SetPlaceholder sets Placeholder field to given value.
 
 HasPlaceholder returns a boolean if a field has been set.
 
+### SetPlaceholderNil
+
+`func (o *NonEmployeeSchemaAttribute) SetPlaceholderNil(b bool)`
+
+ SetPlaceholderNil sets the value for Placeholder to be an explicit nil
+
+### UnsetPlaceholder
+`func (o *NonEmployeeSchemaAttribute) UnsetPlaceholder()`
+
+UnsetPlaceholder ensures that no value is present for Placeholder, not even an explicit nil
 ### GetRequired
 
 `func (o *NonEmployeeSchemaAttribute) GetRequired() bool`

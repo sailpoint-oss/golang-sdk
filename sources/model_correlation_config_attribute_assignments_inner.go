@@ -29,10 +29,12 @@ type CorrelationConfigAttributeAssignmentsInner struct {
 	Complex *bool `json:"complex,omitempty"`
 	// Whether or not the attribute assignment should ignore case.
 	IgnoreCase *bool `json:"ignoreCase,omitempty"`
-	// The match mode of the attribute assignment.
-	MatchMode *string `json:"matchMode,omitempty"`
-	// The filter string of the attribute assignment.
-	FilterString *string `json:"filterString,omitempty"`
+	// The match mode of the attribute assignment. This is null when no match mode is set.
+	MatchMode NullableString `json:"matchMode,omitempty"`
+	// The filter string of the attribute assignment. This is null for a simple (not complex) assignment.
+	FilterString NullableString `json:"filterString,omitempty"`
+	// Position of the attribute assignment in the list, starting at 1.
+	Sequence NullableInt32 `json:"sequence,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -223,68 +225,130 @@ func (o *CorrelationConfigAttributeAssignmentsInner) SetIgnoreCase(v bool) {
 	o.IgnoreCase = &v
 }
 
-// GetMatchMode returns the MatchMode field value if set, zero value otherwise.
+// GetMatchMode returns the MatchMode field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CorrelationConfigAttributeAssignmentsInner) GetMatchMode() string {
-	if o == nil || IsNil(o.MatchMode) {
+	if o == nil || IsNil(o.MatchMode.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.MatchMode
+	return *o.MatchMode.Get()
 }
 
 // GetMatchModeOk returns a tuple with the MatchMode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CorrelationConfigAttributeAssignmentsInner) GetMatchModeOk() (*string, bool) {
-	if o == nil || IsNil(o.MatchMode) {
+	if o == nil {
 		return nil, false
 	}
-	return o.MatchMode, true
+	return o.MatchMode.Get(), o.MatchMode.IsSet()
 }
 
 // HasMatchMode returns a boolean if a field has been set.
 func (o *CorrelationConfigAttributeAssignmentsInner) HasMatchMode() bool {
-	if o != nil && !IsNil(o.MatchMode) {
+	if o != nil && o.MatchMode.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMatchMode gets a reference to the given string and assigns it to the MatchMode field.
+// SetMatchMode gets a reference to the given NullableString and assigns it to the MatchMode field.
 func (o *CorrelationConfigAttributeAssignmentsInner) SetMatchMode(v string) {
-	o.MatchMode = &v
+	o.MatchMode.Set(&v)
+}
+// SetMatchModeNil sets the value for MatchMode to be an explicit nil
+func (o *CorrelationConfigAttributeAssignmentsInner) SetMatchModeNil() {
+	o.MatchMode.Set(nil)
 }
 
-// GetFilterString returns the FilterString field value if set, zero value otherwise.
+// UnsetMatchMode ensures that no value is present for MatchMode, not even an explicit nil
+func (o *CorrelationConfigAttributeAssignmentsInner) UnsetMatchMode() {
+	o.MatchMode.Unset()
+}
+
+// GetFilterString returns the FilterString field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CorrelationConfigAttributeAssignmentsInner) GetFilterString() string {
-	if o == nil || IsNil(o.FilterString) {
+	if o == nil || IsNil(o.FilterString.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.FilterString
+	return *o.FilterString.Get()
 }
 
 // GetFilterStringOk returns a tuple with the FilterString field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CorrelationConfigAttributeAssignmentsInner) GetFilterStringOk() (*string, bool) {
-	if o == nil || IsNil(o.FilterString) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FilterString, true
+	return o.FilterString.Get(), o.FilterString.IsSet()
 }
 
 // HasFilterString returns a boolean if a field has been set.
 func (o *CorrelationConfigAttributeAssignmentsInner) HasFilterString() bool {
-	if o != nil && !IsNil(o.FilterString) {
+	if o != nil && o.FilterString.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetFilterString gets a reference to the given string and assigns it to the FilterString field.
+// SetFilterString gets a reference to the given NullableString and assigns it to the FilterString field.
 func (o *CorrelationConfigAttributeAssignmentsInner) SetFilterString(v string) {
-	o.FilterString = &v
+	o.FilterString.Set(&v)
+}
+// SetFilterStringNil sets the value for FilterString to be an explicit nil
+func (o *CorrelationConfigAttributeAssignmentsInner) SetFilterStringNil() {
+	o.FilterString.Set(nil)
+}
+
+// UnsetFilterString ensures that no value is present for FilterString, not even an explicit nil
+func (o *CorrelationConfigAttributeAssignmentsInner) UnsetFilterString() {
+	o.FilterString.Unset()
+}
+
+// GetSequence returns the Sequence field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CorrelationConfigAttributeAssignmentsInner) GetSequence() int32 {
+	if o == nil || IsNil(o.Sequence.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Sequence.Get()
+}
+
+// GetSequenceOk returns a tuple with the Sequence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CorrelationConfigAttributeAssignmentsInner) GetSequenceOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sequence.Get(), o.Sequence.IsSet()
+}
+
+// HasSequence returns a boolean if a field has been set.
+func (o *CorrelationConfigAttributeAssignmentsInner) HasSequence() bool {
+	if o != nil && o.Sequence.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSequence gets a reference to the given NullableInt32 and assigns it to the Sequence field.
+func (o *CorrelationConfigAttributeAssignmentsInner) SetSequence(v int32) {
+	o.Sequence.Set(&v)
+}
+// SetSequenceNil sets the value for Sequence to be an explicit nil
+func (o *CorrelationConfigAttributeAssignmentsInner) SetSequenceNil() {
+	o.Sequence.Set(nil)
+}
+
+// UnsetSequence ensures that no value is present for Sequence, not even an explicit nil
+func (o *CorrelationConfigAttributeAssignmentsInner) UnsetSequence() {
+	o.Sequence.Unset()
 }
 
 func (o CorrelationConfigAttributeAssignmentsInner) MarshalJSON() ([]byte, error) {
@@ -312,11 +376,14 @@ func (o CorrelationConfigAttributeAssignmentsInner) ToMap() (map[string]interfac
 	if !IsNil(o.IgnoreCase) {
 		toSerialize["ignoreCase"] = o.IgnoreCase
 	}
-	if !IsNil(o.MatchMode) {
-		toSerialize["matchMode"] = o.MatchMode
+	if o.MatchMode.IsSet() {
+		toSerialize["matchMode"] = o.MatchMode.Get()
 	}
-	if !IsNil(o.FilterString) {
-		toSerialize["filterString"] = o.FilterString
+	if o.FilterString.IsSet() {
+		toSerialize["filterString"] = o.FilterString.Get()
+	}
+	if o.Sequence.IsSet() {
+		toSerialize["sequence"] = o.Sequence.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -347,6 +414,7 @@ func (o *CorrelationConfigAttributeAssignmentsInner) UnmarshalJSON(data []byte) 
 		delete(additionalProperties, "ignoreCase")
 		delete(additionalProperties, "matchMode")
 		delete(additionalProperties, "filterString")
+		delete(additionalProperties, "sequence")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -122,7 +122,7 @@
             "requiredCapabilities" : [ "ORG_ADMIN" ]
           } ],
           "iframeAllow" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           },
           "name" : {
             "en" : "Example text",
@@ -134,10 +134,10 @@
             "fr" : "Texte d'exemple"
           },
           "permissionPolicy" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           },
           "contentSecurityPolicies" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           }
         }`) // CreateUIPluginRequest | 
 
@@ -486,7 +486,7 @@
             "requiredCapabilities" : [ "ORG_ADMIN" ]
           } ],
           "iframeAllow" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           },
           "name" : {
             "en" : "Example text",
@@ -498,11 +498,11 @@
             "fr" : "Texte d'exemple"
           },
           "permissionPolicy" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           },
           "state" : "ENABLED",
           "contentSecurityPolicies" : {
-            "default-src" : [ "'self'" ]
+            "style-src" : [ "'unsafe-inline'" ]
           }
         }`) // UpdateUIPluginRequest | 
 

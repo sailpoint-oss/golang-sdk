@@ -351,6 +351,17 @@ func (a *WorkReassignmentAPIService) DeleteReassignmentConfigurationV1Execute(r 
 					newErr.model = v
 			return localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v GetReassignmentConfigTypesV1429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -385,6 +396,8 @@ type ApiGetEvaluateReassignmentConfigurationV1Request struct {
 	configType ConfigTypeEnum
 	xSailPointExperimental *string
 	exclusionFilters *[]string
+	requestedBy *string
+	requestedFor *string
 }
 
 // Use this header to enable this experimental API.
@@ -399,7 +412,19 @@ func (r ApiGetEvaluateReassignmentConfigurationV1Request) ExclusionFilters(exclu
 	return r
 }
 
-func (r ApiGetEvaluateReassignmentConfigurationV1Request) Execute() ([]EvaluateResponse, *http.Response, error) {
+// ID of the identity that requested the work item (for example, the requester of an access request). Required together with &#x60;requestedFor&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400.
+func (r ApiGetEvaluateReassignmentConfigurationV1Request) RequestedBy(requestedBy string) ApiGetEvaluateReassignmentConfigurationV1Request {
+	r.requestedBy = &requestedBy
+	return r
+}
+
+// ID of the identity that the work item is for (for example, the identity that access is requested for). Required together with &#x60;requestedBy&#x60; unless &#x60;exclusionFilters&#x60; contains &#x60;SELF_REVIEW_DELEGATION&#x60;; otherwise the API returns 400.
+func (r ApiGetEvaluateReassignmentConfigurationV1Request) RequestedFor(requestedFor string) ApiGetEvaluateReassignmentConfigurationV1Request {
+	r.requestedFor = &requestedFor
+	return r
+}
+
+func (r ApiGetEvaluateReassignmentConfigurationV1Request) Execute() (*EvaluateResponse, *http.Response, error) {
 	return r.ApiService.GetEvaluateReassignmentConfigurationV1Execute(r)
 }
 
@@ -423,13 +448,13 @@ func (a *WorkReassignmentAPIService) GetEvaluateReassignmentConfigurationV1(ctx 
 }
 
 // Execute executes the request
-//  @return []EvaluateResponse
-func (a *WorkReassignmentAPIService) GetEvaluateReassignmentConfigurationV1Execute(r ApiGetEvaluateReassignmentConfigurationV1Request) ([]EvaluateResponse, *http.Response, error) {
+//  @return EvaluateResponse
+func (a *WorkReassignmentAPIService) GetEvaluateReassignmentConfigurationV1Execute(r ApiGetEvaluateReassignmentConfigurationV1Request) (*EvaluateResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []EvaluateResponse
+		localVarReturnValue  *EvaluateResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorkReassignmentAPIService.GetEvaluateReassignmentConfigurationV1")
@@ -464,6 +489,12 @@ func (a *WorkReassignmentAPIService) GetEvaluateReassignmentConfigurationV1Execu
 		} else {
 			parameterAddToHeaderOrQuery(localVarQueryParams, "exclusionFilters", t, "form", "multi")
 		}
+	}
+	if r.requestedBy != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "requestedBy", r.requestedBy, "form", "")
+	}
+	if r.requestedFor != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "requestedFor", r.requestedFor, "form", "")
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}

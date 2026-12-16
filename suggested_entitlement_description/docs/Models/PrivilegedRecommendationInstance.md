@@ -16,6 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'PrivilegedRecommendationInstance', 'V
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The unique identifier for this entitlement instance. | [optional] 
+**EntitlementId** | Pointer to **NullableString** | The ID of the entitlement. | [optional] 
+**EntitlementName** | Pointer to **NullableString** | The name of the entitlement. | [optional] 
 **Attribute** | Pointer to **string** | The entitlement attribute name. | [optional] 
 **SourceId** | Pointer to **string** | The ID of the source that owns this entitlement. | [optional] 
 **SourceName** | Pointer to **string** | The display name of the source. | [optional] 
@@ -25,6 +27,8 @@ Name | Type | Description | Notes
 **PrivilegeLevel** | Pointer to **NullableString** | The currently assigned privilege level, if any. | [optional] 
 **Description** | Pointer to **NullableString** | The current description of the entitlement, if one exists. | [optional] 
 **RecommendedAt** | Pointer to **SailPointTime** | The timestamp when this instance was recommended. | [optional] 
+**SourceOwnerId** | Pointer to **NullableString** | The ID of the identity that owns the source of the entitlement. | [optional] 
+**EntitlementOwnerName** | Pointer to **NullableString** | The name of the owner of the entitlement. It is null when the entitlement has no owner. | [optional] 
 
 ## Methods
 
@@ -70,6 +74,76 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### GetEntitlementId
+
+`func (o *PrivilegedRecommendationInstance) GetEntitlementId() string`
+
+GetEntitlementId returns the EntitlementId field if non-nil, zero value otherwise.
+
+### GetEntitlementIdOk
+
+`func (o *PrivilegedRecommendationInstance) GetEntitlementIdOk() (*string, bool)`
+
+GetEntitlementIdOk returns a tuple with the EntitlementId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEntitlementId
+
+`func (o *PrivilegedRecommendationInstance) SetEntitlementId(v string)`
+
+SetEntitlementId sets EntitlementId field to given value.
+
+### HasEntitlementId
+
+`func (o *PrivilegedRecommendationInstance) HasEntitlementId() bool`
+
+HasEntitlementId returns a boolean if a field has been set.
+
+### SetEntitlementIdNil
+
+`func (o *PrivilegedRecommendationInstance) SetEntitlementIdNil(b bool)`
+
+ SetEntitlementIdNil sets the value for EntitlementId to be an explicit nil
+
+### UnsetEntitlementId
+`func (o *PrivilegedRecommendationInstance) UnsetEntitlementId()`
+
+UnsetEntitlementId ensures that no value is present for EntitlementId, not even an explicit nil
+### GetEntitlementName
+
+`func (o *PrivilegedRecommendationInstance) GetEntitlementName() string`
+
+GetEntitlementName returns the EntitlementName field if non-nil, zero value otherwise.
+
+### GetEntitlementNameOk
+
+`func (o *PrivilegedRecommendationInstance) GetEntitlementNameOk() (*string, bool)`
+
+GetEntitlementNameOk returns a tuple with the EntitlementName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEntitlementName
+
+`func (o *PrivilegedRecommendationInstance) SetEntitlementName(v string)`
+
+SetEntitlementName sets EntitlementName field to given value.
+
+### HasEntitlementName
+
+`func (o *PrivilegedRecommendationInstance) HasEntitlementName() bool`
+
+HasEntitlementName returns a boolean if a field has been set.
+
+### SetEntitlementNameNil
+
+`func (o *PrivilegedRecommendationInstance) SetEntitlementNameNil(b bool)`
+
+ SetEntitlementNameNil sets the value for EntitlementName to be an explicit nil
+
+### UnsetEntitlementName
+`func (o *PrivilegedRecommendationInstance) UnsetEntitlementName()`
+
+UnsetEntitlementName ensures that no value is present for EntitlementName, not even an explicit nil
 ### GetAttribute
 
 `func (o *PrivilegedRecommendationInstance) GetAttribute() string`
@@ -315,4 +389,74 @@ SetRecommendedAt sets RecommendedAt field to given value.
 
 HasRecommendedAt returns a boolean if a field has been set.
 
+### GetSourceOwnerId
+
+`func (o *PrivilegedRecommendationInstance) GetSourceOwnerId() string`
+
+GetSourceOwnerId returns the SourceOwnerId field if non-nil, zero value otherwise.
+
+### GetSourceOwnerIdOk
+
+`func (o *PrivilegedRecommendationInstance) GetSourceOwnerIdOk() (*string, bool)`
+
+GetSourceOwnerIdOk returns a tuple with the SourceOwnerId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSourceOwnerId
+
+`func (o *PrivilegedRecommendationInstance) SetSourceOwnerId(v string)`
+
+SetSourceOwnerId sets SourceOwnerId field to given value.
+
+### HasSourceOwnerId
+
+`func (o *PrivilegedRecommendationInstance) HasSourceOwnerId() bool`
+
+HasSourceOwnerId returns a boolean if a field has been set.
+
+### SetSourceOwnerIdNil
+
+`func (o *PrivilegedRecommendationInstance) SetSourceOwnerIdNil(b bool)`
+
+ SetSourceOwnerIdNil sets the value for SourceOwnerId to be an explicit nil
+
+### UnsetSourceOwnerId
+`func (o *PrivilegedRecommendationInstance) UnsetSourceOwnerId()`
+
+UnsetSourceOwnerId ensures that no value is present for SourceOwnerId, not even an explicit nil
+### GetEntitlementOwnerName
+
+`func (o *PrivilegedRecommendationInstance) GetEntitlementOwnerName() string`
+
+GetEntitlementOwnerName returns the EntitlementOwnerName field if non-nil, zero value otherwise.
+
+### GetEntitlementOwnerNameOk
+
+`func (o *PrivilegedRecommendationInstance) GetEntitlementOwnerNameOk() (*string, bool)`
+
+GetEntitlementOwnerNameOk returns a tuple with the EntitlementOwnerName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEntitlementOwnerName
+
+`func (o *PrivilegedRecommendationInstance) SetEntitlementOwnerName(v string)`
+
+SetEntitlementOwnerName sets EntitlementOwnerName field to given value.
+
+### HasEntitlementOwnerName
+
+`func (o *PrivilegedRecommendationInstance) HasEntitlementOwnerName() bool`
+
+HasEntitlementOwnerName returns a boolean if a field has been set.
+
+### SetEntitlementOwnerNameNil
+
+`func (o *PrivilegedRecommendationInstance) SetEntitlementOwnerNameNil(b bool)`
+
+ SetEntitlementOwnerNameNil sets the value for EntitlementOwnerName to be an explicit nil
+
+### UnsetEntitlementOwnerName
+`func (o *PrivilegedRecommendationInstance) UnsetEntitlementOwnerName()`
+
+UnsetEntitlementOwnerName ensures that no value is present for EntitlementOwnerName, not even an explicit nil
 

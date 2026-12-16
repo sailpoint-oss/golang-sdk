@@ -35,7 +35,7 @@ func (r ApiGetTotalCountV1Request) XSailPointExperimental(xSailPointExperimental
 	return r
 }
 
-// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*
+// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example &#x60;startDate gt \&quot;2025-08-01\&quot; and endDate lt \&quot;2025-08-15\&quot;&#x60;. An **endDate** filter without a **startDate** filter returns 400.
 func (r ApiGetTotalCountV1Request) Filters(filters string) ApiGetTotalCountV1Request {
 	r.filters = &filters
 	return r
@@ -217,7 +217,7 @@ func (r ApiListApiSummaryV1Request) XSailPointExperimental(xSailPointExperimenta
 	return r
 }
 
-// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*
+// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **method**: *eq*  **startDate**: *gt, eq*  **endDate**: *lt, eq*  The **endDate** filter can be used only together with a **startDate** filter, for example &#x60;startDate gt \&quot;2025-08-01\&quot; and endDate lt \&quot;2025-08-15\&quot;&#x60;. An **endDate** filter without a **startDate** filter returns 400.
 func (r ApiListApiSummaryV1Request) Filters(filters string) ApiListApiSummaryV1Request {
 	r.filters = &filters
 	return r

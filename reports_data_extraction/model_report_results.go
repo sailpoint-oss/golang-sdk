@@ -18,18 +18,18 @@ import (
 // checks if the ReportResults type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ReportResults{}
 
-// ReportResults Details about report result or current state.
+// ReportResults Details about report result or current state. For an unknown task result ID, the API returns this object with every property null (and duration and rows 0).
 type ReportResults struct {
 	// Use this property to define what report should be processed in the RDE service.
-	ReportType *string `json:"reportType,omitempty"`
+	ReportType NullableString `json:"reportType,omitempty"`
 	// Name of the task definition which is started to process requesting report. Usually the same as report name
-	TaskDefName *string `json:"taskDefName,omitempty"`
+	TaskDefName NullableString `json:"taskDefName,omitempty"`
 	// Unique task definition identifier.
-	Id *string `json:"id,omitempty"`
+	Id NullableString `json:"id,omitempty"`
 	// Report processing start date
-	Created *SailPointTime `json:"created,omitempty"`
+	Created NullableTime `json:"created,omitempty"`
 	// Report current state or result status.
-	Status *string `json:"status,omitempty"`
+	Status NullableString `json:"status,omitempty"`
 	// Report processing time in ms.
 	Duration *int64 `json:"duration,omitempty"`
 	// Report size in rows.
@@ -58,164 +58,214 @@ func NewReportResultsWithDefaults() *ReportResults {
 	return &this
 }
 
-// GetReportType returns the ReportType field value if set, zero value otherwise.
+// GetReportType returns the ReportType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReportResults) GetReportType() string {
-	if o == nil || IsNil(o.ReportType) {
+	if o == nil || IsNil(o.ReportType.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ReportType
+	return *o.ReportType.Get()
 }
 
 // GetReportTypeOk returns a tuple with the ReportType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReportResults) GetReportTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.ReportType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ReportType, true
+	return o.ReportType.Get(), o.ReportType.IsSet()
 }
 
 // HasReportType returns a boolean if a field has been set.
 func (o *ReportResults) HasReportType() bool {
-	if o != nil && !IsNil(o.ReportType) {
+	if o != nil && o.ReportType.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetReportType gets a reference to the given string and assigns it to the ReportType field.
+// SetReportType gets a reference to the given NullableString and assigns it to the ReportType field.
 func (o *ReportResults) SetReportType(v string) {
-	o.ReportType = &v
+	o.ReportType.Set(&v)
+}
+// SetReportTypeNil sets the value for ReportType to be an explicit nil
+func (o *ReportResults) SetReportTypeNil() {
+	o.ReportType.Set(nil)
 }
 
-// GetTaskDefName returns the TaskDefName field value if set, zero value otherwise.
+// UnsetReportType ensures that no value is present for ReportType, not even an explicit nil
+func (o *ReportResults) UnsetReportType() {
+	o.ReportType.Unset()
+}
+
+// GetTaskDefName returns the TaskDefName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReportResults) GetTaskDefName() string {
-	if o == nil || IsNil(o.TaskDefName) {
+	if o == nil || IsNil(o.TaskDefName.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.TaskDefName
+	return *o.TaskDefName.Get()
 }
 
 // GetTaskDefNameOk returns a tuple with the TaskDefName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReportResults) GetTaskDefNameOk() (*string, bool) {
-	if o == nil || IsNil(o.TaskDefName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TaskDefName, true
+	return o.TaskDefName.Get(), o.TaskDefName.IsSet()
 }
 
 // HasTaskDefName returns a boolean if a field has been set.
 func (o *ReportResults) HasTaskDefName() bool {
-	if o != nil && !IsNil(o.TaskDefName) {
+	if o != nil && o.TaskDefName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTaskDefName gets a reference to the given string and assigns it to the TaskDefName field.
+// SetTaskDefName gets a reference to the given NullableString and assigns it to the TaskDefName field.
 func (o *ReportResults) SetTaskDefName(v string) {
-	o.TaskDefName = &v
+	o.TaskDefName.Set(&v)
+}
+// SetTaskDefNameNil sets the value for TaskDefName to be an explicit nil
+func (o *ReportResults) SetTaskDefNameNil() {
+	o.TaskDefName.Set(nil)
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// UnsetTaskDefName ensures that no value is present for TaskDefName, not even an explicit nil
+func (o *ReportResults) UnsetTaskDefName() {
+	o.TaskDefName.Unset()
+}
+
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReportResults) GetId() string {
-	if o == nil || IsNil(o.Id) {
+	if o == nil || IsNil(o.Id.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Id
+	return *o.Id.Get()
 }
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReportResults) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return o.Id.Get(), o.Id.IsSet()
 }
 
 // HasId returns a boolean if a field has been set.
 func (o *ReportResults) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
+	if o != nil && o.Id.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
 func (o *ReportResults) SetId(v string) {
-	o.Id = &v
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *ReportResults) SetIdNil() {
+	o.Id.Set(nil)
 }
 
-// GetCreated returns the Created field value if set, zero value otherwise.
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *ReportResults) UnsetId() {
+	o.Id.Unset()
+}
+
+// GetCreated returns the Created field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReportResults) GetCreated() SailPointTime {
-	if o == nil || IsNil(o.Created) {
+	if o == nil || IsNil(o.Created.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Created
+	return *o.Created.Get()
 }
 
 // GetCreatedOk returns a tuple with the Created field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReportResults) GetCreatedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Created) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Created, true
+	return o.Created.Get(), o.Created.IsSet()
 }
 
 // HasCreated returns a boolean if a field has been set.
 func (o *ReportResults) HasCreated() bool {
-	if o != nil && !IsNil(o.Created) {
+	if o != nil && o.Created.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCreated gets a reference to the given SailPointTime and assigns it to the Created field.
+// SetCreated gets a reference to the given NullableTime and assigns it to the Created field.
 func (o *ReportResults) SetCreated(v SailPointTime) {
-	o.Created = &v
+	o.Created.Set(&v)
+}
+// SetCreatedNil sets the value for Created to be an explicit nil
+func (o *ReportResults) SetCreatedNil() {
+	o.Created.Set(nil)
 }
 
-// GetStatus returns the Status field value if set, zero value otherwise.
+// UnsetCreated ensures that no value is present for Created, not even an explicit nil
+func (o *ReportResults) UnsetCreated() {
+	o.Created.Unset()
+}
+
+// GetStatus returns the Status field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReportResults) GetStatus() string {
-	if o == nil || IsNil(o.Status) {
+	if o == nil || IsNil(o.Status.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Status
+	return *o.Status.Get()
 }
 
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReportResults) GetStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.Status) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Status, true
+	return o.Status.Get(), o.Status.IsSet()
 }
 
 // HasStatus returns a boolean if a field has been set.
 func (o *ReportResults) HasStatus() bool {
-	if o != nil && !IsNil(o.Status) {
+	if o != nil && o.Status.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetStatus gets a reference to the given string and assigns it to the Status field.
+// SetStatus gets a reference to the given NullableString and assigns it to the Status field.
 func (o *ReportResults) SetStatus(v string) {
-	o.Status = &v
+	o.Status.Set(&v)
+}
+// SetStatusNil sets the value for Status to be an explicit nil
+func (o *ReportResults) SetStatusNil() {
+	o.Status.Set(nil)
+}
+
+// UnsetStatus ensures that no value is present for Status, not even an explicit nil
+func (o *ReportResults) UnsetStatus() {
+	o.Status.Unset()
 }
 
 // GetDuration returns the Duration field value if set, zero value otherwise.
@@ -282,9 +332,9 @@ func (o *ReportResults) SetRows(v int64) {
 	o.Rows = &v
 }
 
-// GetAvailableFormats returns the AvailableFormats field value if set, zero value otherwise.
+// GetAvailableFormats returns the AvailableFormats field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReportResults) GetAvailableFormats() []string {
-	if o == nil || IsNil(o.AvailableFormats) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
@@ -293,6 +343,7 @@ func (o *ReportResults) GetAvailableFormats() []string {
 
 // GetAvailableFormatsOk returns a tuple with the AvailableFormats field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReportResults) GetAvailableFormatsOk() ([]string, bool) {
 	if o == nil || IsNil(o.AvailableFormats) {
 		return nil, false
@@ -324,20 +375,20 @@ func (o ReportResults) MarshalJSON() ([]byte, error) {
 
 func (o ReportResults) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ReportType) {
-		toSerialize["reportType"] = o.ReportType
+	if o.ReportType.IsSet() {
+		toSerialize["reportType"] = o.ReportType.Get()
 	}
-	if !IsNil(o.TaskDefName) {
-		toSerialize["taskDefName"] = o.TaskDefName
+	if o.TaskDefName.IsSet() {
+		toSerialize["taskDefName"] = o.TaskDefName.Get()
 	}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
-	if !IsNil(o.Created) {
-		toSerialize["created"] = o.Created
+	if o.Created.IsSet() {
+		toSerialize["created"] = o.Created.Get()
 	}
-	if !IsNil(o.Status) {
-		toSerialize["status"] = o.Status
+	if o.Status.IsSet() {
+		toSerialize["status"] = o.Status.Get()
 	}
 	if !IsNil(o.Duration) {
 		toSerialize["duration"] = o.Duration
@@ -345,7 +396,7 @@ func (o ReportResults) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Rows) {
 		toSerialize["rows"] = o.Rows
 	}
-	if !IsNil(o.AvailableFormats) {
+	if o.AvailableFormats != nil {
 		toSerialize["availableFormats"] = o.AvailableFormats
 	}
 

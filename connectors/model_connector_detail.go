@@ -53,6 +53,22 @@ type ConnectorDetail struct {
 	ConnectorMetadata map[string]interface{} `json:"connectorMetadata,omitempty"`
 	// The connector status
 	Status *string `json:"status,omitempty"`
+	// License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`).
+	Licenses []map[string]string `json:"licenses,omitempty"`
+	// Recommended criteria that mark entitlements or roles of this connector as privileged. Null when the connector defines none.
+	PrivilegeCriteria []ConnectorDetailPrivilegeCriteriaInner `json:"privilegeCriteria,omitempty"`
+	// Criteria (a tree of filter operations) used to classify accounts of this connector as machine accounts. Null when the connector defines none.
+	MachineClassificationCriteria map[string]interface{} `json:"machineClassificationCriteria,omitempty"`
+	// A JSON document, as a string, that lists schema attributes that are added when a connector feature is turned on. Null when the connector defines none.
+	FeatureDependentSchemaAttributes NullableString `json:"featureDependentSchemaAttributes,omitempty"`
+	// The default account correlation configuration of the connector, as a JSON string. Null when the connector defines none.
+	AccountCorrelationConfig NullableString `json:"accountCorrelationConfig,omitempty"`
+	// The configuration of the express source setup form of the connector. Null when the connector has no express setup.
+	ExpressSetupConfig map[string]interface{} `json:"expressSetupConfig,omitempty"`
+	// The datasets from the sp-connect connector specification, when present. Always null for connectors that are not sp-connect connectors.
+	Datasets []ConnectorDetailDatasetsInner `json:"datasets,omitempty"`
+	// The resources from the sp-connect connector specification, when present. Null for most connectors.
+	Resources []map[string]interface{} `json:"resources,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -648,6 +664,288 @@ func (o *ConnectorDetail) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetLicenses returns the Licenses field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetLicenses() []map[string]string {
+	if o == nil {
+		var ret []map[string]string
+		return ret
+	}
+	return o.Licenses
+}
+
+// GetLicensesOk returns a tuple with the Licenses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetLicensesOk() ([]map[string]string, bool) {
+	if o == nil || IsNil(o.Licenses) {
+		return nil, false
+	}
+	return o.Licenses, true
+}
+
+// HasLicenses returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasLicenses() bool {
+	if o != nil && !IsNil(o.Licenses) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenses gets a reference to the given []map[string]string and assigns it to the Licenses field.
+func (o *ConnectorDetail) SetLicenses(v []map[string]string) {
+	o.Licenses = v
+}
+
+// GetPrivilegeCriteria returns the PrivilegeCriteria field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetPrivilegeCriteria() []ConnectorDetailPrivilegeCriteriaInner {
+	if o == nil {
+		var ret []ConnectorDetailPrivilegeCriteriaInner
+		return ret
+	}
+	return o.PrivilegeCriteria
+}
+
+// GetPrivilegeCriteriaOk returns a tuple with the PrivilegeCriteria field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetPrivilegeCriteriaOk() ([]ConnectorDetailPrivilegeCriteriaInner, bool) {
+	if o == nil || IsNil(o.PrivilegeCriteria) {
+		return nil, false
+	}
+	return o.PrivilegeCriteria, true
+}
+
+// HasPrivilegeCriteria returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasPrivilegeCriteria() bool {
+	if o != nil && !IsNil(o.PrivilegeCriteria) {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivilegeCriteria gets a reference to the given []ConnectorDetailPrivilegeCriteriaInner and assigns it to the PrivilegeCriteria field.
+func (o *ConnectorDetail) SetPrivilegeCriteria(v []ConnectorDetailPrivilegeCriteriaInner) {
+	o.PrivilegeCriteria = v
+}
+
+// GetMachineClassificationCriteria returns the MachineClassificationCriteria field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetMachineClassificationCriteria() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.MachineClassificationCriteria
+}
+
+// GetMachineClassificationCriteriaOk returns a tuple with the MachineClassificationCriteria field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetMachineClassificationCriteriaOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.MachineClassificationCriteria) {
+		return map[string]interface{}{}, false
+	}
+	return o.MachineClassificationCriteria, true
+}
+
+// HasMachineClassificationCriteria returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasMachineClassificationCriteria() bool {
+	if o != nil && !IsNil(o.MachineClassificationCriteria) {
+		return true
+	}
+
+	return false
+}
+
+// SetMachineClassificationCriteria gets a reference to the given map[string]interface{} and assigns it to the MachineClassificationCriteria field.
+func (o *ConnectorDetail) SetMachineClassificationCriteria(v map[string]interface{}) {
+	o.MachineClassificationCriteria = v
+}
+
+// GetFeatureDependentSchemaAttributes returns the FeatureDependentSchemaAttributes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetFeatureDependentSchemaAttributes() string {
+	if o == nil || IsNil(o.FeatureDependentSchemaAttributes.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.FeatureDependentSchemaAttributes.Get()
+}
+
+// GetFeatureDependentSchemaAttributesOk returns a tuple with the FeatureDependentSchemaAttributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetFeatureDependentSchemaAttributesOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FeatureDependentSchemaAttributes.Get(), o.FeatureDependentSchemaAttributes.IsSet()
+}
+
+// HasFeatureDependentSchemaAttributes returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasFeatureDependentSchemaAttributes() bool {
+	if o != nil && o.FeatureDependentSchemaAttributes.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFeatureDependentSchemaAttributes gets a reference to the given NullableString and assigns it to the FeatureDependentSchemaAttributes field.
+func (o *ConnectorDetail) SetFeatureDependentSchemaAttributes(v string) {
+	o.FeatureDependentSchemaAttributes.Set(&v)
+}
+// SetFeatureDependentSchemaAttributesNil sets the value for FeatureDependentSchemaAttributes to be an explicit nil
+func (o *ConnectorDetail) SetFeatureDependentSchemaAttributesNil() {
+	o.FeatureDependentSchemaAttributes.Set(nil)
+}
+
+// UnsetFeatureDependentSchemaAttributes ensures that no value is present for FeatureDependentSchemaAttributes, not even an explicit nil
+func (o *ConnectorDetail) UnsetFeatureDependentSchemaAttributes() {
+	o.FeatureDependentSchemaAttributes.Unset()
+}
+
+// GetAccountCorrelationConfig returns the AccountCorrelationConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetAccountCorrelationConfig() string {
+	if o == nil || IsNil(o.AccountCorrelationConfig.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AccountCorrelationConfig.Get()
+}
+
+// GetAccountCorrelationConfigOk returns a tuple with the AccountCorrelationConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetAccountCorrelationConfigOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccountCorrelationConfig.Get(), o.AccountCorrelationConfig.IsSet()
+}
+
+// HasAccountCorrelationConfig returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasAccountCorrelationConfig() bool {
+	if o != nil && o.AccountCorrelationConfig.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountCorrelationConfig gets a reference to the given NullableString and assigns it to the AccountCorrelationConfig field.
+func (o *ConnectorDetail) SetAccountCorrelationConfig(v string) {
+	o.AccountCorrelationConfig.Set(&v)
+}
+// SetAccountCorrelationConfigNil sets the value for AccountCorrelationConfig to be an explicit nil
+func (o *ConnectorDetail) SetAccountCorrelationConfigNil() {
+	o.AccountCorrelationConfig.Set(nil)
+}
+
+// UnsetAccountCorrelationConfig ensures that no value is present for AccountCorrelationConfig, not even an explicit nil
+func (o *ConnectorDetail) UnsetAccountCorrelationConfig() {
+	o.AccountCorrelationConfig.Unset()
+}
+
+// GetExpressSetupConfig returns the ExpressSetupConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetExpressSetupConfig() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.ExpressSetupConfig
+}
+
+// GetExpressSetupConfigOk returns a tuple with the ExpressSetupConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetExpressSetupConfigOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.ExpressSetupConfig) {
+		return map[string]interface{}{}, false
+	}
+	return o.ExpressSetupConfig, true
+}
+
+// HasExpressSetupConfig returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasExpressSetupConfig() bool {
+	if o != nil && !IsNil(o.ExpressSetupConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpressSetupConfig gets a reference to the given map[string]interface{} and assigns it to the ExpressSetupConfig field.
+func (o *ConnectorDetail) SetExpressSetupConfig(v map[string]interface{}) {
+	o.ExpressSetupConfig = v
+}
+
+// GetDatasets returns the Datasets field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetDatasets() []ConnectorDetailDatasetsInner {
+	if o == nil {
+		var ret []ConnectorDetailDatasetsInner
+		return ret
+	}
+	return o.Datasets
+}
+
+// GetDatasetsOk returns a tuple with the Datasets field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetDatasetsOk() ([]ConnectorDetailDatasetsInner, bool) {
+	if o == nil || IsNil(o.Datasets) {
+		return nil, false
+	}
+	return o.Datasets, true
+}
+
+// HasDatasets returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasDatasets() bool {
+	if o != nil && !IsNil(o.Datasets) {
+		return true
+	}
+
+	return false
+}
+
+// SetDatasets gets a reference to the given []ConnectorDetailDatasetsInner and assigns it to the Datasets field.
+func (o *ConnectorDetail) SetDatasets(v []ConnectorDetailDatasetsInner) {
+	o.Datasets = v
+}
+
+// GetResources returns the Resources field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetResources() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Resources
+}
+
+// GetResourcesOk returns a tuple with the Resources field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetResourcesOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Resources) {
+		return nil, false
+	}
+	return o.Resources, true
+}
+
+// HasResources returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasResources() bool {
+	if o != nil && !IsNil(o.Resources) {
+		return true
+	}
+
+	return false
+}
+
+// SetResources gets a reference to the given []map[string]interface{} and assigns it to the Resources field.
+func (o *ConnectorDetail) SetResources(v []map[string]interface{}) {
+	o.Resources = v
+}
+
 func (o ConnectorDetail) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -709,6 +1007,30 @@ func (o ConnectorDetail) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+	if o.Licenses != nil {
+		toSerialize["licenses"] = o.Licenses
+	}
+	if o.PrivilegeCriteria != nil {
+		toSerialize["privilegeCriteria"] = o.PrivilegeCriteria
+	}
+	if o.MachineClassificationCriteria != nil {
+		toSerialize["machineClassificationCriteria"] = o.MachineClassificationCriteria
+	}
+	if o.FeatureDependentSchemaAttributes.IsSet() {
+		toSerialize["featureDependentSchemaAttributes"] = o.FeatureDependentSchemaAttributes.Get()
+	}
+	if o.AccountCorrelationConfig.IsSet() {
+		toSerialize["accountCorrelationConfig"] = o.AccountCorrelationConfig.Get()
+	}
+	if o.ExpressSetupConfig != nil {
+		toSerialize["expressSetupConfig"] = o.ExpressSetupConfig
+	}
+	if o.Datasets != nil {
+		toSerialize["datasets"] = o.Datasets
+	}
+	if o.Resources != nil {
+		toSerialize["resources"] = o.Resources
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -748,6 +1070,14 @@ func (o *ConnectorDetail) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "translationProperties")
 		delete(additionalProperties, "connectorMetadata")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "licenses")
+		delete(additionalProperties, "privilegeCriteria")
+		delete(additionalProperties, "machineClassificationCriteria")
+		delete(additionalProperties, "featureDependentSchemaAttributes")
+		delete(additionalProperties, "accountCorrelationConfig")
+		delete(additionalProperties, "expressSetupConfig")
+		delete(additionalProperties, "datasets")
+		delete(additionalProperties, "resources")
 		o.AdditionalProperties = additionalProperties
 	}
 

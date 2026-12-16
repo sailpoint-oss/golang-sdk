@@ -86,7 +86,7 @@ Class | Method | HTTP request | Description
 *DataSegmentationAPI* | [**GetDataSegmentationEnabledForUserV1**](docs/DataSegmentationAPI.md#getdatasegmentationenabledforuserv1) | **Get** /data-segments/v1/user-enabled/{identityId} | Is segmentation enabled by identity
 *DataSegmentationAPI* | [**ListDataSegmentsV1**](docs/DataSegmentationAPI.md#listdatasegmentsv1) | **Get** /data-segments/v1 | Get segments
 *DataSegmentationAPI* | [**PatchDataSegmentV1**](docs/DataSegmentationAPI.md#patchdatasegmentv1) | **Patch** /data-segments/v1/{segmentId} | Update segment
-*DataSegmentationAPI* | [**PublishDataSegmentV1**](docs/DataSegmentationAPI.md#publishdatasegmentv1) | **Post** /data-segments/v1/{segmentId} | Publish segment by id
+*DataSegmentationAPI* | [**PublishDataSegmentV1**](docs/DataSegmentationAPI.md#publishdatasegmentv1) | **Post** /data-segments/v1/publish | Publish segments
 
 
 ## Documentation For Models
@@ -97,6 +97,7 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [Expression](docs/Expression.md)
  - [ExpressionChildrenInner](docs/ExpressionChildrenInner.md)
+ - [ExpressionMetadata](docs/ExpressionMetadata.md)
  - [GetDataSegmentIdentityMembershipV1401Response](docs/GetDataSegmentIdentityMembershipV1401Response.md)
  - [GetDataSegmentIdentityMembershipV1429Response](docs/GetDataSegmentIdentityMembershipV1429Response.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)

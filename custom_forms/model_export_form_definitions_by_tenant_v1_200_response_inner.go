@@ -20,7 +20,7 @@ var _ MappedNullable = &ExportFormDefinitionsByTenantV1200ResponseInner{}
 // ExportFormDefinitionsByTenantV1200ResponseInner struct for ExportFormDefinitionsByTenantV1200ResponseInner
 type ExportFormDefinitionsByTenantV1200ResponseInner struct {
 	Object *FormDefinitionResponse `json:"object,omitempty"`
-	Self *ExportFormDefinitionsByTenantV1200ResponseInnerSelf `json:"self,omitempty"`
+	Self *FormDefinitionSelfImportExportDto `json:"self,omitempty"`
 	Version *int32 `json:"version,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -77,9 +77,9 @@ func (o *ExportFormDefinitionsByTenantV1200ResponseInner) SetObject(v FormDefini
 }
 
 // GetSelf returns the Self field value if set, zero value otherwise.
-func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelf() ExportFormDefinitionsByTenantV1200ResponseInnerSelf {
+func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelf() FormDefinitionSelfImportExportDto {
 	if o == nil || IsNil(o.Self) {
-		var ret ExportFormDefinitionsByTenantV1200ResponseInnerSelf
+		var ret FormDefinitionSelfImportExportDto
 		return ret
 	}
 	return *o.Self
@@ -87,7 +87,7 @@ func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelf() ExportFormDe
 
 // GetSelfOk returns a tuple with the Self field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelfOk() (*ExportFormDefinitionsByTenantV1200ResponseInnerSelf, bool) {
+func (o *ExportFormDefinitionsByTenantV1200ResponseInner) GetSelfOk() (*FormDefinitionSelfImportExportDto, bool) {
 	if o == nil || IsNil(o.Self) {
 		return nil, false
 	}
@@ -103,8 +103,8 @@ func (o *ExportFormDefinitionsByTenantV1200ResponseInner) HasSelf() bool {
 	return false
 }
 
-// SetSelf gets a reference to the given ExportFormDefinitionsByTenantV1200ResponseInnerSelf and assigns it to the Self field.
-func (o *ExportFormDefinitionsByTenantV1200ResponseInner) SetSelf(v ExportFormDefinitionsByTenantV1200ResponseInnerSelf) {
+// SetSelf gets a reference to the given FormDefinitionSelfImportExportDto and assigns it to the Self field.
+func (o *ExportFormDefinitionsByTenantV1200ResponseInner) SetSelf(v FormDefinitionSelfImportExportDto) {
 	o.Self = &v
 }
 

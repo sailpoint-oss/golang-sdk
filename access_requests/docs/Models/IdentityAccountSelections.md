@@ -16,7 +16,8 @@ tags: ['SDK', 'Software Development Kit', 'IdentityAccountSelections', 'V1Identi
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RequestedItems** | Pointer to [**[]RequestedItemAccountSelections**](requested-item-account-selections) | Available account selections for the identity, per requested item | [optional] 
-**AccountsSelectionRequired** | Pointer to **bool** | A boolean indicating whether any account selections will be required for the user to raise an access request | [optional] [default to false]
+**AccountsSelectionRequiredForUser** | Pointer to **bool** | A boolean indicating whether any account selections will be required for the user to raise an access request | [optional] [default to false]
+**AccessRequestBlocked** | Pointer to **NullableBool** | True when at least one requested item is blocked for this identity with reason `NO_ACCOUNT_ON_SOURCE` (machine identities only). An access request for this identity and these items cannot be submitted.  | [optional] [default to false]
 **Type** | Pointer to **DtoType** |  | [optional] 
 **Id** | Pointer to **string** | The identity id for the requested-for identity. * `IDENTITY`: the human identity id. * `MACHINE_IDENTITY`: the machine identity id (not the correlated human identity).  | [optional] 
 **Name** | Pointer to **string** | The name of the identity | [optional] 
@@ -65,31 +66,66 @@ SetRequestedItems sets RequestedItems field to given value.
 
 HasRequestedItems returns a boolean if a field has been set.
 
-### GetAccountsSelectionRequired
+### GetAccountsSelectionRequiredForUser
 
-`func (o *IdentityAccountSelections) GetAccountsSelectionRequired() bool`
+`func (o *IdentityAccountSelections) GetAccountsSelectionRequiredForUser() bool`
 
-GetAccountsSelectionRequired returns the AccountsSelectionRequired field if non-nil, zero value otherwise.
+GetAccountsSelectionRequiredForUser returns the AccountsSelectionRequiredForUser field if non-nil, zero value otherwise.
 
-### GetAccountsSelectionRequiredOk
+### GetAccountsSelectionRequiredForUserOk
 
-`func (o *IdentityAccountSelections) GetAccountsSelectionRequiredOk() (*bool, bool)`
+`func (o *IdentityAccountSelections) GetAccountsSelectionRequiredForUserOk() (*bool, bool)`
 
-GetAccountsSelectionRequiredOk returns a tuple with the AccountsSelectionRequired field if it's non-nil, zero value otherwise
+GetAccountsSelectionRequiredForUserOk returns a tuple with the AccountsSelectionRequiredForUser field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAccountsSelectionRequired
+### SetAccountsSelectionRequiredForUser
 
-`func (o *IdentityAccountSelections) SetAccountsSelectionRequired(v bool)`
+`func (o *IdentityAccountSelections) SetAccountsSelectionRequiredForUser(v bool)`
 
-SetAccountsSelectionRequired sets AccountsSelectionRequired field to given value.
+SetAccountsSelectionRequiredForUser sets AccountsSelectionRequiredForUser field to given value.
 
-### HasAccountsSelectionRequired
+### HasAccountsSelectionRequiredForUser
 
-`func (o *IdentityAccountSelections) HasAccountsSelectionRequired() bool`
+`func (o *IdentityAccountSelections) HasAccountsSelectionRequiredForUser() bool`
 
-HasAccountsSelectionRequired returns a boolean if a field has been set.
+HasAccountsSelectionRequiredForUser returns a boolean if a field has been set.
 
+### GetAccessRequestBlocked
+
+`func (o *IdentityAccountSelections) GetAccessRequestBlocked() bool`
+
+GetAccessRequestBlocked returns the AccessRequestBlocked field if non-nil, zero value otherwise.
+
+### GetAccessRequestBlockedOk
+
+`func (o *IdentityAccountSelections) GetAccessRequestBlockedOk() (*bool, bool)`
+
+GetAccessRequestBlockedOk returns a tuple with the AccessRequestBlocked field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccessRequestBlocked
+
+`func (o *IdentityAccountSelections) SetAccessRequestBlocked(v bool)`
+
+SetAccessRequestBlocked sets AccessRequestBlocked field to given value.
+
+### HasAccessRequestBlocked
+
+`func (o *IdentityAccountSelections) HasAccessRequestBlocked() bool`
+
+HasAccessRequestBlocked returns a boolean if a field has been set.
+
+### SetAccessRequestBlockedNil
+
+`func (o *IdentityAccountSelections) SetAccessRequestBlockedNil(b bool)`
+
+ SetAccessRequestBlockedNil sets the value for AccessRequestBlocked to be an explicit nil
+
+### UnsetAccessRequestBlocked
+`func (o *IdentityAccountSelections) UnsetAccessRequestBlocked()`
+
+UnsetAccessRequestBlocked ensures that no value is present for AccessRequestBlocked, not even an explicit nil
 ### GetType
 
 `func (o *IdentityAccountSelections) GetType() DtoType`

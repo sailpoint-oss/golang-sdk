@@ -45,6 +45,8 @@ type TemplateDtoDefault struct {
 	Description NullableString `json:"description,omitempty"`
 	SlackTemplate NullableTemplateSlack `json:"slackTemplate,omitempty"`
 	TeamsTemplate NullableTemplateTeams `json:"teamsTemplate,omitempty"`
+	// The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version.
+	InboxTemplate map[string]interface{} `json:"inboxTemplate,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -569,6 +571,39 @@ func (o *TemplateDtoDefault) UnsetTeamsTemplate() {
 	o.TeamsTemplate.Unset()
 }
 
+// GetInboxTemplate returns the InboxTemplate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *TemplateDtoDefault) GetInboxTemplate() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.InboxTemplate
+}
+
+// GetInboxTemplateOk returns a tuple with the InboxTemplate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *TemplateDtoDefault) GetInboxTemplateOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.InboxTemplate) {
+		return map[string]interface{}{}, false
+	}
+	return o.InboxTemplate, true
+}
+
+// HasInboxTemplate returns a boolean if a field has been set.
+func (o *TemplateDtoDefault) HasInboxTemplate() bool {
+	if o != nil && !IsNil(o.InboxTemplate) {
+		return true
+	}
+
+	return false
+}
+
+// SetInboxTemplate gets a reference to the given map[string]interface{} and assigns it to the InboxTemplate field.
+func (o *TemplateDtoDefault) SetInboxTemplate(v map[string]interface{}) {
+	o.InboxTemplate = v
+}
+
 func (o TemplateDtoDefault) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -618,6 +653,9 @@ func (o TemplateDtoDefault) ToMap() (map[string]interface{}, error) {
 	if o.TeamsTemplate.IsSet() {
 		toSerialize["teamsTemplate"] = o.TeamsTemplate.Get()
 	}
+	if o.InboxTemplate != nil {
+		toSerialize["inboxTemplate"] = o.InboxTemplate
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -653,6 +691,7 @@ func (o *TemplateDtoDefault) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "slackTemplate")
 		delete(additionalProperties, "teamsTemplate")
+		delete(additionalProperties, "inboxTemplate")
 		o.AdditionalProperties = additionalProperties
 	}
 

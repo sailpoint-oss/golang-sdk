@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | Human-readable display name of the machine identity. | [optional] 
 **Description** | Pointer to **NullableString** | Description of the machine identity. | [optional] 
 **Subtype** | Pointer to **NullableString** | Machine identity subtype. Present when your tenant returns enriched public machine identity data; otherwise omitted or null. | [optional] 
-**Owner** | Pointer to [**PublicMachineIdentityOwner**](public-machine-identity-owner) |  | [optional] 
+**Owner** | Pointer to [**NullablePublicMachineIdentityOwner**](public-machine-identity-owner) |  | [optional] 
 
 ## Methods
 
@@ -185,4 +185,14 @@ SetOwner sets Owner field to given value.
 
 HasOwner returns a boolean if a field has been set.
 
+### SetOwnerNil
+
+`func (o *PublicMachineIdentity) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PublicMachineIdentity) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 

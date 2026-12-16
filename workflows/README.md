@@ -104,7 +104,10 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](docs/ArrayInner.md)
  - [CreateExternalExecuteWorkflowV1200Response](docs/CreateExternalExecuteWorkflowV1200Response.md)
+ - [CreateExternalExecuteWorkflowV1401Response](docs/CreateExternalExecuteWorkflowV1401Response.md)
+ - [CreateExternalExecuteWorkflowV1401ResponseAnyOf](docs/CreateExternalExecuteWorkflowV1401ResponseAnyOf.md)
  - [CreateExternalExecuteWorkflowV1Request](docs/CreateExternalExecuteWorkflowV1Request.md)
+ - [CreateWorkflowV1400Response](docs/CreateWorkflowV1400Response.md)
  - [CreateWorkflowV1Request](docs/CreateWorkflowV1Request.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
@@ -118,6 +121,8 @@ Class | Method | HTTP request | Description
  - [TestExternalExecuteWorkflowV1Request](docs/TestExternalExecuteWorkflowV1Request.md)
  - [TestWorkflowV1200Response](docs/TestWorkflowV1200Response.md)
  - [TestWorkflowV1Request](docs/TestWorkflowV1Request.md)
+ - [TestWorkflowV1RequestOptions](docs/TestWorkflowV1RequestOptions.md)
+ - [TestWorkflowV1RequestOptionsSimulatedValue](docs/TestWorkflowV1RequestOptionsSimulatedValue.md)
  - [Workflow](docs/Workflow.md)
  - [WorkflowAllOfCreator](docs/WorkflowAllOfCreator.md)
  - [WorkflowBody](docs/WorkflowBody.md)
@@ -131,9 +136,12 @@ Class | Method | HTTP request | Description
  - [WorkflowLibraryFormFields](docs/WorkflowLibraryFormFields.md)
  - [WorkflowLibraryOperator](docs/WorkflowLibraryOperator.md)
  - [WorkflowLibraryTrigger](docs/WorkflowLibraryTrigger.md)
+ - [WorkflowLibraryTriggerOutputTranslationRulesValue](docs/WorkflowLibraryTriggerOutputTranslationRulesValue.md)
+ - [WorkflowLibraryTriggerRequiredActionsInner](docs/WorkflowLibraryTriggerRequiredActionsInner.md)
  - [WorkflowModifiedBy](docs/WorkflowModifiedBy.md)
  - [WorkflowOAuthClient](docs/WorkflowOAuthClient.md)
  - [WorkflowTrigger](docs/WorkflowTrigger.md)
+ - [WorkflowValidationError](docs/WorkflowValidationError.md)
 
 
 ## Documentation For Authorization

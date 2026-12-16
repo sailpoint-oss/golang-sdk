@@ -17,11 +17,14 @@ import (
 // checks if the IdentityEntitlements type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IdentityEntitlements{}
 
-// IdentityEntitlements struct for IdentityEntitlements
+// IdentityEntitlements Reference to an entitlement that the identity has.
 type IdentityEntitlements struct {
-	ObjectRef *TaggedObjectDto `json:"objectRef,omitempty"`
-	// Labels to be applied to object.
-	Tags []string `json:"tags,omitempty"`
+	// DTO type. Always ENTITLEMENT.
+	Type *string `json:"type,omitempty"`
+	// ID of the entitlement.
+	Id *string `json:"id,omitempty"`
+	// Name of the entitlement.
+	Name NullableString `json:"name,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,68 +47,110 @@ func NewIdentityEntitlementsWithDefaults() *IdentityEntitlements {
 	return &this
 }
 
-// GetObjectRef returns the ObjectRef field value if set, zero value otherwise.
-func (o *IdentityEntitlements) GetObjectRef() TaggedObjectDto {
-	if o == nil || IsNil(o.ObjectRef) {
-		var ret TaggedObjectDto
+// GetType returns the Type field value if set, zero value otherwise.
+func (o *IdentityEntitlements) GetType() string {
+	if o == nil || IsNil(o.Type) {
+		var ret string
 		return ret
 	}
-	return *o.ObjectRef
+	return *o.Type
 }
 
-// GetObjectRefOk returns a tuple with the ObjectRef field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IdentityEntitlements) GetObjectRefOk() (*TaggedObjectDto, bool) {
-	if o == nil || IsNil(o.ObjectRef) {
+func (o *IdentityEntitlements) GetTypeOk() (*string, bool) {
+	if o == nil || IsNil(o.Type) {
 		return nil, false
 	}
-	return o.ObjectRef, true
+	return o.Type, true
 }
 
-// HasObjectRef returns a boolean if a field has been set.
-func (o *IdentityEntitlements) HasObjectRef() bool {
-	if o != nil && !IsNil(o.ObjectRef) {
+// HasType returns a boolean if a field has been set.
+func (o *IdentityEntitlements) HasType() bool {
+	if o != nil && !IsNil(o.Type) {
 		return true
 	}
 
 	return false
 }
 
-// SetObjectRef gets a reference to the given TaggedObjectDto and assigns it to the ObjectRef field.
-func (o *IdentityEntitlements) SetObjectRef(v TaggedObjectDto) {
-	o.ObjectRef = &v
+// SetType gets a reference to the given string and assigns it to the Type field.
+func (o *IdentityEntitlements) SetType(v string) {
+	o.Type = &v
 }
 
-// GetTags returns the Tags field value if set, zero value otherwise.
-func (o *IdentityEntitlements) GetTags() []string {
-	if o == nil || IsNil(o.Tags) {
-		var ret []string
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *IdentityEntitlements) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
 		return ret
 	}
-	return o.Tags
+	return *o.Id
 }
 
-// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IdentityEntitlements) GetTagsOk() ([]string, bool) {
-	if o == nil || IsNil(o.Tags) {
+func (o *IdentityEntitlements) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
 		return nil, false
 	}
-	return o.Tags, true
+	return o.Id, true
 }
 
-// HasTags returns a boolean if a field has been set.
-func (o *IdentityEntitlements) HasTags() bool {
-	if o != nil && !IsNil(o.Tags) {
+// HasId returns a boolean if a field has been set.
+func (o *IdentityEntitlements) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
 		return true
 	}
 
 	return false
 }
 
-// SetTags gets a reference to the given []string and assigns it to the Tags field.
-func (o *IdentityEntitlements) SetTags(v []string) {
-	o.Tags = v
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *IdentityEntitlements) SetId(v string) {
+	o.Id = &v
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityEntitlements) GetName() string {
+	if o == nil || IsNil(o.Name.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityEntitlements) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *IdentityEntitlements) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *IdentityEntitlements) SetName(v string) {
+	o.Name.Set(&v)
+}
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *IdentityEntitlements) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *IdentityEntitlements) UnsetName() {
+	o.Name.Unset()
 }
 
 func (o IdentityEntitlements) MarshalJSON() ([]byte, error) {
@@ -118,11 +163,14 @@ func (o IdentityEntitlements) MarshalJSON() ([]byte, error) {
 
 func (o IdentityEntitlements) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ObjectRef) {
-		toSerialize["objectRef"] = o.ObjectRef
+	if !IsNil(o.Type) {
+		toSerialize["type"] = o.Type
 	}
-	if !IsNil(o.Tags) {
-		toSerialize["tags"] = o.Tags
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
+	}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -146,8 +194,9 @@ func (o *IdentityEntitlements) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "objectRef")
-		delete(additionalProperties, "tags")
+		delete(additionalProperties, "type")
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "name")
 		o.AdditionalProperties = additionalProperties
 	}
 

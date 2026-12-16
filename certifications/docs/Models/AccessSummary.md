@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Access** | Pointer to [**AccessSummaryAccess**](access-summary-access) |  | [optional] 
 **Entitlement** | Pointer to [**NullableReviewableEntitlement**](reviewable-entitlement) |  | [optional] 
-**AccessProfile** | Pointer to [**ReviewableAccessProfile**](reviewable-access-profile) |  | [optional] 
+**AccessProfile** | Pointer to [**NullableReviewableAccessProfile**](reviewable-access-profile) |  | [optional] 
 **Role** | Pointer to [**NullableReviewableRole**](reviewable-role) |  | [optional] 
 
 ## Methods
@@ -124,6 +124,16 @@ SetAccessProfile sets AccessProfile field to given value.
 
 HasAccessProfile returns a boolean if a field has been set.
 
+### SetAccessProfileNil
+
+`func (o *AccessSummary) SetAccessProfileNil(b bool)`
+
+ SetAccessProfileNil sets the value for AccessProfile to be an explicit nil
+
+### UnsetAccessProfile
+`func (o *AccessSummary) UnsetAccessProfile()`
+
+UnsetAccessProfile ensures that no value is present for AccessProfile, not even an explicit nil
 ### GetRole
 
 `func (o *AccessSummary) GetRole() ReviewableRole`

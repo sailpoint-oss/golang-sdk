@@ -21,7 +21,7 @@ var _ MappedNullable = &FieldDetailsDto{}
 type FieldDetailsDto struct {
 	// The name of the attribute.
 	Name *string `json:"name,omitempty"`
-	// The transform to apply to the field.
+	// The transform to apply to the field. Null when the field has no transform.
 	Transform map[string]interface{} `json:"transform,omitempty"`
 	// Attributes required for the transform.
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
@@ -101,9 +101,9 @@ func (o *FieldDetailsDto) SetName(v string) {
 	o.Name = &v
 }
 
-// GetTransform returns the Transform field value if set, zero value otherwise.
+// GetTransform returns the Transform field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *FieldDetailsDto) GetTransform() map[string]interface{} {
-	if o == nil || IsNil(o.Transform) {
+	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
@@ -112,6 +112,7 @@ func (o *FieldDetailsDto) GetTransform() map[string]interface{} {
 
 // GetTransformOk returns a tuple with the Transform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FieldDetailsDto) GetTransformOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Transform) {
 		return map[string]interface{}{}, false
@@ -274,7 +275,7 @@ func (o FieldDetailsDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Transform) {
+	if o.Transform != nil {
 		toSerialize["transform"] = o.Transform
 	}
 	if !IsNil(o.Attributes) {

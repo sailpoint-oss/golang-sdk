@@ -47,10 +47,10 @@ type CampaignGet struct {
 	Reviewer Reviewer `json:"reviewer"`
 	// A list of errors and warnings that have accumulated.
 	Alerts []Alert `json:"alerts,omitempty"`
-	FilterRef *CampaignFilterRef `json:"filterRef,omitempty"`
-	InlineFilter *CampaignFilterInline `json:"inlineFilter,omitempty"`
+	FilterRef NullableCampaignFilterRef `json:"filterRef,omitempty"`
+	InlineFilter NullableCampaignFilterInline `json:"inlineFilter,omitempty"`
 	SearchBasedParams *CampaignSearchBasedParams `json:"searchBasedParams,omitempty"`
-	RemediatorRef *CampaignRemediatorRef `json:"remediatorRef,omitempty"`
+	RemediatorRef NullableCampaignRemediatorRef `json:"remediatorRef,omitempty"`
 	// The campaign owner is the Identity that created the campaign.
 	OwnerId *string `json:"ownerId,omitempty"`
 	// Created time of the campaign
@@ -536,68 +536,88 @@ func (o *CampaignGet) SetAlerts(v []Alert) {
 	o.Alerts = v
 }
 
-// GetFilterRef returns the FilterRef field value if set, zero value otherwise.
+// GetFilterRef returns the FilterRef field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignGet) GetFilterRef() CampaignFilterRef {
-	if o == nil || IsNil(o.FilterRef) {
+	if o == nil || IsNil(o.FilterRef.Get()) {
 		var ret CampaignFilterRef
 		return ret
 	}
-	return *o.FilterRef
+	return *o.FilterRef.Get()
 }
 
 // GetFilterRefOk returns a tuple with the FilterRef field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignGet) GetFilterRefOk() (*CampaignFilterRef, bool) {
-	if o == nil || IsNil(o.FilterRef) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FilterRef, true
+	return o.FilterRef.Get(), o.FilterRef.IsSet()
 }
 
 // HasFilterRef returns a boolean if a field has been set.
 func (o *CampaignGet) HasFilterRef() bool {
-	if o != nil && !IsNil(o.FilterRef) {
+	if o != nil && o.FilterRef.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetFilterRef gets a reference to the given CampaignFilterRef and assigns it to the FilterRef field.
+// SetFilterRef gets a reference to the given NullableCampaignFilterRef and assigns it to the FilterRef field.
 func (o *CampaignGet) SetFilterRef(v CampaignFilterRef) {
-	o.FilterRef = &v
+	o.FilterRef.Set(&v)
+}
+// SetFilterRefNil sets the value for FilterRef to be an explicit nil
+func (o *CampaignGet) SetFilterRefNil() {
+	o.FilterRef.Set(nil)
 }
 
-// GetInlineFilter returns the InlineFilter field value if set, zero value otherwise.
+// UnsetFilterRef ensures that no value is present for FilterRef, not even an explicit nil
+func (o *CampaignGet) UnsetFilterRef() {
+	o.FilterRef.Unset()
+}
+
+// GetInlineFilter returns the InlineFilter field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignGet) GetInlineFilter() CampaignFilterInline {
-	if o == nil || IsNil(o.InlineFilter) {
+	if o == nil || IsNil(o.InlineFilter.Get()) {
 		var ret CampaignFilterInline
 		return ret
 	}
-	return *o.InlineFilter
+	return *o.InlineFilter.Get()
 }
 
 // GetInlineFilterOk returns a tuple with the InlineFilter field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignGet) GetInlineFilterOk() (*CampaignFilterInline, bool) {
-	if o == nil || IsNil(o.InlineFilter) {
+	if o == nil {
 		return nil, false
 	}
-	return o.InlineFilter, true
+	return o.InlineFilter.Get(), o.InlineFilter.IsSet()
 }
 
 // HasInlineFilter returns a boolean if a field has been set.
 func (o *CampaignGet) HasInlineFilter() bool {
-	if o != nil && !IsNil(o.InlineFilter) {
+	if o != nil && o.InlineFilter.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetInlineFilter gets a reference to the given CampaignFilterInline and assigns it to the InlineFilter field.
+// SetInlineFilter gets a reference to the given NullableCampaignFilterInline and assigns it to the InlineFilter field.
 func (o *CampaignGet) SetInlineFilter(v CampaignFilterInline) {
-	o.InlineFilter = &v
+	o.InlineFilter.Set(&v)
+}
+// SetInlineFilterNil sets the value for InlineFilter to be an explicit nil
+func (o *CampaignGet) SetInlineFilterNil() {
+	o.InlineFilter.Set(nil)
+}
+
+// UnsetInlineFilter ensures that no value is present for InlineFilter, not even an explicit nil
+func (o *CampaignGet) UnsetInlineFilter() {
+	o.InlineFilter.Unset()
 }
 
 // GetSearchBasedParams returns the SearchBasedParams field value if set, zero value otherwise.
@@ -632,36 +652,46 @@ func (o *CampaignGet) SetSearchBasedParams(v CampaignSearchBasedParams) {
 	o.SearchBasedParams = &v
 }
 
-// GetRemediatorRef returns the RemediatorRef field value if set, zero value otherwise.
+// GetRemediatorRef returns the RemediatorRef field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignGet) GetRemediatorRef() CampaignRemediatorRef {
-	if o == nil || IsNil(o.RemediatorRef) {
+	if o == nil || IsNil(o.RemediatorRef.Get()) {
 		var ret CampaignRemediatorRef
 		return ret
 	}
-	return *o.RemediatorRef
+	return *o.RemediatorRef.Get()
 }
 
 // GetRemediatorRefOk returns a tuple with the RemediatorRef field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignGet) GetRemediatorRefOk() (*CampaignRemediatorRef, bool) {
-	if o == nil || IsNil(o.RemediatorRef) {
+	if o == nil {
 		return nil, false
 	}
-	return o.RemediatorRef, true
+	return o.RemediatorRef.Get(), o.RemediatorRef.IsSet()
 }
 
 // HasRemediatorRef returns a boolean if a field has been set.
 func (o *CampaignGet) HasRemediatorRef() bool {
-	if o != nil && !IsNil(o.RemediatorRef) {
+	if o != nil && o.RemediatorRef.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRemediatorRef gets a reference to the given CampaignRemediatorRef and assigns it to the RemediatorRef field.
+// SetRemediatorRef gets a reference to the given NullableCampaignRemediatorRef and assigns it to the RemediatorRef field.
 func (o *CampaignGet) SetRemediatorRef(v CampaignRemediatorRef) {
-	o.RemediatorRef = &v
+	o.RemediatorRef.Set(&v)
+}
+// SetRemediatorRefNil sets the value for RemediatorRef to be an explicit nil
+func (o *CampaignGet) SetRemediatorRefNil() {
+	o.RemediatorRef.Set(nil)
+}
+
+// UnsetRemediatorRef ensures that no value is present for RemediatorRef, not even an explicit nil
+func (o *CampaignGet) UnsetRemediatorRef() {
+	o.RemediatorRef.Unset()
 }
 
 // GetOwnerId returns the OwnerId field value if set, zero value otherwise.
@@ -1028,17 +1058,17 @@ func (o CampaignGet) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Alerts) {
 		toSerialize["alerts"] = o.Alerts
 	}
-	if !IsNil(o.FilterRef) {
-		toSerialize["filterRef"] = o.FilterRef
+	if o.FilterRef.IsSet() {
+		toSerialize["filterRef"] = o.FilterRef.Get()
 	}
-	if !IsNil(o.InlineFilter) {
-		toSerialize["inlineFilter"] = o.InlineFilter
+	if o.InlineFilter.IsSet() {
+		toSerialize["inlineFilter"] = o.InlineFilter.Get()
 	}
 	if !IsNil(o.SearchBasedParams) {
 		toSerialize["searchBasedParams"] = o.SearchBasedParams
 	}
-	if !IsNil(o.RemediatorRef) {
-		toSerialize["remediatorRef"] = o.RemediatorRef
+	if o.RemediatorRef.IsSet() {
+		toSerialize["remediatorRef"] = o.RemediatorRef.Get()
 	}
 	if !IsNil(o.OwnerId) {
 		toSerialize["ownerId"] = o.OwnerId

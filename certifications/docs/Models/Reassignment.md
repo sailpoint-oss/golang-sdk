@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **From** | Pointer to [**CertificationReference**](certification-reference) |  | [optional] 
 **Comment** | Pointer to **string** | The comment entered when the Certification was reassigned | [optional] 
+**ReassignmentTrailDTOs** | Pointer to [**[]ReassignmentTrailDTO**](reassignment-trail-dto) | Reassignment trails that lead to self certification identity | [optional] 
 
 ## Methods
 
@@ -86,5 +87,30 @@ SetComment sets Comment field to given value.
 `func (o *Reassignment) HasComment() bool`
 
 HasComment returns a boolean if a field has been set.
+
+### GetReassignmentTrailDTOs
+
+`func (o *Reassignment) GetReassignmentTrailDTOs() []ReassignmentTrailDTO`
+
+GetReassignmentTrailDTOs returns the ReassignmentTrailDTOs field if non-nil, zero value otherwise.
+
+### GetReassignmentTrailDTOsOk
+
+`func (o *Reassignment) GetReassignmentTrailDTOsOk() (*[]ReassignmentTrailDTO, bool)`
+
+GetReassignmentTrailDTOsOk returns a tuple with the ReassignmentTrailDTOs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReassignmentTrailDTOs
+
+`func (o *Reassignment) SetReassignmentTrailDTOs(v []ReassignmentTrailDTO)`
+
+SetReassignmentTrailDTOs sets ReassignmentTrailDTOs field to given value.
+
+### HasReassignmentTrailDTOs
+
+`func (o *Reassignment) HasReassignmentTrailDTOs() bool`
+
+HasReassignmentTrailDTOs returns a boolean if a field has been set.
 
 

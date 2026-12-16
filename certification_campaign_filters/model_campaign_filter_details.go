@@ -22,14 +22,16 @@ var _ MappedNullable = &CampaignFilterDetails{}
 type CampaignFilterDetails struct {
 	// The unique ID of the campaign filter
 	Id string `json:"id"`
-	// Campaign filter name.
-	Name string `json:"name"`
+	// Campaign filter name. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a name.
+	Name *string `json:"name,omitempty"`
 	// Campaign filter description.
 	Description *string `json:"description,omitempty"`
 	// Owner of the filter. This field automatically populates at creation time with the current user.
 	Owner NullableString `json:"owner"`
-	// Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria.
-	Mode string `json:"mode"`
+	// Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a mode.
+	Mode *string `json:"mode,omitempty"`
+	// Migration status of a legacy campaign filter. Only returned for legacy filters that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only.
+	MigrationStatus *string `json:"migrationStatus,omitempty"`
 	// List of criteria.
 	CriteriaList []CampaignFilterDetailsCriteriaListInner `json:"criteriaList,omitempty"`
 	// If true, the filter is created by the system. If false, the filter is created by a user.
@@ -43,12 +45,10 @@ type _CampaignFilterDetails CampaignFilterDetails
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCampaignFilterDetails(id string, name string, owner NullableString, mode string, isSystemFilter bool) *CampaignFilterDetails {
+func NewCampaignFilterDetails(id string, owner NullableString, isSystemFilter bool) *CampaignFilterDetails {
 	this := CampaignFilterDetails{}
 	this.Id = id
-	this.Name = name
 	this.Owner = owner
-	this.Mode = mode
 	this.IsSystemFilter = isSystemFilter
 	return &this
 }
@@ -87,28 +87,36 @@ func (o *CampaignFilterDetails) SetId(v string) {
 	o.Id = v
 }
 
-// GetName returns the Name field value
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *CampaignFilterDetails) GetName() string {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		var ret string
 		return ret
 	}
-
-	return o.Name
+	return *o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CampaignFilterDetails) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Name) {
 		return nil, false
 	}
-	return &o.Name, true
+	return o.Name, true
 }
 
-// SetName sets field value
+// HasName returns a boolean if a field has been set.
+func (o *CampaignFilterDetails) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *CampaignFilterDetails) SetName(v string) {
-	o.Name = v
+	o.Name = &v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -169,28 +177,68 @@ func (o *CampaignFilterDetails) SetOwner(v string) {
 	o.Owner.Set(&v)
 }
 
-// GetMode returns the Mode field value
+// GetMode returns the Mode field value if set, zero value otherwise.
 func (o *CampaignFilterDetails) GetMode() string {
-	if o == nil {
+	if o == nil || IsNil(o.Mode) {
 		var ret string
 		return ret
 	}
-
-	return o.Mode
+	return *o.Mode
 }
 
-// GetModeOk returns a tuple with the Mode field value
+// GetModeOk returns a tuple with the Mode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CampaignFilterDetails) GetModeOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Mode) {
 		return nil, false
 	}
-	return &o.Mode, true
+	return o.Mode, true
 }
 
-// SetMode sets field value
+// HasMode returns a boolean if a field has been set.
+func (o *CampaignFilterDetails) HasMode() bool {
+	if o != nil && !IsNil(o.Mode) {
+		return true
+	}
+
+	return false
+}
+
+// SetMode gets a reference to the given string and assigns it to the Mode field.
 func (o *CampaignFilterDetails) SetMode(v string) {
-	o.Mode = v
+	o.Mode = &v
+}
+
+// GetMigrationStatus returns the MigrationStatus field value if set, zero value otherwise.
+func (o *CampaignFilterDetails) GetMigrationStatus() string {
+	if o == nil || IsNil(o.MigrationStatus) {
+		var ret string
+		return ret
+	}
+	return *o.MigrationStatus
+}
+
+// GetMigrationStatusOk returns a tuple with the MigrationStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CampaignFilterDetails) GetMigrationStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.MigrationStatus) {
+		return nil, false
+	}
+	return o.MigrationStatus, true
+}
+
+// HasMigrationStatus returns a boolean if a field has been set.
+func (o *CampaignFilterDetails) HasMigrationStatus() bool {
+	if o != nil && !IsNil(o.MigrationStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetMigrationStatus gets a reference to the given string and assigns it to the MigrationStatus field.
+func (o *CampaignFilterDetails) SetMigrationStatus(v string) {
+	o.MigrationStatus = &v
 }
 
 // GetCriteriaList returns the CriteriaList field value if set, zero value otherwise.
@@ -260,12 +308,19 @@ func (o CampaignFilterDetails) MarshalJSON() ([]byte, error) {
 func (o CampaignFilterDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["name"] = o.Name
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
+	}
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
 	toSerialize["owner"] = o.Owner.Get()
-	toSerialize["mode"] = o.Mode
+	if !IsNil(o.Mode) {
+		toSerialize["mode"] = o.Mode
+	}
+	if !IsNil(o.MigrationStatus) {
+		toSerialize["migrationStatus"] = o.MigrationStatus
+	}
 	if !IsNil(o.CriteriaList) {
 		toSerialize["criteriaList"] = o.CriteriaList
 	}
@@ -284,9 +339,7 @@ func (o *CampaignFilterDetails) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"name",
 		"owner",
-		"mode",
 		"isSystemFilter",
 	}
 
@@ -322,6 +375,7 @@ func (o *CampaignFilterDetails) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "owner")
 		delete(additionalProperties, "mode")
+		delete(additionalProperties, "migrationStatus")
 		delete(additionalProperties, "criteriaList")
 		delete(additionalProperties, "isSystemFilter")
 		o.AdditionalProperties = additionalProperties

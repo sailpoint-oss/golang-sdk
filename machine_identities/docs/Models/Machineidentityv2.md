@@ -21,28 +21,35 @@ Name | Type | Description | Notes
 **Modified** | Pointer to **SailPointTime** | Last modification date of the Object | [optional] [readonly] 
 **Description** | Pointer to **string** | Description of the machine identity. | [optional] 
 **Attributes** | Pointer to **map[string]interface{}** | A map of custom machine identity attributes. | [optional] 
-**ConnectorAttributes** | Pointer to **map[string]interface{}** | A map of attributes sourced from the connector during aggregation. | [optional] 
+**ConnectorAttributes** | Pointer to **map[string]interface{}** | A map of attributes sourced from the connector during aggregation. Null when connector attributes are not returned separately from `attributes`, or when the machine identity was created manually. | [optional] 
 **ManuallyEdited** | Pointer to **bool** | Indicates if the machine identity has been manually edited. | [optional] [default to false]
 **ManuallyCreated** | Pointer to **bool** | Indicates if the machine identity has been manually created. | [optional] [default to false]
-**Owners** | Pointer to [**MachineIdentityOwnersV2**](machine-identity-owners-v2) |  | [optional] 
+**Owners** | Pointer to [**NullableMachineIdentityOwnersV2**](machine-identity-owners-v2) |  | [optional] 
 **Subtype** | Pointer to **string** | The subtype value associated to the machine identity. | [optional] 
 **SourceId** | Pointer to **string** | The source id associated to the machine identity. | [optional] 
-**Uuid** | Pointer to **string** | The UUID associated to the machine identity directly aggregated from a source. | [optional] 
+**Uuid** | Pointer to **NullableString** | The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually. | [optional] 
 **NativeIdentity** | Pointer to **string** | The native identity associated to the machine identity directly aggregated from a source. | [optional] 
-**DatasetId** | Pointer to **string** | The dataset id associated to the source from which the identity was retrieved. | [optional] 
-**Environment** | Pointer to **string** | The environment the machine identity belongs to. | [optional] 
-**ExistsOnSource** | Pointer to **string** | Indicates whether the machine identity still exists on the source. | [optional] 
+**DatasetId** | Pointer to **NullableString** | The dataset id associated to the source from which the identity was retrieved. Null for machine identities that were created manually. | [optional] 
+**Environment** | Pointer to **NullableString** | The environment the machine identity belongs to. Null when the environment is not known. | [optional] 
+**ExistsOnSource** | Pointer to **NullableString** | Indicates whether the machine identity still exists on the source. Manually created machine identities return `FALSE`. | [optional] [readonly] 
 **Status** | Pointer to **NullableString** | Operational status read from stored attributes.status; null when absent. | [optional] 
-**Resource** | Pointer to [**ResourceV2**](resource-v2) |  | [optional] 
+**Resource** | Pointer to [**NullableResourceV2**](resource-v2) |  | [optional] 
 **Source** | Pointer to [**MachineIdentityV2Source**](machine-identity-v2-source) |  | [optional] 
 **UserEntitlements** | Pointer to [**[]UserEntitlementV2**](user-entitlement-v2) | The user entitlements associated to the machine identity. | [optional] 
 **BusinessApplicationRefs** | Pointer to [**[]BusinessApplicationRef**](business-application-ref) | Optional Business Application references associated with this machine identity. Available when Business Applications is enabled for the tenant. On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation. When Business Applications is not enabled, this field is null on responses and is rejected (`400`) if supplied on write. | [optional] 
 **EffectiveSanctionedStatus** | Pointer to **NullableSanctionedStatus** | Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present. Available when Business Applications is enabled for the tenant; null when it is not enabled. Read-only on create and patch input. | [optional] [readonly] 
-**Risk** | Pointer to [**MachineIdentityV2Risk**](machine-identity-v2-risk) |  | [optional] 
+**Risk** | Pointer to [**NullableMachineIdentityV2Risk**](machine-identity-v2-risk) |  | [optional] 
 **EntroId** | Pointer to **NullableString** | Entro back-reference. Present when Entro enrichment is enabled for the tenant. Null means the identity is not Entro-correlated. Read-only; written only by aggregation. Not returned on older machine-identity versions. | [optional] [readonly] 
 **Insights** | Pointer to **[]string** | Entro insights. Null means not Entro-correlated; an empty array means enriched with no insights. Read-only; written only by aggregation. Filter matches a whole element, not a substring. | [optional] [readonly] 
 **SessionCount** | Pointer to **NullableInt32** | Entro session count. Null means not Entro-correlated and is not the same as 0. Read-only; written only by aggregation. | [optional] [readonly] 
 **SuspiciousSessionCount** | Pointer to **NullableInt32** | Entro suspicious session count. Null means not Entro-correlated and is not the same as 0. Read-only; written only by aggregation. | [optional] [readonly] 
+**PendingLifecycleAction** | Pointer to [**MachineIdentityV2PendingLifecycleAction**](machine-identity-v2-pending-lifecycle-action) |  | [optional] 
+**IsPluginInstalled** | Pointer to **NullableBool** | Indicates whether the agent plugin is installed. Null when the value is not known. Read-only; written only by aggregation. | [optional] [readonly] [default to false]
+**Kind** | Pointer to **NullableString** | The kind of endpoint agent. Set only for AI agents; null for other subtypes and when the source does not report a known kind. | [optional] [readonly] 
+**InstalledAt** | Pointer to **NullableString** | Install time of an `installation` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and subtypes. | [optional] [readonly] 
+**StartedAt** | Pointer to **NullableString** | Start time of a `process` AI agent, in RFC 3339 format, as reported by the source. Null for other agents and subtypes. | [optional] [readonly] 
+**LastSeen** | Pointer to **NullableTime** | Last time the AI agent was seen on the endpoint, in UTC. Set only for AI agents; null when the source does not report it. | [optional] [readonly] 
+**PrivilegeLevel** | Pointer to **NullableString** | Privilege level of the machine identity. Null when no privilege level is known. | [optional] [readonly] 
 
 ## Methods
 
@@ -243,6 +250,16 @@ SetConnectorAttributes sets ConnectorAttributes field to given value.
 
 HasConnectorAttributes returns a boolean if a field has been set.
 
+### SetConnectorAttributesNil
+
+`func (o *Machineidentityv2) SetConnectorAttributesNil(b bool)`
+
+ SetConnectorAttributesNil sets the value for ConnectorAttributes to be an explicit nil
+
+### UnsetConnectorAttributes
+`func (o *Machineidentityv2) UnsetConnectorAttributes()`
+
+UnsetConnectorAttributes ensures that no value is present for ConnectorAttributes, not even an explicit nil
 ### GetManuallyEdited
 
 `func (o *Machineidentityv2) GetManuallyEdited() bool`
@@ -318,6 +335,16 @@ SetOwners sets Owners field to given value.
 
 HasOwners returns a boolean if a field has been set.
 
+### SetOwnersNil
+
+`func (o *Machineidentityv2) SetOwnersNil(b bool)`
+
+ SetOwnersNil sets the value for Owners to be an explicit nil
+
+### UnsetOwners
+`func (o *Machineidentityv2) UnsetOwners()`
+
+UnsetOwners ensures that no value is present for Owners, not even an explicit nil
 ### GetSubtype
 
 `func (o *Machineidentityv2) GetSubtype() string`
@@ -393,6 +420,16 @@ SetUuid sets Uuid field to given value.
 
 HasUuid returns a boolean if a field has been set.
 
+### SetUuidNil
+
+`func (o *Machineidentityv2) SetUuidNil(b bool)`
+
+ SetUuidNil sets the value for Uuid to be an explicit nil
+
+### UnsetUuid
+`func (o *Machineidentityv2) UnsetUuid()`
+
+UnsetUuid ensures that no value is present for Uuid, not even an explicit nil
 ### GetNativeIdentity
 
 `func (o *Machineidentityv2) GetNativeIdentity() string`
@@ -443,6 +480,16 @@ SetDatasetId sets DatasetId field to given value.
 
 HasDatasetId returns a boolean if a field has been set.
 
+### SetDatasetIdNil
+
+`func (o *Machineidentityv2) SetDatasetIdNil(b bool)`
+
+ SetDatasetIdNil sets the value for DatasetId to be an explicit nil
+
+### UnsetDatasetId
+`func (o *Machineidentityv2) UnsetDatasetId()`
+
+UnsetDatasetId ensures that no value is present for DatasetId, not even an explicit nil
 ### GetEnvironment
 
 `func (o *Machineidentityv2) GetEnvironment() string`
@@ -468,6 +515,16 @@ SetEnvironment sets Environment field to given value.
 
 HasEnvironment returns a boolean if a field has been set.
 
+### SetEnvironmentNil
+
+`func (o *Machineidentityv2) SetEnvironmentNil(b bool)`
+
+ SetEnvironmentNil sets the value for Environment to be an explicit nil
+
+### UnsetEnvironment
+`func (o *Machineidentityv2) UnsetEnvironment()`
+
+UnsetEnvironment ensures that no value is present for Environment, not even an explicit nil
 ### GetExistsOnSource
 
 `func (o *Machineidentityv2) GetExistsOnSource() string`
@@ -493,6 +550,16 @@ SetExistsOnSource sets ExistsOnSource field to given value.
 
 HasExistsOnSource returns a boolean if a field has been set.
 
+### SetExistsOnSourceNil
+
+`func (o *Machineidentityv2) SetExistsOnSourceNil(b bool)`
+
+ SetExistsOnSourceNil sets the value for ExistsOnSource to be an explicit nil
+
+### UnsetExistsOnSource
+`func (o *Machineidentityv2) UnsetExistsOnSource()`
+
+UnsetExistsOnSource ensures that no value is present for ExistsOnSource, not even an explicit nil
 ### GetStatus
 
 `func (o *Machineidentityv2) GetStatus() string`
@@ -553,6 +620,16 @@ SetResource sets Resource field to given value.
 
 HasResource returns a boolean if a field has been set.
 
+### SetResourceNil
+
+`func (o *Machineidentityv2) SetResourceNil(b bool)`
+
+ SetResourceNil sets the value for Resource to be an explicit nil
+
+### UnsetResource
+`func (o *Machineidentityv2) UnsetResource()`
+
+UnsetResource ensures that no value is present for Resource, not even an explicit nil
 ### GetSource
 
 `func (o *Machineidentityv2) GetSource() MachineIdentityV2Source`
@@ -698,6 +775,16 @@ SetRisk sets Risk field to given value.
 
 HasRisk returns a boolean if a field has been set.
 
+### SetRiskNil
+
+`func (o *Machineidentityv2) SetRiskNil(b bool)`
+
+ SetRiskNil sets the value for Risk to be an explicit nil
+
+### UnsetRisk
+`func (o *Machineidentityv2) UnsetRisk()`
+
+UnsetRisk ensures that no value is present for Risk, not even an explicit nil
 ### GetEntroId
 
 `func (o *Machineidentityv2) GetEntroId() string`
@@ -838,4 +925,239 @@ HasSuspiciousSessionCount returns a boolean if a field has been set.
 `func (o *Machineidentityv2) UnsetSuspiciousSessionCount()`
 
 UnsetSuspiciousSessionCount ensures that no value is present for SuspiciousSessionCount, not even an explicit nil
+### GetPendingLifecycleAction
+
+`func (o *Machineidentityv2) GetPendingLifecycleAction() MachineIdentityV2PendingLifecycleAction`
+
+GetPendingLifecycleAction returns the PendingLifecycleAction field if non-nil, zero value otherwise.
+
+### GetPendingLifecycleActionOk
+
+`func (o *Machineidentityv2) GetPendingLifecycleActionOk() (*MachineIdentityV2PendingLifecycleAction, bool)`
+
+GetPendingLifecycleActionOk returns a tuple with the PendingLifecycleAction field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPendingLifecycleAction
+
+`func (o *Machineidentityv2) SetPendingLifecycleAction(v MachineIdentityV2PendingLifecycleAction)`
+
+SetPendingLifecycleAction sets PendingLifecycleAction field to given value.
+
+### HasPendingLifecycleAction
+
+`func (o *Machineidentityv2) HasPendingLifecycleAction() bool`
+
+HasPendingLifecycleAction returns a boolean if a field has been set.
+
+### GetIsPluginInstalled
+
+`func (o *Machineidentityv2) GetIsPluginInstalled() bool`
+
+GetIsPluginInstalled returns the IsPluginInstalled field if non-nil, zero value otherwise.
+
+### GetIsPluginInstalledOk
+
+`func (o *Machineidentityv2) GetIsPluginInstalledOk() (*bool, bool)`
+
+GetIsPluginInstalledOk returns a tuple with the IsPluginInstalled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIsPluginInstalled
+
+`func (o *Machineidentityv2) SetIsPluginInstalled(v bool)`
+
+SetIsPluginInstalled sets IsPluginInstalled field to given value.
+
+### HasIsPluginInstalled
+
+`func (o *Machineidentityv2) HasIsPluginInstalled() bool`
+
+HasIsPluginInstalled returns a boolean if a field has been set.
+
+### SetIsPluginInstalledNil
+
+`func (o *Machineidentityv2) SetIsPluginInstalledNil(b bool)`
+
+ SetIsPluginInstalledNil sets the value for IsPluginInstalled to be an explicit nil
+
+### UnsetIsPluginInstalled
+`func (o *Machineidentityv2) UnsetIsPluginInstalled()`
+
+UnsetIsPluginInstalled ensures that no value is present for IsPluginInstalled, not even an explicit nil
+### GetKind
+
+`func (o *Machineidentityv2) GetKind() string`
+
+GetKind returns the Kind field if non-nil, zero value otherwise.
+
+### GetKindOk
+
+`func (o *Machineidentityv2) GetKindOk() (*string, bool)`
+
+GetKindOk returns a tuple with the Kind field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetKind
+
+`func (o *Machineidentityv2) SetKind(v string)`
+
+SetKind sets Kind field to given value.
+
+### HasKind
+
+`func (o *Machineidentityv2) HasKind() bool`
+
+HasKind returns a boolean if a field has been set.
+
+### SetKindNil
+
+`func (o *Machineidentityv2) SetKindNil(b bool)`
+
+ SetKindNil sets the value for Kind to be an explicit nil
+
+### UnsetKind
+`func (o *Machineidentityv2) UnsetKind()`
+
+UnsetKind ensures that no value is present for Kind, not even an explicit nil
+### GetInstalledAt
+
+`func (o *Machineidentityv2) GetInstalledAt() string`
+
+GetInstalledAt returns the InstalledAt field if non-nil, zero value otherwise.
+
+### GetInstalledAtOk
+
+`func (o *Machineidentityv2) GetInstalledAtOk() (*string, bool)`
+
+GetInstalledAtOk returns a tuple with the InstalledAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInstalledAt
+
+`func (o *Machineidentityv2) SetInstalledAt(v string)`
+
+SetInstalledAt sets InstalledAt field to given value.
+
+### HasInstalledAt
+
+`func (o *Machineidentityv2) HasInstalledAt() bool`
+
+HasInstalledAt returns a boolean if a field has been set.
+
+### SetInstalledAtNil
+
+`func (o *Machineidentityv2) SetInstalledAtNil(b bool)`
+
+ SetInstalledAtNil sets the value for InstalledAt to be an explicit nil
+
+### UnsetInstalledAt
+`func (o *Machineidentityv2) UnsetInstalledAt()`
+
+UnsetInstalledAt ensures that no value is present for InstalledAt, not even an explicit nil
+### GetStartedAt
+
+`func (o *Machineidentityv2) GetStartedAt() string`
+
+GetStartedAt returns the StartedAt field if non-nil, zero value otherwise.
+
+### GetStartedAtOk
+
+`func (o *Machineidentityv2) GetStartedAtOk() (*string, bool)`
+
+GetStartedAtOk returns a tuple with the StartedAt field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStartedAt
+
+`func (o *Machineidentityv2) SetStartedAt(v string)`
+
+SetStartedAt sets StartedAt field to given value.
+
+### HasStartedAt
+
+`func (o *Machineidentityv2) HasStartedAt() bool`
+
+HasStartedAt returns a boolean if a field has been set.
+
+### SetStartedAtNil
+
+`func (o *Machineidentityv2) SetStartedAtNil(b bool)`
+
+ SetStartedAtNil sets the value for StartedAt to be an explicit nil
+
+### UnsetStartedAt
+`func (o *Machineidentityv2) UnsetStartedAt()`
+
+UnsetStartedAt ensures that no value is present for StartedAt, not even an explicit nil
+### GetLastSeen
+
+`func (o *Machineidentityv2) GetLastSeen() SailPointTime`
+
+GetLastSeen returns the LastSeen field if non-nil, zero value otherwise.
+
+### GetLastSeenOk
+
+`func (o *Machineidentityv2) GetLastSeenOk() (*SailPointTime, bool)`
+
+GetLastSeenOk returns a tuple with the LastSeen field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLastSeen
+
+`func (o *Machineidentityv2) SetLastSeen(v SailPointTime)`
+
+SetLastSeen sets LastSeen field to given value.
+
+### HasLastSeen
+
+`func (o *Machineidentityv2) HasLastSeen() bool`
+
+HasLastSeen returns a boolean if a field has been set.
+
+### SetLastSeenNil
+
+`func (o *Machineidentityv2) SetLastSeenNil(b bool)`
+
+ SetLastSeenNil sets the value for LastSeen to be an explicit nil
+
+### UnsetLastSeen
+`func (o *Machineidentityv2) UnsetLastSeen()`
+
+UnsetLastSeen ensures that no value is present for LastSeen, not even an explicit nil
+### GetPrivilegeLevel
+
+`func (o *Machineidentityv2) GetPrivilegeLevel() string`
+
+GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
+
+### GetPrivilegeLevelOk
+
+`func (o *Machineidentityv2) GetPrivilegeLevelOk() (*string, bool)`
+
+GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeLevel
+
+`func (o *Machineidentityv2) SetPrivilegeLevel(v string)`
+
+SetPrivilegeLevel sets PrivilegeLevel field to given value.
+
+### HasPrivilegeLevel
+
+`func (o *Machineidentityv2) HasPrivilegeLevel() bool`
+
+HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *Machineidentityv2) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *Machineidentityv2) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 

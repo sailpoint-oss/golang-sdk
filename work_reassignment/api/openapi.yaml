@@ -660,6 +660,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -737,6 +755,30 @@ paths:
             type: string
           type: array
         style: form
+      - description: "ID of the identity that requested the work item (for example,\
+          \ the requester of an access request). Required together with `requestedFor`\
+          \ unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise\
+          \ the API returns 400."
+        example: 2c91808781a71ddb0181b9090b5c504f
+        explode: true
+        in: query
+        name: requestedBy
+        required: false
+        schema:
+          type: string
+        style: form
+      - description: "ID of the identity that the work item is for (for example, the\
+          \ identity that access is requested for). Required together with `requestedBy`\
+          \ unless `exclusionFilters` contains `SELF_REVIEW_DELEGATION`; otherwise\
+          \ the API returns 400."
+        example: 2c91808781a71ddb0181b9090b5c5050
+        explode: true
+        in: query
+        name: requestedFor
+        required: false
+        schema:
+          type: string
+        style: form
       - description: Use this header to enable this experimental API.
         example: true
         explode: false
@@ -759,9 +801,7 @@ paths:
                 selfReview:
                   $ref: '#/components/examples/evaluateselfreview'
               schema:
-                items:
-                  $ref: '#/components/schemas/EvaluateResponse'
-                type: array
+                $ref: '#/components/schemas/EvaluateResponse'
           description: Evaluated Reassignment Configuration
         "400":
           content:
@@ -1169,11 +1209,13 @@ components:
   schemas:
     ConfigTypeEnumCamel:
       description: Enum list of valid work types that can be selected for a Reassignment
-        Configuration
+        Configuration. `genericApprovals` is returned only when generic approvals
+        reassignment is enabled for the tenant.
       enum:
       - accessRequests
       - certifications
       - manualTasks
+      - genericApprovals
       example: accessRequests
       type: string
     ConfigTypeEnum:
@@ -1511,17 +1553,29 @@ components:
       description: The definition of an Identity according to the Reassignment Configuration
         service
       example:
+        reassignedToName: Jane Doe
         reassignmentType: AUTOMATIC_REASSIGNMENT
         reassignedFromId: 51948a8f306a4e7a9a6f8f5d032fa59e
+        reassignedFromName: John Smith
         reassignedToId: 869320b6b6f34a169b6178b1a865e66f
       properties:
         reassignedToId:
           description: The ID of the Identity who work is reassigned to
           example: 869320b6b6f34a169b6178b1a865e66f
           type: string
+        reassignedToName:
+          description: The name of the Identity who work is reassigned to. Empty when
+            the name is not known.
+          example: Jane Doe
+          type: string
         reassignedFromId:
           description: The ID of the Identity who work is reassigned from
           example: 51948a8f306a4e7a9a6f8f5d032fa59e
+          type: string
+        reassignedFromName:
+          description: The name of the Identity who work is reassigned from. Empty
+            when the name is not known.
+          example: John Smith
           type: string
         reassignmentType:
           $ref: '#/components/schemas/ReassignmentTypeEnum'
@@ -1530,11 +1584,15 @@ components:
       description: The response body for Evaluate Reassignment Configuration
       example:
         lookupTrail:
-        - reassignmentType: AUTOMATIC_REASSIGNMENT
+        - reassignedToName: Jane Doe
+          reassignmentType: AUTOMATIC_REASSIGNMENT
           reassignedFromId: 51948a8f306a4e7a9a6f8f5d032fa59e
+          reassignedFromName: John Smith
           reassignedToId: 869320b6b6f34a169b6178b1a865e66f
-        - reassignmentType: AUTOMATIC_REASSIGNMENT
+        - reassignedToName: Jane Doe
+          reassignmentType: AUTOMATIC_REASSIGNMENT
           reassignedFromId: 51948a8f306a4e7a9a6f8f5d032fa59e
+          reassignedFromName: John Smith
           reassignedToId: 869320b6b6f34a169b6178b1a865e66f
         reassignToId: 869320b6b6f34a169b6178b1a865e66f
       properties:
@@ -1595,11 +1653,16 @@ components:
       type: object
     getReassignmentConfigTypesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getReassignmentConfigTypesV1_429_response:
       example:

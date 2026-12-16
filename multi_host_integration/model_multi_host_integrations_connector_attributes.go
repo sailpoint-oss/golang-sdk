@@ -17,20 +17,28 @@ import (
 // checks if the MultiHostIntegrationsConnectorAttributes type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MultiHostIntegrationsConnectorAttributes{}
 
-// MultiHostIntegrationsConnectorAttributes Connector specific configuration. This configuration will differ for Multi-Host Integration type.
+// MultiHostIntegrationsConnectorAttributes Connector specific configuration. This configuration will differ for Multi-Host Integration type. On create, the service copies the attributes of the connector template into this map, so values can be strings, numbers, booleans, arrays, objects or null (for example `maxAllowedSources` is the string \"250\").
 type MultiHostIntegrationsConnectorAttributes struct {
-	// Maximum sources allowed count of a Multi-Host Integration
-	MaxAllowedSources *int32 `json:"maxAllowedSources,omitempty"`
+	// Maximum sources allowed count of a Multi-Host Integration, as a string from the connector template.
+	MaxAllowedSources *string `json:"maxAllowedSources,omitempty"`
 	// Last upload sources count of a Multi-Host Integration
 	LastSourceUploadCount *int32 `json:"lastSourceUploadCount,omitempty"`
 	ConnectorFileUploadHistory *MultiHostIntegrationsConnectorAttributesConnectorFileUploadHistory `json:"connectorFileUploadHistory,omitempty"`
 	// Multi-Host integration status.
 	MultihostStatus *string `json:"multihost_status,omitempty"`
-	// Show account schema
-	ShowAccountSchema *bool `json:"showAccountSchema,omitempty"`
-	// Show entitlement schema
-	ShowEntitlementSchema *bool `json:"showEntitlementSchema,omitempty"`
+	// Show account schema. The connector template sets this as the string \"true\" or \"false\".
+	ShowAccountSchema *string `json:"showAccountSchema,omitempty"`
+	// Show entitlement schema. The connector template sets this as the string \"true\" or \"false\".
+	ShowEntitlementSchema *string `json:"showEntitlementSchema,omitempty"`
 	MultiHostAttributes *MultiHostIntegrationsConnectorAttributesMultiHostAttributes `json:"multiHostAttributes,omitempty"`
+	// Names of the connector attributes that are multi-valued.
+	MultiValuedAttributes []string `json:"multiValuedAttributes,omitempty"`
+	// Names of the connector attributes that each source in the Multi-Host Integration can set.
+	SourceListAttributes []string `json:"sourceListAttributes,omitempty"`
+	// Percentage threshold from the connector template that specifies when to skip the delete phase.
+	DeleteThresholdPercentage NullableInt32 `json:"deleteThresholdPercentage,omitempty"`
+	// Name of the before provisioning rule from the connector template. Null when there is none.
+	BeforeProvisioningRule NullableString `json:"beforeProvisioningRule,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -42,9 +50,9 @@ type _MultiHostIntegrationsConnectorAttributes MultiHostIntegrationsConnectorAtt
 // will change when the set of required properties is changed
 func NewMultiHostIntegrationsConnectorAttributes() *MultiHostIntegrationsConnectorAttributes {
 	this := MultiHostIntegrationsConnectorAttributes{}
-	var showAccountSchema bool = true
+	var showAccountSchema string = "true"
 	this.ShowAccountSchema = &showAccountSchema
-	var showEntitlementSchema bool = true
+	var showEntitlementSchema string = "true"
 	this.ShowEntitlementSchema = &showEntitlementSchema
 	return &this
 }
@@ -54,17 +62,17 @@ func NewMultiHostIntegrationsConnectorAttributes() *MultiHostIntegrationsConnect
 // but it doesn't guarantee that properties required by API are set
 func NewMultiHostIntegrationsConnectorAttributesWithDefaults() *MultiHostIntegrationsConnectorAttributes {
 	this := MultiHostIntegrationsConnectorAttributes{}
-	var showAccountSchema bool = true
+	var showAccountSchema string = "true"
 	this.ShowAccountSchema = &showAccountSchema
-	var showEntitlementSchema bool = true
+	var showEntitlementSchema string = "true"
 	this.ShowEntitlementSchema = &showEntitlementSchema
 	return &this
 }
 
 // GetMaxAllowedSources returns the MaxAllowedSources field value if set, zero value otherwise.
-func (o *MultiHostIntegrationsConnectorAttributes) GetMaxAllowedSources() int32 {
+func (o *MultiHostIntegrationsConnectorAttributes) GetMaxAllowedSources() string {
 	if o == nil || IsNil(o.MaxAllowedSources) {
-		var ret int32
+		var ret string
 		return ret
 	}
 	return *o.MaxAllowedSources
@@ -72,7 +80,7 @@ func (o *MultiHostIntegrationsConnectorAttributes) GetMaxAllowedSources() int32 
 
 // GetMaxAllowedSourcesOk returns a tuple with the MaxAllowedSources field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MultiHostIntegrationsConnectorAttributes) GetMaxAllowedSourcesOk() (*int32, bool) {
+func (o *MultiHostIntegrationsConnectorAttributes) GetMaxAllowedSourcesOk() (*string, bool) {
 	if o == nil || IsNil(o.MaxAllowedSources) {
 		return nil, false
 	}
@@ -88,8 +96,8 @@ func (o *MultiHostIntegrationsConnectorAttributes) HasMaxAllowedSources() bool {
 	return false
 }
 
-// SetMaxAllowedSources gets a reference to the given int32 and assigns it to the MaxAllowedSources field.
-func (o *MultiHostIntegrationsConnectorAttributes) SetMaxAllowedSources(v int32) {
+// SetMaxAllowedSources gets a reference to the given string and assigns it to the MaxAllowedSources field.
+func (o *MultiHostIntegrationsConnectorAttributes) SetMaxAllowedSources(v string) {
 	o.MaxAllowedSources = &v
 }
 
@@ -190,9 +198,9 @@ func (o *MultiHostIntegrationsConnectorAttributes) SetMultihostStatus(v string) 
 }
 
 // GetShowAccountSchema returns the ShowAccountSchema field value if set, zero value otherwise.
-func (o *MultiHostIntegrationsConnectorAttributes) GetShowAccountSchema() bool {
+func (o *MultiHostIntegrationsConnectorAttributes) GetShowAccountSchema() string {
 	if o == nil || IsNil(o.ShowAccountSchema) {
-		var ret bool
+		var ret string
 		return ret
 	}
 	return *o.ShowAccountSchema
@@ -200,7 +208,7 @@ func (o *MultiHostIntegrationsConnectorAttributes) GetShowAccountSchema() bool {
 
 // GetShowAccountSchemaOk returns a tuple with the ShowAccountSchema field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MultiHostIntegrationsConnectorAttributes) GetShowAccountSchemaOk() (*bool, bool) {
+func (o *MultiHostIntegrationsConnectorAttributes) GetShowAccountSchemaOk() (*string, bool) {
 	if o == nil || IsNil(o.ShowAccountSchema) {
 		return nil, false
 	}
@@ -216,15 +224,15 @@ func (o *MultiHostIntegrationsConnectorAttributes) HasShowAccountSchema() bool {
 	return false
 }
 
-// SetShowAccountSchema gets a reference to the given bool and assigns it to the ShowAccountSchema field.
-func (o *MultiHostIntegrationsConnectorAttributes) SetShowAccountSchema(v bool) {
+// SetShowAccountSchema gets a reference to the given string and assigns it to the ShowAccountSchema field.
+func (o *MultiHostIntegrationsConnectorAttributes) SetShowAccountSchema(v string) {
 	o.ShowAccountSchema = &v
 }
 
 // GetShowEntitlementSchema returns the ShowEntitlementSchema field value if set, zero value otherwise.
-func (o *MultiHostIntegrationsConnectorAttributes) GetShowEntitlementSchema() bool {
+func (o *MultiHostIntegrationsConnectorAttributes) GetShowEntitlementSchema() string {
 	if o == nil || IsNil(o.ShowEntitlementSchema) {
-		var ret bool
+		var ret string
 		return ret
 	}
 	return *o.ShowEntitlementSchema
@@ -232,7 +240,7 @@ func (o *MultiHostIntegrationsConnectorAttributes) GetShowEntitlementSchema() bo
 
 // GetShowEntitlementSchemaOk returns a tuple with the ShowEntitlementSchema field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *MultiHostIntegrationsConnectorAttributes) GetShowEntitlementSchemaOk() (*bool, bool) {
+func (o *MultiHostIntegrationsConnectorAttributes) GetShowEntitlementSchemaOk() (*string, bool) {
 	if o == nil || IsNil(o.ShowEntitlementSchema) {
 		return nil, false
 	}
@@ -248,8 +256,8 @@ func (o *MultiHostIntegrationsConnectorAttributes) HasShowEntitlementSchema() bo
 	return false
 }
 
-// SetShowEntitlementSchema gets a reference to the given bool and assigns it to the ShowEntitlementSchema field.
-func (o *MultiHostIntegrationsConnectorAttributes) SetShowEntitlementSchema(v bool) {
+// SetShowEntitlementSchema gets a reference to the given string and assigns it to the ShowEntitlementSchema field.
+func (o *MultiHostIntegrationsConnectorAttributes) SetShowEntitlementSchema(v string) {
 	o.ShowEntitlementSchema = &v
 }
 
@@ -285,6 +293,156 @@ func (o *MultiHostIntegrationsConnectorAttributes) SetMultiHostAttributes(v Mult
 	o.MultiHostAttributes = &v
 }
 
+// GetMultiValuedAttributes returns the MultiValuedAttributes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MultiHostIntegrationsConnectorAttributes) GetMultiValuedAttributes() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.MultiValuedAttributes
+}
+
+// GetMultiValuedAttributesOk returns a tuple with the MultiValuedAttributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MultiHostIntegrationsConnectorAttributes) GetMultiValuedAttributesOk() ([]string, bool) {
+	if o == nil || IsNil(o.MultiValuedAttributes) {
+		return nil, false
+	}
+	return o.MultiValuedAttributes, true
+}
+
+// HasMultiValuedAttributes returns a boolean if a field has been set.
+func (o *MultiHostIntegrationsConnectorAttributes) HasMultiValuedAttributes() bool {
+	if o != nil && !IsNil(o.MultiValuedAttributes) {
+		return true
+	}
+
+	return false
+}
+
+// SetMultiValuedAttributes gets a reference to the given []string and assigns it to the MultiValuedAttributes field.
+func (o *MultiHostIntegrationsConnectorAttributes) SetMultiValuedAttributes(v []string) {
+	o.MultiValuedAttributes = v
+}
+
+// GetSourceListAttributes returns the SourceListAttributes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MultiHostIntegrationsConnectorAttributes) GetSourceListAttributes() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.SourceListAttributes
+}
+
+// GetSourceListAttributesOk returns a tuple with the SourceListAttributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MultiHostIntegrationsConnectorAttributes) GetSourceListAttributesOk() ([]string, bool) {
+	if o == nil || IsNil(o.SourceListAttributes) {
+		return nil, false
+	}
+	return o.SourceListAttributes, true
+}
+
+// HasSourceListAttributes returns a boolean if a field has been set.
+func (o *MultiHostIntegrationsConnectorAttributes) HasSourceListAttributes() bool {
+	if o != nil && !IsNil(o.SourceListAttributes) {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceListAttributes gets a reference to the given []string and assigns it to the SourceListAttributes field.
+func (o *MultiHostIntegrationsConnectorAttributes) SetSourceListAttributes(v []string) {
+	o.SourceListAttributes = v
+}
+
+// GetDeleteThresholdPercentage returns the DeleteThresholdPercentage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MultiHostIntegrationsConnectorAttributes) GetDeleteThresholdPercentage() int32 {
+	if o == nil || IsNil(o.DeleteThresholdPercentage.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.DeleteThresholdPercentage.Get()
+}
+
+// GetDeleteThresholdPercentageOk returns a tuple with the DeleteThresholdPercentage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MultiHostIntegrationsConnectorAttributes) GetDeleteThresholdPercentageOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DeleteThresholdPercentage.Get(), o.DeleteThresholdPercentage.IsSet()
+}
+
+// HasDeleteThresholdPercentage returns a boolean if a field has been set.
+func (o *MultiHostIntegrationsConnectorAttributes) HasDeleteThresholdPercentage() bool {
+	if o != nil && o.DeleteThresholdPercentage.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDeleteThresholdPercentage gets a reference to the given NullableInt32 and assigns it to the DeleteThresholdPercentage field.
+func (o *MultiHostIntegrationsConnectorAttributes) SetDeleteThresholdPercentage(v int32) {
+	o.DeleteThresholdPercentage.Set(&v)
+}
+// SetDeleteThresholdPercentageNil sets the value for DeleteThresholdPercentage to be an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributes) SetDeleteThresholdPercentageNil() {
+	o.DeleteThresholdPercentage.Set(nil)
+}
+
+// UnsetDeleteThresholdPercentage ensures that no value is present for DeleteThresholdPercentage, not even an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributes) UnsetDeleteThresholdPercentage() {
+	o.DeleteThresholdPercentage.Unset()
+}
+
+// GetBeforeProvisioningRule returns the BeforeProvisioningRule field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MultiHostIntegrationsConnectorAttributes) GetBeforeProvisioningRule() string {
+	if o == nil || IsNil(o.BeforeProvisioningRule.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.BeforeProvisioningRule.Get()
+}
+
+// GetBeforeProvisioningRuleOk returns a tuple with the BeforeProvisioningRule field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MultiHostIntegrationsConnectorAttributes) GetBeforeProvisioningRuleOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BeforeProvisioningRule.Get(), o.BeforeProvisioningRule.IsSet()
+}
+
+// HasBeforeProvisioningRule returns a boolean if a field has been set.
+func (o *MultiHostIntegrationsConnectorAttributes) HasBeforeProvisioningRule() bool {
+	if o != nil && o.BeforeProvisioningRule.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBeforeProvisioningRule gets a reference to the given NullableString and assigns it to the BeforeProvisioningRule field.
+func (o *MultiHostIntegrationsConnectorAttributes) SetBeforeProvisioningRule(v string) {
+	o.BeforeProvisioningRule.Set(&v)
+}
+// SetBeforeProvisioningRuleNil sets the value for BeforeProvisioningRule to be an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributes) SetBeforeProvisioningRuleNil() {
+	o.BeforeProvisioningRule.Set(nil)
+}
+
+// UnsetBeforeProvisioningRule ensures that no value is present for BeforeProvisioningRule, not even an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributes) UnsetBeforeProvisioningRule() {
+	o.BeforeProvisioningRule.Unset()
+}
+
 func (o MultiHostIntegrationsConnectorAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -316,6 +474,18 @@ func (o MultiHostIntegrationsConnectorAttributes) ToMap() (map[string]interface{
 	if !IsNil(o.MultiHostAttributes) {
 		toSerialize["multiHostAttributes"] = o.MultiHostAttributes
 	}
+	if o.MultiValuedAttributes != nil {
+		toSerialize["multiValuedAttributes"] = o.MultiValuedAttributes
+	}
+	if o.SourceListAttributes != nil {
+		toSerialize["sourceListAttributes"] = o.SourceListAttributes
+	}
+	if o.DeleteThresholdPercentage.IsSet() {
+		toSerialize["deleteThresholdPercentage"] = o.DeleteThresholdPercentage.Get()
+	}
+	if o.BeforeProvisioningRule.IsSet() {
+		toSerialize["beforeProvisioningRule"] = o.BeforeProvisioningRule.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -345,6 +515,10 @@ func (o *MultiHostIntegrationsConnectorAttributes) UnmarshalJSON(data []byte) (e
 		delete(additionalProperties, "showAccountSchema")
 		delete(additionalProperties, "showEntitlementSchema")
 		delete(additionalProperties, "multiHostAttributes")
+		delete(additionalProperties, "multiValuedAttributes")
+		delete(additionalProperties, "sourceListAttributes")
+		delete(additionalProperties, "deleteThresholdPercentage")
+		delete(additionalProperties, "beforeProvisioningRule")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -325,6 +325,17 @@ func (a *AccountsAPIService) DeleteAccountAsyncV1Execute(r ApiDeleteAccountAsync
 					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v ListAccountsV1429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -1970,7 +1981,7 @@ func (r ApiListAccountsV1Request) Filters(filters string) ApiListAccountsV1Reque
 	return r
 }
 
-// Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, name, created, modified, sourceId, identityId, nativeIdentity, uuid, manuallyCorrelated, entitlements, origin, identity.name, identity.identityState, identity.correlated, source.displayableName, source.authoritative, source.connectionType**
+// Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **id, name, created, modified, sourceId, identityId, nativeIdentity, manuallyCorrelated, hasEntitlements, entitlements, origin, identity.name, identity.identityState, identity.correlated, source.name, source.displayableName, source.authoritative, source.connectionType, sourceOwner.name**  With &#x60;detailLevel&#x3D;SLIM&#x60;, sorting by **identity.name, identity.correlated, identity.identityState, source.displayableName, source.authoritative, source.connectionType, sourceOwner.name** is not supported.
 func (r ApiListAccountsV1Request) Sorters(sorters string) ApiListAccountsV1Request {
 	r.sorters = &sorters
 	return r

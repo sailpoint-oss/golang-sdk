@@ -21,7 +21,7 @@ var _ MappedNullable = &AccessSummary{}
 type AccessSummary struct {
 	Access *AccessSummaryAccess `json:"access,omitempty"`
 	Entitlement NullableReviewableEntitlement `json:"entitlement,omitempty"`
-	AccessProfile *ReviewableAccessProfile `json:"accessProfile,omitempty"`
+	AccessProfile NullableReviewableAccessProfile `json:"accessProfile,omitempty"`
 	Role NullableReviewableRole `json:"role,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -119,36 +119,46 @@ func (o *AccessSummary) UnsetEntitlement() {
 	o.Entitlement.Unset()
 }
 
-// GetAccessProfile returns the AccessProfile field value if set, zero value otherwise.
+// GetAccessProfile returns the AccessProfile field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AccessSummary) GetAccessProfile() ReviewableAccessProfile {
-	if o == nil || IsNil(o.AccessProfile) {
+	if o == nil || IsNil(o.AccessProfile.Get()) {
 		var ret ReviewableAccessProfile
 		return ret
 	}
-	return *o.AccessProfile
+	return *o.AccessProfile.Get()
 }
 
 // GetAccessProfileOk returns a tuple with the AccessProfile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *AccessSummary) GetAccessProfileOk() (*ReviewableAccessProfile, bool) {
-	if o == nil || IsNil(o.AccessProfile) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AccessProfile, true
+	return o.AccessProfile.Get(), o.AccessProfile.IsSet()
 }
 
 // HasAccessProfile returns a boolean if a field has been set.
 func (o *AccessSummary) HasAccessProfile() bool {
-	if o != nil && !IsNil(o.AccessProfile) {
+	if o != nil && o.AccessProfile.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAccessProfile gets a reference to the given ReviewableAccessProfile and assigns it to the AccessProfile field.
+// SetAccessProfile gets a reference to the given NullableReviewableAccessProfile and assigns it to the AccessProfile field.
 func (o *AccessSummary) SetAccessProfile(v ReviewableAccessProfile) {
-	o.AccessProfile = &v
+	o.AccessProfile.Set(&v)
+}
+// SetAccessProfileNil sets the value for AccessProfile to be an explicit nil
+func (o *AccessSummary) SetAccessProfileNil() {
+	o.AccessProfile.Set(nil)
+}
+
+// UnsetAccessProfile ensures that no value is present for AccessProfile, not even an explicit nil
+func (o *AccessSummary) UnsetAccessProfile() {
+	o.AccessProfile.Unset()
 }
 
 // GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -209,8 +219,8 @@ func (o AccessSummary) ToMap() (map[string]interface{}, error) {
 	if o.Entitlement.IsSet() {
 		toSerialize["entitlement"] = o.Entitlement.Get()
 	}
-	if !IsNil(o.AccessProfile) {
-		toSerialize["accessProfile"] = o.AccessProfile
+	if o.AccessProfile.IsSet() {
+		toSerialize["accessProfile"] = o.AccessProfile.Get()
 	}
 	if o.Role.IsSet() {
 		toSerialize["role"] = o.Role.Get()

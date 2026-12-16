@@ -27,8 +27,8 @@ type GetOAuthClientResponse struct {
 	BusinessName NullableString `json:"businessName"`
 	// The homepage URL associated with the owner of the API Client
 	HomepageUrl NullableString `json:"homepageUrl"`
-	// A human-readable name for the API Client
-	Name string `json:"name"`
+	// A human-readable name for the API Client. Null for API Clients that were created without a name.
+	Name NullableString `json:"name"`
 	// A description of the API Client
 	Description NullableString `json:"description"`
 	// The number of seconds an access token generated for this API Client is valid for
@@ -39,7 +39,8 @@ type GetOAuthClientResponse struct {
 	RedirectUris []string `json:"redirectUris"`
 	// A list of OAuth 2.0 grant types this API Client can be used with
 	GrantTypes []GrantType `json:"grantTypes"`
-	AccessType AccessType `json:"accessType"`
+	// The access type (online or offline) of this API Client. Null for API Clients that were created without an access type.
+	AccessType NullableString `json:"accessType"`
 	Type ClientType `json:"type"`
 	// An indicator of whether the API Client can be used for requests internal to IDN
 	Internal bool `json:"internal"`
@@ -54,9 +55,16 @@ type GetOAuthClientResponse struct {
 	// The date and time, down to the millisecond, when the API Client was last updated
 	Modified SailPointTime `json:"modified"`
 	Secret NullableString `json:"secret,omitempty"`
-	Metadata NullableString `json:"metadata,omitempty"`
+	// Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata.
+	Metadata map[string]interface{} `json:"metadata,omitempty"`
 	// The date and time, down to the millisecond, when this API Client was last used to generate an access token. This timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for identifying which API Clients are no longer actively used and can be removed.
 	LastUsed NullableTime `json:"lastUsed,omitempty"`
+	// An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow
+	ConsentRequired *bool `json:"consentRequired,omitempty"`
+	// Consent notification settings of the API Client. The API returns null when no consent notification is configured.
+	ConsentNotification interface{} `json:"consentNotification,omitempty"`
+	// ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration.
+	IntegrationId NullableString `json:"integrationId,omitempty"`
 	// Scopes of the API Client.
 	Scope []string `json:"scope"`
 	AdditionalProperties map[string]interface{}
@@ -68,7 +76,7 @@ type _GetOAuthClientResponse GetOAuthClientResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetOAuthClientResponse(id string, businessName NullableString, homepageUrl NullableString, name string, description NullableString, accessTokenValiditySeconds int32, refreshTokenValiditySeconds int32, redirectUris []string, grantTypes []GrantType, accessType AccessType, type_ ClientType, internal bool, enabled bool, strongAuthSupported bool, claimsSupported bool, created SailPointTime, modified SailPointTime, scope []string) *GetOAuthClientResponse {
+func NewGetOAuthClientResponse(id string, businessName NullableString, homepageUrl NullableString, name NullableString, description NullableString, accessTokenValiditySeconds int32, refreshTokenValiditySeconds int32, redirectUris []string, grantTypes []GrantType, accessType NullableString, type_ ClientType, internal bool, enabled bool, strongAuthSupported bool, claimsSupported bool, created SailPointTime, modified SailPointTime, scope []string) *GetOAuthClientResponse {
 	this := GetOAuthClientResponse{}
 	this.Id = id
 	this.BusinessName = businessName
@@ -87,6 +95,8 @@ func NewGetOAuthClientResponse(id string, businessName NullableString, homepageU
 	this.ClaimsSupported = claimsSupported
 	this.Created = created
 	this.Modified = modified
+	var consentRequired bool = false
+	this.ConsentRequired = &consentRequired
 	this.Scope = scope
 	return &this
 }
@@ -96,6 +106,8 @@ func NewGetOAuthClientResponse(id string, businessName NullableString, homepageU
 // but it doesn't guarantee that properties required by API are set
 func NewGetOAuthClientResponseWithDefaults() *GetOAuthClientResponse {
 	this := GetOAuthClientResponse{}
+	var consentRequired bool = false
+	this.ConsentRequired = &consentRequired
 	return &this
 }
 
@@ -176,27 +188,29 @@ func (o *GetOAuthClientResponse) SetHomepageUrl(v string) {
 }
 
 // GetName returns the Name field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *GetOAuthClientResponse) GetName() string {
-	if o == nil {
+	if o == nil || o.Name.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Name
+	return *o.Name.Get()
 }
 
 // GetNameOk returns a tuple with the Name field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetOAuthClientResponse) GetNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Name, true
+	return o.Name.Get(), o.Name.IsSet()
 }
 
 // SetName sets field value
 func (o *GetOAuthClientResponse) SetName(v string) {
-	o.Name = v
+	o.Name.Set(&v)
 }
 
 // GetDescription returns the Description field value
@@ -300,6 +314,7 @@ func (o *GetOAuthClientResponse) SetRedirectUris(v []string) {
 }
 
 // GetGrantTypes returns the GrantTypes field value
+// If the value is explicit nil, the zero value for []GrantType will be returned
 func (o *GetOAuthClientResponse) GetGrantTypes() []GrantType {
 	if o == nil {
 		var ret []GrantType
@@ -311,8 +326,9 @@ func (o *GetOAuthClientResponse) GetGrantTypes() []GrantType {
 
 // GetGrantTypesOk returns a tuple with the GrantTypes field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetOAuthClientResponse) GetGrantTypesOk() ([]GrantType, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.GrantTypes) {
 		return nil, false
 	}
 	return o.GrantTypes, true
@@ -324,27 +340,29 @@ func (o *GetOAuthClientResponse) SetGrantTypes(v []GrantType) {
 }
 
 // GetAccessType returns the AccessType field value
-func (o *GetOAuthClientResponse) GetAccessType() AccessType {
-	if o == nil {
-		var ret AccessType
+// If the value is explicit nil, the zero value for string will be returned
+func (o *GetOAuthClientResponse) GetAccessType() string {
+	if o == nil || o.AccessType.Get() == nil {
+		var ret string
 		return ret
 	}
 
-	return o.AccessType
+	return *o.AccessType.Get()
 }
 
 // GetAccessTypeOk returns a tuple with the AccessType field value
 // and a boolean to check if the value has been set.
-func (o *GetOAuthClientResponse) GetAccessTypeOk() (*AccessType, bool) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetOAuthClientResponse) GetAccessTypeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.AccessType, true
+	return o.AccessType.Get(), o.AccessType.IsSet()
 }
 
 // SetAccessType sets field value
-func (o *GetOAuthClientResponse) SetAccessType(v AccessType) {
-	o.AccessType = v
+func (o *GetOAuthClientResponse) SetAccessType(v string) {
+	o.AccessType.Set(&v)
 }
 
 // GetType returns the Type field value
@@ -558,45 +576,36 @@ func (o *GetOAuthClientResponse) UnsetSecret() {
 }
 
 // GetMetadata returns the Metadata field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GetOAuthClientResponse) GetMetadata() string {
-	if o == nil || IsNil(o.Metadata.Get()) {
-		var ret string
+func (o *GetOAuthClientResponse) GetMetadata() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.Metadata.Get()
+	return o.Metadata
 }
 
 // GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GetOAuthClientResponse) GetMetadataOk() (*string, bool) {
-	if o == nil {
-		return nil, false
+func (o *GetOAuthClientResponse) GetMetadataOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Metadata) {
+		return map[string]interface{}{}, false
 	}
-	return o.Metadata.Get(), o.Metadata.IsSet()
+	return o.Metadata, true
 }
 
 // HasMetadata returns a boolean if a field has been set.
 func (o *GetOAuthClientResponse) HasMetadata() bool {
-	if o != nil && o.Metadata.IsSet() {
+	if o != nil && !IsNil(o.Metadata) {
 		return true
 	}
 
 	return false
 }
 
-// SetMetadata gets a reference to the given NullableString and assigns it to the Metadata field.
-func (o *GetOAuthClientResponse) SetMetadata(v string) {
-	o.Metadata.Set(&v)
-}
-// SetMetadataNil sets the value for Metadata to be an explicit nil
-func (o *GetOAuthClientResponse) SetMetadataNil() {
-	o.Metadata.Set(nil)
-}
-
-// UnsetMetadata ensures that no value is present for Metadata, not even an explicit nil
-func (o *GetOAuthClientResponse) UnsetMetadata() {
-	o.Metadata.Unset()
+// SetMetadata gets a reference to the given map[string]interface{} and assigns it to the Metadata field.
+func (o *GetOAuthClientResponse) SetMetadata(v map[string]interface{}) {
+	o.Metadata = v
 }
 
 // GetLastUsed returns the LastUsed field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -641,6 +650,113 @@ func (o *GetOAuthClientResponse) UnsetLastUsed() {
 	o.LastUsed.Unset()
 }
 
+// GetConsentRequired returns the ConsentRequired field value if set, zero value otherwise.
+func (o *GetOAuthClientResponse) GetConsentRequired() bool {
+	if o == nil || IsNil(o.ConsentRequired) {
+		var ret bool
+		return ret
+	}
+	return *o.ConsentRequired
+}
+
+// GetConsentRequiredOk returns a tuple with the ConsentRequired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetOAuthClientResponse) GetConsentRequiredOk() (*bool, bool) {
+	if o == nil || IsNil(o.ConsentRequired) {
+		return nil, false
+	}
+	return o.ConsentRequired, true
+}
+
+// HasConsentRequired returns a boolean if a field has been set.
+func (o *GetOAuthClientResponse) HasConsentRequired() bool {
+	if o != nil && !IsNil(o.ConsentRequired) {
+		return true
+	}
+
+	return false
+}
+
+// SetConsentRequired gets a reference to the given bool and assigns it to the ConsentRequired field.
+func (o *GetOAuthClientResponse) SetConsentRequired(v bool) {
+	o.ConsentRequired = &v
+}
+
+// GetConsentNotification returns the ConsentNotification field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetOAuthClientResponse) GetConsentNotification() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+	return o.ConsentNotification
+}
+
+// GetConsentNotificationOk returns a tuple with the ConsentNotification field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetOAuthClientResponse) GetConsentNotificationOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.ConsentNotification) {
+		return nil, false
+	}
+	return &o.ConsentNotification, true
+}
+
+// HasConsentNotification returns a boolean if a field has been set.
+func (o *GetOAuthClientResponse) HasConsentNotification() bool {
+	if o != nil && !IsNil(o.ConsentNotification) {
+		return true
+	}
+
+	return false
+}
+
+// SetConsentNotification gets a reference to the given interface{} and assigns it to the ConsentNotification field.
+func (o *GetOAuthClientResponse) SetConsentNotification(v interface{}) {
+	o.ConsentNotification = v
+}
+
+// GetIntegrationId returns the IntegrationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GetOAuthClientResponse) GetIntegrationId() string {
+	if o == nil || IsNil(o.IntegrationId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IntegrationId.Get()
+}
+
+// GetIntegrationIdOk returns a tuple with the IntegrationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GetOAuthClientResponse) GetIntegrationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IntegrationId.Get(), o.IntegrationId.IsSet()
+}
+
+// HasIntegrationId returns a boolean if a field has been set.
+func (o *GetOAuthClientResponse) HasIntegrationId() bool {
+	if o != nil && o.IntegrationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIntegrationId gets a reference to the given NullableString and assigns it to the IntegrationId field.
+func (o *GetOAuthClientResponse) SetIntegrationId(v string) {
+	o.IntegrationId.Set(&v)
+}
+// SetIntegrationIdNil sets the value for IntegrationId to be an explicit nil
+func (o *GetOAuthClientResponse) SetIntegrationIdNil() {
+	o.IntegrationId.Set(nil)
+}
+
+// UnsetIntegrationId ensures that no value is present for IntegrationId, not even an explicit nil
+func (o *GetOAuthClientResponse) UnsetIntegrationId() {
+	o.IntegrationId.Unset()
+}
+
 // GetScope returns the Scope field value
 // If the value is explicit nil, the zero value for []string will be returned
 func (o *GetOAuthClientResponse) GetScope() []string {
@@ -680,15 +796,17 @@ func (o GetOAuthClientResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize["id"] = o.Id
 	toSerialize["businessName"] = o.BusinessName.Get()
 	toSerialize["homepageUrl"] = o.HomepageUrl.Get()
-	toSerialize["name"] = o.Name
+	toSerialize["name"] = o.Name.Get()
 	toSerialize["description"] = o.Description.Get()
 	toSerialize["accessTokenValiditySeconds"] = o.AccessTokenValiditySeconds
 	toSerialize["refreshTokenValiditySeconds"] = o.RefreshTokenValiditySeconds
 	if o.RedirectUris != nil {
 		toSerialize["redirectUris"] = o.RedirectUris
 	}
-	toSerialize["grantTypes"] = o.GrantTypes
-	toSerialize["accessType"] = o.AccessType
+	if o.GrantTypes != nil {
+		toSerialize["grantTypes"] = o.GrantTypes
+	}
+	toSerialize["accessType"] = o.AccessType.Get()
 	toSerialize["type"] = o.Type
 	toSerialize["internal"] = o.Internal
 	toSerialize["enabled"] = o.Enabled
@@ -699,11 +817,20 @@ func (o GetOAuthClientResponse) ToMap() (map[string]interface{}, error) {
 	if o.Secret.IsSet() {
 		toSerialize["secret"] = o.Secret.Get()
 	}
-	if o.Metadata.IsSet() {
-		toSerialize["metadata"] = o.Metadata.Get()
+	if o.Metadata != nil {
+		toSerialize["metadata"] = o.Metadata
 	}
 	if o.LastUsed.IsSet() {
 		toSerialize["lastUsed"] = o.LastUsed.Get()
+	}
+	if !IsNil(o.ConsentRequired) {
+		toSerialize["consentRequired"] = o.ConsentRequired
+	}
+	if o.ConsentNotification != nil {
+		toSerialize["consentNotification"] = o.ConsentNotification
+	}
+	if o.IntegrationId.IsSet() {
+		toSerialize["integrationId"] = o.IntegrationId.Get()
 	}
 	if o.Scope != nil {
 		toSerialize["scope"] = o.Scope
@@ -788,6 +915,9 @@ func (o *GetOAuthClientResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "secret")
 		delete(additionalProperties, "metadata")
 		delete(additionalProperties, "lastUsed")
+		delete(additionalProperties, "consentRequired")
+		delete(additionalProperties, "consentNotification")
+		delete(additionalProperties, "integrationId")
 		delete(additionalProperties, "scope")
 		o.AdditionalProperties = additionalProperties
 	}

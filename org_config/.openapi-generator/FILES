@@ -20,6 +20,8 @@ docs/Methods/Index.md
 docs/OrgConfig.md
 docs/OrgConfigAPI.md
 docs/OrgConfigAPIdeveloperSite_code_examples.yaml
+docs/OrgConfigRequestableAccessDefaultFilterConfig.md
+docs/OrgConfigSegmentationScopesInner.md
 docs/ReportConfigDTO.md
 git_push.sh
 go.mod
@@ -34,6 +36,8 @@ model_json_patch_operation.go
 model_json_patch_operation_value.go
 model_locale_origin.go
 model_org_config.go
+model_org_config_requestable_access_default_filter_config.go
+model_org_config_segmentation_scopes_inner.go
 model_report_config_dto.go
 response.go
 test/api_org_config_test.go

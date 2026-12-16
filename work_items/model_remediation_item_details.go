@@ -22,11 +22,11 @@ type RemediationItemDetails struct {
 	// The ID of the certification
 	Id *string `json:"id,omitempty"`
 	// The ID of the certification target
-	TargetId *string `json:"targetId,omitempty"`
+	TargetId NullableString `json:"targetId,omitempty"`
 	// The name of the certification target
-	TargetName *string `json:"targetName,omitempty"`
+	TargetName NullableString `json:"targetName,omitempty"`
 	// The display name of the certification target
-	TargetDisplayName *string `json:"targetDisplayName,omitempty"`
+	TargetDisplayName NullableString `json:"targetDisplayName,omitempty"`
 	// The name of the application/source
 	ApplicationName *string `json:"applicationName,omitempty"`
 	// The name of the attribute being certified
@@ -91,100 +91,130 @@ func (o *RemediationItemDetails) SetId(v string) {
 	o.Id = &v
 }
 
-// GetTargetId returns the TargetId field value if set, zero value otherwise.
+// GetTargetId returns the TargetId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RemediationItemDetails) GetTargetId() string {
-	if o == nil || IsNil(o.TargetId) {
+	if o == nil || IsNil(o.TargetId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.TargetId
+	return *o.TargetId.Get()
 }
 
 // GetTargetIdOk returns a tuple with the TargetId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RemediationItemDetails) GetTargetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.TargetId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TargetId, true
+	return o.TargetId.Get(), o.TargetId.IsSet()
 }
 
 // HasTargetId returns a boolean if a field has been set.
 func (o *RemediationItemDetails) HasTargetId() bool {
-	if o != nil && !IsNil(o.TargetId) {
+	if o != nil && o.TargetId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTargetId gets a reference to the given string and assigns it to the TargetId field.
+// SetTargetId gets a reference to the given NullableString and assigns it to the TargetId field.
 func (o *RemediationItemDetails) SetTargetId(v string) {
-	o.TargetId = &v
+	o.TargetId.Set(&v)
+}
+// SetTargetIdNil sets the value for TargetId to be an explicit nil
+func (o *RemediationItemDetails) SetTargetIdNil() {
+	o.TargetId.Set(nil)
 }
 
-// GetTargetName returns the TargetName field value if set, zero value otherwise.
+// UnsetTargetId ensures that no value is present for TargetId, not even an explicit nil
+func (o *RemediationItemDetails) UnsetTargetId() {
+	o.TargetId.Unset()
+}
+
+// GetTargetName returns the TargetName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RemediationItemDetails) GetTargetName() string {
-	if o == nil || IsNil(o.TargetName) {
+	if o == nil || IsNil(o.TargetName.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.TargetName
+	return *o.TargetName.Get()
 }
 
 // GetTargetNameOk returns a tuple with the TargetName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RemediationItemDetails) GetTargetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.TargetName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TargetName, true
+	return o.TargetName.Get(), o.TargetName.IsSet()
 }
 
 // HasTargetName returns a boolean if a field has been set.
 func (o *RemediationItemDetails) HasTargetName() bool {
-	if o != nil && !IsNil(o.TargetName) {
+	if o != nil && o.TargetName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTargetName gets a reference to the given string and assigns it to the TargetName field.
+// SetTargetName gets a reference to the given NullableString and assigns it to the TargetName field.
 func (o *RemediationItemDetails) SetTargetName(v string) {
-	o.TargetName = &v
+	o.TargetName.Set(&v)
+}
+// SetTargetNameNil sets the value for TargetName to be an explicit nil
+func (o *RemediationItemDetails) SetTargetNameNil() {
+	o.TargetName.Set(nil)
 }
 
-// GetTargetDisplayName returns the TargetDisplayName field value if set, zero value otherwise.
+// UnsetTargetName ensures that no value is present for TargetName, not even an explicit nil
+func (o *RemediationItemDetails) UnsetTargetName() {
+	o.TargetName.Unset()
+}
+
+// GetTargetDisplayName returns the TargetDisplayName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RemediationItemDetails) GetTargetDisplayName() string {
-	if o == nil || IsNil(o.TargetDisplayName) {
+	if o == nil || IsNil(o.TargetDisplayName.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.TargetDisplayName
+	return *o.TargetDisplayName.Get()
 }
 
 // GetTargetDisplayNameOk returns a tuple with the TargetDisplayName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RemediationItemDetails) GetTargetDisplayNameOk() (*string, bool) {
-	if o == nil || IsNil(o.TargetDisplayName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TargetDisplayName, true
+	return o.TargetDisplayName.Get(), o.TargetDisplayName.IsSet()
 }
 
 // HasTargetDisplayName returns a boolean if a field has been set.
 func (o *RemediationItemDetails) HasTargetDisplayName() bool {
-	if o != nil && !IsNil(o.TargetDisplayName) {
+	if o != nil && o.TargetDisplayName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTargetDisplayName gets a reference to the given string and assigns it to the TargetDisplayName field.
+// SetTargetDisplayName gets a reference to the given NullableString and assigns it to the TargetDisplayName field.
 func (o *RemediationItemDetails) SetTargetDisplayName(v string) {
-	o.TargetDisplayName = &v
+	o.TargetDisplayName.Set(&v)
+}
+// SetTargetDisplayNameNil sets the value for TargetDisplayName to be an explicit nil
+func (o *RemediationItemDetails) SetTargetDisplayNameNil() {
+	o.TargetDisplayName.Set(nil)
+}
+
+// UnsetTargetDisplayName ensures that no value is present for TargetDisplayName, not even an explicit nil
+func (o *RemediationItemDetails) UnsetTargetDisplayName() {
+	o.TargetDisplayName.Unset()
 }
 
 // GetApplicationName returns the ApplicationName field value if set, zero value otherwise.
@@ -360,14 +390,14 @@ func (o RemediationItemDetails) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.TargetId) {
-		toSerialize["targetId"] = o.TargetId
+	if o.TargetId.IsSet() {
+		toSerialize["targetId"] = o.TargetId.Get()
 	}
-	if !IsNil(o.TargetName) {
-		toSerialize["targetName"] = o.TargetName
+	if o.TargetName.IsSet() {
+		toSerialize["targetName"] = o.TargetName.Get()
 	}
-	if !IsNil(o.TargetDisplayName) {
-		toSerialize["targetDisplayName"] = o.TargetDisplayName
+	if o.TargetDisplayName.IsSet() {
+		toSerialize["targetDisplayName"] = o.TargetDisplayName.Get()
 	}
 	if !IsNil(o.ApplicationName) {
 		toSerialize["applicationName"] = o.ApplicationName

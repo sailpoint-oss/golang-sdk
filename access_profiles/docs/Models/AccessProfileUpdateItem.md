@@ -17,14 +17,14 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | Identifier of Access Profile in bulk update request. | 
 **Requestable** | **bool** | Access Profile requestable or not. | 
-**Status** | **string** |  The HTTP response status code returned for an individual Access Profile that is requested for update during a bulk update operation.  > 201   - Access profile is updated successfully.  > 404   - Access profile not found.  | 
+**Status** | **int32** |  The HTTP response status code returned for an individual Access Profile that is requested for update during a bulk update operation.  > 201   - Access profile is updated successfully.  > 404   - Access profile not found.  | 
 **Description** | Pointer to **string** | Human readable status description and containing additional context information about success or failures etc.  | [optional] 
 
 ## Methods
 
 ### NewAccessProfileUpdateItem
 
-`func NewAccessProfileUpdateItem(id string, requestable bool, status string, ) *AccessProfileUpdateItem`
+`func NewAccessProfileUpdateItem(id string, requestable bool, status int32, ) *AccessProfileUpdateItem`
 
 NewAccessProfileUpdateItem instantiates a new AccessProfileUpdateItem object
 This constructor will assign default values to properties that have it defined,
@@ -81,20 +81,20 @@ SetRequestable sets Requestable field to given value.
 
 ### GetStatus
 
-`func (o *AccessProfileUpdateItem) GetStatus() string`
+`func (o *AccessProfileUpdateItem) GetStatus() int32`
 
 GetStatus returns the Status field if non-nil, zero value otherwise.
 
 ### GetStatusOk
 
-`func (o *AccessProfileUpdateItem) GetStatusOk() (*string, bool)`
+`func (o *AccessProfileUpdateItem) GetStatusOk() (*int32, bool)`
 
 GetStatusOk returns a tuple with the Status field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetStatus
 
-`func (o *AccessProfileUpdateItem) SetStatus(v string)`
+`func (o *AccessProfileUpdateItem) SetStatus(v int32)`
 
 SetStatus sets Status field to given value.
 

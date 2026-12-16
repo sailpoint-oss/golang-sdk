@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'FieldDetailsDto', 'V1FieldDetailsDto'
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** | The name of the attribute. | [optional] [default to ""]
-**Transform** | Pointer to **map[string]interface{}** | The transform to apply to the field. | [optional] [default to {}]
+**Transform** | Pointer to **map[string]interface{}** | The transform to apply to the field. Null when the field has no transform. | [optional] [default to {}]
 **Attributes** | Pointer to **map[string]interface{}** | Attributes required for the transform. | [optional] [default to {}]
 **IsRequired** | Pointer to **bool** | Flag indicating whether or not the attribute is required. | [optional] [default to false]
 **Type** | Pointer to **string** | The type of the attribute. | [optional] [default to "string"]
@@ -91,6 +91,16 @@ SetTransform sets Transform field to given value.
 
 HasTransform returns a boolean if a field has been set.
 
+### SetTransformNil
+
+`func (o *FieldDetailsDto) SetTransformNil(b bool)`
+
+ SetTransformNil sets the value for Transform to be an explicit nil
+
+### UnsetTransform
+`func (o *FieldDetailsDto) UnsetTransform()`
+
+UnsetTransform ensures that no value is present for Transform, not even an explicit nil
 ### GetAttributes
 
 `func (o *FieldDetailsDto) GetAttributes() map[string]interface{}`

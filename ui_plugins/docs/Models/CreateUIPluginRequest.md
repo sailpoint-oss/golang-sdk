@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'CreateUIPluginRequest', 'V1CreateUIPl
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Alias** | **string** | Human-readable deterministic alias unique per tenant. Letters, numbers, dashes only; no leading/trailing/consecutive dashes. Normalized to lowercase on write. | 
+**Alias** | **string** | Human-readable deterministic alias unique per tenant. Lowercase letters, numbers and dashes only; no leading/trailing/consecutive dashes. The service rejects uppercase letters with 400. | 
 **Name** | **map[string]string** | Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`. | 
 **Description** | **map[string]string** | Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`. | 
 **ApiScopes** | Pointer to **[]string** | OAuth scopes the plugin requests at registration. Defaults to `[]`. | [optional] [default to []]

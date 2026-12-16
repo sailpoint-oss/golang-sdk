@@ -20,9 +20,9 @@ var _ MappedNullable = &ReviewData{}
 // ReviewData An object holding the entity that is being reviewed
 type ReviewData struct {
 	TargetReference *TargetReference `json:"targetReference,omitempty"`
-	Entitlement *Entitlement `json:"entitlement,omitempty"`
-	AccessProfile *AccessProfile `json:"accessProfile,omitempty"`
-	Role *Role `json:"role,omitempty"`
+	Entitlement NullableEntitlement `json:"entitlement,omitempty"`
+	AccessProfile NullableAccessProfile `json:"accessProfile,omitempty"`
+	Role NullableRole `json:"role,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -77,100 +77,130 @@ func (o *ReviewData) SetTargetReference(v TargetReference) {
 	o.TargetReference = &v
 }
 
-// GetEntitlement returns the Entitlement field value if set, zero value otherwise.
+// GetEntitlement returns the Entitlement field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewData) GetEntitlement() Entitlement {
-	if o == nil || IsNil(o.Entitlement) {
+	if o == nil || IsNil(o.Entitlement.Get()) {
 		var ret Entitlement
 		return ret
 	}
-	return *o.Entitlement
+	return *o.Entitlement.Get()
 }
 
 // GetEntitlementOk returns a tuple with the Entitlement field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewData) GetEntitlementOk() (*Entitlement, bool) {
-	if o == nil || IsNil(o.Entitlement) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Entitlement, true
+	return o.Entitlement.Get(), o.Entitlement.IsSet()
 }
 
 // HasEntitlement returns a boolean if a field has been set.
 func (o *ReviewData) HasEntitlement() bool {
-	if o != nil && !IsNil(o.Entitlement) {
+	if o != nil && o.Entitlement.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEntitlement gets a reference to the given Entitlement and assigns it to the Entitlement field.
+// SetEntitlement gets a reference to the given NullableEntitlement and assigns it to the Entitlement field.
 func (o *ReviewData) SetEntitlement(v Entitlement) {
-	o.Entitlement = &v
+	o.Entitlement.Set(&v)
+}
+// SetEntitlementNil sets the value for Entitlement to be an explicit nil
+func (o *ReviewData) SetEntitlementNil() {
+	o.Entitlement.Set(nil)
 }
 
-// GetAccessProfile returns the AccessProfile field value if set, zero value otherwise.
+// UnsetEntitlement ensures that no value is present for Entitlement, not even an explicit nil
+func (o *ReviewData) UnsetEntitlement() {
+	o.Entitlement.Unset()
+}
+
+// GetAccessProfile returns the AccessProfile field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewData) GetAccessProfile() AccessProfile {
-	if o == nil || IsNil(o.AccessProfile) {
+	if o == nil || IsNil(o.AccessProfile.Get()) {
 		var ret AccessProfile
 		return ret
 	}
-	return *o.AccessProfile
+	return *o.AccessProfile.Get()
 }
 
 // GetAccessProfileOk returns a tuple with the AccessProfile field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewData) GetAccessProfileOk() (*AccessProfile, bool) {
-	if o == nil || IsNil(o.AccessProfile) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AccessProfile, true
+	return o.AccessProfile.Get(), o.AccessProfile.IsSet()
 }
 
 // HasAccessProfile returns a boolean if a field has been set.
 func (o *ReviewData) HasAccessProfile() bool {
-	if o != nil && !IsNil(o.AccessProfile) {
+	if o != nil && o.AccessProfile.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAccessProfile gets a reference to the given AccessProfile and assigns it to the AccessProfile field.
+// SetAccessProfile gets a reference to the given NullableAccessProfile and assigns it to the AccessProfile field.
 func (o *ReviewData) SetAccessProfile(v AccessProfile) {
-	o.AccessProfile = &v
+	o.AccessProfile.Set(&v)
+}
+// SetAccessProfileNil sets the value for AccessProfile to be an explicit nil
+func (o *ReviewData) SetAccessProfileNil() {
+	o.AccessProfile.Set(nil)
 }
 
-// GetRole returns the Role field value if set, zero value otherwise.
+// UnsetAccessProfile ensures that no value is present for AccessProfile, not even an explicit nil
+func (o *ReviewData) UnsetAccessProfile() {
+	o.AccessProfile.Unset()
+}
+
+// GetRole returns the Role field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewData) GetRole() Role {
-	if o == nil || IsNil(o.Role) {
+	if o == nil || IsNil(o.Role.Get()) {
 		var ret Role
 		return ret
 	}
-	return *o.Role
+	return *o.Role.Get()
 }
 
 // GetRoleOk returns a tuple with the Role field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewData) GetRoleOk() (*Role, bool) {
-	if o == nil || IsNil(o.Role) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Role, true
+	return o.Role.Get(), o.Role.IsSet()
 }
 
 // HasRole returns a boolean if a field has been set.
 func (o *ReviewData) HasRole() bool {
-	if o != nil && !IsNil(o.Role) {
+	if o != nil && o.Role.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRole gets a reference to the given Role and assigns it to the Role field.
+// SetRole gets a reference to the given NullableRole and assigns it to the Role field.
 func (o *ReviewData) SetRole(v Role) {
-	o.Role = &v
+	o.Role.Set(&v)
+}
+// SetRoleNil sets the value for Role to be an explicit nil
+func (o *ReviewData) SetRoleNil() {
+	o.Role.Set(nil)
+}
+
+// UnsetRole ensures that no value is present for Role, not even an explicit nil
+func (o *ReviewData) UnsetRole() {
+	o.Role.Unset()
 }
 
 func (o ReviewData) MarshalJSON() ([]byte, error) {
@@ -186,14 +216,14 @@ func (o ReviewData) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.TargetReference) {
 		toSerialize["targetReference"] = o.TargetReference
 	}
-	if !IsNil(o.Entitlement) {
-		toSerialize["entitlement"] = o.Entitlement
+	if o.Entitlement.IsSet() {
+		toSerialize["entitlement"] = o.Entitlement.Get()
 	}
-	if !IsNil(o.AccessProfile) {
-		toSerialize["accessProfile"] = o.AccessProfile
+	if o.AccessProfile.IsSet() {
+		toSerialize["accessProfile"] = o.AccessProfile.Get()
 	}
-	if !IsNil(o.Role) {
-		toSerialize["role"] = o.Role
+	if o.Role.IsSet() {
+		toSerialize["role"] = o.Role.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

@@ -311,7 +311,7 @@ func (a *IAIRecommendationsAPIService) GetRecommendationsV1Execute(r ApiGetRecom
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

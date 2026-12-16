@@ -27,7 +27,7 @@ type RoleMetadataBulkUpdateByFilterRequest struct {
 	// The choice of update scope.
 	ReplaceScope *string `json:"replaceScope,omitempty"`
 	// The metadata to be updated, including attribute key and value.
-	Values []RoleMetadataBulkUpdateByFilterRequestValuesInner `json:"values"`
+	Values []RoleMetadataBulkUpdateByIdRequestValuesInner `json:"values"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _RoleMetadataBulkUpdateByFilterRequest RoleMetadataBulkUpdateByFilterReques
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRoleMetadataBulkUpdateByFilterRequest(filters string, operation string, values []RoleMetadataBulkUpdateByFilterRequestValuesInner) *RoleMetadataBulkUpdateByFilterRequest {
+func NewRoleMetadataBulkUpdateByFilterRequest(filters string, operation string, values []RoleMetadataBulkUpdateByIdRequestValuesInner) *RoleMetadataBulkUpdateByFilterRequest {
 	this := RoleMetadataBulkUpdateByFilterRequest{}
 	this.Filters = filters
 	this.Operation = operation
@@ -134,9 +134,9 @@ func (o *RoleMetadataBulkUpdateByFilterRequest) SetReplaceScope(v string) {
 }
 
 // GetValues returns the Values field value
-func (o *RoleMetadataBulkUpdateByFilterRequest) GetValues() []RoleMetadataBulkUpdateByFilterRequestValuesInner {
+func (o *RoleMetadataBulkUpdateByFilterRequest) GetValues() []RoleMetadataBulkUpdateByIdRequestValuesInner {
 	if o == nil {
-		var ret []RoleMetadataBulkUpdateByFilterRequestValuesInner
+		var ret []RoleMetadataBulkUpdateByIdRequestValuesInner
 		return ret
 	}
 
@@ -145,7 +145,7 @@ func (o *RoleMetadataBulkUpdateByFilterRequest) GetValues() []RoleMetadataBulkUp
 
 // GetValuesOk returns a tuple with the Values field value
 // and a boolean to check if the value has been set.
-func (o *RoleMetadataBulkUpdateByFilterRequest) GetValuesOk() ([]RoleMetadataBulkUpdateByFilterRequestValuesInner, bool) {
+func (o *RoleMetadataBulkUpdateByFilterRequest) GetValuesOk() ([]RoleMetadataBulkUpdateByIdRequestValuesInner, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -153,7 +153,7 @@ func (o *RoleMetadataBulkUpdateByFilterRequest) GetValuesOk() ([]RoleMetadataBul
 }
 
 // SetValues sets field value
-func (o *RoleMetadataBulkUpdateByFilterRequest) SetValues(v []RoleMetadataBulkUpdateByFilterRequestValuesInner) {
+func (o *RoleMetadataBulkUpdateByFilterRequest) SetValues(v []RoleMetadataBulkUpdateByIdRequestValuesInner) {
 	o.Values = v
 }
 

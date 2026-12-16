@@ -16,13 +16,13 @@ tags: ['SDK', 'Software Development Kit', 'Product', 'V1Product']
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ProductName** | Pointer to **string** | Name of the Product | [optional] 
-**Url** | Pointer to **string** | URL of the Product | [optional] 
+**Url** | Pointer to **NullableString** | URL of the Product. Null for products that have no user interface URL. | [optional] 
 **ProductTenantId** | Pointer to **string** | An identifier for a specific product-tenant combination | [optional] 
 **ProductRegion** | Pointer to **string** | Product region | [optional] 
-**ProductRight** | Pointer to **string** | Right needed for the Product | [optional] 
+**ProductRight** | Pointer to **NullableString** | Right needed for the Product | [optional] 
 **ApiUrl** | Pointer to **NullableString** | API URL of the Product | [optional] 
 **Licenses** | Pointer to [**[]License**](license) |  | [optional] 
-**Attributes** | Pointer to **map[string]interface{}** | Additional attributes for a product | [optional] 
+**Attributes** | Pointer to **map[string]interface{}** | Additional attributes for a product. Null when the product has no attributes. | [optional] 
 **Zone** | Pointer to **string** | Zone | [optional] 
 **Status** | Pointer to **string** | Status of the product | [optional] 
 **StatusDateTime** | Pointer to **SailPointTime** | Status datetime | [optional] 
@@ -101,6 +101,16 @@ SetUrl sets Url field to given value.
 
 HasUrl returns a boolean if a field has been set.
 
+### SetUrlNil
+
+`func (o *Product) SetUrlNil(b bool)`
+
+ SetUrlNil sets the value for Url to be an explicit nil
+
+### UnsetUrl
+`func (o *Product) UnsetUrl()`
+
+UnsetUrl ensures that no value is present for Url, not even an explicit nil
 ### GetProductTenantId
 
 `func (o *Product) GetProductTenantId() string`
@@ -176,6 +186,16 @@ SetProductRight sets ProductRight field to given value.
 
 HasProductRight returns a boolean if a field has been set.
 
+### SetProductRightNil
+
+`func (o *Product) SetProductRightNil(b bool)`
+
+ SetProductRightNil sets the value for ProductRight to be an explicit nil
+
+### UnsetProductRight
+`func (o *Product) UnsetProductRight()`
+
+UnsetProductRight ensures that no value is present for ProductRight, not even an explicit nil
 ### GetApiUrl
 
 `func (o *Product) GetApiUrl() string`
@@ -261,6 +281,16 @@ SetAttributes sets Attributes field to given value.
 
 HasAttributes returns a boolean if a field has been set.
 
+### SetAttributesNil
+
+`func (o *Product) SetAttributesNil(b bool)`
+
+ SetAttributesNil sets the value for Attributes to be an explicit nil
+
+### UnsetAttributes
+`func (o *Product) UnsetAttributes()`
+
+UnsetAttributes ensures that no value is present for Attributes, not even an explicit nil
 ### GetZone
 
 `func (o *Product) GetZone() string`

@@ -193,7 +193,7 @@ type ApiDeleteIdentityProfileV1Request struct {
 	identityProfileId string
 }
 
-func (r ApiDeleteIdentityProfileV1Request) Execute() (*TaskResultSimplified, *http.Response, error) {
+func (r ApiDeleteIdentityProfileV1Request) Execute() (*TaskResultReference, *http.Response, error) {
 	return r.ApiService.DeleteIdentityProfileV1Execute(r)
 }
 
@@ -202,6 +202,9 @@ DeleteIdentityProfileV1 Delete identity profile
 
 Delete an identity profile by ID.
 On success, this endpoint will return a reference to the bulk delete task result.
+
+The request does not check that the identity profile exists. An unknown ID also returns 202 with a task
+reference, and the task deletes nothing. While an identity task is in progress, the request returns 400.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param identityProfileId Identity profile ID.
@@ -216,13 +219,13 @@ func (a *IdentityProfilesAPIService) DeleteIdentityProfileV1(ctx context.Context
 }
 
 // Execute executes the request
-//  @return TaskResultSimplified
-func (a *IdentityProfilesAPIService) DeleteIdentityProfileV1Execute(r ApiDeleteIdentityProfileV1Request) (*TaskResultSimplified, *http.Response, error) {
+//  @return TaskResultReference
+func (a *IdentityProfilesAPIService) DeleteIdentityProfileV1Execute(r ApiDeleteIdentityProfileV1Request) (*TaskResultReference, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodDelete
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *TaskResultSimplified
+		localVarReturnValue  *TaskResultReference
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IdentityProfilesAPIService.DeleteIdentityProfileV1")
@@ -368,7 +371,7 @@ func (r ApiDeleteIdentityProfilesV1Request) RequestBody(requestBody []string) Ap
 	return r
 }
 
-func (r ApiDeleteIdentityProfilesV1Request) Execute() (*TaskResultSimplified, *http.Response, error) {
+func (r ApiDeleteIdentityProfilesV1Request) Execute() (*TaskResultReference, *http.Response, error) {
 	return r.ApiService.DeleteIdentityProfilesV1Execute(r)
 }
 
@@ -392,13 +395,13 @@ func (a *IdentityProfilesAPIService) DeleteIdentityProfilesV1(ctx context.Contex
 }
 
 // Execute executes the request
-//  @return TaskResultSimplified
-func (a *IdentityProfilesAPIService) DeleteIdentityProfilesV1Execute(r ApiDeleteIdentityProfilesV1Request) (*TaskResultSimplified, *http.Response, error) {
+//  @return TaskResultReference
+func (a *IdentityProfilesAPIService) DeleteIdentityProfilesV1Execute(r ApiDeleteIdentityProfilesV1Request) (*TaskResultReference, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *TaskResultSimplified
+		localVarReturnValue  *TaskResultReference
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IdentityProfilesAPIService.DeleteIdentityProfilesV1")
@@ -1621,7 +1624,7 @@ type ApiSyncIdentityProfileV1Request struct {
 	identityProfileId string
 }
 
-func (r ApiSyncIdentityProfileV1Request) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiSyncIdentityProfileV1Request) Execute() (*http.Response, error) {
 	return r.ApiService.SyncIdentityProfileV1Execute(r)
 }
 
@@ -1647,18 +1650,16 @@ func (a *IdentityProfilesAPIService) SyncIdentityProfileV1(ctx context.Context, 
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *IdentityProfilesAPIService) SyncIdentityProfileV1Execute(r ApiSyncIdentityProfileV1Request) (map[string]interface{}, *http.Response, error) {
+func (a *IdentityProfilesAPIService) SyncIdentityProfileV1Execute(r ApiSyncIdentityProfileV1Request) (*http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IdentityProfilesAPIService.SyncIdentityProfileV1")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/identity-profiles/v1/{identity-profile-id}/process-identities"
@@ -1687,19 +1688,19 @@ func (a *IdentityProfilesAPIService) SyncIdentityProfileV1Execute(r ApiSyncIdent
 	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -1712,79 +1713,59 @@ func (a *IdentityProfilesAPIService) SyncIdentityProfileV1Execute(r ApiSyncIdent
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v ListIdentityProfilesV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
-		}
-		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
-			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-			if err != nil {
-				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
-			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v ListIdentityProfilesV1429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }
 
 type ApiUpdateIdentityProfileV1Request struct {

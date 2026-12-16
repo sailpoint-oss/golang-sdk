@@ -351,6 +351,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: "Create a campaign filter based on filter details and criteria.\
         \ Required roles are ORG_ADMIN or CERT_ADMIN. The request body must not exceed\
@@ -450,6 +456,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaign-filters/{id}:
     get:
       description: Retrieves information for an existing campaign filter using the
@@ -567,6 +579,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     put:
       description: "Updates an existing campaign filter using the filter's ID. Required\
         \ roles are ORG_ADMIN or CERT_ADMIN. The request body must not exceed 1 MiB\
@@ -691,6 +709,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaign-filters/delete:
     post:
       description: Deletes campaign filters whose IDs are specified in the provided
@@ -807,6 +831,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaign-templates:
     get:
       description: Lists all campaign templates matching the supplied standard V3
@@ -991,6 +1021,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: Creates campaign template based on campaign. Required roles are
         ORG_ADMIN or CERT_ADMIN.
@@ -1108,6 +1144,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaign-templates/{id}:
     delete:
       description: Deletes a campaign template by ID. Required roles are ORG_ADMIN
@@ -1222,6 +1264,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     get:
       description: Fetches a campaign template by ID. Required roles are ORG_ADMIN
         or CERT_ADMIN.
@@ -1347,6 +1395,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     patch:
       description: "Allows updating individual fields on a campaign template using\
         \ the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. Required\
@@ -1501,6 +1555,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaign-templates/{id}/generate:
     post:
       description: |-
@@ -1606,6 +1666,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaign-templates/{id}/schedule:
     delete:
       description: Deletes a schedule by campaign template ID. Required roles are
@@ -1721,6 +1787,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     get:
       description: Fetches a schedule by a campaign template ID. Required roles are
         ORG_ADMIN or CERT_ADMIN.
@@ -1851,6 +1923,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     put:
       description: Creates or replaces the schedule for a campaign template. Send
         the full schedule in the request body. Required roles are ORG_ADMIN or CERT_ADMIN.
@@ -1984,6 +2062,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaign-templates/search:
     post:
       description: "This executes a full-text search for campaign templates using\
@@ -2156,6 +2240,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns:
     get:
       description: List all the campaign details. Required roles are ORG_ADMIN or
@@ -2352,6 +2442,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: Creates a new Certification Campaign with the information provided
         in the request body. Required roles are ORG_ADMIN or CERT_ADMIN.
@@ -2470,6 +2566,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns/{id}:
     get:
       description: Retrieves information for an existing campaign using the campaign's
@@ -2598,6 +2700,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     patch:
       description: "Use this API to update individual fields on a certification campaign,\
         \ using the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard. Required\
@@ -2756,6 +2864,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns/{id}/activate:
     post:
       description: Submits a job to activate the campaign with the given ID. The campaign
@@ -2885,6 +2999,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns/{id}/complete:
     post:
       description: |-
@@ -3015,6 +3135,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns/delete:
     post:
       description: Use this API to delete certification campaigns whose IDs are specified
@@ -3040,12 +3166,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The campaigns are being deleted. The response has
+            no body.
         "400":
           content:
             application/json:
@@ -3129,6 +3251,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns/{campaignId}/reassign:
     post:
       description: This API reassigns the specified certifications from one identity
@@ -3257,6 +3385,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns/{campaignId}/reports:
     get:
       description: Retrieves all reports for an existing campaign using the campaign's
@@ -3463,6 +3597,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: Creates a new campaign report asynchronously for the provided campaignId.
         Required roles are ORG_ADMIN or CERT_ADMIN or REPORT_ADMIN.
@@ -3569,6 +3709,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns/{campaignId}/reports/{reportId}:
     get:
       description: Retrieves the reports for an existing campaign using the campaign's
@@ -3698,6 +3844,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/campaigns/{campaignId}/reports/{reportId}/download-url:
     get:
       description: Retrieves a presigned URL to use for downloading the campaign report.
@@ -3827,6 +3979,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/access-summaries/{type}:
     get:
       description: This API returns a list of access summaries for the specified certification
@@ -4034,6 +4192,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/decision-summary:
     get:
       description: This API returns a summary of the decisions made on a certification.
@@ -4167,6 +4331,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/subject-summaries:
     get:
       description: This API returns a list of the subject summaries for a specific
@@ -4376,6 +4546,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/subject-summaries/search:
     post:
       description: This API returns a list of the subject summaries for a specific
@@ -4591,6 +4767,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/subject-summary/{subjectId}:
     get:
       description: This API returns the summary for a subject on a specified certification.
@@ -4721,6 +4903,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/insights/access-summary:
     post:
       description: Retrieves the scoped access based on the provided InsightDetails.
@@ -4837,6 +5025,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certification-tasks/{id}:
     get:
       description: "This API returns the task for the specified ID. Required roles\
@@ -4954,6 +5148,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certification-tasks:
     get:
       description: "This API returns a list of pending (`QUEUED` or `IN_PROGRESS`)\
@@ -5136,6 +5336,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications:
     get:
       description: "This API returns a list of certifications that satisfy the given\
@@ -5331,6 +5537,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/search:
     post:
       description: "This API returns a list of certifications. It contains a request\
@@ -5532,6 +5744,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/status-summary:
     get:
       description: Return the status summary for certifications owned by the logged
@@ -5641,6 +5859,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}:
     get:
       description: This API returns a single certification by its ID. Required roles
@@ -5760,6 +5984,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/decide:
     post:
       description: The API makes a decision to approve or revoke one or more certification
@@ -5896,6 +6126,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/sign-off:
     post:
       description: This API finalizes all decisions made on a certification and initiates
@@ -6014,6 +6250,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/reassign:
     post:
       description: This API reassigns subjects or items in an identity campaign certification
@@ -6140,6 +6382,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/reassign-async:
     post:
       description: This API reassigns subjects or items in an identity campaign certification
@@ -6266,6 +6514,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/reviewers:
     get:
       description: This API returns a list of reviewers for the certification. Required
@@ -6462,6 +6716,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/review-items:
     get:
       description: This API returns a list of review items for an identity campaign
@@ -6692,6 +6952,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/review-items/search:
     post:
       description: This API returns a list of review items for an identity campaign
@@ -6928,6 +7194,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/review-items/{reviewItemId}/entitlements/{entitlementId}:
     get:
       description: "This API get the details for the entitlement, as long as the logged-in\
@@ -7070,6 +7342,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/review-items/{reviewItemId}/entitlements/{entitlementId}/children:
     get:
       description: "Returns a list of child entitlements for the provided entitlement,\
@@ -7300,6 +7578,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   ? /certification-campaigns/v1/certifications/{certificationId}/review-items/{reviewItemId}/entitlements/{entitlementId}/permissions
   : get:
       description: "Retrieves a list of permissions associated with the given certification\
@@ -7474,6 +7758,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/review-items/{reviewItemId}/entitlements/{entitlementId}/parents:
     get:
       description: "Returns a list of parent entitlements for the provided entitlement,\
@@ -7704,6 +7994,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   ? /certification-campaigns/v1/certifications/{certificationId}/review-items/{reviewItemId}/item-id/{entitlementId}/cert-account-details
   : get:
       description: Returns account details for a certification review item. Required
@@ -7844,6 +8140,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-campaigns/v1/certifications/{certificationId}/review-items/{reviewItemId}/access-profiles/{accessProfileId}:
     get:
       description: "This API returns an access profile details based on access profile\
@@ -7987,6 +8289,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
 components:
   examples:
     SimpleCampaignFilter:
@@ -8871,11 +9179,13 @@ components:
         criteriaProperty:
           description: The specified key from the Type of criteria.
           example: displayName
+          nullable: true
           type: string
         criteriaValue:
           description: The value for the specified key from the Type of Criteria.
             Used for scalar operations. Must be absent when operation is IN.
           example: Allie
+          nullable: true
           type: string
         criteriaValues:
           description: List of values for the IN operation. Required when operation
@@ -9278,6 +9588,7 @@ components:
           description: "The scope for the campaign. If the searchType is `Identity`,\
             \ then one of `query` or `identityIds` must be set."
           example: admin
+          nullable: true
           type: string
         identityIds:
           description: "A direct list of identities to include in this campaign. If\
@@ -9324,6 +9635,7 @@ components:
           description: Interval of the schedule selector
           example: 2
           format: int32
+          nullable: true
           type: integer
       title: Selector
       type: object
@@ -9378,12 +9690,14 @@ components:
             occur.
           example: 2025-09-15T16:00:00Z
           format: date-time
+          nullable: true
           type: string
         timeZoneId:
           description: "The time zone to use when running the schedule. For instance,\
             \ if the schedule is scheduled to run at 1AM, and this field is set to\
             \ \"CST\", the schedule will run at 1AM CST."
           example: America/Chicago
+          nullable: true
           type: string
       required:
       - type
@@ -9524,6 +9838,7 @@ components:
             \ date."
           example: P2W
           format: duration
+          nullable: true
           type: string
         campaignName:
           description: The campaign name.
@@ -9560,6 +9875,7 @@ components:
           description: Details about scheduling error
           example: Failed to schedule campaign template due to invalid scheduling
             details
+          nullable: true
           readOnly: true
           type: string
         created:
@@ -10783,6 +11099,7 @@ components:
         id:
           description: Identifier of the target item.
           example: 5168015d32f890ca15812c9180835d2e
+          nullable: true
           type: string
         name:
           description: Human-readable display name of identity. This is read-only
@@ -10902,6 +11219,7 @@ components:
           description: The number of usage days in the last 90 days
           example: 12
           format: int32
+          nullable: true
           type: integer
         usageDaysState:
           description: "The state indicates whether data is missing, or whether there\
@@ -10962,6 +11280,7 @@ components:
         id:
           description: The id for the entitlement
           example: 2c918085718230600171993742c63558
+          nullable: true
           type: string
         name:
           description: The name of the entitlement
@@ -10970,6 +11289,7 @@ components:
         description:
           description: Information about the entitlement
           example: Gives read/write access to the company database
+          nullable: true
           type: string
         privileged:
           default: false
@@ -10993,6 +11313,7 @@ components:
           description: The schema object type on the source used to represent the
             entitlement and its attributes
           example: groups
+          nullable: true
           type: string
         sourceName:
           description: The name of the source for which this entitlement belongs
@@ -11063,6 +11384,7 @@ components:
         description:
           description: Information about the entitlement
           example: Gives read/write access to the company database
+          nullable: true
           type: string
       type: object
     AccessProfile:
@@ -11102,6 +11424,7 @@ components:
         description:
           description: Information about the Access Profile
           example: Collection of entitlements to read/write the employee database
+          nullable: true
           type: string
         privileged:
           default: false
@@ -11120,6 +11443,7 @@ components:
           description: The date at which a user's access expires
           example: 2021-12-25T00:00:00Z
           format: date-time
+          nullable: true
           type: string
         owner:
           $ref: '#/components/schemas/IdentityReference'
@@ -11139,11 +11463,13 @@ components:
           description: Date the Access Profile was created.
           example: 2021-01-01T22:32:58.104Z
           format: date-time
+          nullable: true
           type: string
         modified:
           description: Date the Access Profile was last modified.
           example: 2021-02-01T22:32:58.104Z
           format: date-time
+          nullable: true
           type: string
         entitlements:
           description: A list of entitlement references associated to this access
@@ -11167,8 +11493,10 @@ components:
           example: Employee-database-read-write
           type: string
         description:
-          description: Information about the Access Profile
+          description: Information about the Access Profile. It is null when the Access
+            Profile has no description.
           example: Collection of entitlements to read/write the employee database
+          nullable: true
           type: string
       type: object
     Role:
@@ -11210,9 +11538,11 @@ components:
           example: Accounting-Employees
           type: string
         description:
-          description: Information about the Role
+          description: Information about the Role. It is null when the Role has no
+            description.
           example: Role for members of the accounting department with the necessary
             Access Profiles
+          nullable: true
           type: string
         privileged:
           default: false
@@ -11234,9 +11564,11 @@ components:
           example: 2c91808a7190d06e0171993907fd0794
           type: string
         endDate:
-          description: The date when a user's access expires.
+          description: The date when a user's access expires. It is null when the
+            access has no end date.
           example: 2021-12-25T00:00:00Z
           format: date-time
+          nullable: true
           type: string
         entitlements:
           description: A list of entitlement references associated to this Role.
@@ -11474,6 +11806,7 @@ components:
         subjectManagerName:
           description: The name of the subject's manager
           example: Bobby Boss
+          nullable: true
           type: string
         identityState:
           description: The state of identity/subject
@@ -11545,6 +11878,7 @@ components:
         description:
           description: Description of the access item.
           example: Gives read/write access to the company database
+          nullable: true
           type: string
         sourceName:
           description: Name of the source that provides this access.
@@ -11808,17 +12142,20 @@ components:
           description: The due date of the certification.
           example: 2018-10-19T13:49:37.385Z
           format: date-time
+          nullable: true
           type: string
         dateSigned:
           description: The date the reviewer signed off on the certification. Omitted
             until the certification is signed off.
           example: 2018-10-19T13:49:37.385Z
           format: date-time
+          nullable: true
           type: string
         dateFinished:
           description: The date the certification was finished.
           example: 2018-10-19T14:49:37.385Z
           format: date-time
+          nullable: true
           type: string
         reviewer:
           $ref: '#/components/schemas/CertificationReviewer'
@@ -11913,11 +12250,13 @@ components:
             is
           example: 20
           format: int32
+          nullable: true
           type: integer
         minimumDaysLeftToComplete:
           description: The closest number of days to completion
           example: 20
           format: int32
+          nullable: true
           type: integer
         completedDecisionsForActiveCerts:
           description: The number of of decisions that have been made
@@ -12178,6 +12517,7 @@ components:
             id: 5168015d32f890ca15812c9180835d2e
             type: ROLE
         newAccess: false
+        effectivePrivilege: HIGH
         id: ef38f943-47e9-4562-b5bb-8424a56397d8
         sourceName: ODS-AD-Source
       properties:
@@ -12205,10 +12545,12 @@ components:
             access
           example: 2021-12-25T00:00:00Z
           format: date-time
+          nullable: true
           type: string
         comments:
           description: Comments for this review item
           example: This user is still fulfulling this role
+          nullable: true
           type: string
         reviewData:
           $ref: '#/components/schemas/ReviewData'
@@ -12217,12 +12559,16 @@ components:
         actor:
           $ref: '#/components/schemas/IdentityReference'
         accountName:
-          description: The name of the account to which this access profile belongs
+          description: The name of the account to which this access profile belongs.
+            It can be null.
           example: Alison Ferguson
+          nullable: true
           type: string
         sourceName:
-          description: The name of the source for which this access profile belongs
+          description: The name of the source for which this access profile belongs.
+            It can be null.
           example: ODS-AD-Source
+          nullable: true
           type: string
         reauthRequired:
           default: false
@@ -12230,6 +12576,14 @@ components:
             for the approver
           example: false
           type: boolean
+        effectivePrivilege:
+          description: "The effective privilege level of the access being reviewed.\
+            \ Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated\
+            \ `privileged` flag of the reviewed access. Null when the privilege level\
+            \ is not known."
+          example: HIGH
+          nullable: true
+          type: string
       type: object
     SourceReferenceDTO:
       example:
@@ -12449,6 +12803,7 @@ components:
         description:
           description: Information about the entitlement
           example: Gives read/write access to the company database
+          nullable: true
           type: string
         requestable:
           default: false
@@ -12669,6 +13024,7 @@ components:
         description:
           description: A description of the account
           example: A description of the account
+          nullable: true
           type: string
         disabled:
           default: false
@@ -12698,6 +13054,7 @@ components:
         uuid:
           description: The unique ID of the account as determined by the account schema
           example: slpt.support
+          nullable: true
           type: string
         manuallyCorrelated:
           default: false
@@ -12715,8 +13072,10 @@ components:
         sourceOwner:
           $ref: '#/components/schemas/BaseReferenceDto'
         features:
-          description: A string list containing the owning source's features
+          description: A comma-separated list of the features of the owning source.
+            It is null when the source has no features.
           example: ENABLE
+          nullable: true
           type: string
         created:
           description: Creation date of the Object
@@ -12781,8 +13140,9 @@ components:
           type: string
         approverId:
           description: "ID of the specific approver, used only when approverType is\
-            \ GOVERNANCE_GROUP"
+            \ GOVERNANCE_GROUP. Null for the other approver types."
           example: 46c79819-a69f-49a2-becb-12c971ae66c6
+          nullable: true
           type: string
       type: object
     Requestability:
@@ -12801,12 +13161,14 @@ components:
           description: Whether the requester of the containing object must provide
             comments justifying the request
           example: true
+          nullable: true
           type: boolean
         denialCommentsRequired:
           default: false
           description: Whether an approver must provide comments when denying the
             request
           example: true
+          nullable: true
           type: boolean
         approvalSchemes:
           description: List describing the steps in approving the request
@@ -12943,6 +13305,7 @@ components:
         description:
           description: Information about the Access Profile
           example: Collection of entitlements to read/write the employee database
+          nullable: true
           type: string
         created:
           description: Date the Access Profile was created
@@ -12998,11 +13361,16 @@ components:
       type: object
     listGovCertificationCampaignFiltersV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listGovCertificationCampaignFiltersV1_429_response:
       example:
@@ -13025,6 +13393,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

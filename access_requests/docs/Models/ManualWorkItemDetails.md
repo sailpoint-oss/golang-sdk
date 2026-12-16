@@ -16,11 +16,14 @@ tags: ['SDK', 'Software Development Kit', 'ManualWorkItemDetails', 'V1ManualWork
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Forwarded** | Pointer to **bool** | True if the request for this item was forwarded from one owner to another. | [optional] [default to false]
-**OriginalOwner** | Pointer to [**NullableManualWorkItemDetailsOriginalOwner**](manual-work-item-details-original-owner) |  | [optional] 
-**CurrentOwner** | Pointer to [**NullableManualWorkItemDetailsCurrentOwner**](manual-work-item-details-current-owner) |  | [optional] 
-**Modified** | Pointer to **SailPointTime** | Time at which item was modified. | [optional] 
+**OriginalOwner** | Pointer to [**NullableIdentityReferenceWithEmail**](identity-reference-with-email) |  | [optional] 
+**CurrentOwner** | Pointer to [**NullableIdentityReferenceWithEmail**](identity-reference-with-email) |  | [optional] 
+**Modified** | Pointer to **NullableTime** | Time at which item was modified. | [optional] 
 **Status** | Pointer to **ManualWorkItemState** |  | [optional] 
 **ForwardHistory** | Pointer to [**[]ApprovalForwardHistory**](approval-forward-history) | The history of approval forward action. | [optional] 
+**CurrentOwners** | Pointer to [**[]ApprovalOwnerGroupReference**](approval-owner-group-reference) | Current owners of the work item, when it is assigned to several owners or owner groups. | [optional] 
+**ReviewedBy** | Pointer to [**NullableIdentityReferenceWithEmail**](identity-reference-with-email) |  | [optional] 
+**ReviewedByIdentities** | Pointer to [**[]ApprovalDecisionReference**](approval-decision-reference) | Identities or groups that reviewed the item, with their decisions. | [optional] 
 
 ## Methods
 
@@ -68,20 +71,20 @@ HasForwarded returns a boolean if a field has been set.
 
 ### GetOriginalOwner
 
-`func (o *ManualWorkItemDetails) GetOriginalOwner() ManualWorkItemDetailsOriginalOwner`
+`func (o *ManualWorkItemDetails) GetOriginalOwner() IdentityReferenceWithEmail`
 
 GetOriginalOwner returns the OriginalOwner field if non-nil, zero value otherwise.
 
 ### GetOriginalOwnerOk
 
-`func (o *ManualWorkItemDetails) GetOriginalOwnerOk() (*ManualWorkItemDetailsOriginalOwner, bool)`
+`func (o *ManualWorkItemDetails) GetOriginalOwnerOk() (*IdentityReferenceWithEmail, bool)`
 
 GetOriginalOwnerOk returns a tuple with the OriginalOwner field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOriginalOwner
 
-`func (o *ManualWorkItemDetails) SetOriginalOwner(v ManualWorkItemDetailsOriginalOwner)`
+`func (o *ManualWorkItemDetails) SetOriginalOwner(v IdentityReferenceWithEmail)`
 
 SetOriginalOwner sets OriginalOwner field to given value.
 
@@ -103,20 +106,20 @@ HasOriginalOwner returns a boolean if a field has been set.
 UnsetOriginalOwner ensures that no value is present for OriginalOwner, not even an explicit nil
 ### GetCurrentOwner
 
-`func (o *ManualWorkItemDetails) GetCurrentOwner() ManualWorkItemDetailsCurrentOwner`
+`func (o *ManualWorkItemDetails) GetCurrentOwner() IdentityReferenceWithEmail`
 
 GetCurrentOwner returns the CurrentOwner field if non-nil, zero value otherwise.
 
 ### GetCurrentOwnerOk
 
-`func (o *ManualWorkItemDetails) GetCurrentOwnerOk() (*ManualWorkItemDetailsCurrentOwner, bool)`
+`func (o *ManualWorkItemDetails) GetCurrentOwnerOk() (*IdentityReferenceWithEmail, bool)`
 
 GetCurrentOwnerOk returns a tuple with the CurrentOwner field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCurrentOwner
 
-`func (o *ManualWorkItemDetails) SetCurrentOwner(v ManualWorkItemDetailsCurrentOwner)`
+`func (o *ManualWorkItemDetails) SetCurrentOwner(v IdentityReferenceWithEmail)`
 
 SetCurrentOwner sets CurrentOwner field to given value.
 
@@ -161,6 +164,16 @@ SetModified sets Modified field to given value.
 
 HasModified returns a boolean if a field has been set.
 
+### SetModifiedNil
+
+`func (o *ManualWorkItemDetails) SetModifiedNil(b bool)`
+
+ SetModifiedNil sets the value for Modified to be an explicit nil
+
+### UnsetModified
+`func (o *ManualWorkItemDetails) UnsetModified()`
+
+UnsetModified ensures that no value is present for Modified, not even an explicit nil
 ### GetStatus
 
 `func (o *ManualWorkItemDetails) GetStatus() ManualWorkItemState`
@@ -221,4 +234,109 @@ HasForwardHistory returns a boolean if a field has been set.
 `func (o *ManualWorkItemDetails) UnsetForwardHistory()`
 
 UnsetForwardHistory ensures that no value is present for ForwardHistory, not even an explicit nil
+### GetCurrentOwners
+
+`func (o *ManualWorkItemDetails) GetCurrentOwners() []ApprovalOwnerGroupReference`
+
+GetCurrentOwners returns the CurrentOwners field if non-nil, zero value otherwise.
+
+### GetCurrentOwnersOk
+
+`func (o *ManualWorkItemDetails) GetCurrentOwnersOk() (*[]ApprovalOwnerGroupReference, bool)`
+
+GetCurrentOwnersOk returns a tuple with the CurrentOwners field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCurrentOwners
+
+`func (o *ManualWorkItemDetails) SetCurrentOwners(v []ApprovalOwnerGroupReference)`
+
+SetCurrentOwners sets CurrentOwners field to given value.
+
+### HasCurrentOwners
+
+`func (o *ManualWorkItemDetails) HasCurrentOwners() bool`
+
+HasCurrentOwners returns a boolean if a field has been set.
+
+### SetCurrentOwnersNil
+
+`func (o *ManualWorkItemDetails) SetCurrentOwnersNil(b bool)`
+
+ SetCurrentOwnersNil sets the value for CurrentOwners to be an explicit nil
+
+### UnsetCurrentOwners
+`func (o *ManualWorkItemDetails) UnsetCurrentOwners()`
+
+UnsetCurrentOwners ensures that no value is present for CurrentOwners, not even an explicit nil
+### GetReviewedBy
+
+`func (o *ManualWorkItemDetails) GetReviewedBy() IdentityReferenceWithEmail`
+
+GetReviewedBy returns the ReviewedBy field if non-nil, zero value otherwise.
+
+### GetReviewedByOk
+
+`func (o *ManualWorkItemDetails) GetReviewedByOk() (*IdentityReferenceWithEmail, bool)`
+
+GetReviewedByOk returns a tuple with the ReviewedBy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReviewedBy
+
+`func (o *ManualWorkItemDetails) SetReviewedBy(v IdentityReferenceWithEmail)`
+
+SetReviewedBy sets ReviewedBy field to given value.
+
+### HasReviewedBy
+
+`func (o *ManualWorkItemDetails) HasReviewedBy() bool`
+
+HasReviewedBy returns a boolean if a field has been set.
+
+### SetReviewedByNil
+
+`func (o *ManualWorkItemDetails) SetReviewedByNil(b bool)`
+
+ SetReviewedByNil sets the value for ReviewedBy to be an explicit nil
+
+### UnsetReviewedBy
+`func (o *ManualWorkItemDetails) UnsetReviewedBy()`
+
+UnsetReviewedBy ensures that no value is present for ReviewedBy, not even an explicit nil
+### GetReviewedByIdentities
+
+`func (o *ManualWorkItemDetails) GetReviewedByIdentities() []ApprovalDecisionReference`
+
+GetReviewedByIdentities returns the ReviewedByIdentities field if non-nil, zero value otherwise.
+
+### GetReviewedByIdentitiesOk
+
+`func (o *ManualWorkItemDetails) GetReviewedByIdentitiesOk() (*[]ApprovalDecisionReference, bool)`
+
+GetReviewedByIdentitiesOk returns a tuple with the ReviewedByIdentities field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReviewedByIdentities
+
+`func (o *ManualWorkItemDetails) SetReviewedByIdentities(v []ApprovalDecisionReference)`
+
+SetReviewedByIdentities sets ReviewedByIdentities field to given value.
+
+### HasReviewedByIdentities
+
+`func (o *ManualWorkItemDetails) HasReviewedByIdentities() bool`
+
+HasReviewedByIdentities returns a boolean if a field has been set.
+
+### SetReviewedByIdentitiesNil
+
+`func (o *ManualWorkItemDetails) SetReviewedByIdentitiesNil(b bool)`
+
+ SetReviewedByIdentitiesNil sets the value for ReviewedByIdentities to be an explicit nil
+
+### UnsetReviewedByIdentities
+`func (o *ManualWorkItemDetails) UnsetReviewedByIdentities()`
+
+UnsetReviewedByIdentities ensures that no value is present for ReviewedByIdentities, not even an explicit nil
 

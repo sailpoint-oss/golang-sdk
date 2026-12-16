@@ -34,6 +34,7 @@ This API is currently in an experimental state. The API is subject to change bas
 :::
 Cancel classify source's accounts process
 Use this API to cancel account classification process on a source.
+The API returns 404 when the source has no classification process, and 400 when the process can no longer be cancelled (it is not STARTED or COLLECTED).
 A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-classify-machine-account-from-source-v-1)

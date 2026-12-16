@@ -22,6 +22,8 @@ type CommonAccessItemAccess struct {
 	// Common access ID
 	Id *string `json:"id,omitempty"`
 	Type *CommonAccessType `json:"type,omitempty"`
+	// How this access item was identified as common access.
+	CommonAccessType NullableString `json:"commonAccessType,omitempty"`
 	// Common access name
 	Name *string `json:"name,omitempty"`
 	// Common access description
@@ -114,6 +116,48 @@ func (o *CommonAccessItemAccess) HasType() bool {
 // SetType gets a reference to the given CommonAccessType and assigns it to the Type field.
 func (o *CommonAccessItemAccess) SetType(v CommonAccessType) {
 	o.Type = &v
+}
+
+// GetCommonAccessType returns the CommonAccessType field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CommonAccessItemAccess) GetCommonAccessType() string {
+	if o == nil || IsNil(o.CommonAccessType.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.CommonAccessType.Get()
+}
+
+// GetCommonAccessTypeOk returns a tuple with the CommonAccessType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CommonAccessItemAccess) GetCommonAccessTypeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CommonAccessType.Get(), o.CommonAccessType.IsSet()
+}
+
+// HasCommonAccessType returns a boolean if a field has been set.
+func (o *CommonAccessItemAccess) HasCommonAccessType() bool {
+	if o != nil && o.CommonAccessType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCommonAccessType gets a reference to the given NullableString and assigns it to the CommonAccessType field.
+func (o *CommonAccessItemAccess) SetCommonAccessType(v string) {
+	o.CommonAccessType.Set(&v)
+}
+// SetCommonAccessTypeNil sets the value for CommonAccessType to be an explicit nil
+func (o *CommonAccessItemAccess) SetCommonAccessTypeNil() {
+	o.CommonAccessType.Set(nil)
+}
+
+// UnsetCommonAccessType ensures that no value is present for CommonAccessType, not even an explicit nil
+func (o *CommonAccessItemAccess) UnsetCommonAccessType() {
+	o.CommonAccessType.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -270,6 +314,9 @@ func (o CommonAccessItemAccess) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
 	}
+	if o.CommonAccessType.IsSet() {
+		toSerialize["commonAccessType"] = o.CommonAccessType.Get()
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
@@ -306,6 +353,7 @@ func (o *CommonAccessItemAccess) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "type")
+		delete(additionalProperties, "commonAccessType")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "ownerName")

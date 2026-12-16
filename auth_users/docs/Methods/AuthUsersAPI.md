@@ -46,6 +46,7 @@ Other parameters are passed through a pointer to a apiGetAuthUserV1Request struc
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **detailLevel** | **string** | Use &#x60;full&#x60; to also get &#x60;capabilityDetails&#x60; in the response. This works only when the feature is enabled for the tenant. Other values are ignored. | 
 
 ### Return type
 
@@ -72,13 +73,14 @@ import (
 
 func main() {
     id := `ef38f94347e94562b5bb8424a56397d8` // string | Identity ID # string | Identity ID
+    detailLevel := `full` // string | Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored. (optional) # string | Use `full` to also get `capabilityDetails` in the response. This works only when the feature is enabled for the tenant. Other values are ignored. (optional)
 
     
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
     resp, r, err := apiClient.AuthUsersAPI.GetAuthUserV1(context.Background(), id).Execute()
-	  //resp, r, err := apiClient.AuthUsersAPI.GetAuthUserV1(context.Background(), id).Execute()
+	  //resp, r, err := apiClient.AuthUsersAPI.GetAuthUserV1(context.Background(), id).DetailLevel(detailLevel).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `AuthUsersAPI.GetAuthUserV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)

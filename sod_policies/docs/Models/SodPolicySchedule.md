@@ -23,7 +23,7 @@ Name | Type | Description | Notes
 **Recipients** | Pointer to [**[]SodRecipient**](sod-recipient) |  | [optional] 
 **EmailEmptyResults** | Pointer to **bool** | Indicates if empty results need to be emailed | [optional] [default to false]
 **CreatorId** | Pointer to **string** | Policy's creator ID | [optional] [readonly] 
-**ModifierId** | Pointer to **string** | Policy's modifier ID | [optional] [readonly] 
+**ModifierId** | Pointer to **NullableString** | ID of the identity that last changed the schedule. It is null when the schedule was never changed. | [optional] [readonly] 
 
 ## Methods
 
@@ -269,4 +269,14 @@ SetModifierId sets ModifierId field to given value.
 
 HasModifierId returns a boolean if a field has been set.
 
+### SetModifierIdNil
+
+`func (o *SodPolicySchedule) SetModifierIdNil(b bool)`
+
+ SetModifierIdNil sets the value for ModifierId to be an explicit nil
+
+### UnsetModifierId
+`func (o *SodPolicySchedule) UnsetModifierId()`
+
+UnsetModifierId ensures that no value is present for ModifierId, not even an explicit nil
 

@@ -28,6 +28,10 @@ type AccessRequestConfig struct {
 	RequestOnBehalfOfConfig *RequestOnBehalfOfConfig `json:"requestOnBehalfOfConfig,omitempty"`
 	ApprovalReminderAndEscalationConfig *ApprovalReminderAndEscalationConfig `json:"approvalReminderAndEscalationConfig,omitempty"`
 	EntitlementRequestConfig *EntitlementRequestConfig `json:"entitlementRequestConfig,omitempty"`
+	// If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed.
+	GovGroupVisibilityEnabled *bool `json:"govGroupVisibilityEnabled,omitempty"`
+	// Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set.
+	FallbackAccessDurationInDays NullableInt32 `json:"fallbackAccessDurationInDays,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -45,6 +49,8 @@ func NewAccessRequestConfig() *AccessRequestConfig {
 	this.AutoApprovalEnabled = &autoApprovalEnabled
 	var reauthorizationEnabled bool = false
 	this.ReauthorizationEnabled = &reauthorizationEnabled
+	var govGroupVisibilityEnabled bool = false
+	this.GovGroupVisibilityEnabled = &govGroupVisibilityEnabled
 	return &this
 }
 
@@ -59,6 +65,8 @@ func NewAccessRequestConfigWithDefaults() *AccessRequestConfig {
 	this.AutoApprovalEnabled = &autoApprovalEnabled
 	var reauthorizationEnabled bool = false
 	this.ReauthorizationEnabled = &reauthorizationEnabled
+	var govGroupVisibilityEnabled bool = false
+	this.GovGroupVisibilityEnabled = &govGroupVisibilityEnabled
 	return &this
 }
 
@@ -254,6 +262,80 @@ func (o *AccessRequestConfig) SetEntitlementRequestConfig(v EntitlementRequestCo
 	o.EntitlementRequestConfig = &v
 }
 
+// GetGovGroupVisibilityEnabled returns the GovGroupVisibilityEnabled field value if set, zero value otherwise.
+func (o *AccessRequestConfig) GetGovGroupVisibilityEnabled() bool {
+	if o == nil || IsNil(o.GovGroupVisibilityEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.GovGroupVisibilityEnabled
+}
+
+// GetGovGroupVisibilityEnabledOk returns a tuple with the GovGroupVisibilityEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AccessRequestConfig) GetGovGroupVisibilityEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.GovGroupVisibilityEnabled) {
+		return nil, false
+	}
+	return o.GovGroupVisibilityEnabled, true
+}
+
+// HasGovGroupVisibilityEnabled returns a boolean if a field has been set.
+func (o *AccessRequestConfig) HasGovGroupVisibilityEnabled() bool {
+	if o != nil && !IsNil(o.GovGroupVisibilityEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetGovGroupVisibilityEnabled gets a reference to the given bool and assigns it to the GovGroupVisibilityEnabled field.
+func (o *AccessRequestConfig) SetGovGroupVisibilityEnabled(v bool) {
+	o.GovGroupVisibilityEnabled = &v
+}
+
+// GetFallbackAccessDurationInDays returns the FallbackAccessDurationInDays field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AccessRequestConfig) GetFallbackAccessDurationInDays() int32 {
+	if o == nil || IsNil(o.FallbackAccessDurationInDays.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.FallbackAccessDurationInDays.Get()
+}
+
+// GetFallbackAccessDurationInDaysOk returns a tuple with the FallbackAccessDurationInDays field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AccessRequestConfig) GetFallbackAccessDurationInDaysOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FallbackAccessDurationInDays.Get(), o.FallbackAccessDurationInDays.IsSet()
+}
+
+// HasFallbackAccessDurationInDays returns a boolean if a field has been set.
+func (o *AccessRequestConfig) HasFallbackAccessDurationInDays() bool {
+	if o != nil && o.FallbackAccessDurationInDays.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFallbackAccessDurationInDays gets a reference to the given NullableInt32 and assigns it to the FallbackAccessDurationInDays field.
+func (o *AccessRequestConfig) SetFallbackAccessDurationInDays(v int32) {
+	o.FallbackAccessDurationInDays.Set(&v)
+}
+// SetFallbackAccessDurationInDaysNil sets the value for FallbackAccessDurationInDays to be an explicit nil
+func (o *AccessRequestConfig) SetFallbackAccessDurationInDaysNil() {
+	o.FallbackAccessDurationInDays.Set(nil)
+}
+
+// UnsetFallbackAccessDurationInDays ensures that no value is present for FallbackAccessDurationInDays, not even an explicit nil
+func (o *AccessRequestConfig) UnsetFallbackAccessDurationInDays() {
+	o.FallbackAccessDurationInDays.Unset()
+}
+
 func (o AccessRequestConfig) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -281,6 +363,12 @@ func (o AccessRequestConfig) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.EntitlementRequestConfig) {
 		toSerialize["entitlementRequestConfig"] = o.EntitlementRequestConfig
+	}
+	if !IsNil(o.GovGroupVisibilityEnabled) {
+		toSerialize["govGroupVisibilityEnabled"] = o.GovGroupVisibilityEnabled
+	}
+	if o.FallbackAccessDurationInDays.IsSet() {
+		toSerialize["fallbackAccessDurationInDays"] = o.FallbackAccessDurationInDays.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -310,6 +398,8 @@ func (o *AccessRequestConfig) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "requestOnBehalfOfConfig")
 		delete(additionalProperties, "approvalReminderAndEscalationConfig")
 		delete(additionalProperties, "entitlementRequestConfig")
+		delete(additionalProperties, "govGroupVisibilityEnabled")
+		delete(additionalProperties, "fallbackAccessDurationInDays")
 		o.AdditionalProperties = additionalProperties
 	}
 

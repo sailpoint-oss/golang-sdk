@@ -27,6 +27,8 @@ type RoleMiningPotentialRole struct {
 	Description NullableString `json:"description,omitempty"`
 	// The number of entitlements in a potential role.
 	EntitlementCount *int32 `json:"entitlementCount,omitempty"`
+	// The minimum entitlement popularity (in percent) used for this potential role. Entitlements below this popularity are excluded.
+	ExcludePopularity NullableInt32 `json:"excludePopularity,omitempty"`
 	// The list of entitlement ids to be excluded.
 	ExcludedEntitlements []string `json:"excludedEntitlements,omitempty"`
 	// The freshness of a potential role.
@@ -41,6 +43,8 @@ type RoleMiningPotentialRole struct {
 	IdentityGroupStatus NullableString `json:"identityGroupStatus,omitempty"`
 	// Name of the potential role.
 	Name *string `json:"name,omitempty"`
+	// The layer of the nested Louvain community detection that produced this potential role.
+	NestedLouvainLayer NullableInt32 `json:"nestedLouvainLayer,omitempty"`
 	PotentialRoleRef NullableRoleMiningPotentialRolePotentialRoleRef `json:"potentialRoleRef,omitempty"`
 	ProvisionState *RoleMiningPotentialRoleProvisionState `json:"provisionState,omitempty"`
 	// The quality of a potential role.
@@ -219,6 +223,48 @@ func (o *RoleMiningPotentialRole) HasEntitlementCount() bool {
 // SetEntitlementCount gets a reference to the given int32 and assigns it to the EntitlementCount field.
 func (o *RoleMiningPotentialRole) SetEntitlementCount(v int32) {
 	o.EntitlementCount = &v
+}
+
+// GetExcludePopularity returns the ExcludePopularity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RoleMiningPotentialRole) GetExcludePopularity() int32 {
+	if o == nil || IsNil(o.ExcludePopularity.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.ExcludePopularity.Get()
+}
+
+// GetExcludePopularityOk returns a tuple with the ExcludePopularity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RoleMiningPotentialRole) GetExcludePopularityOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExcludePopularity.Get(), o.ExcludePopularity.IsSet()
+}
+
+// HasExcludePopularity returns a boolean if a field has been set.
+func (o *RoleMiningPotentialRole) HasExcludePopularity() bool {
+	if o != nil && o.ExcludePopularity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExcludePopularity gets a reference to the given NullableInt32 and assigns it to the ExcludePopularity field.
+func (o *RoleMiningPotentialRole) SetExcludePopularity(v int32) {
+	o.ExcludePopularity.Set(&v)
+}
+// SetExcludePopularityNil sets the value for ExcludePopularity to be an explicit nil
+func (o *RoleMiningPotentialRole) SetExcludePopularityNil() {
+	o.ExcludePopularity.Set(nil)
+}
+
+// UnsetExcludePopularity ensures that no value is present for ExcludePopularity, not even an explicit nil
+func (o *RoleMiningPotentialRole) UnsetExcludePopularity() {
+	o.ExcludePopularity.Unset()
 }
 
 // GetExcludedEntitlements returns the ExcludedEntitlements field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -455,6 +501,48 @@ func (o *RoleMiningPotentialRole) HasName() bool {
 // SetName gets a reference to the given string and assigns it to the Name field.
 func (o *RoleMiningPotentialRole) SetName(v string) {
 	o.Name = &v
+}
+
+// GetNestedLouvainLayer returns the NestedLouvainLayer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RoleMiningPotentialRole) GetNestedLouvainLayer() int32 {
+	if o == nil || IsNil(o.NestedLouvainLayer.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.NestedLouvainLayer.Get()
+}
+
+// GetNestedLouvainLayerOk returns a tuple with the NestedLouvainLayer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RoleMiningPotentialRole) GetNestedLouvainLayerOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NestedLouvainLayer.Get(), o.NestedLouvainLayer.IsSet()
+}
+
+// HasNestedLouvainLayer returns a boolean if a field has been set.
+func (o *RoleMiningPotentialRole) HasNestedLouvainLayer() bool {
+	if o != nil && o.NestedLouvainLayer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNestedLouvainLayer gets a reference to the given NullableInt32 and assigns it to the NestedLouvainLayer field.
+func (o *RoleMiningPotentialRole) SetNestedLouvainLayer(v int32) {
+	o.NestedLouvainLayer.Set(&v)
+}
+// SetNestedLouvainLayerNil sets the value for NestedLouvainLayer to be an explicit nil
+func (o *RoleMiningPotentialRole) SetNestedLouvainLayerNil() {
+	o.NestedLouvainLayer.Set(nil)
+}
+
+// UnsetNestedLouvainLayer ensures that no value is present for NestedLouvainLayer, not even an explicit nil
+func (o *RoleMiningPotentialRole) UnsetNestedLouvainLayer() {
+	o.NestedLouvainLayer.Unset()
 }
 
 // GetPotentialRoleRef returns the PotentialRoleRef field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -819,6 +907,9 @@ func (o RoleMiningPotentialRole) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EntitlementCount) {
 		toSerialize["entitlementCount"] = o.EntitlementCount
 	}
+	if o.ExcludePopularity.IsSet() {
+		toSerialize["excludePopularity"] = o.ExcludePopularity.Get()
+	}
 	if o.ExcludedEntitlements != nil {
 		toSerialize["excludedEntitlements"] = o.ExcludedEntitlements
 	}
@@ -839,6 +930,9 @@ func (o RoleMiningPotentialRole) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if o.NestedLouvainLayer.IsSet() {
+		toSerialize["nestedLouvainLayer"] = o.NestedLouvainLayer.Get()
 	}
 	if o.PotentialRoleRef.IsSet() {
 		toSerialize["potentialRoleRef"] = o.PotentialRoleRef.Get()
@@ -896,6 +990,7 @@ func (o *RoleMiningPotentialRole) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "density")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "entitlementCount")
+		delete(additionalProperties, "excludePopularity")
 		delete(additionalProperties, "excludedEntitlements")
 		delete(additionalProperties, "freshness")
 		delete(additionalProperties, "identityCount")
@@ -903,6 +998,7 @@ func (o *RoleMiningPotentialRole) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "identityIds")
 		delete(additionalProperties, "identityGroupStatus")
 		delete(additionalProperties, "name")
+		delete(additionalProperties, "nestedLouvainLayer")
 		delete(additionalProperties, "potentialRoleRef")
 		delete(additionalProperties, "provisionState")
 		delete(additionalProperties, "quality")

@@ -15,8 +15,8 @@ tags: ['SDK', 'Software Development Kit', 'RequestedItemAccountSelections', 'V1R
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Description** | Pointer to **string** | The description for this requested item | [optional] 
-**AccountsSelectionBlocked** | Pointer to **bool** | This field indicates if account selections are not allowed for this requested item. * If true, this field indicates that account selections will not be available for this item and identity combination. In this case, no account selections should be provided in the access request for this item and identity combination, irrespective of whether the identity has single or multiple accounts on a source. * An example is where a user is requesting an access profile that is already assigned to one of their accounts. * For machine identities, this can be true with reason `NO_ACCOUNT_ON_SOURCE` when the machine has no account on a requested source. Empty `sources[].accounts` on the accounts-selection response is valid in that blocked case; submitting empty accounts on create is not valid.  | [optional] [default to false]
+**Description** | Pointer to **NullableString** | The description for this requested item. Null when the item has no description. | [optional] 
+**AccountsSelectionBlockedForItem** | Pointer to **bool** | This field indicates if account selections are not allowed for this requested item. * If true, this field indicates that account selections will not be available for this item and identity combination. In this case, no account selections should be provided in the access request for this item and identity combination, irrespective of whether the identity has single or multiple accounts on a source. * An example is where a user is requesting an access profile that is already assigned to one of their accounts. * For machine identities, this can be true with reason `NO_ACCOUNT_ON_SOURCE` when the machine has no account on a requested source. Empty `sources[].accounts` on the accounts-selection response is valid in that blocked case; submitting empty accounts on create is not valid.  | [optional] [default to false]
 **AccountsSelectionBlockedReason** | Pointer to **NullableString** | If account selections are not allowed for an item, this field will denote the reason. * `ACCESS_PROFILE_ALREADY_ASSIGNED_TO_AN_ACCOUNT` - access profile already assigned on an account. * `NO_ACCOUNT_ON_SOURCE` - no account found on at least one requested source (only for machine identities).  | [optional] 
 **Type** | Pointer to **string** | The type of the item being requested. | [optional] 
 **Id** | Pointer to **string** | The id of the requested item | [optional] 
@@ -67,30 +67,40 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
-### GetAccountsSelectionBlocked
+### SetDescriptionNil
 
-`func (o *RequestedItemAccountSelections) GetAccountsSelectionBlocked() bool`
+`func (o *RequestedItemAccountSelections) SetDescriptionNil(b bool)`
 
-GetAccountsSelectionBlocked returns the AccountsSelectionBlocked field if non-nil, zero value otherwise.
+ SetDescriptionNil sets the value for Description to be an explicit nil
 
-### GetAccountsSelectionBlockedOk
+### UnsetDescription
+`func (o *RequestedItemAccountSelections) UnsetDescription()`
 
-`func (o *RequestedItemAccountSelections) GetAccountsSelectionBlockedOk() (*bool, bool)`
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
+### GetAccountsSelectionBlockedForItem
 
-GetAccountsSelectionBlockedOk returns a tuple with the AccountsSelectionBlocked field if it's non-nil, zero value otherwise
+`func (o *RequestedItemAccountSelections) GetAccountsSelectionBlockedForItem() bool`
+
+GetAccountsSelectionBlockedForItem returns the AccountsSelectionBlockedForItem field if non-nil, zero value otherwise.
+
+### GetAccountsSelectionBlockedForItemOk
+
+`func (o *RequestedItemAccountSelections) GetAccountsSelectionBlockedForItemOk() (*bool, bool)`
+
+GetAccountsSelectionBlockedForItemOk returns a tuple with the AccountsSelectionBlockedForItem field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAccountsSelectionBlocked
+### SetAccountsSelectionBlockedForItem
 
-`func (o *RequestedItemAccountSelections) SetAccountsSelectionBlocked(v bool)`
+`func (o *RequestedItemAccountSelections) SetAccountsSelectionBlockedForItem(v bool)`
 
-SetAccountsSelectionBlocked sets AccountsSelectionBlocked field to given value.
+SetAccountsSelectionBlockedForItem sets AccountsSelectionBlockedForItem field to given value.
 
-### HasAccountsSelectionBlocked
+### HasAccountsSelectionBlockedForItem
 
-`func (o *RequestedItemAccountSelections) HasAccountsSelectionBlocked() bool`
+`func (o *RequestedItemAccountSelections) HasAccountsSelectionBlockedForItem() bool`
 
-HasAccountsSelectionBlocked returns a boolean if a field has been set.
+HasAccountsSelectionBlockedForItem returns a boolean if a field has been set.
 
 ### GetAccountsSelectionBlockedReason
 

@@ -26,7 +26,7 @@ Name | Type | Description | Notes
 **MatchAllAccounts** | Pointer to **bool** | True if the source app match all accounts | [optional] [default to false]
 **AppCenterEnabled** | Pointer to **bool** | True if the app is visible in the request center | [optional] [default to true]
 **AccountSource** | Pointer to [**NullableSourceAppAccountSource**](source-app-account-source) |  | [optional] 
-**Owner** | Pointer to [**NullableBaseReferenceDto**](base-reference-dto) | The owner of source app | [optional] 
+**Owner** | Pointer to [**NullableBaseReferenceDto**](base-reference-dto) |  | [optional] 
 
 ## Methods
 

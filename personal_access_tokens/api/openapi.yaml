@@ -301,23 +301,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not found. No personal access token has this ID. The response
+            has no body.
         "429":
           content:
             application/json:
@@ -725,7 +710,9 @@ components:
         - demo:personal-access-token-scope:second
         accessTokenValiditySeconds: 36900
         name: NodeJS Integration
+        integrationId: integrationId
         id: 86f1dc6fe8f54414950454cbb11278fa
+        sendNotifications: false
         userAwareTokenNeverExpires: false
         expirationDate: 2026-12-31T23:59:59.999Z
       properties:
@@ -736,8 +723,10 @@ components:
           type: string
         name:
           description: The name of the personal access token. Cannot be the same as
-            other personal access tokens owned by a user.
+            other personal access tokens owned by a user. Null for old tokens that
+            were created without a name.
           example: NodeJS Integration
+          nullable: true
           type: string
         scope:
           description: Scopes of the personal  access token.
@@ -797,6 +786,18 @@ components:
             Indicates that the user who created or updated this Personal Access Token is aware of and acknowledges the security implications of creating a token that will never expire. When `true`, this flag confirms that the user understood the security risks associated with non-expiring tokens at the time of creation or update.
             **Security Awareness:** This field serves as a record that the user acknowledged: * Tokens that never expire pose a greater security risk if compromised * Non-expiring tokens should be used only when necessary and with appropriate security measures * Regular rotation and monitoring of non-expiring tokens is recommended
             **Behavior:** * When `true`: Indicates that the user acknowledged they were creating a token that will never expire. When `expirationDate` is `null`, the token will never expire. * When `false`: The token follows normal expiration rules based on the `expirationDate` field and `accessTokenValiditySeconds` setting.
+          example: false
+          type: boolean
+        integrationId:
+          description: ID of the vendor integration that the personal access token
+            belongs to. Null when the token does not belong to a vendor integration.
+          nullable: true
+          type: string
+          example: null
+        sendNotifications:
+          default: false
+          description: "Indicates whether notifications are sent about this personal\
+            \ access token, for example before it expires."
           example: false
           type: boolean
       required:
@@ -962,8 +963,11 @@ components:
         - demo:personal-access-token-scope:second
         accessTokenValiditySeconds: 36900
         name: NodeJS Integration
+        integrationId: integrationId
         id: 86f1dc6fe8f54414950454cbb11278fa
         secret: 1d1bef2b9f426383447f64f69349fc7cac176042578d205c256ba3f37c59adb9
+        sendNotifications: false
+        userAwareTokenNeverExpires: false
         expirationDate: 2018-01-11T18:45:37.098Z
       properties:
         id:
@@ -972,9 +976,11 @@ components:
           example: 86f1dc6fe8f54414950454cbb11278fa
           type: string
         secret:
-          description: The secret of the personal access token (to be used as the
-            password for Basic Auth).
+          description: '**Secret.** The secret of the personal access token (to be
+            used as the password for Basic Auth). The API returns it only in this
+            response. Store it in a safe place.'
           example: 1d1bef2b9f426383447f64f69349fc7cac176042578d205c256ba3f37c59adb9
+          format: password
           type: string
         scope:
           description: Scopes of the personal  access token.
@@ -1014,6 +1020,25 @@ components:
           example: 2018-01-11T18:45:37.098Z
           format: date-time
           type: string
+        userAwareTokenNeverExpires:
+          default: false
+          description: Indicates that the user who created this personal access token
+            acknowledged that the token never expires. `true` when the token was created
+            without an `expirationDate`.
+          example: false
+          type: boolean
+        integrationId:
+          description: ID of the vendor integration that the personal access token
+            belongs to. Null when the token does not belong to a vendor integration.
+          nullable: true
+          type: string
+          example: null
+        sendNotifications:
+          default: false
+          description: "Indicates whether notifications are sent about this personal\
+            \ access token, for example before it expires."
+          example: false
+          type: boolean
       required:
       - accessTokenValiditySeconds
       - created
@@ -1103,11 +1128,16 @@ components:
       type: object
     listPersonalAccessTokensV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listPersonalAccessTokensV1_429_response:
       example:
@@ -1130,6 +1160,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'SodViolationCheck', 'V1SodViolationCh
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RequestId** | **string** | The id of the original request | 
-**Created** | Pointer to **SailPointTime** | The date-time when this request was created. | [optional] [readonly] 
+**Timestamp** | Pointer to **SailPointTime** | The date-time when the service received this violation check request. | [optional] [readonly] 
 
 ## Methods
 
@@ -57,29 +57,29 @@ and a boolean to check if the value has been set.
 SetRequestId sets RequestId field to given value.
 
 
-### GetCreated
+### GetTimestamp
 
-`func (o *SodViolationCheck) GetCreated() SailPointTime`
+`func (o *SodViolationCheck) GetTimestamp() SailPointTime`
 
-GetCreated returns the Created field if non-nil, zero value otherwise.
+GetTimestamp returns the Timestamp field if non-nil, zero value otherwise.
 
-### GetCreatedOk
+### GetTimestampOk
 
-`func (o *SodViolationCheck) GetCreatedOk() (*SailPointTime, bool)`
+`func (o *SodViolationCheck) GetTimestampOk() (*SailPointTime, bool)`
 
-GetCreatedOk returns a tuple with the Created field if it's non-nil, zero value otherwise
+GetTimestampOk returns a tuple with the Timestamp field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetCreated
+### SetTimestamp
 
-`func (o *SodViolationCheck) SetCreated(v SailPointTime)`
+`func (o *SodViolationCheck) SetTimestamp(v SailPointTime)`
 
-SetCreated sets Created field to given value.
+SetTimestamp sets Timestamp field to given value.
 
-### HasCreated
+### HasTimestamp
 
-`func (o *SodViolationCheck) HasCreated() bool`
+`func (o *SodViolationCheck) HasTimestamp() bool`
 
-HasCreated returns a boolean if a field has been set.
+HasTimestamp returns a boolean if a field has been set.
 
 

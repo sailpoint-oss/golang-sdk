@@ -40,15 +40,17 @@ type UserLevelSummaryDTO struct {
 	TranslatedGrant NullableString `json:"translatedGrant,omitempty"`
 	// The translated remove message for the UserLevel.
 	TranslatedRemove NullableString `json:"translatedRemove,omitempty"`
-	Owner *PublicIdentity `json:"owner,omitempty"`
+	Owner NullableOwnerReference `json:"owner,omitempty"`
 	// The status of the UserLevel.
 	Status *string `json:"status,omitempty"`
 	// The creation timestamp of the UserLevel.
 	Created *SailPointTime `json:"created,omitempty"`
 	// The last modification timestamp of the UserLevel.
 	Modified *SailPointTime `json:"modified,omitempty"`
-	// The count of associated identities for the UserLevel.
-	AssociatedIdentitiesCount NullableInt32 `json:"associatedIdentitiesCount,omitempty"`
+	// The number of identities that have the UserLevel.
+	IdentityCount NullableInt32 `json:"identityCount,omitempty"`
+	// The translated description of the UserLevel.
+	TranslatedDescription NullableString `json:"translatedDescription,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -449,36 +451,46 @@ func (o *UserLevelSummaryDTO) UnsetTranslatedRemove() {
 	o.TranslatedRemove.Unset()
 }
 
-// GetOwner returns the Owner field value if set, zero value otherwise.
-func (o *UserLevelSummaryDTO) GetOwner() PublicIdentity {
-	if o == nil || IsNil(o.Owner) {
-		var ret PublicIdentity
+// GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UserLevelSummaryDTO) GetOwner() OwnerReference {
+	if o == nil || IsNil(o.Owner.Get()) {
+		var ret OwnerReference
 		return ret
 	}
-	return *o.Owner
+	return *o.Owner.Get()
 }
 
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UserLevelSummaryDTO) GetOwnerOk() (*PublicIdentity, bool) {
-	if o == nil || IsNil(o.Owner) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UserLevelSummaryDTO) GetOwnerOk() (*OwnerReference, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Owner, true
+	return o.Owner.Get(), o.Owner.IsSet()
 }
 
 // HasOwner returns a boolean if a field has been set.
 func (o *UserLevelSummaryDTO) HasOwner() bool {
-	if o != nil && !IsNil(o.Owner) {
+	if o != nil && o.Owner.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOwner gets a reference to the given PublicIdentity and assigns it to the Owner field.
-func (o *UserLevelSummaryDTO) SetOwner(v PublicIdentity) {
-	o.Owner = &v
+// SetOwner gets a reference to the given NullableOwnerReference and assigns it to the Owner field.
+func (o *UserLevelSummaryDTO) SetOwner(v OwnerReference) {
+	o.Owner.Set(&v)
+}
+// SetOwnerNil sets the value for Owner to be an explicit nil
+func (o *UserLevelSummaryDTO) SetOwnerNil() {
+	o.Owner.Set(nil)
+}
+
+// UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+func (o *UserLevelSummaryDTO) UnsetOwner() {
+	o.Owner.Unset()
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -577,46 +589,88 @@ func (o *UserLevelSummaryDTO) SetModified(v SailPointTime) {
 	o.Modified = &v
 }
 
-// GetAssociatedIdentitiesCount returns the AssociatedIdentitiesCount field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UserLevelSummaryDTO) GetAssociatedIdentitiesCount() int32 {
-	if o == nil || IsNil(o.AssociatedIdentitiesCount.Get()) {
+// GetIdentityCount returns the IdentityCount field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UserLevelSummaryDTO) GetIdentityCount() int32 {
+	if o == nil || IsNil(o.IdentityCount.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.AssociatedIdentitiesCount.Get()
+	return *o.IdentityCount.Get()
 }
 
-// GetAssociatedIdentitiesCountOk returns a tuple with the AssociatedIdentitiesCount field value if set, nil otherwise
+// GetIdentityCountOk returns a tuple with the IdentityCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UserLevelSummaryDTO) GetAssociatedIdentitiesCountOk() (*int32, bool) {
+func (o *UserLevelSummaryDTO) GetIdentityCountOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.AssociatedIdentitiesCount.Get(), o.AssociatedIdentitiesCount.IsSet()
+	return o.IdentityCount.Get(), o.IdentityCount.IsSet()
 }
 
-// HasAssociatedIdentitiesCount returns a boolean if a field has been set.
-func (o *UserLevelSummaryDTO) HasAssociatedIdentitiesCount() bool {
-	if o != nil && o.AssociatedIdentitiesCount.IsSet() {
+// HasIdentityCount returns a boolean if a field has been set.
+func (o *UserLevelSummaryDTO) HasIdentityCount() bool {
+	if o != nil && o.IdentityCount.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAssociatedIdentitiesCount gets a reference to the given NullableInt32 and assigns it to the AssociatedIdentitiesCount field.
-func (o *UserLevelSummaryDTO) SetAssociatedIdentitiesCount(v int32) {
-	o.AssociatedIdentitiesCount.Set(&v)
+// SetIdentityCount gets a reference to the given NullableInt32 and assigns it to the IdentityCount field.
+func (o *UserLevelSummaryDTO) SetIdentityCount(v int32) {
+	o.IdentityCount.Set(&v)
 }
-// SetAssociatedIdentitiesCountNil sets the value for AssociatedIdentitiesCount to be an explicit nil
-func (o *UserLevelSummaryDTO) SetAssociatedIdentitiesCountNil() {
-	o.AssociatedIdentitiesCount.Set(nil)
+// SetIdentityCountNil sets the value for IdentityCount to be an explicit nil
+func (o *UserLevelSummaryDTO) SetIdentityCountNil() {
+	o.IdentityCount.Set(nil)
 }
 
-// UnsetAssociatedIdentitiesCount ensures that no value is present for AssociatedIdentitiesCount, not even an explicit nil
-func (o *UserLevelSummaryDTO) UnsetAssociatedIdentitiesCount() {
-	o.AssociatedIdentitiesCount.Unset()
+// UnsetIdentityCount ensures that no value is present for IdentityCount, not even an explicit nil
+func (o *UserLevelSummaryDTO) UnsetIdentityCount() {
+	o.IdentityCount.Unset()
+}
+
+// GetTranslatedDescription returns the TranslatedDescription field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *UserLevelSummaryDTO) GetTranslatedDescription() string {
+	if o == nil || IsNil(o.TranslatedDescription.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.TranslatedDescription.Get()
+}
+
+// GetTranslatedDescriptionOk returns a tuple with the TranslatedDescription field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *UserLevelSummaryDTO) GetTranslatedDescriptionOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TranslatedDescription.Get(), o.TranslatedDescription.IsSet()
+}
+
+// HasTranslatedDescription returns a boolean if a field has been set.
+func (o *UserLevelSummaryDTO) HasTranslatedDescription() bool {
+	if o != nil && o.TranslatedDescription.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTranslatedDescription gets a reference to the given NullableString and assigns it to the TranslatedDescription field.
+func (o *UserLevelSummaryDTO) SetTranslatedDescription(v string) {
+	o.TranslatedDescription.Set(&v)
+}
+// SetTranslatedDescriptionNil sets the value for TranslatedDescription to be an explicit nil
+func (o *UserLevelSummaryDTO) SetTranslatedDescriptionNil() {
+	o.TranslatedDescription.Set(nil)
+}
+
+// UnsetTranslatedDescription ensures that no value is present for TranslatedDescription, not even an explicit nil
+func (o *UserLevelSummaryDTO) UnsetTranslatedDescription() {
+	o.TranslatedDescription.Unset()
 }
 
 func (o UserLevelSummaryDTO) MarshalJSON() ([]byte, error) {
@@ -659,8 +713,8 @@ func (o UserLevelSummaryDTO) ToMap() (map[string]interface{}, error) {
 	if o.TranslatedRemove.IsSet() {
 		toSerialize["translatedRemove"] = o.TranslatedRemove.Get()
 	}
-	if !IsNil(o.Owner) {
-		toSerialize["owner"] = o.Owner
+	if o.Owner.IsSet() {
+		toSerialize["owner"] = o.Owner.Get()
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
@@ -671,8 +725,11 @@ func (o UserLevelSummaryDTO) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Modified) {
 		toSerialize["modified"] = o.Modified
 	}
-	if o.AssociatedIdentitiesCount.IsSet() {
-		toSerialize["associatedIdentitiesCount"] = o.AssociatedIdentitiesCount.Get()
+	if o.IdentityCount.IsSet() {
+		toSerialize["identityCount"] = o.IdentityCount.Get()
+	}
+	if o.TranslatedDescription.IsSet() {
+		toSerialize["translatedDescription"] = o.TranslatedDescription.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -710,7 +767,8 @@ func (o *UserLevelSummaryDTO) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "created")
 		delete(additionalProperties, "modified")
-		delete(additionalProperties, "associatedIdentitiesCount")
+		delete(additionalProperties, "identityCount")
+		delete(additionalProperties, "translatedDescription")
 		o.AdditionalProperties = additionalProperties
 	}
 

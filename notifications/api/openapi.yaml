@@ -150,23 +150,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not found - no template exists for the key and medium. The
+            response has no body.
         "429":
           content:
             application/json:
@@ -653,12 +638,12 @@ paths:
               $ref: '#/components/schemas/TemplateDto'
         required: true
       responses:
-        "200":
+        "201":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/TemplateDto'
-          description: A template object for your site
+          description: The custom template that was created
         "400":
           content:
             application/json:
@@ -776,6 +761,9 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          description: Not found - no template exists with this ID. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -2182,7 +2170,6 @@ components:
             Example value demonstrating the format and usage. For type "function", often a Velocity-style call (e.g. $__esc.html($value)).
             Can be a string, number, boolean, object, array, or null when no example is defined.
           example: John Doe
-          nullable: true
       title: Template Variable
       type: object
     TemplateVariablesDto:
@@ -2491,7 +2478,8 @@ components:
         notificationType: notificationType
         title: title
         key: key
-        messageJSON: messageJSON
+        messageJson: "{\"type\": \"AdaptiveCard\", \"body\": [{\"type\": \"TextBlock\"\
+          , \"text\": \"**Request submitted**\"}]}"
       nullable: true
       properties:
         key:
@@ -2506,8 +2494,10 @@ components:
           description: The main text content of the Teams message
           example: You have a new approval request
           type: string
-        messageJSON:
-          description: JSON string of the Teams adaptive card
+        messageJson:
+          description: JSON string (a Velocity template) of the Teams adaptive card
+          example: "{\"type\": \"AdaptiveCard\", \"body\": [{\"type\": \"TextBlock\"\
+            , \"text\": \"**Request submitted**\"}]}"
           nullable: true
           type: string
         isSubscription:
@@ -2539,6 +2529,8 @@ components:
       type: object
     TemplateDtoDefault:
       example:
+        inboxTemplate:
+          key: ""
         slackTemplate:
           isSubscription: false
           attachments: "[]"
@@ -2581,7 +2573,8 @@ components:
           notificationType: notificationType
           title: title
           key: key
-          messageJSON: messageJSON
+          messageJson: "{\"type\": \"AdaptiveCard\", \"body\": [{\"type\": \"TextBlock\"\
+            , \"text\": \"**Request submitted**\"}]}"
         subject: "You have $numberOfPendingTasks $taskTasks to complete in ${__global.productName}."
         description: Daily digest - sent if number of outstanding tasks for task owner
           > 0
@@ -2657,10 +2650,19 @@ components:
           $ref: '#/components/schemas/TemplateSlack'
         teamsTemplate:
           $ref: '#/components/schemas/TemplateTeams'
+        inboxTemplate:
+          additionalProperties: true
+          description: "The in-app inbox version of the template, for the INBOX medium.\
+            \ It is null for templates that have no inbox version."
+          nullable: true
+          type: object
+          example: null
       title: Template Dto Default
       type: object
     TemplateDto:
       example:
+        inboxTemplate:
+          key: ""
         slackTemplate:
           isSubscription: false
           attachments: "[]"
@@ -2703,7 +2705,8 @@ components:
           notificationType: notificationType
           title: title
           key: key
-          messageJSON: messageJSON
+          messageJson: "{\"type\": \"AdaptiveCard\", \"body\": [{\"type\": \"TextBlock\"\
+            , \"text\": \"**Request submitted**\"}]}"
         subject: "You have $numberOfPendingTasks $taskTasks to complete in ${__global.productName}."
         created: 2020-01-01T00:00:00Z
         description: Daily digest - sent if number of outstanding tasks for task owner
@@ -2792,6 +2795,13 @@ components:
           $ref: '#/components/schemas/TemplateDto_slackTemplate'
         teamsTemplate:
           $ref: '#/components/schemas/TemplateDto_teamsTemplate'
+        inboxTemplate:
+          additionalProperties: true
+          description: "The in-app inbox version of the template, for the INBOX medium.\
+            \ It is null for templates that have no inbox version."
+          nullable: true
+          type: object
+          example: null
       required:
       - key
       - locale
@@ -2932,6 +2942,7 @@ components:
         - type: ORG_ADMINS
         mediums:
         - EMAIL
+        value: value
         key: cloud_manual_work_item_summary
       properties:
         key:
@@ -2952,8 +2963,15 @@ components:
           description: Modified date of preference.
           example: 2020-05-15T14:37:06.909Z
           format: date-time
+          nullable: true
           readOnly: true
           type: string
+        value:
+          description: Returned by the set preferences endpoint. It is null.
+          nullable: true
+          readOnly: true
+          type: string
+          example: null
         ccList:
           description: Optional CC recipients for email notifications for this key.
             Requires EMAIL to be included in `mediums`. Maximum of five entries. The
@@ -2966,6 +2984,7 @@ components:
           items:
             $ref: '#/components/schemas/CcBccPreferenceEntry'
           maxItems: 5
+          nullable: true
           type: array
         bccList:
           description: Optional BCC recipients for email notifications for this key.
@@ -2977,6 +2996,7 @@ components:
           items:
             $ref: '#/components/schemas/CcBccPreferenceEntry'
           maxItems: 5
+          nullable: true
           type: array
       title: Preferences Dto
       type: object
@@ -3182,11 +3202,16 @@ components:
       type: object
     getNotificationTemplateVariablesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getNotificationTemplateVariablesV1_429_response:
       example:
@@ -3317,4 +3342,5 @@ components:
         notificationType: notificationType
         title: title
         key: key
-        messageJSON: messageJSON
+        messageJson: "{\"type\": \"AdaptiveCard\", \"body\": [{\"type\": \"TextBlock\"\
+          , \"text\": \"**Request submitted**\"}]}"

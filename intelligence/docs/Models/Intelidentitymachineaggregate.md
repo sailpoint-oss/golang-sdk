@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **Capabilities** | [**Intelnhicapabilities**](intelnhicapabilities) |  | 
 **Risk** | Pointer to [**NullableIntelnhirisk**](intelnhirisk) |  | [optional] 
 **RiskSignals** | [**Intelnhirisksignals**](intelnhirisksignals) |  | 
+**ChangeHistory** | [**Intelnhichangehistory**](intelnhichangehistory) |  | 
 **NativeIdentity** | **string** | Native identifier on the source system. | 
 **DatasetId** | Pointer to **NullableString** | Dataset identifier from upstream machine-identity services when present. | [optional] 
 **Source** | Pointer to [**NullableIntelmachinesourcewire**](intelmachinesourcewire) | Source metadata for the machine identity when present upstream. | [optional] 
@@ -43,7 +44,7 @@ Name | Type | Description | Notes
 
 ### NewIntelidentitymachineaggregate
 
-`func NewIntelidentitymachineaggregate(id string, type_ string, accounts Intelmachineaccountsslice, capabilities Intelnhicapabilities, riskSignals Intelnhirisksignals, nativeIdentity string, owners Intelmachineidentityowners, attributes map[string]interface{}, derived Intelmachinederived, ) *Intelidentitymachineaggregate`
+`func NewIntelidentitymachineaggregate(id string, type_ string, accounts Intelmachineaccountsslice, capabilities Intelnhicapabilities, riskSignals Intelnhirisksignals, changeHistory Intelnhichangehistory, nativeIdentity string, owners Intelmachineidentityowners, attributes map[string]interface{}, derived Intelmachinederived, ) *Intelidentitymachineaggregate`
 
 NewIntelidentitymachineaggregate instantiates a new Intelidentitymachineaggregate object
 This constructor will assign default values to properties that have it defined,
@@ -386,6 +387,26 @@ and a boolean to check if the value has been set.
 `func (o *Intelidentitymachineaggregate) SetRiskSignals(v Intelnhirisksignals)`
 
 SetRiskSignals sets RiskSignals field to given value.
+
+
+### GetChangeHistory
+
+`func (o *Intelidentitymachineaggregate) GetChangeHistory() Intelnhichangehistory`
+
+GetChangeHistory returns the ChangeHistory field if non-nil, zero value otherwise.
+
+### GetChangeHistoryOk
+
+`func (o *Intelidentitymachineaggregate) GetChangeHistoryOk() (*Intelnhichangehistory, bool)`
+
+GetChangeHistoryOk returns a tuple with the ChangeHistory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChangeHistory
+
+`func (o *Intelidentitymachineaggregate) SetChangeHistory(v Intelnhichangehistory)`
+
+SetChangeHistory sets ChangeHistory field to given value.
 
 
 ### GetNativeIdentity

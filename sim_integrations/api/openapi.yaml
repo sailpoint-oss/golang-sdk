@@ -292,7 +292,11 @@ paths:
         content:
           application/json-patch+json:
             schema:
-              $ref: '#/components/schemas/JsonPatch'
+              description: "The JSON Patch operations, as defined by [RFC 6902 - JSON\
+                \ Patch](https://tools.ietf.org/html/rfc6902)."
+              items:
+                $ref: '#/components/schemas/JsonPatchOperation'
+              type: array
         description: The JsonPatch object that describes the changes of SIM
         required: true
       responses:
@@ -534,7 +538,11 @@ paths:
         content:
           application/json-patch+json:
             schema:
-              $ref: '#/components/schemas/JsonPatch'
+              description: "The JSON Patch operations, as defined by [RFC 6902 - JSON\
+                \ Patch](https://tools.ietf.org/html/rfc6902)."
+              items:
+                $ref: '#/components/schemas/JsonPatchOperation'
+              type: array
         description: The JsonPatch object that describes the changes of SIM beforeProvisioningRule.
         required: true
       responses:
@@ -1435,31 +1443,18 @@ components:
       - path
       title: Json Patch Operation
       type: object
-    JsonPatch:
-      description: "A JSONPatch document as defined by [RFC 6902 - JSON Patch](https://tools.ietf.org/html/rfc6902)"
-      example:
-        operations:
-        - op: replace
-          path: /description
-          value: New description
-        - op: replace
-          path: /description
-          value: New description
-      properties:
-        operations:
-          description: Operations to be applied
-          items:
-            $ref: '#/components/schemas/JsonPatchOperation'
-          type: array
-      title: Json Patch
-      type: object
     getSIMIntegrationV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getSIMIntegrationV1_429_response:
       example:
@@ -1541,6 +1536,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

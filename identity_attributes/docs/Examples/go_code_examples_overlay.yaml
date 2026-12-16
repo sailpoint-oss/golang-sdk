@@ -71,7 +71,7 @@
           }
         }
 - path: /identity-attributes/v1/bulk-delete
-  method: Delete
+  method: Post
   xCodeSample:
     - lang: Go
       label: SDK_tools/sdk/go/identityattributes/methods/identity-attributes#delete-identity-attributes-in-bulk-v1
@@ -89,7 +89,8 @@
 
         func main() {
            identityattributenamesJson := []byte(`{
-          "ids" : [ "name", "displayName" ]
+          "ids" : [ "name", "displayName" ],
+          "ensureNotUsedInCorrelation" : false
         }`) // IdentityAttributeNames | 
 
           

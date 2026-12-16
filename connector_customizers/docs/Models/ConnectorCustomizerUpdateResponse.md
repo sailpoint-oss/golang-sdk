@@ -17,10 +17,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | the ID of connector customizer. | [optional] 
 **Name** | Pointer to **string** | name of the connector customizer. | [optional] 
-**TenantID** | Pointer to **string** | Connector customizer tenant id. | [optional] 
+**TenantId** | Pointer to **string** | Connector customizer tenant id. | [optional] 
 **Created** | Pointer to **SailPointTime** | Date-time when the connector customizer was created. | [optional] 
-**ImageVersion** | Pointer to **int64** | Connector customizer image version. | [optional] 
-**ImageID** | Pointer to **string** | Connector customizer image id. | [optional] 
+**ImageVersion** | Pointer to **int64** | Connector customizer image version. Omitted when the customizer has no version yet. | [optional] 
+**ImageId** | Pointer to **string** | Connector customizer image ID. Omitted when the customizer has no version yet. | [optional] 
 
 ## Methods
 
@@ -91,30 +91,30 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
-### GetTenantID
+### GetTenantId
 
-`func (o *ConnectorCustomizerUpdateResponse) GetTenantID() string`
+`func (o *ConnectorCustomizerUpdateResponse) GetTenantId() string`
 
-GetTenantID returns the TenantID field if non-nil, zero value otherwise.
+GetTenantId returns the TenantId field if non-nil, zero value otherwise.
 
-### GetTenantIDOk
+### GetTenantIdOk
 
-`func (o *ConnectorCustomizerUpdateResponse) GetTenantIDOk() (*string, bool)`
+`func (o *ConnectorCustomizerUpdateResponse) GetTenantIdOk() (*string, bool)`
 
-GetTenantIDOk returns a tuple with the TenantID field if it's non-nil, zero value otherwise
+GetTenantIdOk returns a tuple with the TenantId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTenantID
+### SetTenantId
 
-`func (o *ConnectorCustomizerUpdateResponse) SetTenantID(v string)`
+`func (o *ConnectorCustomizerUpdateResponse) SetTenantId(v string)`
 
-SetTenantID sets TenantID field to given value.
+SetTenantId sets TenantId field to given value.
 
-### HasTenantID
+### HasTenantId
 
-`func (o *ConnectorCustomizerUpdateResponse) HasTenantID() bool`
+`func (o *ConnectorCustomizerUpdateResponse) HasTenantId() bool`
 
-HasTenantID returns a boolean if a field has been set.
+HasTenantId returns a boolean if a field has been set.
 
 ### GetCreated
 
@@ -166,29 +166,29 @@ SetImageVersion sets ImageVersion field to given value.
 
 HasImageVersion returns a boolean if a field has been set.
 
-### GetImageID
+### GetImageId
 
-`func (o *ConnectorCustomizerUpdateResponse) GetImageID() string`
+`func (o *ConnectorCustomizerUpdateResponse) GetImageId() string`
 
-GetImageID returns the ImageID field if non-nil, zero value otherwise.
+GetImageId returns the ImageId field if non-nil, zero value otherwise.
 
-### GetImageIDOk
+### GetImageIdOk
 
-`func (o *ConnectorCustomizerUpdateResponse) GetImageIDOk() (*string, bool)`
+`func (o *ConnectorCustomizerUpdateResponse) GetImageIdOk() (*string, bool)`
 
-GetImageIDOk returns a tuple with the ImageID field if it's non-nil, zero value otherwise
+GetImageIdOk returns a tuple with the ImageId field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetImageID
+### SetImageId
 
-`func (o *ConnectorCustomizerUpdateResponse) SetImageID(v string)`
+`func (o *ConnectorCustomizerUpdateResponse) SetImageId(v string)`
 
-SetImageID sets ImageID field to given value.
+SetImageId sets ImageId field to given value.
 
-### HasImageID
+### HasImageId
 
-`func (o *ConnectorCustomizerUpdateResponse) HasImageID() bool`
+`func (o *ConnectorCustomizerUpdateResponse) HasImageId() bool`
 
-HasImageID returns a boolean if a field has been set.
+HasImageId returns a boolean if a field has been set.
 
 

@@ -28,7 +28,7 @@ type RequestabilityForRole struct {
 	// Indicates whether the requester of the containing object must provide access end date.
 	RequireEndDate *bool `json:"requireEndDate,omitempty"`
 	MaxPermittedAccessDuration NullableAccessDuration `json:"maxPermittedAccessDuration,omitempty"`
-	// List describing the steps in approving the request
+	// List describing the steps in approving the request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.
 	ApprovalSchemes []ApprovalSchemeForRole `json:"approvalSchemes,omitempty"`
 	DimensionSchema *DimensionSchema `json:"dimensionSchema,omitempty"`
 	// The ID of the form definition used for the access request. If specified, the form is presented to the requester during the access request process.
@@ -271,9 +271,9 @@ func (o *RequestabilityForRole) UnsetMaxPermittedAccessDuration() {
 	o.MaxPermittedAccessDuration.Unset()
 }
 
-// GetApprovalSchemes returns the ApprovalSchemes field value if set, zero value otherwise.
+// GetApprovalSchemes returns the ApprovalSchemes field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RequestabilityForRole) GetApprovalSchemes() []ApprovalSchemeForRole {
-	if o == nil || IsNil(o.ApprovalSchemes) {
+	if o == nil {
 		var ret []ApprovalSchemeForRole
 		return ret
 	}
@@ -282,6 +282,7 @@ func (o *RequestabilityForRole) GetApprovalSchemes() []ApprovalSchemeForRole {
 
 // GetApprovalSchemesOk returns a tuple with the ApprovalSchemes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RequestabilityForRole) GetApprovalSchemesOk() ([]ApprovalSchemeForRole, bool) {
 	if o == nil || IsNil(o.ApprovalSchemes) {
 		return nil, false
@@ -402,7 +403,7 @@ func (o RequestabilityForRole) ToMap() (map[string]interface{}, error) {
 	if o.MaxPermittedAccessDuration.IsSet() {
 		toSerialize["maxPermittedAccessDuration"] = o.MaxPermittedAccessDuration.Get()
 	}
-	if !IsNil(o.ApprovalSchemes) {
+	if o.ApprovalSchemes != nil {
 		toSerialize["approvalSchemes"] = o.ApprovalSchemes
 	}
 	if !IsNil(o.DimensionSchema) {

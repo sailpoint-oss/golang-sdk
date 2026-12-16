@@ -23,7 +23,7 @@ type RevocabilityForRole struct {
 	CommentsRequired NullableBool `json:"commentsRequired,omitempty"`
 	// Whether an approver must provide comments when denying the request
 	DenialCommentsRequired NullableBool `json:"denialCommentsRequired,omitempty"`
-	// List describing the steps in approving the revocation request
+	// List describing the steps in approving the revocation request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes.
 	ApprovalSchemes []ApprovalSchemeForRole `json:"approvalSchemes,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -139,9 +139,9 @@ func (o *RevocabilityForRole) UnsetDenialCommentsRequired() {
 	o.DenialCommentsRequired.Unset()
 }
 
-// GetApprovalSchemes returns the ApprovalSchemes field value if set, zero value otherwise.
+// GetApprovalSchemes returns the ApprovalSchemes field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RevocabilityForRole) GetApprovalSchemes() []ApprovalSchemeForRole {
-	if o == nil || IsNil(o.ApprovalSchemes) {
+	if o == nil {
 		var ret []ApprovalSchemeForRole
 		return ret
 	}
@@ -150,6 +150,7 @@ func (o *RevocabilityForRole) GetApprovalSchemes() []ApprovalSchemeForRole {
 
 // GetApprovalSchemesOk returns a tuple with the ApprovalSchemes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RevocabilityForRole) GetApprovalSchemesOk() ([]ApprovalSchemeForRole, bool) {
 	if o == nil || IsNil(o.ApprovalSchemes) {
 		return nil, false
@@ -187,7 +188,7 @@ func (o RevocabilityForRole) ToMap() (map[string]interface{}, error) {
 	if o.DenialCommentsRequired.IsSet() {
 		toSerialize["denialCommentsRequired"] = o.DenialCommentsRequired.Get()
 	}
-	if !IsNil(o.ApprovalSchemes) {
+	if o.ApprovalSchemes != nil {
 		toSerialize["approvalSchemes"] = o.ApprovalSchemes
 	}
 

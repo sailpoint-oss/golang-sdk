@@ -19,8 +19,8 @@ var _ MappedNullable = &MachineSubtypeApprovalConfig{}
 
 // MachineSubtypeApprovalConfig struct for MachineSubtypeApprovalConfig
 type MachineSubtypeApprovalConfig struct {
-	// Comma separated string of approvers.  Following are the options for approver types: manager, sourceOwner, accountOwner, workgroup:[workgroupId] (Governance group).  Approval request will be assigned based on the order of the approvers passed.  Multiple workgroups(governance groups) can be selected as an approver.  >**Note:** accountOwner approver type is only for machine account delete approval settings.
-	Approvers *string `json:"approvers,omitempty"`
+	// Comma separated string of approvers. Null when no approvers are set.  Following are the options for approver types: manager, sourceOwner, accountOwner, workgroup:[workgroupId] (Governance group).  Approval request will be assigned based on the order of the approvers passed.  Multiple workgroups(governance groups) can be selected as an approver.  >**Note:** accountOwner approver type is only for machine account delete approval settings.
+	Approvers NullableString `json:"approvers,omitempty"`
 	// Comment configurations for the approval request.  Following are the options for comments: ALL, OFF, APPROVAL, REJECT.
 	Comments *string `json:"comments,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -45,36 +45,46 @@ func NewMachineSubtypeApprovalConfigWithDefaults() *MachineSubtypeApprovalConfig
 	return &this
 }
 
-// GetApprovers returns the Approvers field value if set, zero value otherwise.
+// GetApprovers returns the Approvers field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineSubtypeApprovalConfig) GetApprovers() string {
-	if o == nil || IsNil(o.Approvers) {
+	if o == nil || IsNil(o.Approvers.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Approvers
+	return *o.Approvers.Get()
 }
 
 // GetApproversOk returns a tuple with the Approvers field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineSubtypeApprovalConfig) GetApproversOk() (*string, bool) {
-	if o == nil || IsNil(o.Approvers) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Approvers, true
+	return o.Approvers.Get(), o.Approvers.IsSet()
 }
 
 // HasApprovers returns a boolean if a field has been set.
 func (o *MachineSubtypeApprovalConfig) HasApprovers() bool {
-	if o != nil && !IsNil(o.Approvers) {
+	if o != nil && o.Approvers.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetApprovers gets a reference to the given string and assigns it to the Approvers field.
+// SetApprovers gets a reference to the given NullableString and assigns it to the Approvers field.
 func (o *MachineSubtypeApprovalConfig) SetApprovers(v string) {
-	o.Approvers = &v
+	o.Approvers.Set(&v)
+}
+// SetApproversNil sets the value for Approvers to be an explicit nil
+func (o *MachineSubtypeApprovalConfig) SetApproversNil() {
+	o.Approvers.Set(nil)
+}
+
+// UnsetApprovers ensures that no value is present for Approvers, not even an explicit nil
+func (o *MachineSubtypeApprovalConfig) UnsetApprovers() {
+	o.Approvers.Unset()
 }
 
 // GetComments returns the Comments field value if set, zero value otherwise.
@@ -119,8 +129,8 @@ func (o MachineSubtypeApprovalConfig) MarshalJSON() ([]byte, error) {
 
 func (o MachineSubtypeApprovalConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Approvers) {
-		toSerialize["approvers"] = o.Approvers
+	if o.Approvers.IsSet() {
+		toSerialize["approvers"] = o.Approvers.Get()
 	}
 	if !IsNil(o.Comments) {
 		toSerialize["comments"] = o.Comments

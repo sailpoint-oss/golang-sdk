@@ -19,16 +19,16 @@ var _ MappedNullable = &MachineIdentityDailyCountMetric{}
 
 // MachineIdentityDailyCountMetric Counts for one entity type and subtype on a single day.
 type MachineIdentityDailyCountMetric struct {
-	// Entity type the counts apply to.
+	// Entity type the counts apply to. `credential_secret` metrics come from Entro and are returned only when Entro credential counts are enabled for the tenant.
 	EntityType *string `json:"entityType,omitempty"`
 	// Subtype the counts apply to. `UNKNOWN` is used for entities that have no subtype.
 	SubType *string `json:"subType,omitempty"`
 	// Number of entities of this type and subtype that existed on the day.
 	TotalCount *int64 `json:"totalCount,omitempty"`
-	// Number of entities of this type and subtype created on the day.
-	CreatedCount *int64 `json:"createdCount,omitempty"`
-	// Number of entities of this type and subtype created in the 30 days ending on the day.
-	CreatedCount30d *int64 `json:"createdCount30d,omitempty"`
+	// Number of entities of this type and subtype created on the day. Null when the source does not report creations, for example for `credential_secret`.
+	CreatedCount NullableInt64 `json:"createdCount,omitempty"`
+	// Number of entities of this type and subtype created in the 30 days ending on the day. Null when the source does not report creations, for example for `credential_secret`.
+	CreatedCount30d NullableInt64 `json:"createdCount30d,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -147,68 +147,88 @@ func (o *MachineIdentityDailyCountMetric) SetTotalCount(v int64) {
 	o.TotalCount = &v
 }
 
-// GetCreatedCount returns the CreatedCount field value if set, zero value otherwise.
+// GetCreatedCount returns the CreatedCount field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentityDailyCountMetric) GetCreatedCount() int64 {
-	if o == nil || IsNil(o.CreatedCount) {
+	if o == nil || IsNil(o.CreatedCount.Get()) {
 		var ret int64
 		return ret
 	}
-	return *o.CreatedCount
+	return *o.CreatedCount.Get()
 }
 
 // GetCreatedCountOk returns a tuple with the CreatedCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentityDailyCountMetric) GetCreatedCountOk() (*int64, bool) {
-	if o == nil || IsNil(o.CreatedCount) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CreatedCount, true
+	return o.CreatedCount.Get(), o.CreatedCount.IsSet()
 }
 
 // HasCreatedCount returns a boolean if a field has been set.
 func (o *MachineIdentityDailyCountMetric) HasCreatedCount() bool {
-	if o != nil && !IsNil(o.CreatedCount) {
+	if o != nil && o.CreatedCount.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCreatedCount gets a reference to the given int64 and assigns it to the CreatedCount field.
+// SetCreatedCount gets a reference to the given NullableInt64 and assigns it to the CreatedCount field.
 func (o *MachineIdentityDailyCountMetric) SetCreatedCount(v int64) {
-	o.CreatedCount = &v
+	o.CreatedCount.Set(&v)
+}
+// SetCreatedCountNil sets the value for CreatedCount to be an explicit nil
+func (o *MachineIdentityDailyCountMetric) SetCreatedCountNil() {
+	o.CreatedCount.Set(nil)
 }
 
-// GetCreatedCount30d returns the CreatedCount30d field value if set, zero value otherwise.
+// UnsetCreatedCount ensures that no value is present for CreatedCount, not even an explicit nil
+func (o *MachineIdentityDailyCountMetric) UnsetCreatedCount() {
+	o.CreatedCount.Unset()
+}
+
+// GetCreatedCount30d returns the CreatedCount30d field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentityDailyCountMetric) GetCreatedCount30d() int64 {
-	if o == nil || IsNil(o.CreatedCount30d) {
+	if o == nil || IsNil(o.CreatedCount30d.Get()) {
 		var ret int64
 		return ret
 	}
-	return *o.CreatedCount30d
+	return *o.CreatedCount30d.Get()
 }
 
 // GetCreatedCount30dOk returns a tuple with the CreatedCount30d field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentityDailyCountMetric) GetCreatedCount30dOk() (*int64, bool) {
-	if o == nil || IsNil(o.CreatedCount30d) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CreatedCount30d, true
+	return o.CreatedCount30d.Get(), o.CreatedCount30d.IsSet()
 }
 
 // HasCreatedCount30d returns a boolean if a field has been set.
 func (o *MachineIdentityDailyCountMetric) HasCreatedCount30d() bool {
-	if o != nil && !IsNil(o.CreatedCount30d) {
+	if o != nil && o.CreatedCount30d.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCreatedCount30d gets a reference to the given int64 and assigns it to the CreatedCount30d field.
+// SetCreatedCount30d gets a reference to the given NullableInt64 and assigns it to the CreatedCount30d field.
 func (o *MachineIdentityDailyCountMetric) SetCreatedCount30d(v int64) {
-	o.CreatedCount30d = &v
+	o.CreatedCount30d.Set(&v)
+}
+// SetCreatedCount30dNil sets the value for CreatedCount30d to be an explicit nil
+func (o *MachineIdentityDailyCountMetric) SetCreatedCount30dNil() {
+	o.CreatedCount30d.Set(nil)
+}
+
+// UnsetCreatedCount30d ensures that no value is present for CreatedCount30d, not even an explicit nil
+func (o *MachineIdentityDailyCountMetric) UnsetCreatedCount30d() {
+	o.CreatedCount30d.Unset()
 }
 
 func (o MachineIdentityDailyCountMetric) MarshalJSON() ([]byte, error) {
@@ -230,11 +250,11 @@ func (o MachineIdentityDailyCountMetric) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.TotalCount) {
 		toSerialize["totalCount"] = o.TotalCount
 	}
-	if !IsNil(o.CreatedCount) {
-		toSerialize["createdCount"] = o.CreatedCount
+	if o.CreatedCount.IsSet() {
+		toSerialize["createdCount"] = o.CreatedCount.Get()
 	}
-	if !IsNil(o.CreatedCount30d) {
-		toSerialize["createdCount30d"] = o.CreatedCount30d
+	if o.CreatedCount30d.IsSet() {
+		toSerialize["createdCount30d"] = o.CreatedCount30d.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

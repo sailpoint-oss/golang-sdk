@@ -371,7 +371,8 @@ components:
       - null
       example: AVAILABLE
       type: string
-    IdentityReferenceWithNameAndEmail:
+    RequestableObjectOwner:
+      description: Owner of the requestable object. Null when the object has no owner.
       example:
         name: Alison Ferguso
         id: 5168015d32f890ca15812c9180835d2e
@@ -380,23 +381,26 @@ components:
       nullable: true
       properties:
         type:
-          description: The type can only be IDENTITY. This is read-only.
+          description: "The type of the owner. It is IDENTITY. When the `term` query\
+            \ parameter is used (results come from the search service), the type can\
+            \ be null."
           example: IDENTITY
+          nullable: true
           type: string
         id:
           description: Identity ID.
           example: 5168015d32f890ca15812c9180835d2e
           type: string
         name:
-          description: Identity's human-readable display name. This is read-only.
+          description: Identity's human-readable display name.
           example: Alison Ferguso
           type: string
         email:
-          description: Identity's email address. This is read-only.
+          description: Identity's email address.
           example: alison.ferguso@identitysoon.com
           nullable: true
           type: string
-      title: Identity Reference With Name And Email
+      title: Requestable Object Owner
       type: object
     RequestableObject:
       example:
@@ -413,7 +417,7 @@ components:
         identityRequestId: identityRequestId
         id: 2c9180835d2e5168015d32f890ca1581
         type: ACCESS_PROFILE
-        requestStatus: ""
+        requestStatus: AVAILABLE
       properties:
         id:
           description: Id of the requestable object itself
@@ -442,9 +446,7 @@ components:
         type:
           $ref: '#/components/schemas/RequestableObjectType'
         requestStatus:
-          allOf:
-          - $ref: '#/components/schemas/RequestableObjectRequestStatus'
-          - nullable: true
+          $ref: '#/components/schemas/RequestableObjectRequestStatus'
         identityRequestId:
           description: "If *requestStatus* is *PENDING*, indicates the id of the associated\
             \ account activity."
@@ -452,7 +454,7 @@ components:
           type: string
           example: null
         ownerRef:
-          $ref: '#/components/schemas/IdentityReferenceWithNameAndEmail'
+          $ref: '#/components/schemas/RequestableObjectOwner'
         requestCommentsRequired:
           description: Whether the requester must provide comments when requesting
             the object.
@@ -539,11 +541,16 @@ components:
       type: object
     listRequestableObjectsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listRequestableObjectsV1_429_response:
       example:

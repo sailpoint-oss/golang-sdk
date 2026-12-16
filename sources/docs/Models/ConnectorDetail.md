@@ -32,6 +32,10 @@ Name | Type | Description | Notes
 **TranslationProperties** | Pointer to **map[string]interface{}** | A map containing translation attributes by loacale key | [optional] 
 **ConnectorMetadata** | Pointer to **map[string]interface{}** | A map containing metadata pertinent to the UI to be used | [optional] 
 **Status** | Pointer to **string** | The connector status | [optional] 
+**MachineClassificationCriteria** | Pointer to **interface{}** | Criteria from the connector that classify accounts of the source as machine accounts. This is a tree of conditions (operation, attribute, value and children). This is null when the connector has no machine classification criteria. | [optional] 
+**FeatureDependentSchemaAttributes** | Pointer to **interface{}** | Schema attributes that the connector adds when some features are enabled, as configured in the connector. This is null when the connector has none. | [optional] 
+**ExpressSetupConfig** | Pointer to **interface{}** | Express setup configuration of the connector. This is null when the connector has no express setup. | [optional] 
+**AccountCorrelationConfig** | Pointer to **NullableString** | Default account correlation configuration of the connector. This is null when the connector has no default account correlation configuration. | [optional] 
 
 ## Methods
 
@@ -507,4 +511,144 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
+### GetMachineClassificationCriteria
+
+`func (o *ConnectorDetail) GetMachineClassificationCriteria() interface{}`
+
+GetMachineClassificationCriteria returns the MachineClassificationCriteria field if non-nil, zero value otherwise.
+
+### GetMachineClassificationCriteriaOk
+
+`func (o *ConnectorDetail) GetMachineClassificationCriteriaOk() (*interface{}, bool)`
+
+GetMachineClassificationCriteriaOk returns a tuple with the MachineClassificationCriteria field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMachineClassificationCriteria
+
+`func (o *ConnectorDetail) SetMachineClassificationCriteria(v interface{})`
+
+SetMachineClassificationCriteria sets MachineClassificationCriteria field to given value.
+
+### HasMachineClassificationCriteria
+
+`func (o *ConnectorDetail) HasMachineClassificationCriteria() bool`
+
+HasMachineClassificationCriteria returns a boolean if a field has been set.
+
+### SetMachineClassificationCriteriaNil
+
+`func (o *ConnectorDetail) SetMachineClassificationCriteriaNil(b bool)`
+
+ SetMachineClassificationCriteriaNil sets the value for MachineClassificationCriteria to be an explicit nil
+
+### UnsetMachineClassificationCriteria
+`func (o *ConnectorDetail) UnsetMachineClassificationCriteria()`
+
+UnsetMachineClassificationCriteria ensures that no value is present for MachineClassificationCriteria, not even an explicit nil
+### GetFeatureDependentSchemaAttributes
+
+`func (o *ConnectorDetail) GetFeatureDependentSchemaAttributes() interface{}`
+
+GetFeatureDependentSchemaAttributes returns the FeatureDependentSchemaAttributes field if non-nil, zero value otherwise.
+
+### GetFeatureDependentSchemaAttributesOk
+
+`func (o *ConnectorDetail) GetFeatureDependentSchemaAttributesOk() (*interface{}, bool)`
+
+GetFeatureDependentSchemaAttributesOk returns a tuple with the FeatureDependentSchemaAttributes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFeatureDependentSchemaAttributes
+
+`func (o *ConnectorDetail) SetFeatureDependentSchemaAttributes(v interface{})`
+
+SetFeatureDependentSchemaAttributes sets FeatureDependentSchemaAttributes field to given value.
+
+### HasFeatureDependentSchemaAttributes
+
+`func (o *ConnectorDetail) HasFeatureDependentSchemaAttributes() bool`
+
+HasFeatureDependentSchemaAttributes returns a boolean if a field has been set.
+
+### SetFeatureDependentSchemaAttributesNil
+
+`func (o *ConnectorDetail) SetFeatureDependentSchemaAttributesNil(b bool)`
+
+ SetFeatureDependentSchemaAttributesNil sets the value for FeatureDependentSchemaAttributes to be an explicit nil
+
+### UnsetFeatureDependentSchemaAttributes
+`func (o *ConnectorDetail) UnsetFeatureDependentSchemaAttributes()`
+
+UnsetFeatureDependentSchemaAttributes ensures that no value is present for FeatureDependentSchemaAttributes, not even an explicit nil
+### GetExpressSetupConfig
+
+`func (o *ConnectorDetail) GetExpressSetupConfig() interface{}`
+
+GetExpressSetupConfig returns the ExpressSetupConfig field if non-nil, zero value otherwise.
+
+### GetExpressSetupConfigOk
+
+`func (o *ConnectorDetail) GetExpressSetupConfigOk() (*interface{}, bool)`
+
+GetExpressSetupConfigOk returns a tuple with the ExpressSetupConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExpressSetupConfig
+
+`func (o *ConnectorDetail) SetExpressSetupConfig(v interface{})`
+
+SetExpressSetupConfig sets ExpressSetupConfig field to given value.
+
+### HasExpressSetupConfig
+
+`func (o *ConnectorDetail) HasExpressSetupConfig() bool`
+
+HasExpressSetupConfig returns a boolean if a field has been set.
+
+### SetExpressSetupConfigNil
+
+`func (o *ConnectorDetail) SetExpressSetupConfigNil(b bool)`
+
+ SetExpressSetupConfigNil sets the value for ExpressSetupConfig to be an explicit nil
+
+### UnsetExpressSetupConfig
+`func (o *ConnectorDetail) UnsetExpressSetupConfig()`
+
+UnsetExpressSetupConfig ensures that no value is present for ExpressSetupConfig, not even an explicit nil
+### GetAccountCorrelationConfig
+
+`func (o *ConnectorDetail) GetAccountCorrelationConfig() string`
+
+GetAccountCorrelationConfig returns the AccountCorrelationConfig field if non-nil, zero value otherwise.
+
+### GetAccountCorrelationConfigOk
+
+`func (o *ConnectorDetail) GetAccountCorrelationConfigOk() (*string, bool)`
+
+GetAccountCorrelationConfigOk returns a tuple with the AccountCorrelationConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountCorrelationConfig
+
+`func (o *ConnectorDetail) SetAccountCorrelationConfig(v string)`
+
+SetAccountCorrelationConfig sets AccountCorrelationConfig field to given value.
+
+### HasAccountCorrelationConfig
+
+`func (o *ConnectorDetail) HasAccountCorrelationConfig() bool`
+
+HasAccountCorrelationConfig returns a boolean if a field has been set.
+
+### SetAccountCorrelationConfigNil
+
+`func (o *ConnectorDetail) SetAccountCorrelationConfigNil(b bool)`
+
+ SetAccountCorrelationConfigNil sets the value for AccountCorrelationConfig to be an explicit nil
+
+### UnsetAccountCorrelationConfig
+`func (o *ConnectorDetail) UnsetAccountCorrelationConfig()`
+
+UnsetAccountCorrelationConfig ensures that no value is present for AccountCorrelationConfig, not even an explicit nil
 

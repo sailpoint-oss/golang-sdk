@@ -37,7 +37,8 @@ type SavedSearchDetail struct {
 	OrderBy map[string][]string `json:"orderBy,omitempty"`
 	// The fields to be used to sort the search results. 
 	Sort []string `json:"sort,omitempty"`
-	Filters NullableSavedSearchDetailFilters `json:"filters,omitempty"`
+	// The filters to be applied for each filtered field name. The key is the field name.
+	Filters map[string]Savedsearchfilter `json:"filters,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -326,45 +327,36 @@ func (o *SavedSearchDetail) SetSort(v []string) {
 }
 
 // GetFilters returns the Filters field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SavedSearchDetail) GetFilters() SavedSearchDetailFilters {
-	if o == nil || IsNil(o.Filters.Get()) {
-		var ret SavedSearchDetailFilters
+func (o *SavedSearchDetail) GetFilters() map[string]Savedsearchfilter {
+	if o == nil {
+		var ret map[string]Savedsearchfilter
 		return ret
 	}
-	return *o.Filters.Get()
+	return o.Filters
 }
 
 // GetFiltersOk returns a tuple with the Filters field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SavedSearchDetail) GetFiltersOk() (*SavedSearchDetailFilters, bool) {
-	if o == nil {
+func (o *SavedSearchDetail) GetFiltersOk() (*map[string]Savedsearchfilter, bool) {
+	if o == nil || IsNil(o.Filters) {
 		return nil, false
 	}
-	return o.Filters.Get(), o.Filters.IsSet()
+	return &o.Filters, true
 }
 
 // HasFilters returns a boolean if a field has been set.
 func (o *SavedSearchDetail) HasFilters() bool {
-	if o != nil && o.Filters.IsSet() {
+	if o != nil && !IsNil(o.Filters) {
 		return true
 	}
 
 	return false
 }
 
-// SetFilters gets a reference to the given NullableSavedSearchDetailFilters and assigns it to the Filters field.
-func (o *SavedSearchDetail) SetFilters(v SavedSearchDetailFilters) {
-	o.Filters.Set(&v)
-}
-// SetFiltersNil sets the value for Filters to be an explicit nil
-func (o *SavedSearchDetail) SetFiltersNil() {
-	o.Filters.Set(nil)
-}
-
-// UnsetFilters ensures that no value is present for Filters, not even an explicit nil
-func (o *SavedSearchDetail) UnsetFilters() {
-	o.Filters.Unset()
+// SetFilters gets a reference to the given map[string]Savedsearchfilter and assigns it to the Filters field.
+func (o *SavedSearchDetail) SetFilters(v map[string]Savedsearchfilter) {
+	o.Filters = v
 }
 
 func (o SavedSearchDetail) MarshalJSON() ([]byte, error) {
@@ -397,8 +389,8 @@ func (o SavedSearchDetail) ToMap() (map[string]interface{}, error) {
 	if o.Sort != nil {
 		toSerialize["sort"] = o.Sort
 	}
-	if o.Filters.IsSet() {
-		toSerialize["filters"] = o.Filters.Get()
+	if o.Filters != nil {
+		toSerialize["filters"] = o.Filters
 	}
 
 	for key, value := range o.AdditionalProperties {

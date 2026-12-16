@@ -45,8 +45,8 @@ type ManagedClient struct {
 	SinceLastSeen NullableString `json:"sinceLastSeen,omitempty"`
 	// Status of the ManagedClient
 	Status NullableString `json:"status,omitempty"`
-	// Type of the ManagedClient (VA, CCG)
-	Type string `json:"type"`
+	// Type of the ManagedClient (VA, CCG). Null when the client was created without a type.
+	Type NullableString `json:"type"`
 	// Cluster Type of the ManagedClient
 	ClusterType NullableString `json:"clusterType,omitempty"`
 	// ManagedClient VA download URL
@@ -61,6 +61,14 @@ type ManagedClient struct {
 	UpdatedAt NullableTime `json:"updatedAt,omitempty"`
 	// The provisioning status of the ManagedClient
 	ProvisionStatus NullableString `json:"provisionStatus,omitempty"`
+	// Health indicators reported by the Managed Client, grouped by category (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators.
+	HealthIndicators map[string]HealthIndicatorCategory `json:"healthIndicators,omitempty"`
+	// The consolidated status of all health indicators of the Managed Client. Null when there are no health indicators.
+	ConsolidatedHealthIndicatorsStatus NullableString `json:"consolidatedHealthIndicatorsStatus,omitempty"`
+	// Indicates whether the Managed Client runs CPOS (the containerized platform).
+	Cpos *bool `json:"cpos,omitempty"`
+	// The processes deployed on the Managed Client. Null when the client has reported none.
+	DeployedProcesses []DeployedProcess `json:"deployedProcesses,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,7 +78,7 @@ type _ManagedClient ManagedClient
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedClient(clientId string, clusterId string, description string, type_ string) *ManagedClient {
+func NewManagedClient(clientId string, clusterId string, description string, type_ NullableString) *ManagedClient {
 	this := ManagedClient{}
 	this.ClientId = clientId
 	this.ClusterId = clusterId
@@ -586,27 +594,29 @@ func (o *ManagedClient) UnsetStatus() {
 }
 
 // GetType returns the Type field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClient) GetType() string {
-	if o == nil {
+	if o == nil || o.Type.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Type
+	return *o.Type.Get()
 }
 
 // GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClient) GetTypeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Type, true
+	return o.Type.Get(), o.Type.IsSet()
 }
 
 // SetType sets field value
 func (o *ManagedClient) SetType(v string) {
-	o.Type = v
+	o.Type.Set(&v)
 }
 
 // GetClusterType returns the ClusterType field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -903,6 +913,146 @@ func (o *ManagedClient) UnsetProvisionStatus() {
 	o.ProvisionStatus.Unset()
 }
 
+// GetHealthIndicators returns the HealthIndicators field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManagedClient) GetHealthIndicators() map[string]HealthIndicatorCategory {
+	if o == nil {
+		var ret map[string]HealthIndicatorCategory
+		return ret
+	}
+	return o.HealthIndicators
+}
+
+// GetHealthIndicatorsOk returns a tuple with the HealthIndicators field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManagedClient) GetHealthIndicatorsOk() (*map[string]HealthIndicatorCategory, bool) {
+	if o == nil || IsNil(o.HealthIndicators) {
+		return nil, false
+	}
+	return &o.HealthIndicators, true
+}
+
+// HasHealthIndicators returns a boolean if a field has been set.
+func (o *ManagedClient) HasHealthIndicators() bool {
+	if o != nil && !IsNil(o.HealthIndicators) {
+		return true
+	}
+
+	return false
+}
+
+// SetHealthIndicators gets a reference to the given map[string]HealthIndicatorCategory and assigns it to the HealthIndicators field.
+func (o *ManagedClient) SetHealthIndicators(v map[string]HealthIndicatorCategory) {
+	o.HealthIndicators = v
+}
+
+// GetConsolidatedHealthIndicatorsStatus returns the ConsolidatedHealthIndicatorsStatus field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManagedClient) GetConsolidatedHealthIndicatorsStatus() string {
+	if o == nil || IsNil(o.ConsolidatedHealthIndicatorsStatus.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ConsolidatedHealthIndicatorsStatus.Get()
+}
+
+// GetConsolidatedHealthIndicatorsStatusOk returns a tuple with the ConsolidatedHealthIndicatorsStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManagedClient) GetConsolidatedHealthIndicatorsStatusOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ConsolidatedHealthIndicatorsStatus.Get(), o.ConsolidatedHealthIndicatorsStatus.IsSet()
+}
+
+// HasConsolidatedHealthIndicatorsStatus returns a boolean if a field has been set.
+func (o *ManagedClient) HasConsolidatedHealthIndicatorsStatus() bool {
+	if o != nil && o.ConsolidatedHealthIndicatorsStatus.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConsolidatedHealthIndicatorsStatus gets a reference to the given NullableString and assigns it to the ConsolidatedHealthIndicatorsStatus field.
+func (o *ManagedClient) SetConsolidatedHealthIndicatorsStatus(v string) {
+	o.ConsolidatedHealthIndicatorsStatus.Set(&v)
+}
+// SetConsolidatedHealthIndicatorsStatusNil sets the value for ConsolidatedHealthIndicatorsStatus to be an explicit nil
+func (o *ManagedClient) SetConsolidatedHealthIndicatorsStatusNil() {
+	o.ConsolidatedHealthIndicatorsStatus.Set(nil)
+}
+
+// UnsetConsolidatedHealthIndicatorsStatus ensures that no value is present for ConsolidatedHealthIndicatorsStatus, not even an explicit nil
+func (o *ManagedClient) UnsetConsolidatedHealthIndicatorsStatus() {
+	o.ConsolidatedHealthIndicatorsStatus.Unset()
+}
+
+// GetCpos returns the Cpos field value if set, zero value otherwise.
+func (o *ManagedClient) GetCpos() bool {
+	if o == nil || IsNil(o.Cpos) {
+		var ret bool
+		return ret
+	}
+	return *o.Cpos
+}
+
+// GetCposOk returns a tuple with the Cpos field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ManagedClient) GetCposOk() (*bool, bool) {
+	if o == nil || IsNil(o.Cpos) {
+		return nil, false
+	}
+	return o.Cpos, true
+}
+
+// HasCpos returns a boolean if a field has been set.
+func (o *ManagedClient) HasCpos() bool {
+	if o != nil && !IsNil(o.Cpos) {
+		return true
+	}
+
+	return false
+}
+
+// SetCpos gets a reference to the given bool and assigns it to the Cpos field.
+func (o *ManagedClient) SetCpos(v bool) {
+	o.Cpos = &v
+}
+
+// GetDeployedProcesses returns the DeployedProcesses field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ManagedClient) GetDeployedProcesses() []DeployedProcess {
+	if o == nil {
+		var ret []DeployedProcess
+		return ret
+	}
+	return o.DeployedProcesses
+}
+
+// GetDeployedProcessesOk returns a tuple with the DeployedProcesses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ManagedClient) GetDeployedProcessesOk() ([]DeployedProcess, bool) {
+	if o == nil || IsNil(o.DeployedProcesses) {
+		return nil, false
+	}
+	return o.DeployedProcesses, true
+}
+
+// HasDeployedProcesses returns a boolean if a field has been set.
+func (o *ManagedClient) HasDeployedProcesses() bool {
+	if o != nil && !IsNil(o.DeployedProcesses) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeployedProcesses gets a reference to the given []DeployedProcess and assigns it to the DeployedProcesses field.
+func (o *ManagedClient) SetDeployedProcesses(v []DeployedProcess) {
+	o.DeployedProcesses = v
+}
+
 func (o ManagedClient) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -946,7 +1096,7 @@ func (o ManagedClient) ToMap() (map[string]interface{}, error) {
 	if o.Status.IsSet() {
 		toSerialize["status"] = o.Status.Get()
 	}
-	toSerialize["type"] = o.Type
+	toSerialize["type"] = o.Type.Get()
 	if o.ClusterType.IsSet() {
 		toSerialize["clusterType"] = o.ClusterType.Get()
 	}
@@ -967,6 +1117,18 @@ func (o ManagedClient) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ProvisionStatus.IsSet() {
 		toSerialize["provisionStatus"] = o.ProvisionStatus.Get()
+	}
+	if o.HealthIndicators != nil {
+		toSerialize["healthIndicators"] = o.HealthIndicators
+	}
+	if o.ConsolidatedHealthIndicatorsStatus.IsSet() {
+		toSerialize["consolidatedHealthIndicatorsStatus"] = o.ConsolidatedHealthIndicatorsStatus.Get()
+	}
+	if !IsNil(o.Cpos) {
+		toSerialize["cpos"] = o.Cpos
+	}
+	if o.DeployedProcesses != nil {
+		toSerialize["deployedProcesses"] = o.DeployedProcesses
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -1035,6 +1197,10 @@ func (o *ManagedClient) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "createdAt")
 		delete(additionalProperties, "updatedAt")
 		delete(additionalProperties, "provisionStatus")
+		delete(additionalProperties, "healthIndicators")
+		delete(additionalProperties, "consolidatedHealthIndicatorsStatus")
+		delete(additionalProperties, "cpos")
+		delete(additionalProperties, "deployedProcesses")
 		o.AdditionalProperties = additionalProperties
 	}
 

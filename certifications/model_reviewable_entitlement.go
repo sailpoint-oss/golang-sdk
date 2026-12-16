@@ -20,7 +20,7 @@ var _ MappedNullable = &ReviewableEntitlement{}
 // ReviewableEntitlement struct for ReviewableEntitlement
 type ReviewableEntitlement struct {
 	// The id for the entitlement
-	Id *string `json:"id,omitempty"`
+	Id NullableString `json:"id,omitempty"`
 	// The name of the entitlement
 	Name *string `json:"name,omitempty"`
 	// Information about the entitlement
@@ -33,13 +33,13 @@ type ReviewableEntitlement struct {
 	// The value of the attribute on the source
 	AttributeValue *string `json:"attributeValue,omitempty"`
 	// The schema object type on the source used to represent the entitlement and its attributes
-	SourceSchemaObjectType *string `json:"sourceSchemaObjectType,omitempty"`
+	SourceSchemaObjectType NullableString `json:"sourceSchemaObjectType,omitempty"`
 	// The name of the source for which this entitlement belongs
 	SourceName *string `json:"sourceName,omitempty"`
 	// The type of the source for which the entitlement belongs
-	SourceType *string `json:"sourceType,omitempty"`
+	SourceType NullableString `json:"sourceType,omitempty"`
 	// The ID of the source for which the entitlement belongs
-	SourceId *string `json:"sourceId,omitempty"`
+	SourceId NullableString `json:"sourceId,omitempty"`
 	// Indicates if the entitlement has permissions
 	HasPermissions *bool `json:"hasPermissions,omitempty"`
 	// Indicates if the entitlement is a representation of an account permission
@@ -98,36 +98,46 @@ func NewReviewableEntitlementWithDefaults() *ReviewableEntitlement {
 	return &this
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableEntitlement) GetId() string {
-	if o == nil || IsNil(o.Id) {
+	if o == nil || IsNil(o.Id.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Id
+	return *o.Id.Get()
 }
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableEntitlement) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return o.Id.Get(), o.Id.IsSet()
 }
 
 // HasId returns a boolean if a field has been set.
 func (o *ReviewableEntitlement) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
+	if o != nil && o.Id.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
 func (o *ReviewableEntitlement) SetId(v string) {
-	o.Id = &v
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *ReviewableEntitlement) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *ReviewableEntitlement) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -342,36 +352,46 @@ func (o *ReviewableEntitlement) SetAttributeValue(v string) {
 	o.AttributeValue = &v
 }
 
-// GetSourceSchemaObjectType returns the SourceSchemaObjectType field value if set, zero value otherwise.
+// GetSourceSchemaObjectType returns the SourceSchemaObjectType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableEntitlement) GetSourceSchemaObjectType() string {
-	if o == nil || IsNil(o.SourceSchemaObjectType) {
+	if o == nil || IsNil(o.SourceSchemaObjectType.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.SourceSchemaObjectType
+	return *o.SourceSchemaObjectType.Get()
 }
 
 // GetSourceSchemaObjectTypeOk returns a tuple with the SourceSchemaObjectType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableEntitlement) GetSourceSchemaObjectTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.SourceSchemaObjectType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SourceSchemaObjectType, true
+	return o.SourceSchemaObjectType.Get(), o.SourceSchemaObjectType.IsSet()
 }
 
 // HasSourceSchemaObjectType returns a boolean if a field has been set.
 func (o *ReviewableEntitlement) HasSourceSchemaObjectType() bool {
-	if o != nil && !IsNil(o.SourceSchemaObjectType) {
+	if o != nil && o.SourceSchemaObjectType.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSourceSchemaObjectType gets a reference to the given string and assigns it to the SourceSchemaObjectType field.
+// SetSourceSchemaObjectType gets a reference to the given NullableString and assigns it to the SourceSchemaObjectType field.
 func (o *ReviewableEntitlement) SetSourceSchemaObjectType(v string) {
-	o.SourceSchemaObjectType = &v
+	o.SourceSchemaObjectType.Set(&v)
+}
+// SetSourceSchemaObjectTypeNil sets the value for SourceSchemaObjectType to be an explicit nil
+func (o *ReviewableEntitlement) SetSourceSchemaObjectTypeNil() {
+	o.SourceSchemaObjectType.Set(nil)
+}
+
+// UnsetSourceSchemaObjectType ensures that no value is present for SourceSchemaObjectType, not even an explicit nil
+func (o *ReviewableEntitlement) UnsetSourceSchemaObjectType() {
+	o.SourceSchemaObjectType.Unset()
 }
 
 // GetSourceName returns the SourceName field value if set, zero value otherwise.
@@ -406,68 +426,88 @@ func (o *ReviewableEntitlement) SetSourceName(v string) {
 	o.SourceName = &v
 }
 
-// GetSourceType returns the SourceType field value if set, zero value otherwise.
+// GetSourceType returns the SourceType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableEntitlement) GetSourceType() string {
-	if o == nil || IsNil(o.SourceType) {
+	if o == nil || IsNil(o.SourceType.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.SourceType
+	return *o.SourceType.Get()
 }
 
 // GetSourceTypeOk returns a tuple with the SourceType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableEntitlement) GetSourceTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.SourceType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SourceType, true
+	return o.SourceType.Get(), o.SourceType.IsSet()
 }
 
 // HasSourceType returns a boolean if a field has been set.
 func (o *ReviewableEntitlement) HasSourceType() bool {
-	if o != nil && !IsNil(o.SourceType) {
+	if o != nil && o.SourceType.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSourceType gets a reference to the given string and assigns it to the SourceType field.
+// SetSourceType gets a reference to the given NullableString and assigns it to the SourceType field.
 func (o *ReviewableEntitlement) SetSourceType(v string) {
-	o.SourceType = &v
+	o.SourceType.Set(&v)
+}
+// SetSourceTypeNil sets the value for SourceType to be an explicit nil
+func (o *ReviewableEntitlement) SetSourceTypeNil() {
+	o.SourceType.Set(nil)
 }
 
-// GetSourceId returns the SourceId field value if set, zero value otherwise.
+// UnsetSourceType ensures that no value is present for SourceType, not even an explicit nil
+func (o *ReviewableEntitlement) UnsetSourceType() {
+	o.SourceType.Unset()
+}
+
+// GetSourceId returns the SourceId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableEntitlement) GetSourceId() string {
-	if o == nil || IsNil(o.SourceId) {
+	if o == nil || IsNil(o.SourceId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.SourceId
+	return *o.SourceId.Get()
 }
 
 // GetSourceIdOk returns a tuple with the SourceId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableEntitlement) GetSourceIdOk() (*string, bool) {
-	if o == nil || IsNil(o.SourceId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SourceId, true
+	return o.SourceId.Get(), o.SourceId.IsSet()
 }
 
 // HasSourceId returns a boolean if a field has been set.
 func (o *ReviewableEntitlement) HasSourceId() bool {
-	if o != nil && !IsNil(o.SourceId) {
+	if o != nil && o.SourceId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSourceId gets a reference to the given string and assigns it to the SourceId field.
+// SetSourceId gets a reference to the given NullableString and assigns it to the SourceId field.
 func (o *ReviewableEntitlement) SetSourceId(v string) {
-	o.SourceId = &v
+	o.SourceId.Set(&v)
+}
+// SetSourceIdNil sets the value for SourceId to be an explicit nil
+func (o *ReviewableEntitlement) SetSourceIdNil() {
+	o.SourceId.Set(nil)
+}
+
+// UnsetSourceId ensures that no value is present for SourceId, not even an explicit nil
+func (o *ReviewableEntitlement) UnsetSourceId() {
+	o.SourceId.Unset()
 }
 
 // GetHasPermissions returns the HasPermissions field value if set, zero value otherwise.
@@ -724,8 +764,8 @@ func (o ReviewableEntitlement) MarshalJSON() ([]byte, error) {
 
 func (o ReviewableEntitlement) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
@@ -745,17 +785,17 @@ func (o ReviewableEntitlement) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AttributeValue) {
 		toSerialize["attributeValue"] = o.AttributeValue
 	}
-	if !IsNil(o.SourceSchemaObjectType) {
-		toSerialize["sourceSchemaObjectType"] = o.SourceSchemaObjectType
+	if o.SourceSchemaObjectType.IsSet() {
+		toSerialize["sourceSchemaObjectType"] = o.SourceSchemaObjectType.Get()
 	}
 	if !IsNil(o.SourceName) {
 		toSerialize["sourceName"] = o.SourceName
 	}
-	if !IsNil(o.SourceType) {
-		toSerialize["sourceType"] = o.SourceType
+	if o.SourceType.IsSet() {
+		toSerialize["sourceType"] = o.SourceType.Get()
 	}
-	if !IsNil(o.SourceId) {
-		toSerialize["sourceId"] = o.SourceId
+	if o.SourceId.IsSet() {
+		toSerialize["sourceId"] = o.SourceId.Get()
 	}
 	if !IsNil(o.HasPermissions) {
 		toSerialize["hasPermissions"] = o.HasPermissions

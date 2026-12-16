@@ -43,7 +43,6 @@ type SourceAppPatchDto struct {
 	// List of IDs of access profiles
 	AccessProfiles []string `json:"accessProfiles,omitempty"`
 	AccountSource NullableSourceAppAccountSource `json:"accountSource,omitempty"`
-	// The owner of source app
 	Owner NullableBaseReferenceDto `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

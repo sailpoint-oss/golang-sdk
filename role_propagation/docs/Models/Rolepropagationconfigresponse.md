@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'Rolepropagationconfigresponse', 'V1Ro
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | Pointer to **bool** | Indicates if the Role Change Propagation process is enabled for the tenant | [optional] [default to false]
-**EnabledDate** | Pointer to **SailPointTime** | The time when Role Change Propagation Process was last enabled on the tenant | [optional] 
+**EnabledDate** | Pointer to **NullableTime** | The time when Role Change Propagation Process was last enabled on the tenant. It is null when the process has never been enabled. | [optional] 
 **CreatedDate** | Pointer to **SailPointTime** | The time when Role Change Propagation Configuration was first created for the tenant | [optional] 
 **ModifiedDate** | Pointer to **SailPointTime** | The time when Role Change Propagation Config was updated on the tenant | [optional] 
 
@@ -89,6 +89,16 @@ SetEnabledDate sets EnabledDate field to given value.
 
 HasEnabledDate returns a boolean if a field has been set.
 
+### SetEnabledDateNil
+
+`func (o *Rolepropagationconfigresponse) SetEnabledDateNil(b bool)`
+
+ SetEnabledDateNil sets the value for EnabledDate to be an explicit nil
+
+### UnsetEnabledDate
+`func (o *Rolepropagationconfigresponse) UnsetEnabledDate()`
+
+UnsetEnabledDate ensures that no value is present for EnabledDate, not even an explicit nil
 ### GetCreatedDate
 
 `func (o *Rolepropagationconfigresponse) GetCreatedDate() SailPointTime`

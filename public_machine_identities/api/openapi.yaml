@@ -370,11 +370,13 @@ components:
   schemas:
     PublicMachineIdentityOwner:
       description: Primary owner of a machine identity exposed by the public list
-        endpoint.
+        endpoint. Null when no primary owner is configured or when your tenant does
+        not return enriched public machine identity data.
       example:
         name: Alison Ferguso
         id: 2c9180857182305e0171993735622948
         email: alison.ferguso@acme-solar.com
+      nullable: true
       properties:
         id:
           description: Identity id of the primary owner.
@@ -506,11 +508,16 @@ components:
       type: object
     listPublicMachineIdentitiesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listPublicMachineIdentitiesV1_429_response:
       example:

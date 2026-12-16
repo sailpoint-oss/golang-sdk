@@ -24,9 +24,9 @@ type CertificationStatusSummary struct {
 	// The number of certifications passed the due date
 	OverdueCertifications *int32 `json:"overdueCertifications,omitempty"`
 	// The maximum number of days past due the most overdue certification is
-	MaximumDaysOverdue *int32 `json:"maximumDaysOverdue,omitempty"`
+	MaximumDaysOverdue NullableInt32 `json:"maximumDaysOverdue,omitempty"`
 	// The closest number of days to completion
-	MinimumDaysLeftToComplete *int32 `json:"minimumDaysLeftToComplete,omitempty"`
+	MinimumDaysLeftToComplete NullableInt32 `json:"minimumDaysLeftToComplete,omitempty"`
 	// The number of of decisions that have been made
 	CompletedDecisionsForActiveCerts *int32 `json:"completedDecisionsForActiveCerts,omitempty"`
 	// The number of decisions that are pending
@@ -117,68 +117,88 @@ func (o *CertificationStatusSummary) SetOverdueCertifications(v int32) {
 	o.OverdueCertifications = &v
 }
 
-// GetMaximumDaysOverdue returns the MaximumDaysOverdue field value if set, zero value otherwise.
+// GetMaximumDaysOverdue returns the MaximumDaysOverdue field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CertificationStatusSummary) GetMaximumDaysOverdue() int32 {
-	if o == nil || IsNil(o.MaximumDaysOverdue) {
+	if o == nil || IsNil(o.MaximumDaysOverdue.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.MaximumDaysOverdue
+	return *o.MaximumDaysOverdue.Get()
 }
 
 // GetMaximumDaysOverdueOk returns a tuple with the MaximumDaysOverdue field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CertificationStatusSummary) GetMaximumDaysOverdueOk() (*int32, bool) {
-	if o == nil || IsNil(o.MaximumDaysOverdue) {
+	if o == nil {
 		return nil, false
 	}
-	return o.MaximumDaysOverdue, true
+	return o.MaximumDaysOverdue.Get(), o.MaximumDaysOverdue.IsSet()
 }
 
 // HasMaximumDaysOverdue returns a boolean if a field has been set.
 func (o *CertificationStatusSummary) HasMaximumDaysOverdue() bool {
-	if o != nil && !IsNil(o.MaximumDaysOverdue) {
+	if o != nil && o.MaximumDaysOverdue.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMaximumDaysOverdue gets a reference to the given int32 and assigns it to the MaximumDaysOverdue field.
+// SetMaximumDaysOverdue gets a reference to the given NullableInt32 and assigns it to the MaximumDaysOverdue field.
 func (o *CertificationStatusSummary) SetMaximumDaysOverdue(v int32) {
-	o.MaximumDaysOverdue = &v
+	o.MaximumDaysOverdue.Set(&v)
+}
+// SetMaximumDaysOverdueNil sets the value for MaximumDaysOverdue to be an explicit nil
+func (o *CertificationStatusSummary) SetMaximumDaysOverdueNil() {
+	o.MaximumDaysOverdue.Set(nil)
 }
 
-// GetMinimumDaysLeftToComplete returns the MinimumDaysLeftToComplete field value if set, zero value otherwise.
+// UnsetMaximumDaysOverdue ensures that no value is present for MaximumDaysOverdue, not even an explicit nil
+func (o *CertificationStatusSummary) UnsetMaximumDaysOverdue() {
+	o.MaximumDaysOverdue.Unset()
+}
+
+// GetMinimumDaysLeftToComplete returns the MinimumDaysLeftToComplete field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CertificationStatusSummary) GetMinimumDaysLeftToComplete() int32 {
-	if o == nil || IsNil(o.MinimumDaysLeftToComplete) {
+	if o == nil || IsNil(o.MinimumDaysLeftToComplete.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.MinimumDaysLeftToComplete
+	return *o.MinimumDaysLeftToComplete.Get()
 }
 
 // GetMinimumDaysLeftToCompleteOk returns a tuple with the MinimumDaysLeftToComplete field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CertificationStatusSummary) GetMinimumDaysLeftToCompleteOk() (*int32, bool) {
-	if o == nil || IsNil(o.MinimumDaysLeftToComplete) {
+	if o == nil {
 		return nil, false
 	}
-	return o.MinimumDaysLeftToComplete, true
+	return o.MinimumDaysLeftToComplete.Get(), o.MinimumDaysLeftToComplete.IsSet()
 }
 
 // HasMinimumDaysLeftToComplete returns a boolean if a field has been set.
 func (o *CertificationStatusSummary) HasMinimumDaysLeftToComplete() bool {
-	if o != nil && !IsNil(o.MinimumDaysLeftToComplete) {
+	if o != nil && o.MinimumDaysLeftToComplete.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMinimumDaysLeftToComplete gets a reference to the given int32 and assigns it to the MinimumDaysLeftToComplete field.
+// SetMinimumDaysLeftToComplete gets a reference to the given NullableInt32 and assigns it to the MinimumDaysLeftToComplete field.
 func (o *CertificationStatusSummary) SetMinimumDaysLeftToComplete(v int32) {
-	o.MinimumDaysLeftToComplete = &v
+	o.MinimumDaysLeftToComplete.Set(&v)
+}
+// SetMinimumDaysLeftToCompleteNil sets the value for MinimumDaysLeftToComplete to be an explicit nil
+func (o *CertificationStatusSummary) SetMinimumDaysLeftToCompleteNil() {
+	o.MinimumDaysLeftToComplete.Set(nil)
+}
+
+// UnsetMinimumDaysLeftToComplete ensures that no value is present for MinimumDaysLeftToComplete, not even an explicit nil
+func (o *CertificationStatusSummary) UnsetMinimumDaysLeftToComplete() {
+	o.MinimumDaysLeftToComplete.Unset()
 }
 
 // GetCompletedDecisionsForActiveCerts returns the CompletedDecisionsForActiveCerts field value if set, zero value otherwise.
@@ -261,11 +281,11 @@ func (o CertificationStatusSummary) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.OverdueCertifications) {
 		toSerialize["overdueCertifications"] = o.OverdueCertifications
 	}
-	if !IsNil(o.MaximumDaysOverdue) {
-		toSerialize["maximumDaysOverdue"] = o.MaximumDaysOverdue
+	if o.MaximumDaysOverdue.IsSet() {
+		toSerialize["maximumDaysOverdue"] = o.MaximumDaysOverdue.Get()
 	}
-	if !IsNil(o.MinimumDaysLeftToComplete) {
-		toSerialize["minimumDaysLeftToComplete"] = o.MinimumDaysLeftToComplete
+	if o.MinimumDaysLeftToComplete.IsSet() {
+		toSerialize["minimumDaysLeftToComplete"] = o.MinimumDaysLeftToComplete.Get()
 	}
 	if !IsNil(o.CompletedDecisionsForActiveCerts) {
 		toSerialize["completedDecisionsForActiveCerts"] = o.CompletedDecisionsForActiveCerts

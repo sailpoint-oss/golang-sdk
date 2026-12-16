@@ -359,7 +359,7 @@ func (a *CustomUserLevelsAPIService) DeleteUserLevelV1Execute(r ApiDeleteUserLev
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v PublishCustomUserLevelV1404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -535,7 +535,7 @@ func (a *CustomUserLevelsAPIService) GetUserLevelV1Execute(r ApiGetUserLevelV1Re
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v PublishCustomUserLevelV1404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1421,7 +1421,7 @@ func (a *CustomUserLevelsAPIService) PublishCustomUserLevelV1Execute(r ApiPublis
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v PublishCustomUserLevelV1404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1671,7 +1671,7 @@ type ApiUpdateUserLevelV1Request struct {
 	ApiService *CustomUserLevelsAPIService
 	xSailPointExperimental *string
 	id string
-	jsonPatch *JsonPatch
+	jsonPatchOperation *[]JsonPatchOperation
 }
 
 // Use this header to enable this experimental API.
@@ -1681,8 +1681,8 @@ func (r ApiUpdateUserLevelV1Request) XSailPointExperimental(xSailPointExperiment
 }
 
 // JSON Patch payload for updating the user level.   - If only a parent right set id is included in the request body, all child right sets associated with that parent will be automatically assigned.   - If the request body includes both a parent right set and a subset of its children, only the explicitly listed right sets (parent and specified children) will be assigned. Implicit inheritance is not applied in this case. 
-func (r ApiUpdateUserLevelV1Request) JsonPatch(jsonPatch JsonPatch) ApiUpdateUserLevelV1Request {
-	r.jsonPatch = &jsonPatch
+func (r ApiUpdateUserLevelV1Request) JsonPatchOperation(jsonPatchOperation []JsonPatchOperation) ApiUpdateUserLevelV1Request {
+	r.jsonPatchOperation = &jsonPatchOperation
 	return r
 }
 
@@ -1743,8 +1743,8 @@ func (a *CustomUserLevelsAPIService) UpdateUserLevelV1Execute(r ApiUpdateUserLev
 		r.xSailPointExperimental = &headerxSailPointExperimental
 	}
 	
-	if r.jsonPatch == nil {
-		return localVarReturnValue, nil, reportError("jsonPatch is required and must be specified")
+	if r.jsonPatchOperation == nil {
+		return localVarReturnValue, nil, reportError("jsonPatchOperation is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1766,7 +1766,7 @@ func (a *CustomUserLevelsAPIService) UpdateUserLevelV1Execute(r ApiUpdateUserLev
 	}
 	parameterAddToHeaderOrQuery(localVarHeaderParams, "X-SailPoint-Experimental", r.xSailPointExperimental, "simple", "")
 	// body params
-	localVarPostBody = r.jsonPatch
+	localVarPostBody = r.jsonPatchOperation
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1823,7 +1823,7 @@ func (a *CustomUserLevelsAPIService) UpdateUserLevelV1Execute(r ApiUpdateUserLev
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v PublishCustomUserLevelV1404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

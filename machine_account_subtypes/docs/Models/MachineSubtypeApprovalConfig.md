@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'MachineSubtypeApprovalConfig', 'V1Mac
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Approvers** | Pointer to **string** | Comma separated string of approvers.  Following are the options for approver types: manager, sourceOwner, accountOwner, workgroup:[workgroupId] (Governance group).  Approval request will be assigned based on the order of the approvers passed.  Multiple workgroups(governance groups) can be selected as an approver.  >**Note:** accountOwner approver type is only for machine account delete approval settings. | [optional] 
+**Approvers** | Pointer to **NullableString** | Comma separated string of approvers. Null when no approvers are set.  Following are the options for approver types: manager, sourceOwner, accountOwner, workgroup:[workgroupId] (Governance group).  Approval request will be assigned based on the order of the approvers passed.  Multiple workgroups(governance groups) can be selected as an approver.  >**Note:** accountOwner approver type is only for machine account delete approval settings. | [optional] 
 **Comments** | Pointer to **string** | Comment configurations for the approval request.  Following are the options for comments: ALL, OFF, APPROVAL, REJECT. | [optional] 
 
 ## Methods
@@ -62,6 +62,16 @@ SetApprovers sets Approvers field to given value.
 
 HasApprovers returns a boolean if a field has been set.
 
+### SetApproversNil
+
+`func (o *MachineSubtypeApprovalConfig) SetApproversNil(b bool)`
+
+ SetApproversNil sets the value for Approvers to be an explicit nil
+
+### UnsetApprovers
+`func (o *MachineSubtypeApprovalConfig) UnsetApprovers()`
+
+UnsetApprovers ensures that no value is present for Approvers, not even an explicit nil
 ### GetComments
 
 `func (o *MachineSubtypeApprovalConfig) GetComments() string`

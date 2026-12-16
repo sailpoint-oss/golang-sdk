@@ -25,7 +25,7 @@ type AccessProfileUpdateItem struct {
 	// Access Profile requestable or not.
 	Requestable bool `json:"requestable"`
 	//  The HTTP response status code returned for an individual Access Profile that is requested for update during a bulk update operation.  > 201   - Access profile is updated successfully.  > 404   - Access profile not found. 
-	Status string `json:"status"`
+	Status int32 `json:"status"`
 	// Human readable status description and containing additional context information about success or failures etc. 
 	Description *string `json:"description,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -37,7 +37,7 @@ type _AccessProfileUpdateItem AccessProfileUpdateItem
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAccessProfileUpdateItem(id string, requestable bool, status string) *AccessProfileUpdateItem {
+func NewAccessProfileUpdateItem(id string, requestable bool, status int32) *AccessProfileUpdateItem {
 	this := AccessProfileUpdateItem{}
 	this.Id = id
 	this.Requestable = requestable
@@ -102,9 +102,9 @@ func (o *AccessProfileUpdateItem) SetRequestable(v bool) {
 }
 
 // GetStatus returns the Status field value
-func (o *AccessProfileUpdateItem) GetStatus() string {
+func (o *AccessProfileUpdateItem) GetStatus() int32 {
 	if o == nil {
-		var ret string
+		var ret int32
 		return ret
 	}
 
@@ -113,7 +113,7 @@ func (o *AccessProfileUpdateItem) GetStatus() string {
 
 // GetStatusOk returns a tuple with the Status field value
 // and a boolean to check if the value has been set.
-func (o *AccessProfileUpdateItem) GetStatusOk() (*string, bool) {
+func (o *AccessProfileUpdateItem) GetStatusOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -121,7 +121,7 @@ func (o *AccessProfileUpdateItem) GetStatusOk() (*string, bool) {
 }
 
 // SetStatus sets field value
-func (o *AccessProfileUpdateItem) SetStatus(v string) {
+func (o *AccessProfileUpdateItem) SetStatus(v int32) {
 	o.Status = v
 }
 

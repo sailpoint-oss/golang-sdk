@@ -12,6 +12,7 @@ package roles
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the RoleMetadataBulkUpdateByQueryRequestValuesInner type satisfies the MappedNullable interface at compile time
@@ -20,9 +21,9 @@ var _ MappedNullable = &RoleMetadataBulkUpdateByQueryRequestValuesInner{}
 // RoleMetadataBulkUpdateByQueryRequestValuesInner struct for RoleMetadataBulkUpdateByQueryRequestValuesInner
 type RoleMetadataBulkUpdateByQueryRequestValuesInner struct {
 	// the key of metadata attribute
-	AttributeKey *string `json:"attributeKey,omitempty"`
+	Attribute string `json:"attribute"`
 	// the values of attribute to be updated
-	AttributeValue []string `json:"attributeValue,omitempty"`
+	Values []string `json:"values"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,8 +33,10 @@ type _RoleMetadataBulkUpdateByQueryRequestValuesInner RoleMetadataBulkUpdateByQu
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewRoleMetadataBulkUpdateByQueryRequestValuesInner() *RoleMetadataBulkUpdateByQueryRequestValuesInner {
+func NewRoleMetadataBulkUpdateByQueryRequestValuesInner(attribute string, values []string) *RoleMetadataBulkUpdateByQueryRequestValuesInner {
 	this := RoleMetadataBulkUpdateByQueryRequestValuesInner{}
+	this.Attribute = attribute
+	this.Values = values
 	return &this
 }
 
@@ -45,68 +48,54 @@ func NewRoleMetadataBulkUpdateByQueryRequestValuesInnerWithDefaults() *RoleMetad
 	return &this
 }
 
-// GetAttributeKey returns the AttributeKey field value if set, zero value otherwise.
-func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeKey() string {
-	if o == nil || IsNil(o.AttributeKey) {
+// GetAttribute returns the Attribute field value
+func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttribute() string {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.AttributeKey
+
+	return o.Attribute
 }
 
-// GetAttributeKeyOk returns a tuple with the AttributeKey field value if set, nil otherwise
+// GetAttributeOk returns a tuple with the Attribute field value
 // and a boolean to check if the value has been set.
-func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeKeyOk() (*string, bool) {
-	if o == nil || IsNil(o.AttributeKey) {
+func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AttributeKey, true
+	return &o.Attribute, true
 }
 
-// HasAttributeKey returns a boolean if a field has been set.
-func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) HasAttributeKey() bool {
-	if o != nil && !IsNil(o.AttributeKey) {
-		return true
-	}
-
-	return false
+// SetAttribute sets field value
+func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetAttribute(v string) {
+	o.Attribute = v
 }
 
-// SetAttributeKey gets a reference to the given string and assigns it to the AttributeKey field.
-func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetAttributeKey(v string) {
-	o.AttributeKey = &v
-}
-
-// GetAttributeValue returns the AttributeValue field value if set, zero value otherwise.
-func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeValue() []string {
-	if o == nil || IsNil(o.AttributeValue) {
+// GetValues returns the Values field value
+// If the value is explicit nil, the zero value for []string will be returned
+func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetValues() []string {
+	if o == nil {
 		var ret []string
 		return ret
 	}
-	return o.AttributeValue
+
+	return o.Values
 }
 
-// GetAttributeValueOk returns a tuple with the AttributeValue field value if set, nil otherwise
+// GetValuesOk returns a tuple with the Values field value
 // and a boolean to check if the value has been set.
-func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetAttributeValueOk() ([]string, bool) {
-	if o == nil || IsNil(o.AttributeValue) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) GetValuesOk() ([]string, bool) {
+	if o == nil || IsNil(o.Values) {
 		return nil, false
 	}
-	return o.AttributeValue, true
+	return o.Values, true
 }
 
-// HasAttributeValue returns a boolean if a field has been set.
-func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) HasAttributeValue() bool {
-	if o != nil && !IsNil(o.AttributeValue) {
-		return true
-	}
-
-	return false
-}
-
-// SetAttributeValue gets a reference to the given []string and assigns it to the AttributeValue field.
-func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetAttributeValue(v []string) {
-	o.AttributeValue = v
+// SetValues sets field value
+func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) SetValues(v []string) {
+	o.Values = v
 }
 
 func (o RoleMetadataBulkUpdateByQueryRequestValuesInner) MarshalJSON() ([]byte, error) {
@@ -119,11 +108,9 @@ func (o RoleMetadataBulkUpdateByQueryRequestValuesInner) MarshalJSON() ([]byte, 
 
 func (o RoleMetadataBulkUpdateByQueryRequestValuesInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AttributeKey) {
-		toSerialize["attributeKey"] = o.AttributeKey
-	}
-	if !IsNil(o.AttributeValue) {
-		toSerialize["attributeValue"] = o.AttributeValue
+	toSerialize["attribute"] = o.Attribute
+	if o.Values != nil {
+		toSerialize["values"] = o.Values
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -134,6 +121,28 @@ func (o RoleMetadataBulkUpdateByQueryRequestValuesInner) ToMap() (map[string]int
 }
 
 func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"attribute",
+		"values",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varRoleMetadataBulkUpdateByQueryRequestValuesInner := _RoleMetadataBulkUpdateByQueryRequestValuesInner{}
 
 	err = json.Unmarshal(data, &varRoleMetadataBulkUpdateByQueryRequestValuesInner)
@@ -147,8 +156,8 @@ func (o *RoleMetadataBulkUpdateByQueryRequestValuesInner) UnmarshalJSON(data []b
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "attributeKey")
-		delete(additionalProperties, "attributeValue")
+		delete(additionalProperties, "attribute")
+		delete(additionalProperties, "values")
 		o.AdditionalProperties = additionalProperties
 	}
 

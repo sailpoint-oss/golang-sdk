@@ -17,7 +17,7 @@ import (
 // checks if the WorkflowDefinition type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WorkflowDefinition{}
 
-// WorkflowDefinition The map of steps that the workflow will execute.
+// WorkflowDefinition The map of steps that the workflow will execute. It can be null in responses for a workflow that has no definition yet.
 type WorkflowDefinition struct {
 	// The name of the starting step.
 	Start *string `json:"start,omitempty"`

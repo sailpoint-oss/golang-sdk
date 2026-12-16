@@ -234,6 +234,12 @@ paths:
       summary: List identity campaign certifications
       tags:
       - Certifications
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certifications/v1/{id}:
     get:
       description: This API returns a single identity campaign certification by its
@@ -340,6 +346,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certifications/v1/{id}/access-review-items:
     get:
       description: This API returns a list of access review items for an identity
@@ -575,6 +587,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certifications/v1/{id}/decide:
     post:
       description: The API makes a decision to approve or revoke one or more identity
@@ -704,6 +722,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certifications/v1/{id}/reassign:
     post:
       description: This API reassigns up to 50 identities or items in an identity
@@ -817,6 +841,12 @@ paths:
       summary: Reassign identities or items
       tags:
       - Certifications
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certifications/v1/{id}/sign-off:
     post:
       description: This API finalizes all decisions made on an identity campaign certification
@@ -925,6 +955,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certifications/v1/{certificationId}/access-review-items/{itemId}/permissions:
     get:
       description: This API returns the permissions associated with an entitlement
@@ -1114,6 +1150,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certifications/v1/{id}/reviewers:
     get:
       description: This API returns a list of reviewers for the certification. Reviewers
@@ -1297,6 +1339,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certifications/v1/{id}/reassign-async:
     post:
       description: "This API initiates a task to reassign up to 500 identities or\
@@ -1413,6 +1461,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-tasks/v1/{id}:
     get:
       description: This API returns the certification task for the specified ID. Reviewers
@@ -1519,6 +1573,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /certification-tasks/v1:
     get:
       description: "This API returns a list of pending (`QUEUED` or `IN_PROGRESS`)\
@@ -1686,6 +1746,12 @@ paths:
       summary: List of pending certification tasks
       tags:
       - Certifications
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     limit:
@@ -1955,6 +2021,31 @@ components:
           $ref: '#/components/schemas/Reviewer'
       title: Certification Reference
       type: object
+    ReassignmentTrailDTO:
+      properties:
+        previousOwner:
+          description: The ID of previous owner identity.
+          example: ef38f94347e94562b5bb8424a56397d8
+          type: string
+        newOwner:
+          description: The ID of new owner identity.
+          example: ef38f94347e94562b5bb8424a56397a3
+          type: string
+        reassignmentType:
+          description: The type of reassignment.
+          example: AUTOMATIC_REASSIGNMENT
+          type: string
+      title: Reassignment Trail DTO
+      type: object
+    ReassignmentTrailDTOList:
+      description: Reassignment trails that lead to self certification identity
+      example:
+        previousOwner: ef38f94347e94562b5bb8424a56397d8
+        newOwner: ef38f94347e94562b5bb8424a56397a3
+        reassignmentType: AUTOMATIC_REASSIGNMENT
+      items:
+        $ref: '#/components/schemas/ReassignmentTrailDTO'
+      type: array
     Reassignment:
       example:
         from:
@@ -1969,6 +2060,10 @@ components:
             email: reviewer@test.com
           type: CERTIFICATION
         comment: Reassigned for a reason
+        reassignmentTrailDTOs:
+          previousOwner: ef38f94347e94562b5bb8424a56397d8
+          newOwner: ef38f94347e94562b5bb8424a56397a3
+          reassignmentType: AUTOMATIC_REASSIGNMENT
       nullable: true
       properties:
         from:
@@ -1977,6 +2072,15 @@ components:
           description: The comment entered when the Certification was reassigned
           example: Reassigned for a reason
           type: string
+        reassignmentTrailDTOs:
+          description: Reassignment trails that lead to self certification identity
+          example:
+            previousOwner: ef38f94347e94562b5bb8424a56397d8
+            newOwner: ef38f94347e94562b5bb8424a56397a3
+            reassignmentType: AUTOMATIC_REASSIGNMENT
+          items:
+            $ref: '#/components/schemas/ReassignmentTrailDTO'
+          type: array
       title: Reassignment
       type: object
     CertificationPhase:
@@ -2007,6 +2111,10 @@ components:
               email: reviewer@test.com
             type: CERTIFICATION
           comment: Reassigned for a reason
+          reassignmentTrailDTOs:
+            previousOwner: ef38f94347e94562b5bb8424a56397d8
+            newOwner: ef38f94347e94562b5bb8424a56397a3
+            reassignmentType: AUTOMATIC_REASSIGNMENT
         hasErrors: false
         identitiesTotal: 10
         created: 2018-06-25T20:22:28.104Z
@@ -2288,6 +2396,7 @@ components:
         accountID: c4ddd5421d8549f0abd309162cafd3b1
         usageDays: 45
         usageDaysState: COMPLETE
+      nullable: true
       properties:
         accountID:
           description: UUID of the account
@@ -2366,6 +2475,7 @@ components:
         id:
           description: The id for the entitlement
           example: 2c918085718230600171993742c63558
+          nullable: true
           type: string
         name:
           description: The name of the entitlement
@@ -2395,6 +2505,7 @@ components:
           description: The schema object type on the source used to represent the
             entitlement and its attributes
           example: groups
+          nullable: true
           type: string
         sourceName:
           description: The name of the source for which this entitlement belongs
@@ -2403,10 +2514,12 @@ components:
         sourceType:
           description: The type of the source for which the entitlement belongs
           example: Active Directory - Direct
+          nullable: true
           type: string
         sourceId:
           description: The ID of the source for which the entitlement belongs
           example: 78ca6be511cb41fbb86dba2fcca7780c
+          nullable: true
           type: string
         hasPermissions:
           default: false
@@ -2555,10 +2668,12 @@ components:
         modified: 2021-02-01T22:32:58.104Z
         id: 2c91808a7190d06e01719938fcd20792
         cloudGoverned: false
+      nullable: true
       properties:
         id:
           description: The id of the Access Profile
           example: 2c91808a7190d06e01719938fcd20792
+          nullable: true
           type: string
         name:
           description: Name of the Access Profile
@@ -2567,6 +2682,7 @@ components:
         description:
           description: Information about the Access Profile
           example: Collection of entitlements to read/write the employee database
+          nullable: true
           type: string
         privileged:
           description: Indicates if the entitlement is a privileged entitlement
@@ -2588,16 +2704,19 @@ components:
           description: A list of entitlements associated with this Access Profile
           items:
             $ref: '#/components/schemas/ReviewableEntitlement'
+          nullable: true
           type: array
         created:
           description: Date the Access Profile was created.
           example: 2021-01-01T22:32:58.104Z
           format: date-time
+          nullable: true
           type: string
         modified:
           description: Date the Access Profile was last modified.
           example: 2021-02-01T22:32:58.104Z
           format: date-time
+          nullable: true
           type: string
       type: object
     ReviewableRole:
@@ -2944,6 +3063,7 @@ components:
           Access Profiles
         id: 2c91808a7190d06e0171993907fd0794
         revocable: false
+        requestable: true
       nullable: true
       properties:
         id:
@@ -2958,6 +3078,7 @@ components:
           description: Information about the Role
           example: Role for members of the accounting department with the necessary
             Access Profiles
+          nullable: true
           type: string
         privileged:
           description: Indicates if the entitlement is a privileged entitlement
@@ -2969,15 +3090,23 @@ components:
           description: Indicates whether the Role can be revoked or requested
           example: false
           type: boolean
+        requestable:
+          default: false
+          description: Indicates whether the Role is requestable. Only returned when
+            the role has attributes.
+          example: true
+          type: boolean
         endDate:
           description: The date when a user's access expires.
           example: 2021-12-25T00:00:00Z
           format: date-time
+          nullable: true
           type: string
         accessProfiles:
           description: The list of Access Profiles associated with this Role
           items:
             $ref: '#/components/schemas/ReviewableAccessProfile'
+          nullable: true
           type: array
         entitlements:
           description: The list of entitlements associated with this Role
@@ -3335,6 +3464,7 @@ components:
             Access Profiles
           id: 2c91808a7190d06e0171993907fd0794
           revocable: false
+          requestable: true
         entitlement:
           owner:
             name: Alison Ferguso
@@ -3903,6 +4033,7 @@ components:
               Access Profiles
             id: 2c91808a7190d06e0171993907fd0794
             revocable: false
+            requestable: true
           entitlement:
             owner:
               name: Alison Ferguso
@@ -4252,31 +4383,6 @@ components:
       items:
         $ref: '#/components/schemas/ErrorMessageDto'
       type: array
-    ReassignmentTrailDTO:
-      properties:
-        previousOwner:
-          description: The ID of previous owner identity.
-          example: ef38f94347e94562b5bb8424a56397d8
-          type: string
-        newOwner:
-          description: The ID of new owner identity.
-          example: ef38f94347e94562b5bb8424a56397a3
-          type: string
-        reassignmentType:
-          description: The type of reassignment.
-          example: AUTOMATIC_REASSIGNMENT
-          type: string
-      title: Reassignment Trail DTO
-      type: object
-    ReassignmentTrailDTOList:
-      description: Reassignment trails that lead to self certification identity
-      example:
-        previousOwner: ef38f94347e94562b5bb8424a56397d8
-        newOwner: ef38f94347e94562b5bb8424a56397a3
-        reassignmentType: AUTOMATIC_REASSIGNMENT
-      items:
-        $ref: '#/components/schemas/ReassignmentTrailDTO'
-      type: array
     CertificationTask:
       example:
         targetId: 2c918086719eec070171a7e3355a834c
@@ -4360,11 +4466,16 @@ components:
       type: object
     listIdentityCertificationsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listIdentityCertificationsV1_429_response:
       example:

@@ -17,16 +17,16 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The id of the Access Profile | [optional] 
 **Name** | Pointer to **string** | Name of the Access Profile | [optional] 
-**Description** | Pointer to **string** | Information about the Access Profile | [optional] 
+**Description** | Pointer to **NullableString** | Information about the Access Profile | [optional] 
 **Privileged** | Pointer to **bool** | Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the access profile contains any entitlements that are privileged. Retained for backward compatibility. | [optional] [default to false]
 **CloudGoverned** | Pointer to **bool** | True if the access profile is cloud governed. | [optional] [default to false]
-**EndDate** | Pointer to **SailPointTime** | The date at which a user's access expires | [optional] 
+**EndDate** | Pointer to **NullableTime** | The date at which a user's access expires | [optional] 
 **Owner** | Pointer to [**IdentityReference**](identity-reference) |  | [optional] 
 **SourceName** | Pointer to **string** | The name of the source for which this entitlement belongs | [optional] 
 **SourceType** | Pointer to **string** | The type of the source for which the entitlement belongs | [optional] 
 **SourceId** | Pointer to **string** | The ID of the source for which the entitlement belongs | [optional] 
-**Created** | Pointer to **SailPointTime** | Date the Access Profile was created. | [optional] 
-**Modified** | Pointer to **SailPointTime** | Date the Access Profile was last modified. | [optional] 
+**Created** | Pointer to **NullableTime** | Date the Access Profile was created. | [optional] 
+**Modified** | Pointer to **NullableTime** | Date the Access Profile was last modified. | [optional] 
 **Entitlements** | Pointer to [**[]EntitlementReference**](entitlement-reference) | A list of entitlement references associated to this access profile. | [optional] 
 
 ## Methods
@@ -123,6 +123,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *AccessProfile) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *AccessProfile) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetPrivileged
 
 `func (o *AccessProfile) GetPrivileged() bool`
@@ -198,6 +208,16 @@ SetEndDate sets EndDate field to given value.
 
 HasEndDate returns a boolean if a field has been set.
 
+### SetEndDateNil
+
+`func (o *AccessProfile) SetEndDateNil(b bool)`
+
+ SetEndDateNil sets the value for EndDate to be an explicit nil
+
+### UnsetEndDate
+`func (o *AccessProfile) UnsetEndDate()`
+
+UnsetEndDate ensures that no value is present for EndDate, not even an explicit nil
 ### GetOwner
 
 `func (o *AccessProfile) GetOwner() IdentityReference`
@@ -323,6 +343,16 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### SetCreatedNil
+
+`func (o *AccessProfile) SetCreatedNil(b bool)`
+
+ SetCreatedNil sets the value for Created to be an explicit nil
+
+### UnsetCreated
+`func (o *AccessProfile) UnsetCreated()`
+
+UnsetCreated ensures that no value is present for Created, not even an explicit nil
 ### GetModified
 
 `func (o *AccessProfile) GetModified() SailPointTime`
@@ -348,6 +378,16 @@ SetModified sets Modified field to given value.
 
 HasModified returns a boolean if a field has been set.
 
+### SetModifiedNil
+
+`func (o *AccessProfile) SetModifiedNil(b bool)`
+
+ SetModifiedNil sets the value for Modified to be an explicit nil
+
+### UnsetModified
+`func (o *AccessProfile) UnsetModified()`
+
+UnsetModified ensures that no value is present for Modified, not even an explicit nil
 ### GetEntitlements
 
 `func (o *AccessProfile) GetEntitlements() []EntitlementReference`

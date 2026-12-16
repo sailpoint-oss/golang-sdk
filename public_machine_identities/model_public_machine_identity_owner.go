@@ -17,7 +17,7 @@ import (
 // checks if the PublicMachineIdentityOwner type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PublicMachineIdentityOwner{}
 
-// PublicMachineIdentityOwner Primary owner of a machine identity exposed by the public list endpoint.
+// PublicMachineIdentityOwner Primary owner of a machine identity exposed by the public list endpoint. Null when no primary owner is configured or when your tenant does not return enriched public machine identity data.
 type PublicMachineIdentityOwner struct {
 	// Identity id of the primary owner.
 	Id *string `json:"id,omitempty"`

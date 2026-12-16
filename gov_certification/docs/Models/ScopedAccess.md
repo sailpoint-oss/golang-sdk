@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to **ScopedAccessType** |  | [optional] 
 **Id** | Pointer to **string** | Unique identifier of the access item. | [optional] 
 **Name** | Pointer to **string** | Name of the access item. | [optional] 
-**Description** | Pointer to **string** | Description of the access item. | [optional] 
+**Description** | Pointer to **NullableString** | Description of the access item. | [optional] 
 **SourceName** | Pointer to **string** | Name of the source that provides this access. | [optional] 
 **Privileged** | Pointer to **bool** | Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the access item is privileged. Retained for backward compatibility. | [optional] [default to false]
 **AttributeName** | Pointer to **string** | Name of the attribute that defines this access. | [optional] 
@@ -144,6 +144,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *ScopedAccess) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *ScopedAccess) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetSourceName
 
 `func (o *ScopedAccess) GetSourceName() string`

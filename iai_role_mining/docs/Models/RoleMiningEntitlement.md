@@ -21,6 +21,7 @@ Name | Type | Description | Notes
 **IdentityCount** | Pointer to **int32** | The number of identities with this entitlement in a role. | [optional] 
 **Popularity** | Pointer to **float32** | The % popularity of this entitlement in a role. | [optional] 
 **PopularityInOrg** | Pointer to **float32** | The % popularity of this entitlement in the org. | [optional] 
+**PrivilegeLevel** | Pointer to **NullableString** | The privilege level of the entitlement. | [optional] 
 **SourceId** | Pointer to **string** | The ID of the source/application. | [optional] 
 **ActivitySourceState** | Pointer to **NullableString** | The status of activity data for the source.   Value is complete or notComplete. | [optional] 
 **SourceUsagePercent** | Pointer to **NullableFloat32** | The percentage of identities in the potential role that have usage of the source/application of this entitlement. | [optional] 
@@ -194,6 +195,41 @@ SetPopularityInOrg sets PopularityInOrg field to given value.
 
 HasPopularityInOrg returns a boolean if a field has been set.
 
+### GetPrivilegeLevel
+
+`func (o *RoleMiningEntitlement) GetPrivilegeLevel() string`
+
+GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
+
+### GetPrivilegeLevelOk
+
+`func (o *RoleMiningEntitlement) GetPrivilegeLevelOk() (*string, bool)`
+
+GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeLevel
+
+`func (o *RoleMiningEntitlement) SetPrivilegeLevel(v string)`
+
+SetPrivilegeLevel sets PrivilegeLevel field to given value.
+
+### HasPrivilegeLevel
+
+`func (o *RoleMiningEntitlement) HasPrivilegeLevel() bool`
+
+HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *RoleMiningEntitlement) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *RoleMiningEntitlement) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 ### GetSourceId
 
 `func (o *RoleMiningEntitlement) GetSourceId() string`

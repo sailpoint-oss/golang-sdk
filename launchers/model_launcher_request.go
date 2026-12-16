@@ -30,7 +30,7 @@ type LauncherRequest struct {
 	Disabled bool `json:"disabled"`
 	Reference *LauncherRequestReference `json:"reference,omitempty"`
 	// JSON configuration associated with this Launcher, restricted to a max size of 4KB 
-	Config string `json:"config" validate:"regexp=^\\\\{\\\\}$"`
+	Config string `json:"config"`
 	AdditionalProperties map[string]interface{}
 }
 

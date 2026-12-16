@@ -25,14 +25,16 @@ type ReviewableRole struct {
 	// The name of the Role
 	Name *string `json:"name,omitempty"`
 	// Information about the Role
-	Description *string `json:"description,omitempty"`
+	Description NullableString `json:"description,omitempty"`
 	// Indicates if the entitlement is a privileged entitlement
 	Privileged *bool `json:"privileged,omitempty"`
 	Owner NullableIdentityReferenceWithNameAndEmail `json:"owner,omitempty"`
 	// Indicates whether the Role can be revoked or requested
 	Revocable *bool `json:"revocable,omitempty"`
+	// Indicates whether the Role is requestable. Only returned when the role has attributes.
+	Requestable *bool `json:"requestable,omitempty"`
 	// The date when a user's access expires.
-	EndDate *SailPointTime `json:"endDate,omitempty"`
+	EndDate NullableTime `json:"endDate,omitempty"`
 	// The list of Access Profiles associated with this Role
 	AccessProfiles []ReviewableAccessProfile `json:"accessProfiles,omitempty"`
 	// The list of entitlements associated with this Role
@@ -48,6 +50,8 @@ type _ReviewableRole ReviewableRole
 // will change when the set of required properties is changed
 func NewReviewableRole() *ReviewableRole {
 	this := ReviewableRole{}
+	var requestable bool = false
+	this.Requestable = &requestable
 	return &this
 }
 
@@ -56,6 +60,8 @@ func NewReviewableRole() *ReviewableRole {
 // but it doesn't guarantee that properties required by API are set
 func NewReviewableRoleWithDefaults() *ReviewableRole {
 	this := ReviewableRole{}
+	var requestable bool = false
+	this.Requestable = &requestable
 	return &this
 }
 
@@ -123,36 +129,46 @@ func (o *ReviewableRole) SetName(v string) {
 	o.Name = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableRole) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableRole) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *ReviewableRole) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *ReviewableRole) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *ReviewableRole) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *ReviewableRole) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetPrivileged returns the Privileged field value if set, zero value otherwise.
@@ -261,41 +277,83 @@ func (o *ReviewableRole) SetRevocable(v bool) {
 	o.Revocable = &v
 }
 
-// GetEndDate returns the EndDate field value if set, zero value otherwise.
-func (o *ReviewableRole) GetEndDate() SailPointTime {
-	if o == nil || IsNil(o.EndDate) {
-		var ret SailPointTime
+// GetRequestable returns the Requestable field value if set, zero value otherwise.
+func (o *ReviewableRole) GetRequestable() bool {
+	if o == nil || IsNil(o.Requestable) {
+		var ret bool
 		return ret
 	}
-	return *o.EndDate
+	return *o.Requestable
 }
 
-// GetEndDateOk returns a tuple with the EndDate field value if set, nil otherwise
+// GetRequestableOk returns a tuple with the Requestable field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ReviewableRole) GetEndDateOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.EndDate) {
+func (o *ReviewableRole) GetRequestableOk() (*bool, bool) {
+	if o == nil || IsNil(o.Requestable) {
 		return nil, false
 	}
-	return o.EndDate, true
+	return o.Requestable, true
 }
 
-// HasEndDate returns a boolean if a field has been set.
-func (o *ReviewableRole) HasEndDate() bool {
-	if o != nil && !IsNil(o.EndDate) {
+// HasRequestable returns a boolean if a field has been set.
+func (o *ReviewableRole) HasRequestable() bool {
+	if o != nil && !IsNil(o.Requestable) {
 		return true
 	}
 
 	return false
 }
 
-// SetEndDate gets a reference to the given SailPointTime and assigns it to the EndDate field.
-func (o *ReviewableRole) SetEndDate(v SailPointTime) {
-	o.EndDate = &v
+// SetRequestable gets a reference to the given bool and assigns it to the Requestable field.
+func (o *ReviewableRole) SetRequestable(v bool) {
+	o.Requestable = &v
 }
 
-// GetAccessProfiles returns the AccessProfiles field value if set, zero value otherwise.
+// GetEndDate returns the EndDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ReviewableRole) GetEndDate() SailPointTime {
+	if o == nil || IsNil(o.EndDate.Get()) {
+		var ret SailPointTime
+		return ret
+	}
+	return *o.EndDate.Get()
+}
+
+// GetEndDateOk returns a tuple with the EndDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ReviewableRole) GetEndDateOk() (*SailPointTime, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EndDate.Get(), o.EndDate.IsSet()
+}
+
+// HasEndDate returns a boolean if a field has been set.
+func (o *ReviewableRole) HasEndDate() bool {
+	if o != nil && o.EndDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEndDate gets a reference to the given NullableTime and assigns it to the EndDate field.
+func (o *ReviewableRole) SetEndDate(v SailPointTime) {
+	o.EndDate.Set(&v)
+}
+// SetEndDateNil sets the value for EndDate to be an explicit nil
+func (o *ReviewableRole) SetEndDateNil() {
+	o.EndDate.Set(nil)
+}
+
+// UnsetEndDate ensures that no value is present for EndDate, not even an explicit nil
+func (o *ReviewableRole) UnsetEndDate() {
+	o.EndDate.Unset()
+}
+
+// GetAccessProfiles returns the AccessProfiles field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableRole) GetAccessProfiles() []ReviewableAccessProfile {
-	if o == nil || IsNil(o.AccessProfiles) {
+	if o == nil {
 		var ret []ReviewableAccessProfile
 		return ret
 	}
@@ -304,6 +362,7 @@ func (o *ReviewableRole) GetAccessProfiles() []ReviewableAccessProfile {
 
 // GetAccessProfilesOk returns a tuple with the AccessProfiles field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableRole) GetAccessProfilesOk() ([]ReviewableAccessProfile, bool) {
 	if o == nil || IsNil(o.AccessProfiles) {
 		return nil, false
@@ -373,8 +432,8 @@ func (o ReviewableRole) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
 	if !IsNil(o.Privileged) {
 		toSerialize["privileged"] = o.Privileged
@@ -385,10 +444,13 @@ func (o ReviewableRole) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Revocable) {
 		toSerialize["revocable"] = o.Revocable
 	}
-	if !IsNil(o.EndDate) {
-		toSerialize["endDate"] = o.EndDate
+	if !IsNil(o.Requestable) {
+		toSerialize["requestable"] = o.Requestable
 	}
-	if !IsNil(o.AccessProfiles) {
+	if o.EndDate.IsSet() {
+		toSerialize["endDate"] = o.EndDate.Get()
+	}
+	if o.AccessProfiles != nil {
 		toSerialize["accessProfiles"] = o.AccessProfiles
 	}
 	if !IsNil(o.Entitlements) {
@@ -422,6 +484,7 @@ func (o *ReviewableRole) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "privileged")
 		delete(additionalProperties, "owner")
 		delete(additionalProperties, "revocable")
+		delete(additionalProperties, "requestable")
 		delete(additionalProperties, "endDate")
 		delete(additionalProperties, "accessProfiles")
 		delete(additionalProperties, "entitlements")

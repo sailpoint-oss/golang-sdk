@@ -251,22 +251,20 @@ paths:
                 Human accounts:
                   summary: Default path. `isNHI` omitted or `false`.
                   value:
-                    items:
-                    - id: 2c91808874ff91550175097daaec161c
-                      name: example.user
-                      source:
-                        id: 60de165099e649cb828553a5e8510fc4
-                        name: Example Directory
-                      disabled: false
-                      locked: false
-                      authoritative: false
-                      systemAccount: false
-                      isMachine: false
-                      manuallyCorrelated: false
-                      nativeIdentity: "CN=example.user,OU=users"
-                      created: 2026-01-01T00:00:00Z
-                      modified: 2026-05-01T00:00:00Z
-                    totalCount: 2
+                  - id: 2c91808874ff91550175097daaec161c
+                    name: example.user
+                    source:
+                      id: 60de165099e649cb828553a5e8510fc4
+                      name: Example Directory
+                    disabled: false
+                    locked: false
+                    authoritative: false
+                    systemAccount: false
+                    isMachine: false
+                    manuallyCorrelated: false
+                    nativeIdentity: "CN=example.user,OU=users"
+                    created: 2026-01-01T00:00:00Z
+                    modified: 2026-05-01T00:00:00Z
                 NHI accounts:
                   summary: '`isNHI=true`.'
                   value:
@@ -292,8 +290,9 @@ paths:
                     connectorAttributes: {}
               schema:
                 $ref: '#/components/schemas/getIntelIdentityAccountsV1_200_response'
-          description: Human path returns an accounts slice object. NHI path (`isNHI=true`)
-            returns a bare array.
+          description: Returns a bare array of accounts. The human path returns List
+            Accounts wire objects. The NHI path (`isNHI=true`) returns machine account
+            wire objects.
           headers:
             X-Total-Count:
               description: Total number of accounts for this identity; present only
@@ -1335,6 +1334,221 @@ paths:
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+  /intelligence/v1/identities/{id}/change-history:
+    get:
+      description: |
+        Requires tenant license idn:response-and-remediation.
+
+        Applies to non-human identities (NHI) only. Human identities are not supported.
+
+        Lists audit events for one non-human identity, such as its creation, updates, owner changes,
+        deletion, and requested response actions. Do not send `isNHI`.
+
+        Returns one page of events as a JSON array, newest first. Each element has the same shape as
+        `changeHistory.items` on the identity lookup. Values an event does not carry are `null`. An empty
+        array is a valid page.
+
+        Send `count=true` to receive the `x-total-count` response header (including `0` on empty pages).
+
+        Returns **404** when the identity is unknown or is a human identity.
+      operationId: getIntelIdentityChangeHistoryV1
+      parameters:
+      - description: Non-empty identity id path segment for Intelligence sub-resources.
+        example: ef38f94347e94562b5bb8424a56397d8
+        explode: false
+        in: path
+        name: id
+        required: true
+        schema:
+          maxLength: 128
+          minLength: 1
+          type: string
+        style: simple
+        x-sailpoint-resource-operation-id: listIdentitiesV1
+      - description: |-
+          Max number of results to return.
+          See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+        example: 250
+        explode: true
+        in: query
+        name: limit
+        required: false
+        schema:
+          default: 250
+          format: int32
+          maximum: 250
+          minimum: 0
+          type: integer
+        style: form
+      - description: |-
+          Offset into the full result set. Usually specified with *limit* to paginate through the results.
+          See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+        example: 0
+        explode: true
+        in: query
+        name: offset
+        required: false
+        schema:
+          default: 0
+          format: int32
+          minimum: 0
+          type: integer
+        style: form
+      - description: |-
+          If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.
+
+          Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.
+
+          See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
+        example: true
+        explode: true
+        in: query
+        name: count
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      responses:
+        "200":
+          content:
+            application/json:
+              example:
+              - id: 647081bc-53e3-4150-9a29-69d223ed579e
+                created: 2026-12-03T20:18:32.106Z
+                action: INTEL_NHI_RESPONSE_ACTION_REQUESTED
+                name: Request Response Action Submitted
+                operation: REQUEST
+                status: SUBMITTED
+                actor:
+                  name: soc@example.com
+                attributes:
+                  ownerUpdateReason: null
+                  sourceName: CROWDSTRIKE
+                  actionType: DEACTIVATE_AGENT
+                  reason: "Confirmed compromise, deactivate the agent."
+                  externalAlertId: CS-ALERT-12345
+                  requestId: 8fce8b75-115d-48b7-bca6-e1f6f3d87d44
+              - id: df22bd8c087842cba45e16e6928af97a
+                created: 2026-11-17T16:56:38.682Z
+                action: MACHINE_IDENTITY_UPDATED
+                name: Update Machine Identity Passed
+                operation: UPDATE
+                status: PASSED
+                actor:
+                  name: support
+                attributes:
+                  ownerUpdateReason: MANUAL_OWNER_UPDATE
+                  sourceName: null
+                  actionType: null
+                  reason: null
+                  externalAlertId: null
+                  requestId: null
+              schema:
+                items:
+                  $ref: '#/components/schemas/Intelnhichangehistoryeventwire'
+                type: array
+          description: One page of audit events.
+          headers:
+            x-total-count:
+              description: Total number of audit events. Present when `count=true`
+                was sent (including `0` on empty pages).
+              explode: false
+              schema:
+                format: int32
+                minimum: 0
+                type: integer
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Client Error - Returned if the request body is invalid.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getIdentityIntelligenceV1_401_response'
+          description: "Unauthorized - Returned if there is no authorization header,\
+            \ or if the JWT token is expired."
+        "403":
+          content:
+            application/json:
+              examples:
+                "403":
+                  summary: An example of a 403 response object
+                  value:
+                    detailCode: 403 Forbidden
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server understood the request but refuses to authorize
+                        it.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Forbidden - Returned if the user you are running as, doesn't\
+            \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getIdentityIntelligenceV1_429_response'
+          description: Too Many Requests - Returned in response to too many requests
+            in a given period of time - rate limited. The Retry-After header in the
+            response includes how long to wait before trying again.
+        "500":
+          content:
+            application/json:
+              examples:
+                "500":
+                  summary: An example of a 500 response object
+                  value:
+                    detailCode: 500.0 Internal Fault
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: An internal fault occurred.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Internal Server Error - Returned if there is an unexpected
+            error.
+      security:
+      - userAuth:
+        - sp:identity-sec-intel:read
+      - applicationAuth:
+        - sp:identity-sec-intel:read
+      summary: List non-human identity audit events
+      tags:
+      - Intelligence
+      x-sailpoint-lint-ignore:
+        path-list-operations-must-return-object: Intelligence child list endpoints
+          return a bare JSON array; matches the NHI accounts pagination contract.
+        path-429-responses-must-define-rate-limit-headers: Reuses apis/shared/responses/429.yaml;
+          gateway enforces rate-limit response headers.
+      x-required-right: sp:identity-sec-intel:read
+      x-sailpoint-userLevels:
+      - Any
   /intelligence/v1/response-actions:
     post:
       description: "Creates a response action: the request is validated, a requestId\
@@ -1782,6 +1996,40 @@ components:
             lastReceivedAt: 2026-10-10T16:45:29Z
             status: active
           totalCount: 1
+        changeHistory:
+          items:
+          - id: 647081bc-53e3-4150-9a29-69d223ed579e
+            created: 2026-12-03T20:18:32.106Z
+            action: INTEL_NHI_RESPONSE_ACTION_REQUESTED
+            name: Request Response Action Submitted
+            operation: REQUEST
+            status: SUBMITTED
+            actor:
+              name: soc@example.com
+            attributes:
+              ownerUpdateReason: null
+              sourceName: CROWDSTRIKE
+              actionType: DEACTIVATE_AGENT
+              reason: "Confirmed compromise, deactivate the agent."
+              externalAlertId: CS-ALERT-12345
+              requestId: 8fce8b75-115d-48b7-bca6-e1f6f3d87d44
+          - id: df22bd8c087842cba45e16e6928af97a
+            created: 2026-11-17T16:56:38.682Z
+            action: MACHINE_IDENTITY_UPDATED
+            name: Update Machine Identity Passed
+            operation: UPDATE
+            status: PASSED
+            actor:
+              name: support
+            attributes:
+              ownerUpdateReason: MANUAL_OWNER_UPDATE
+              sourceName: null
+              actionType: null
+              reason: null
+              externalAlertId: null
+              requestId: null
+          totalCount: 25
+          next: https://tenant.example.api.cloud.sailpoint.com/intelligence/v1/identities/2c91808874ff91550175097daaec161e/change-history?limit=10&offset=10&count=true
         nativeIdentity: arn:aws:bedrock:us-east-1:336721:agent/ABCDEFGHI
         datasetId: aws:bedrock
         source:
@@ -2168,6 +2416,22 @@ components:
           allOf:
           - $ref: '#/components/schemas/Intelnonhumanidentityownershipcategory'
           description: Ownership for non-human identities with subtype Application.
+        mcpServers:
+          allOf:
+          - $ref: '#/components/schemas/Intelnonhumanidentityownershipcategory'
+          description: Ownership for non-human identities with subtype MCP Server.
+        credentials:
+          allOf:
+          - $ref: '#/components/schemas/Intelnonhumanidentityownershipcategory'
+          description: Ownership for non-human identities with subtype Credential.
+        machineAccounts:
+          allOf:
+          - $ref: '#/components/schemas/Intelnonhumanidentityownershipcategory'
+          description: Ownership for non-human identities with subtype Machine Account.
+        endpoints:
+          allOf:
+          - $ref: '#/components/schemas/Intelnonhumanidentityownershipcategory'
+          description: Ownership for non-human identities with subtype Endpoint.
       required:
       - agents
       - applications
@@ -2271,34 +2535,6 @@ components:
       type: object
     IntelAccountsSlice:
       description: Accounts slice embedded in the aggregate identity response.
-      example:
-        next: https://tenant.example.api.cloud.sailpoint.com/intelligence/identities/v1/ef38f94347e94562b5bb8424a56397d8/accounts?limit=10&offset=10&count=true
-        totalCount: 42
-        items:
-        - authoritative: true
-          created: 2023-11-01T10:00:00Z
-          name: jdoe
-          modified: 2024-02-15T16:20:00Z
-          disabled: false
-          id: 2c91808874ff91550175097daaec161c
-          source: "{}"
-          locked: false
-          systemAccount: false
-          manuallyCorrelated: false
-          nativeIdentity: "CN=jdoe,OU=Users,DC=example,DC=com"
-          isMachine: false
-        - authoritative: true
-          created: 2023-11-01T10:00:00Z
-          name: jdoe
-          modified: 2024-02-15T16:20:00Z
-          disabled: false
-          id: 2c91808874ff91550175097daaec161c
-          source: "{}"
-          locked: false
-          systemAccount: false
-          manuallyCorrelated: false
-          nativeIdentity: "CN=jdoe,OU=Users,DC=example,DC=com"
-          isMachine: false
       properties:
         items:
           description: First page of accounts for the identity.
@@ -3102,6 +3338,102 @@ components:
         reason:
           $ref: '#/components/schemas/Intelenrichmentfailurereason'
       type: object
+    Intelnhichangehistoryeventwire:
+      description: |
+        One audit event recorded for a non-human identity, such as its creation, an update, an owner change,
+        a deletion, or a requested response action. Values the event does not carry are `null`.
+      example:
+        actor:
+          name: soc@example.com
+        created: 2026-12-03T20:18:32.106Z
+        name: Request Response Action Submitted
+        action: INTEL_NHI_RESPONSE_ACTION_REQUESTED
+        attributes:
+          actionType: DEACTIVATE_AGENT
+          reason: "Confirmed compromise, deactivate the agent."
+          requestId: 8fce8b75-115d-48b7-bca6-e1f6f3d87d44
+          ownerUpdateReason: MANUAL_OWNER_UPDATE
+          externalAlertId: CS-ALERT-12345
+          sourceName: CROWDSTRIKE
+        id: 647081bc-53e3-4150-9a29-69d223ed579e
+        operation: REQUEST
+        status: SUBMITTED
+      properties:
+        id:
+          description: Unique identifier of the audit event.
+          example: 647081bc-53e3-4150-9a29-69d223ed579e
+          type: string
+        created:
+          description: When the event happened.
+          example: 2026-12-03T20:18:32.106Z
+          format: date-time
+          type: string
+        action:
+          description: "Event type, for example `MACHINE_IDENTITY_CREATED`, `MACHINE_IDENTITY_UPDATED`,\
+            \ or `INTEL_NHI_RESPONSE_ACTION_REQUESTED`."
+          example: INTEL_NHI_RESPONSE_ACTION_REQUESTED
+          type: string
+        name:
+          description: Readable name of the event.
+          example: Request Response Action Submitted
+          nullable: true
+          type: string
+        operation:
+          description: "Operation performed, for example `CREATE`, `UPDATE`, or `REQUEST`."
+          example: REQUEST
+          nullable: true
+          type: string
+        status:
+          description: "Outcome of the operation, for example `PASSED` or `SUBMITTED`."
+          example: SUBMITTED
+          nullable: true
+          type: string
+        actor:
+          $ref: '#/components/schemas/Intelnhichangehistoryeventwire_actor'
+        attributes:
+          $ref: '#/components/schemas/Intelnhichangehistoryeventwire_attributes'
+      required:
+      - action
+      - actor
+      - attributes
+      - created
+      - id
+      - name
+      - operation
+      - status
+      type: object
+    Intelnhichangehistory:
+      description: |
+        First page of audit events for a non-human identity, newest first. Either success fields
+        (`items`, optional `totalCount` and `next`) or failure fields (`message`, `reason`), never both.
+        Present on every NHI lookup and not returned for human identities. A failure here does not fail
+        the lookup.
+      properties:
+        items:
+          description: "First page of audit events, up to 10."
+          items:
+            $ref: '#/components/schemas/Intelnhichangehistoryeventwire'
+          type: array
+        totalCount:
+          description: Total number of audit events. Omitted when `items` is empty.
+          example: 25
+          format: int32
+          minimum: 1
+          type: integer
+        next:
+          description: URL for the next page of audit events. Omitted when everything
+            fits on this page.
+          example: https://tenant.example.api.cloud.sailpoint.com/intelligence/v1/identities/2c91808874ff91550175097daaec161e/change-history?limit=10&offset=10&count=true
+          format: uri
+          type: string
+        message:
+          description: "Set when audit events could not be loaded. `items`, `totalCount`,\
+            \ and `next` are omitted."
+          example: Data temporarily unavailable. Please try again later.
+          type: string
+        reason:
+          $ref: '#/components/schemas/Intelenrichmentfailurereason'
+      type: object
     Intelmachineidentityowners:
       description: |
         Owner references. primaryIdentity is null when no primary owner is set. Primary and
@@ -3281,6 +3613,8 @@ components:
           $ref: '#/components/schemas/Intelnhirisk'
         riskSignals:
           $ref: '#/components/schemas/Intelnhirisksignals'
+        changeHistory:
+          $ref: '#/components/schemas/Intelnhichangehistory'
         nativeIdentity:
           description: Native identifier on the source system.
           example: arn:aws:bedrock:us-east-1:336721:agent/ABCDEFGHI
@@ -3332,6 +3666,7 @@ components:
       - accounts
       - attributes
       - capabilities
+      - changeHistory
       - derived
       - id
       - nativeIdentity
@@ -3712,11 +4047,16 @@ components:
       type: object
     getIdentityIntelligenceV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getIdentityIntelligenceV1_429_response:
       example:
@@ -3727,8 +4067,11 @@ components:
           example: ' Rate Limit Exceeded '
       type: object
     getIntelIdentityAccountsV1_200_response:
-      oneOf:
-      - $ref: '#/components/schemas/IntelAccountsSlice'
+      anyOf:
+      - description: Human account page (default path).
+        items:
+          $ref: '#/components/schemas/IntelAccessAccountWire'
+        type: array
       - description: NHI machine account page when `isNHI=true`.
         items:
           $ref: '#/components/schemas/Intelmachineaccountwire'
@@ -3745,6 +4088,74 @@ components:
           description: Source identifier for the privileged access item.
           example: src-2
           type: string
+      type: object
+    Intelnhichangehistoryeventwire_actor:
+      description: Who performed the change. `null` when the event has no actor.
+      example:
+        name: soc@example.com
+      nullable: true
+      properties:
+        name:
+          description: Name of the user or system that performed the change.
+          example: soc@example.com
+          type: string
+      required:
+      - name
+      type: object
+    Intelnhichangehistoryeventwire_attributes:
+      description: Event details. Always present. Each value is `null` when the event
+        does not carry it.
+      example:
+        actionType: DEACTIVATE_AGENT
+        reason: "Confirmed compromise, deactivate the agent."
+        requestId: 8fce8b75-115d-48b7-bca6-e1f6f3d87d44
+        ownerUpdateReason: MANUAL_OWNER_UPDATE
+        externalAlertId: CS-ALERT-12345
+        sourceName: CROWDSTRIKE
+      properties:
+        ownerUpdateReason:
+          description: Why the owners changed. Set on owner changes only.
+          example: MANUAL_OWNER_UPDATE
+          nullable: true
+          type: string
+        sourceName:
+          description: |
+            On a response action, the security product that raised the alert, for example `CROWDSTRIKE`.
+            On an AI agent's creation, aggregation, or deletion, the name of the agent's source.
+          example: CROWDSTRIKE
+          nullable: true
+          type: string
+        actionType:
+          description: Response action that was requested. Set on response actions
+            only.
+          example: DEACTIVATE_AGENT
+          nullable: true
+          type: string
+        reason:
+          description: Reason given for the response action. Set on response actions
+            only.
+          example: "Confirmed compromise, deactivate the agent."
+          nullable: true
+          type: string
+        externalAlertId:
+          description: Alert identifier in the security product that raised the alert.
+            Set on response actions only.
+          example: CS-ALERT-12345
+          nullable: true
+          type: string
+        requestId:
+          description: Identifier of the response action request. Use it with the
+            response action status endpoint. Set on response actions only.
+          example: 8fce8b75-115d-48b7-bca6-e1f6f3d87d44
+          nullable: true
+          type: string
+      required:
+      - actionType
+      - externalAlertId
+      - ownerUpdateReason
+      - reason
+      - requestId
+      - sourceName
       type: object
     Responseactioncreaterequest_oneOf:
       not:

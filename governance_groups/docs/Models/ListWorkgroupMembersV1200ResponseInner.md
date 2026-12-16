@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to **string** | Workgroup member identity DTO type. | [optional] 
 **Id** | Pointer to **string** | Workgroup member identity ID. | [optional] 
 **Name** | Pointer to **string** | Workgroup member identity display name. | [optional] 
-**Email** | Pointer to **string** | Workgroup member identity email. | [optional] 
+**Email** | Pointer to **NullableString** | Workgroup member identity email. | [optional] 
 
 ## Methods
 
@@ -139,4 +139,14 @@ SetEmail sets Email field to given value.
 
 HasEmail returns a boolean if a field has been set.
 
+### SetEmailNil
+
+`func (o *ListWorkgroupMembersV1200ResponseInner) SetEmailNil(b bool)`
+
+ SetEmailNil sets the value for Email to be an explicit nil
+
+### UnsetEmail
+`func (o *ListWorkgroupMembersV1200ResponseInner) UnsetEmail()`
+
+UnsetEmail ensures that no value is present for Email, not even an explicit nil
 

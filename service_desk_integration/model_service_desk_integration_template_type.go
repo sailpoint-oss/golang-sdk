@@ -26,6 +26,10 @@ type ServiceDeskIntegrationTemplateType struct {
 	Type string `json:"type"`
 	// This is the scriptName attribute value for the type.
 	ScriptName string `json:"scriptName"`
+	// Licenses that the tenant needs to use this type. Each item maps a license category to a license name. An empty list means that no license is needed.
+	Licenses []map[string]string `json:"licenses,omitempty"`
+	// Metadata of the connector that implements this type.
+	ConnectorMetadata *map[string]string `json:"connectorMetadata,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -130,6 +134,70 @@ func (o *ServiceDeskIntegrationTemplateType) SetScriptName(v string) {
 	o.ScriptName = v
 }
 
+// GetLicenses returns the Licenses field value if set, zero value otherwise.
+func (o *ServiceDeskIntegrationTemplateType) GetLicenses() []map[string]string {
+	if o == nil || IsNil(o.Licenses) {
+		var ret []map[string]string
+		return ret
+	}
+	return o.Licenses
+}
+
+// GetLicensesOk returns a tuple with the Licenses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServiceDeskIntegrationTemplateType) GetLicensesOk() ([]map[string]string, bool) {
+	if o == nil || IsNil(o.Licenses) {
+		return nil, false
+	}
+	return o.Licenses, true
+}
+
+// HasLicenses returns a boolean if a field has been set.
+func (o *ServiceDeskIntegrationTemplateType) HasLicenses() bool {
+	if o != nil && !IsNil(o.Licenses) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenses gets a reference to the given []map[string]string and assigns it to the Licenses field.
+func (o *ServiceDeskIntegrationTemplateType) SetLicenses(v []map[string]string) {
+	o.Licenses = v
+}
+
+// GetConnectorMetadata returns the ConnectorMetadata field value if set, zero value otherwise.
+func (o *ServiceDeskIntegrationTemplateType) GetConnectorMetadata() map[string]string {
+	if o == nil || IsNil(o.ConnectorMetadata) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.ConnectorMetadata
+}
+
+// GetConnectorMetadataOk returns a tuple with the ConnectorMetadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ServiceDeskIntegrationTemplateType) GetConnectorMetadataOk() (*map[string]string, bool) {
+	if o == nil || IsNil(o.ConnectorMetadata) {
+		return nil, false
+	}
+	return o.ConnectorMetadata, true
+}
+
+// HasConnectorMetadata returns a boolean if a field has been set.
+func (o *ServiceDeskIntegrationTemplateType) HasConnectorMetadata() bool {
+	if o != nil && !IsNil(o.ConnectorMetadata) {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectorMetadata gets a reference to the given map[string]string and assigns it to the ConnectorMetadata field.
+func (o *ServiceDeskIntegrationTemplateType) SetConnectorMetadata(v map[string]string) {
+	o.ConnectorMetadata = &v
+}
+
 func (o ServiceDeskIntegrationTemplateType) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -145,6 +213,12 @@ func (o ServiceDeskIntegrationTemplateType) ToMap() (map[string]interface{}, err
 	}
 	toSerialize["type"] = o.Type
 	toSerialize["scriptName"] = o.ScriptName
+	if !IsNil(o.Licenses) {
+		toSerialize["licenses"] = o.Licenses
+	}
+	if !IsNil(o.ConnectorMetadata) {
+		toSerialize["connectorMetadata"] = o.ConnectorMetadata
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -192,6 +266,8 @@ func (o *ServiceDeskIntegrationTemplateType) UnmarshalJSON(data []byte) (err err
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "scriptName")
+		delete(additionalProperties, "licenses")
+		delete(additionalProperties, "connectorMetadata")
 		o.AdditionalProperties = additionalProperties
 	}
 

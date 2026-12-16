@@ -141,7 +141,7 @@ func (a *IAICommonAccessAPIService) CreateCommonAccessV1Execute(r ApiCreateCommo
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -250,7 +250,7 @@ func (r ApiGetCommonAccessV1Request) Filters(filters string) ApiGetCommonAccessV
 	return r
 }
 
-// Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status**  By default the common access items are sorted by name, ascending.
+// Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)  Sorting is supported for the following fields: **access.name, status, modified**  By default the common access items are sorted by name, ascending.
 func (r ApiGetCommonAccessV1Request) Sorters(sorters string) ApiGetCommonAccessV1Request {
 	r.sorters = &sorters
 	return r
@@ -370,7 +370,7 @@ func (a *IAICommonAccessAPIService) GetCommonAccessV1Execute(r ApiGetCommonAcces
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -431,7 +431,7 @@ type ApiUpdateCommonAccessStatusInBulkV1Request struct {
 	ctx context.Context
 	ApiService *IAICommonAccessAPIService
 	xSailPointExperimental *string
-	commonAccessIDStatus *[]CommonAccessIDStatus
+	commonAccessIDStatus *CommonAccessIDStatus
 }
 
 // Use this header to enable this experimental API.
@@ -441,12 +441,12 @@ func (r ApiUpdateCommonAccessStatusInBulkV1Request) XSailPointExperimental(xSail
 }
 
 // Confirm or deny in bulk the common access ids that are (or aren&#39;t) common access
-func (r ApiUpdateCommonAccessStatusInBulkV1Request) CommonAccessIDStatus(commonAccessIDStatus []CommonAccessIDStatus) ApiUpdateCommonAccessStatusInBulkV1Request {
+func (r ApiUpdateCommonAccessStatusInBulkV1Request) CommonAccessIDStatus(commonAccessIDStatus CommonAccessIDStatus) ApiUpdateCommonAccessStatusInBulkV1Request {
 	r.commonAccessIDStatus = &commonAccessIDStatus
 	return r
 }
 
-func (r ApiUpdateCommonAccessStatusInBulkV1Request) Execute() (map[string]interface{}, *http.Response, error) {
+func (r ApiUpdateCommonAccessStatusInBulkV1Request) Execute() (*http.Response, error) {
 	return r.ApiService.UpdateCommonAccessStatusInBulkV1Execute(r)
 }
 
@@ -466,18 +466,16 @@ func (a *IAICommonAccessAPIService) UpdateCommonAccessStatusInBulkV1(ctx context
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *IAICommonAccessAPIService) UpdateCommonAccessStatusInBulkV1Execute(r ApiUpdateCommonAccessStatusInBulkV1Request) (map[string]interface{}, *http.Response, error) {
+func (a *IAICommonAccessAPIService) UpdateCommonAccessStatusInBulkV1Execute(r ApiUpdateCommonAccessStatusInBulkV1Request) (*http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IAICommonAccessAPIService.UpdateCommonAccessStatusInBulkV1")
 	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+		return nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
 	localVarPath := localBasePath + "/common-access/v1/update-status"
@@ -492,7 +490,7 @@ func (a *IAICommonAccessAPIService) UpdateCommonAccessStatusInBulkV1Execute(r Ap
 	}
 	
 	if r.xSailPointExperimental == nil {
-		return localVarReturnValue, nil, reportError("xSailPointExperimental is required and must be specified")
+		return nil, reportError("xSailPointExperimental is required and must be specified")
 	}
 	
 	if r.xSailPointExperimental == nil {
@@ -501,7 +499,7 @@ func (a *IAICommonAccessAPIService) UpdateCommonAccessStatusInBulkV1Execute(r Ap
 	}
 	
 	if r.commonAccessIDStatus == nil {
-		return localVarReturnValue, nil, reportError("commonAccessIDStatus is required and must be specified")
+		return nil, reportError("commonAccessIDStatus is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -526,19 +524,19 @@ func (a *IAICommonAccessAPIService) UpdateCommonAccessStatusInBulkV1Execute(r Ap
 	localVarPostBody = r.commonAccessIDStatus
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
-		return localVarReturnValue, nil, err
+		return nil, err
 	}
 
 	localVarHTTPResponse, err := a.client.callAPI(req)
 	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
 	localVarHTTPResponse.Body.Close()
 	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
 	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
+		return localVarHTTPResponse, err
 	}
 
 	if localVarHTTPResponse.StatusCode >= 300 {
@@ -547,70 +545,61 @@ func (a *IAICommonAccessAPIService) UpdateCommonAccessStatusInBulkV1Execute(r Ap
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
 			var v GetCommonAccessV1401Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v CreateCommonAccessV1429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
-			return localVarReturnValue, localVarHTTPResponse, newErr
+			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
-				return localVarReturnValue, localVarHTTPResponse, newErr
+				return localVarHTTPResponse, newErr
 			}
 					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
 					newErr.model = v
 		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
+		return localVarHTTPResponse, newErr
 	}
 
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
+	return localVarHTTPResponse, nil
 }

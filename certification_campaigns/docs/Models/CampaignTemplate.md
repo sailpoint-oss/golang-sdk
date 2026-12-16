@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **OwnerRef** | Pointer to [**CampaignTemplateOwnerRef**](campaign-template-owner-ref) |  | [optional] 
 **DeadlineDuration** | Pointer to **NullableString** | The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was \"P2W\" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). | [optional] 
 **Campaign** | [**Campaign2**](campaign2) |  | 
+**MigrationStatus** | Pointer to **string** | Migration status of a legacy campaign template. Only returned for legacy templates that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only. | [optional] [readonly] 
 
 ## Methods
 
@@ -263,5 +264,30 @@ and a boolean to check if the value has been set.
 
 SetCampaign sets Campaign field to given value.
 
+
+### GetMigrationStatus
+
+`func (o *CampaignTemplate) GetMigrationStatus() string`
+
+GetMigrationStatus returns the MigrationStatus field if non-nil, zero value otherwise.
+
+### GetMigrationStatusOk
+
+`func (o *CampaignTemplate) GetMigrationStatusOk() (*string, bool)`
+
+GetMigrationStatusOk returns a tuple with the MigrationStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMigrationStatus
+
+`func (o *CampaignTemplate) SetMigrationStatus(v string)`
+
+SetMigrationStatus sets MigrationStatus field to given value.
+
+### HasMigrationStatus
+
+`func (o *CampaignTemplate) HasMigrationStatus() bool`
+
+HasMigrationStatus returns a boolean if a field has been set.
 
 

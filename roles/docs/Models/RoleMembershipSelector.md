@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'RoleMembershipSelector', 'V1RoleMembe
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | Pointer to **RoleMembershipSelectorType** |  | [optional] 
+**Type** | Pointer to **NullableRoleMembershipSelectorType** | Type of the Role's membership selector. It can be null in responses from the v2 (Search Lite) APIs when the role has no membership selector. | [optional] 
 **Criteria** | Pointer to [**NullableRoleCriteriaLevel1**](role-criteria-level1) |  | [optional] 
 **Identities** | Pointer to [**[]RoleMembershipIdentity**](role-membership-identity) | Defines role membership as being exclusive to the specified Identities, when type is IDENTITY_LIST. | [optional] 
 
@@ -63,6 +63,16 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### SetTypeNil
+
+`func (o *RoleMembershipSelector) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *RoleMembershipSelector) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetCriteria
 
 `func (o *RoleMembershipSelector) GetCriteria() RoleCriteriaLevel1`

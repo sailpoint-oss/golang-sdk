@@ -20,22 +20,22 @@ Name | Type | Description | Notes
 **Description** | **string** | Description of the campaign template. | 
 **Type** | **CampaignType** |  | 
 **OwnerId** | **string** | The owner of this template, and the owner of campaigns generated from this template via a schedule. This field is automatically populated at creation time with the current user. | [readonly] 
-**RemediatorRef** | Pointer to [**CampaignRemediatorRef**](campaign-remediator-ref) |  | [optional] 
+**RemediatorRef** | Pointer to [**NullableCampaignRemediatorRef**](campaign-remediator-ref) |  | [optional] 
 **MandatoryCommentRequirement** | Pointer to **CampaignMandatoryCommentRequirement** |  | [optional] [default to CAMPAIGNMANDATORYCOMMENTREQUIREMENT_NO_DECISIONS]
 **EmailNotificationEnabled** | Pointer to **bool** | Enables email notification for this campaign | [optional] [default to false]
 **AutoRevokeAllowed** | Pointer to **bool** | Allows auto revoke for this campaign | [optional] [default to false]
 **RecommendationsEnabled** | Pointer to **bool** | Enables IAI for this campaign. Accepts true even if the IAI product feature is off. If IAI is turned off then campaigns generated from this template will indicate false. The real value will then be returned if IAI is ever enabled for the org in the future. | [optional] [default to false]
 **SunsetCommentsRequired** | Pointer to **bool** | Determines if comments on sunset date changes are required. | [optional] [default to true]
 **Reviewer** | [**Reviewer**](reviewer) |  | 
-**DeadlineDuration** | Pointer to **string** | The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was \"P2W\" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). When this value is not set, generating a campaign from the template uses a deadline of 14 days after the generation date. | [optional] 
+**DeadlineDuration** | Pointer to **NullableString** | The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was \"P2W\" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days). When this value is not set, generating a campaign from the template uses a deadline of 14 days after the generation date. | [optional] 
 **CampaignName** | **string** | The campaign name. | 
 **CampaignDescription** | **string** | The campaign description. | 
-**FilterRef** | Pointer to [**CampaignFilterRef**](campaign-filter-ref) |  | [optional] 
+**FilterRef** | Pointer to [**NullableCampaignFilterRef**](campaign-filter-ref) |  | [optional] 
 **SearchBasedParams** | Pointer to [**CampaignSearchBasedParams**](campaign-search-based-params) |  | [optional] 
 **SourceIds** | Pointer to **[]string** | A direct list of sourceIds to include in this campaign. | [optional] 
-**Schedule** | Pointer to [**Schedule**](schedule) |  | [optional] 
+**Schedule** | Pointer to [**NullableSchedule**](schedule) |  | [optional] 
 **ScheduleStatus** | Pointer to **string** | Used to determine current status of campaign template schedule | [optional] [readonly] 
-**ScheduleError** | Pointer to **string** | Details about scheduling error | [optional] [readonly] 
+**ScheduleError** | Pointer to **NullableString** | Details about scheduling error | [optional] [readonly] 
 **Created** | **SailPointTime** | Creation date of Campaign Template | [readonly] 
 **Modified** | **SailPointTime** | Modification date of Campaign Template | [readonly] 
 
@@ -183,6 +183,16 @@ SetRemediatorRef sets RemediatorRef field to given value.
 
 HasRemediatorRef returns a boolean if a field has been set.
 
+### SetRemediatorRefNil
+
+`func (o *CampaignTemplateGet) SetRemediatorRefNil(b bool)`
+
+ SetRemediatorRefNil sets the value for RemediatorRef to be an explicit nil
+
+### UnsetRemediatorRef
+`func (o *CampaignTemplateGet) UnsetRemediatorRef()`
+
+UnsetRemediatorRef ensures that no value is present for RemediatorRef, not even an explicit nil
 ### GetMandatoryCommentRequirement
 
 `func (o *CampaignTemplateGet) GetMandatoryCommentRequirement() CampaignMandatoryCommentRequirement`
@@ -353,6 +363,16 @@ SetDeadlineDuration sets DeadlineDuration field to given value.
 
 HasDeadlineDuration returns a boolean if a field has been set.
 
+### SetDeadlineDurationNil
+
+`func (o *CampaignTemplateGet) SetDeadlineDurationNil(b bool)`
+
+ SetDeadlineDurationNil sets the value for DeadlineDuration to be an explicit nil
+
+### UnsetDeadlineDuration
+`func (o *CampaignTemplateGet) UnsetDeadlineDuration()`
+
+UnsetDeadlineDuration ensures that no value is present for DeadlineDuration, not even an explicit nil
 ### GetCampaignName
 
 `func (o *CampaignTemplateGet) GetCampaignName() string`
@@ -418,6 +438,16 @@ SetFilterRef sets FilterRef field to given value.
 
 HasFilterRef returns a boolean if a field has been set.
 
+### SetFilterRefNil
+
+`func (o *CampaignTemplateGet) SetFilterRefNil(b bool)`
+
+ SetFilterRefNil sets the value for FilterRef to be an explicit nil
+
+### UnsetFilterRef
+`func (o *CampaignTemplateGet) UnsetFilterRef()`
+
+UnsetFilterRef ensures that no value is present for FilterRef, not even an explicit nil
 ### GetSearchBasedParams
 
 `func (o *CampaignTemplateGet) GetSearchBasedParams() CampaignSearchBasedParams`
@@ -493,6 +523,16 @@ SetSchedule sets Schedule field to given value.
 
 HasSchedule returns a boolean if a field has been set.
 
+### SetScheduleNil
+
+`func (o *CampaignTemplateGet) SetScheduleNil(b bool)`
+
+ SetScheduleNil sets the value for Schedule to be an explicit nil
+
+### UnsetSchedule
+`func (o *CampaignTemplateGet) UnsetSchedule()`
+
+UnsetSchedule ensures that no value is present for Schedule, not even an explicit nil
 ### GetScheduleStatus
 
 `func (o *CampaignTemplateGet) GetScheduleStatus() string`
@@ -543,6 +583,16 @@ SetScheduleError sets ScheduleError field to given value.
 
 HasScheduleError returns a boolean if a field has been set.
 
+### SetScheduleErrorNil
+
+`func (o *CampaignTemplateGet) SetScheduleErrorNil(b bool)`
+
+ SetScheduleErrorNil sets the value for ScheduleError to be an explicit nil
+
+### UnsetScheduleError
+`func (o *CampaignTemplateGet) UnsetScheduleError()`
+
+UnsetScheduleError ensures that no value is present for ScheduleError, not even an explicit nil
 ### GetCreated
 
 `func (o *CampaignTemplateGet) GetCreated() SailPointTime`

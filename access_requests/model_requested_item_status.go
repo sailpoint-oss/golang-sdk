@@ -26,7 +26,7 @@ type RequestedItemStatus struct {
 	Name NullableString `json:"name,omitempty"`
 	// Type of requested object.
 	Type NullableString `json:"type,omitempty"`
-	CancelledRequestDetails *RequestedItemStatusCancelledRequestDetails `json:"cancelledRequestDetails,omitempty"`
+	CancelledRequestDetails NullableCancelledRequestDetails `json:"cancelledRequestDetails,omitempty"`
 	// List of list of localized error messages, if any, encountered during the approval/provisioning process.
 	ErrorMessages [][]ErrorMessageDto `json:"errorMessages,omitempty"`
 	State *RequestedItemStatusRequestState `json:"state,omitempty"`
@@ -47,10 +47,10 @@ type RequestedItemStatus struct {
 	RequestedFor *RequestedItemStatusRequestedFor `json:"requestedFor,omitempty"`
 	// Type of identity the access was requested for. Legacy requests without a stored identity type are returned as `HUMAN`. 
 	IdentityType *string `json:"identityType,omitempty"`
-	RequesterComment *RequestedItemStatusRequesterComment `json:"requesterComment,omitempty"`
-	SodViolationContext *RequestedItemStatusSodViolationContext `json:"sodViolationContext,omitempty"`
-	ProvisioningDetails *RequestedItemStatusProvisioningDetails `json:"provisioningDetails,omitempty"`
-	PreApprovalTriggerDetails *RequestedItemStatusPreApprovalTriggerDetails `json:"preApprovalTriggerDetails,omitempty"`
+	RequesterComment NullableCommentDto `json:"requesterComment,omitempty"`
+	SodViolationContext NullableSodViolationContextCheckCompleted `json:"sodViolationContext,omitempty"`
+	ProvisioningDetails NullableProvisioningDetails `json:"provisioningDetails,omitempty"`
+	PreApprovalTriggerDetails NullablePreApprovalTriggerDetails `json:"preApprovalTriggerDetails,omitempty"`
 	// A list of Phases that the Access Request has gone through in order, to help determine the status of the request.
 	AccessRequestPhases []AccessRequestPhases `json:"accessRequestPhases,omitempty"`
 	// Description associated to the requested object.
@@ -72,6 +72,14 @@ type RequestedItemStatus struct {
 	// JIT (Just-In-Time) details for the requested access item, if applicable.
 	JitDetails []EntitlementStateSnapshotJitDetail `json:"jitDetails,omitempty"`
 	Form *RequestedItemStatusForm `json:"form,omitempty"`
+	// ID of the separation of duties (SoD) violation record of this request item, if any.
+	SodViolationId NullableString `json:"sodViolationId,omitempty"`
+	// Separation of duties (SoD) policies that this request item violates, if any.
+	SodPoliciesViolated []map[string]interface{} `json:"sodPoliciesViolated,omitempty"`
+	AccessRequestPolicyCheckDetails NullableRequestedItemStatusAccessRequestPolicyCheckDetails `json:"accessRequestPolicyCheckDetails,omitempty"`
+	AccessRequestContext NullableAccessRequestContext `json:"accessRequestContext,omitempty"`
+	// Indicates whether the requested access item is privileged, if known.
+	Privileged NullableString `json:"privileged,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -224,36 +232,46 @@ func (o *RequestedItemStatus) UnsetType() {
 	o.Type.Unset()
 }
 
-// GetCancelledRequestDetails returns the CancelledRequestDetails field value if set, zero value otherwise.
-func (o *RequestedItemStatus) GetCancelledRequestDetails() RequestedItemStatusCancelledRequestDetails {
-	if o == nil || IsNil(o.CancelledRequestDetails) {
-		var ret RequestedItemStatusCancelledRequestDetails
+// GetCancelledRequestDetails returns the CancelledRequestDetails field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetCancelledRequestDetails() CancelledRequestDetails {
+	if o == nil || IsNil(o.CancelledRequestDetails.Get()) {
+		var ret CancelledRequestDetails
 		return ret
 	}
-	return *o.CancelledRequestDetails
+	return *o.CancelledRequestDetails.Get()
 }
 
 // GetCancelledRequestDetailsOk returns a tuple with the CancelledRequestDetails field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RequestedItemStatus) GetCancelledRequestDetailsOk() (*RequestedItemStatusCancelledRequestDetails, bool) {
-	if o == nil || IsNil(o.CancelledRequestDetails) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetCancelledRequestDetailsOk() (*CancelledRequestDetails, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CancelledRequestDetails, true
+	return o.CancelledRequestDetails.Get(), o.CancelledRequestDetails.IsSet()
 }
 
 // HasCancelledRequestDetails returns a boolean if a field has been set.
 func (o *RequestedItemStatus) HasCancelledRequestDetails() bool {
-	if o != nil && !IsNil(o.CancelledRequestDetails) {
+	if o != nil && o.CancelledRequestDetails.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCancelledRequestDetails gets a reference to the given RequestedItemStatusCancelledRequestDetails and assigns it to the CancelledRequestDetails field.
-func (o *RequestedItemStatus) SetCancelledRequestDetails(v RequestedItemStatusCancelledRequestDetails) {
-	o.CancelledRequestDetails = &v
+// SetCancelledRequestDetails gets a reference to the given NullableCancelledRequestDetails and assigns it to the CancelledRequestDetails field.
+func (o *RequestedItemStatus) SetCancelledRequestDetails(v CancelledRequestDetails) {
+	o.CancelledRequestDetails.Set(&v)
+}
+// SetCancelledRequestDetailsNil sets the value for CancelledRequestDetails to be an explicit nil
+func (o *RequestedItemStatus) SetCancelledRequestDetailsNil() {
+	o.CancelledRequestDetails.Set(nil)
+}
+
+// UnsetCancelledRequestDetails ensures that no value is present for CancelledRequestDetails, not even an explicit nil
+func (o *RequestedItemStatus) UnsetCancelledRequestDetails() {
+	o.CancelledRequestDetails.Unset()
 }
 
 // GetErrorMessages returns the ErrorMessages field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -663,132 +681,172 @@ func (o *RequestedItemStatus) SetIdentityType(v string) {
 	o.IdentityType = &v
 }
 
-// GetRequesterComment returns the RequesterComment field value if set, zero value otherwise.
-func (o *RequestedItemStatus) GetRequesterComment() RequestedItemStatusRequesterComment {
-	if o == nil || IsNil(o.RequesterComment) {
-		var ret RequestedItemStatusRequesterComment
+// GetRequesterComment returns the RequesterComment field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetRequesterComment() CommentDto {
+	if o == nil || IsNil(o.RequesterComment.Get()) {
+		var ret CommentDto
 		return ret
 	}
-	return *o.RequesterComment
+	return *o.RequesterComment.Get()
 }
 
 // GetRequesterCommentOk returns a tuple with the RequesterComment field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RequestedItemStatus) GetRequesterCommentOk() (*RequestedItemStatusRequesterComment, bool) {
-	if o == nil || IsNil(o.RequesterComment) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetRequesterCommentOk() (*CommentDto, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.RequesterComment, true
+	return o.RequesterComment.Get(), o.RequesterComment.IsSet()
 }
 
 // HasRequesterComment returns a boolean if a field has been set.
 func (o *RequestedItemStatus) HasRequesterComment() bool {
-	if o != nil && !IsNil(o.RequesterComment) {
+	if o != nil && o.RequesterComment.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRequesterComment gets a reference to the given RequestedItemStatusRequesterComment and assigns it to the RequesterComment field.
-func (o *RequestedItemStatus) SetRequesterComment(v RequestedItemStatusRequesterComment) {
-	o.RequesterComment = &v
+// SetRequesterComment gets a reference to the given NullableCommentDto and assigns it to the RequesterComment field.
+func (o *RequestedItemStatus) SetRequesterComment(v CommentDto) {
+	o.RequesterComment.Set(&v)
+}
+// SetRequesterCommentNil sets the value for RequesterComment to be an explicit nil
+func (o *RequestedItemStatus) SetRequesterCommentNil() {
+	o.RequesterComment.Set(nil)
 }
 
-// GetSodViolationContext returns the SodViolationContext field value if set, zero value otherwise.
-func (o *RequestedItemStatus) GetSodViolationContext() RequestedItemStatusSodViolationContext {
-	if o == nil || IsNil(o.SodViolationContext) {
-		var ret RequestedItemStatusSodViolationContext
+// UnsetRequesterComment ensures that no value is present for RequesterComment, not even an explicit nil
+func (o *RequestedItemStatus) UnsetRequesterComment() {
+	o.RequesterComment.Unset()
+}
+
+// GetSodViolationContext returns the SodViolationContext field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetSodViolationContext() SodViolationContextCheckCompleted {
+	if o == nil || IsNil(o.SodViolationContext.Get()) {
+		var ret SodViolationContextCheckCompleted
 		return ret
 	}
-	return *o.SodViolationContext
+	return *o.SodViolationContext.Get()
 }
 
 // GetSodViolationContextOk returns a tuple with the SodViolationContext field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RequestedItemStatus) GetSodViolationContextOk() (*RequestedItemStatusSodViolationContext, bool) {
-	if o == nil || IsNil(o.SodViolationContext) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetSodViolationContextOk() (*SodViolationContextCheckCompleted, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SodViolationContext, true
+	return o.SodViolationContext.Get(), o.SodViolationContext.IsSet()
 }
 
 // HasSodViolationContext returns a boolean if a field has been set.
 func (o *RequestedItemStatus) HasSodViolationContext() bool {
-	if o != nil && !IsNil(o.SodViolationContext) {
+	if o != nil && o.SodViolationContext.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSodViolationContext gets a reference to the given RequestedItemStatusSodViolationContext and assigns it to the SodViolationContext field.
-func (o *RequestedItemStatus) SetSodViolationContext(v RequestedItemStatusSodViolationContext) {
-	o.SodViolationContext = &v
+// SetSodViolationContext gets a reference to the given NullableSodViolationContextCheckCompleted and assigns it to the SodViolationContext field.
+func (o *RequestedItemStatus) SetSodViolationContext(v SodViolationContextCheckCompleted) {
+	o.SodViolationContext.Set(&v)
+}
+// SetSodViolationContextNil sets the value for SodViolationContext to be an explicit nil
+func (o *RequestedItemStatus) SetSodViolationContextNil() {
+	o.SodViolationContext.Set(nil)
 }
 
-// GetProvisioningDetails returns the ProvisioningDetails field value if set, zero value otherwise.
-func (o *RequestedItemStatus) GetProvisioningDetails() RequestedItemStatusProvisioningDetails {
-	if o == nil || IsNil(o.ProvisioningDetails) {
-		var ret RequestedItemStatusProvisioningDetails
+// UnsetSodViolationContext ensures that no value is present for SodViolationContext, not even an explicit nil
+func (o *RequestedItemStatus) UnsetSodViolationContext() {
+	o.SodViolationContext.Unset()
+}
+
+// GetProvisioningDetails returns the ProvisioningDetails field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetProvisioningDetails() ProvisioningDetails {
+	if o == nil || IsNil(o.ProvisioningDetails.Get()) {
+		var ret ProvisioningDetails
 		return ret
 	}
-	return *o.ProvisioningDetails
+	return *o.ProvisioningDetails.Get()
 }
 
 // GetProvisioningDetailsOk returns a tuple with the ProvisioningDetails field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RequestedItemStatus) GetProvisioningDetailsOk() (*RequestedItemStatusProvisioningDetails, bool) {
-	if o == nil || IsNil(o.ProvisioningDetails) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetProvisioningDetailsOk() (*ProvisioningDetails, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ProvisioningDetails, true
+	return o.ProvisioningDetails.Get(), o.ProvisioningDetails.IsSet()
 }
 
 // HasProvisioningDetails returns a boolean if a field has been set.
 func (o *RequestedItemStatus) HasProvisioningDetails() bool {
-	if o != nil && !IsNil(o.ProvisioningDetails) {
+	if o != nil && o.ProvisioningDetails.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetProvisioningDetails gets a reference to the given RequestedItemStatusProvisioningDetails and assigns it to the ProvisioningDetails field.
-func (o *RequestedItemStatus) SetProvisioningDetails(v RequestedItemStatusProvisioningDetails) {
-	o.ProvisioningDetails = &v
+// SetProvisioningDetails gets a reference to the given NullableProvisioningDetails and assigns it to the ProvisioningDetails field.
+func (o *RequestedItemStatus) SetProvisioningDetails(v ProvisioningDetails) {
+	o.ProvisioningDetails.Set(&v)
+}
+// SetProvisioningDetailsNil sets the value for ProvisioningDetails to be an explicit nil
+func (o *RequestedItemStatus) SetProvisioningDetailsNil() {
+	o.ProvisioningDetails.Set(nil)
 }
 
-// GetPreApprovalTriggerDetails returns the PreApprovalTriggerDetails field value if set, zero value otherwise.
-func (o *RequestedItemStatus) GetPreApprovalTriggerDetails() RequestedItemStatusPreApprovalTriggerDetails {
-	if o == nil || IsNil(o.PreApprovalTriggerDetails) {
-		var ret RequestedItemStatusPreApprovalTriggerDetails
+// UnsetProvisioningDetails ensures that no value is present for ProvisioningDetails, not even an explicit nil
+func (o *RequestedItemStatus) UnsetProvisioningDetails() {
+	o.ProvisioningDetails.Unset()
+}
+
+// GetPreApprovalTriggerDetails returns the PreApprovalTriggerDetails field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetPreApprovalTriggerDetails() PreApprovalTriggerDetails {
+	if o == nil || IsNil(o.PreApprovalTriggerDetails.Get()) {
+		var ret PreApprovalTriggerDetails
 		return ret
 	}
-	return *o.PreApprovalTriggerDetails
+	return *o.PreApprovalTriggerDetails.Get()
 }
 
 // GetPreApprovalTriggerDetailsOk returns a tuple with the PreApprovalTriggerDetails field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RequestedItemStatus) GetPreApprovalTriggerDetailsOk() (*RequestedItemStatusPreApprovalTriggerDetails, bool) {
-	if o == nil || IsNil(o.PreApprovalTriggerDetails) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetPreApprovalTriggerDetailsOk() (*PreApprovalTriggerDetails, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PreApprovalTriggerDetails, true
+	return o.PreApprovalTriggerDetails.Get(), o.PreApprovalTriggerDetails.IsSet()
 }
 
 // HasPreApprovalTriggerDetails returns a boolean if a field has been set.
 func (o *RequestedItemStatus) HasPreApprovalTriggerDetails() bool {
-	if o != nil && !IsNil(o.PreApprovalTriggerDetails) {
+	if o != nil && o.PreApprovalTriggerDetails.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPreApprovalTriggerDetails gets a reference to the given RequestedItemStatusPreApprovalTriggerDetails and assigns it to the PreApprovalTriggerDetails field.
-func (o *RequestedItemStatus) SetPreApprovalTriggerDetails(v RequestedItemStatusPreApprovalTriggerDetails) {
-	o.PreApprovalTriggerDetails = &v
+// SetPreApprovalTriggerDetails gets a reference to the given NullablePreApprovalTriggerDetails and assigns it to the PreApprovalTriggerDetails field.
+func (o *RequestedItemStatus) SetPreApprovalTriggerDetails(v PreApprovalTriggerDetails) {
+	o.PreApprovalTriggerDetails.Set(&v)
+}
+// SetPreApprovalTriggerDetailsNil sets the value for PreApprovalTriggerDetails to be an explicit nil
+func (o *RequestedItemStatus) SetPreApprovalTriggerDetailsNil() {
+	o.PreApprovalTriggerDetails.Set(nil)
+}
+
+// UnsetPreApprovalTriggerDetails ensures that no value is present for PreApprovalTriggerDetails, not even an explicit nil
+func (o *RequestedItemStatus) UnsetPreApprovalTriggerDetails() {
+	o.PreApprovalTriggerDetails.Unset()
 }
 
 // GetAccessRequestPhases returns the AccessRequestPhases field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1187,6 +1245,207 @@ func (o *RequestedItemStatus) SetForm(v RequestedItemStatusForm) {
 	o.Form = &v
 }
 
+// GetSodViolationId returns the SodViolationId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetSodViolationId() string {
+	if o == nil || IsNil(o.SodViolationId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SodViolationId.Get()
+}
+
+// GetSodViolationIdOk returns a tuple with the SodViolationId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetSodViolationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SodViolationId.Get(), o.SodViolationId.IsSet()
+}
+
+// HasSodViolationId returns a boolean if a field has been set.
+func (o *RequestedItemStatus) HasSodViolationId() bool {
+	if o != nil && o.SodViolationId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSodViolationId gets a reference to the given NullableString and assigns it to the SodViolationId field.
+func (o *RequestedItemStatus) SetSodViolationId(v string) {
+	o.SodViolationId.Set(&v)
+}
+// SetSodViolationIdNil sets the value for SodViolationId to be an explicit nil
+func (o *RequestedItemStatus) SetSodViolationIdNil() {
+	o.SodViolationId.Set(nil)
+}
+
+// UnsetSodViolationId ensures that no value is present for SodViolationId, not even an explicit nil
+func (o *RequestedItemStatus) UnsetSodViolationId() {
+	o.SodViolationId.Unset()
+}
+
+// GetSodPoliciesViolated returns the SodPoliciesViolated field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetSodPoliciesViolated() []map[string]interface{} {
+	if o == nil {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.SodPoliciesViolated
+}
+
+// GetSodPoliciesViolatedOk returns a tuple with the SodPoliciesViolated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetSodPoliciesViolatedOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.SodPoliciesViolated) {
+		return nil, false
+	}
+	return o.SodPoliciesViolated, true
+}
+
+// HasSodPoliciesViolated returns a boolean if a field has been set.
+func (o *RequestedItemStatus) HasSodPoliciesViolated() bool {
+	if o != nil && !IsNil(o.SodPoliciesViolated) {
+		return true
+	}
+
+	return false
+}
+
+// SetSodPoliciesViolated gets a reference to the given []map[string]interface{} and assigns it to the SodPoliciesViolated field.
+func (o *RequestedItemStatus) SetSodPoliciesViolated(v []map[string]interface{}) {
+	o.SodPoliciesViolated = v
+}
+
+// GetAccessRequestPolicyCheckDetails returns the AccessRequestPolicyCheckDetails field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetAccessRequestPolicyCheckDetails() RequestedItemStatusAccessRequestPolicyCheckDetails {
+	if o == nil || IsNil(o.AccessRequestPolicyCheckDetails.Get()) {
+		var ret RequestedItemStatusAccessRequestPolicyCheckDetails
+		return ret
+	}
+	return *o.AccessRequestPolicyCheckDetails.Get()
+}
+
+// GetAccessRequestPolicyCheckDetailsOk returns a tuple with the AccessRequestPolicyCheckDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetAccessRequestPolicyCheckDetailsOk() (*RequestedItemStatusAccessRequestPolicyCheckDetails, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccessRequestPolicyCheckDetails.Get(), o.AccessRequestPolicyCheckDetails.IsSet()
+}
+
+// HasAccessRequestPolicyCheckDetails returns a boolean if a field has been set.
+func (o *RequestedItemStatus) HasAccessRequestPolicyCheckDetails() bool {
+	if o != nil && o.AccessRequestPolicyCheckDetails.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessRequestPolicyCheckDetails gets a reference to the given NullableRequestedItemStatusAccessRequestPolicyCheckDetails and assigns it to the AccessRequestPolicyCheckDetails field.
+func (o *RequestedItemStatus) SetAccessRequestPolicyCheckDetails(v RequestedItemStatusAccessRequestPolicyCheckDetails) {
+	o.AccessRequestPolicyCheckDetails.Set(&v)
+}
+// SetAccessRequestPolicyCheckDetailsNil sets the value for AccessRequestPolicyCheckDetails to be an explicit nil
+func (o *RequestedItemStatus) SetAccessRequestPolicyCheckDetailsNil() {
+	o.AccessRequestPolicyCheckDetails.Set(nil)
+}
+
+// UnsetAccessRequestPolicyCheckDetails ensures that no value is present for AccessRequestPolicyCheckDetails, not even an explicit nil
+func (o *RequestedItemStatus) UnsetAccessRequestPolicyCheckDetails() {
+	o.AccessRequestPolicyCheckDetails.Unset()
+}
+
+// GetAccessRequestContext returns the AccessRequestContext field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetAccessRequestContext() AccessRequestContext {
+	if o == nil || IsNil(o.AccessRequestContext.Get()) {
+		var ret AccessRequestContext
+		return ret
+	}
+	return *o.AccessRequestContext.Get()
+}
+
+// GetAccessRequestContextOk returns a tuple with the AccessRequestContext field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetAccessRequestContextOk() (*AccessRequestContext, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccessRequestContext.Get(), o.AccessRequestContext.IsSet()
+}
+
+// HasAccessRequestContext returns a boolean if a field has been set.
+func (o *RequestedItemStatus) HasAccessRequestContext() bool {
+	if o != nil && o.AccessRequestContext.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessRequestContext gets a reference to the given NullableAccessRequestContext and assigns it to the AccessRequestContext field.
+func (o *RequestedItemStatus) SetAccessRequestContext(v AccessRequestContext) {
+	o.AccessRequestContext.Set(&v)
+}
+// SetAccessRequestContextNil sets the value for AccessRequestContext to be an explicit nil
+func (o *RequestedItemStatus) SetAccessRequestContextNil() {
+	o.AccessRequestContext.Set(nil)
+}
+
+// UnsetAccessRequestContext ensures that no value is present for AccessRequestContext, not even an explicit nil
+func (o *RequestedItemStatus) UnsetAccessRequestContext() {
+	o.AccessRequestContext.Unset()
+}
+
+// GetPrivileged returns the Privileged field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RequestedItemStatus) GetPrivileged() string {
+	if o == nil || IsNil(o.Privileged.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Privileged.Get()
+}
+
+// GetPrivilegedOk returns a tuple with the Privileged field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RequestedItemStatus) GetPrivilegedOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Privileged.Get(), o.Privileged.IsSet()
+}
+
+// HasPrivileged returns a boolean if a field has been set.
+func (o *RequestedItemStatus) HasPrivileged() bool {
+	if o != nil && o.Privileged.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivileged gets a reference to the given NullableString and assigns it to the Privileged field.
+func (o *RequestedItemStatus) SetPrivileged(v string) {
+	o.Privileged.Set(&v)
+}
+// SetPrivilegedNil sets the value for Privileged to be an explicit nil
+func (o *RequestedItemStatus) SetPrivilegedNil() {
+	o.Privileged.Set(nil)
+}
+
+// UnsetPrivileged ensures that no value is present for Privileged, not even an explicit nil
+func (o *RequestedItemStatus) UnsetPrivileged() {
+	o.Privileged.Unset()
+}
+
 func (o RequestedItemStatus) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1206,8 +1465,8 @@ func (o RequestedItemStatus) ToMap() (map[string]interface{}, error) {
 	if o.Type.IsSet() {
 		toSerialize["type"] = o.Type.Get()
 	}
-	if !IsNil(o.CancelledRequestDetails) {
-		toSerialize["cancelledRequestDetails"] = o.CancelledRequestDetails
+	if o.CancelledRequestDetails.IsSet() {
+		toSerialize["cancelledRequestDetails"] = o.CancelledRequestDetails.Get()
 	}
 	if o.ErrorMessages != nil {
 		toSerialize["errorMessages"] = o.ErrorMessages
@@ -1245,17 +1504,17 @@ func (o RequestedItemStatus) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IdentityType) {
 		toSerialize["identityType"] = o.IdentityType
 	}
-	if !IsNil(o.RequesterComment) {
-		toSerialize["requesterComment"] = o.RequesterComment
+	if o.RequesterComment.IsSet() {
+		toSerialize["requesterComment"] = o.RequesterComment.Get()
 	}
-	if !IsNil(o.SodViolationContext) {
-		toSerialize["sodViolationContext"] = o.SodViolationContext
+	if o.SodViolationContext.IsSet() {
+		toSerialize["sodViolationContext"] = o.SodViolationContext.Get()
 	}
-	if !IsNil(o.ProvisioningDetails) {
-		toSerialize["provisioningDetails"] = o.ProvisioningDetails
+	if o.ProvisioningDetails.IsSet() {
+		toSerialize["provisioningDetails"] = o.ProvisioningDetails.Get()
 	}
-	if !IsNil(o.PreApprovalTriggerDetails) {
-		toSerialize["preApprovalTriggerDetails"] = o.PreApprovalTriggerDetails
+	if o.PreApprovalTriggerDetails.IsSet() {
+		toSerialize["preApprovalTriggerDetails"] = o.PreApprovalTriggerDetails.Get()
 	}
 	if o.AccessRequestPhases != nil {
 		toSerialize["accessRequestPhases"] = o.AccessRequestPhases
@@ -1289,6 +1548,21 @@ func (o RequestedItemStatus) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Form) {
 		toSerialize["form"] = o.Form
+	}
+	if o.SodViolationId.IsSet() {
+		toSerialize["sodViolationId"] = o.SodViolationId.Get()
+	}
+	if o.SodPoliciesViolated != nil {
+		toSerialize["sodPoliciesViolated"] = o.SodPoliciesViolated
+	}
+	if o.AccessRequestPolicyCheckDetails.IsSet() {
+		toSerialize["accessRequestPolicyCheckDetails"] = o.AccessRequestPolicyCheckDetails.Get()
+	}
+	if o.AccessRequestContext.IsSet() {
+		toSerialize["accessRequestContext"] = o.AccessRequestContext.Get()
+	}
+	if o.Privileged.IsSet() {
+		toSerialize["privileged"] = o.Privileged.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -1343,6 +1617,11 @@ func (o *RequestedItemStatus) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "privilegeLevel")
 		delete(additionalProperties, "jitDetails")
 		delete(additionalProperties, "form")
+		delete(additionalProperties, "sodViolationId")
+		delete(additionalProperties, "sodPoliciesViolated")
+		delete(additionalProperties, "accessRequestPolicyCheckDetails")
+		delete(additionalProperties, "accessRequestContext")
+		delete(additionalProperties, "privileged")
 		o.AdditionalProperties = additionalProperties
 	}
 

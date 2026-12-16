@@ -28,7 +28,7 @@ type ApiCreateMachineAccountMappingsV1Request struct {
 	ApiService *MachineAccountMappingsAPIService
 	sourceId string
 	xSailPointExperimental *string
-	attributeMappings *AttributeMappings
+	attributeMappings *[]AttributeMappings
 }
 
 // Use this header to enable this experimental API.
@@ -37,7 +37,8 @@ func (r ApiCreateMachineAccountMappingsV1Request) XSailPointExperimental(xSailPo
 	return r
 }
 
-func (r ApiCreateMachineAccountMappingsV1Request) AttributeMappings(attributeMappings AttributeMappings) ApiCreateMachineAccountMappingsV1Request {
+// The list of machine account attribute mappings for the source.
+func (r ApiCreateMachineAccountMappingsV1Request) AttributeMappings(attributeMappings []AttributeMappings) ApiCreateMachineAccountMappingsV1Request {
 	r.attributeMappings = &attributeMappings
 	return r
 }
@@ -606,7 +607,7 @@ type ApiSetMachineAccountMappingsV1Request struct {
 	ApiService *MachineAccountMappingsAPIService
 	sourceId string
 	xSailPointExperimental *string
-	attributeMappings *AttributeMappings
+	attributeMappings *[]AttributeMappings
 }
 
 // Use this header to enable this experimental API.
@@ -615,7 +616,8 @@ func (r ApiSetMachineAccountMappingsV1Request) XSailPointExperimental(xSailPoint
 	return r
 }
 
-func (r ApiSetMachineAccountMappingsV1Request) AttributeMappings(attributeMappings AttributeMappings) ApiSetMachineAccountMappingsV1Request {
+// The list of machine account attribute mappings for the source.
+func (r ApiSetMachineAccountMappingsV1Request) AttributeMappings(attributeMappings []AttributeMappings) ApiSetMachineAccountMappingsV1Request {
 	r.attributeMappings = &attributeMappings
 	return r
 }

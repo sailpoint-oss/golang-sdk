@@ -17,9 +17,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** | Role name | [optional] 
 **Id** | Pointer to **string** | Role id | [optional] 
-**Description** | Pointer to **string** | Role description | [optional] 
+**Description** | Pointer to **NullableString** | Role description | [optional] 
 **OwnerName** | Pointer to **string** | Role owner name | [optional] 
 **OwnerId** | Pointer to **string** | Role owner id | [optional] 
+**PrivilegeLevel** | Pointer to **NullableString** | The privilege level of the role. | [optional] 
 
 ## Methods
 
@@ -115,6 +116,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *RoleInsightsRole) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *RoleInsightsRole) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetOwnerName
 
 `func (o *RoleInsightsRole) GetOwnerName() string`
@@ -165,4 +176,39 @@ SetOwnerId sets OwnerId field to given value.
 
 HasOwnerId returns a boolean if a field has been set.
 
+### GetPrivilegeLevel
+
+`func (o *RoleInsightsRole) GetPrivilegeLevel() string`
+
+GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
+
+### GetPrivilegeLevelOk
+
+`func (o *RoleInsightsRole) GetPrivilegeLevelOk() (*string, bool)`
+
+GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeLevel
+
+`func (o *RoleInsightsRole) SetPrivilegeLevel(v string)`
+
+SetPrivilegeLevel sets PrivilegeLevel field to given value.
+
+### HasPrivilegeLevel
+
+`func (o *RoleInsightsRole) HasPrivilegeLevel() bool`
+
+HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *RoleInsightsRole) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *RoleInsightsRole) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 

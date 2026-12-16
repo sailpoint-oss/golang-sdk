@@ -24,14 +24,14 @@ Name | Type | Description | Notes
 **SourceSchemaObjectType** | Pointer to **string** | The schema object type on the source used to represent the entitlement and its attributes | [optional] 
 **Privileged** | Pointer to **bool** | Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the entitlement is a privileged entitlement. Retained for backward compatibility. | [optional] [default to false]
 **CloudGoverned** | Pointer to **bool** | Indicates if the entitlement is cloud governed | [optional] [default to false]
-**Description** | Pointer to **string** | Information about the entitlement | [optional] 
+**Description** | Pointer to **NullableString** | Information about the entitlement | [optional] 
 **Requestable** | Pointer to **bool** | Indicates if the entitlement is requestable | [optional] [default to false]
 **Attributes** | Pointer to **map[string]interface{}** | A map of free-form key-value pairs from the source system | [optional] 
 **Source** | Pointer to [**SourceReferenceDTO**](source-reference-dto) |  | [optional] 
-**Owner** | Pointer to [**OwnerReferenceDTO**](owner-reference-dto) |  | [optional] 
+**Owner** | Pointer to [**NullableOwnerReferenceDTO**](owner-reference-dto) |  | [optional] 
 **DirectPermissions** | Pointer to [**[]PermissionDTO**](permission-dto) |  | [optional] 
 **Segments** | Pointer to **[]string** | List of IDs of segments, if any, to which this Entitlement is assigned. | [optional] 
-**ManuallyUpdatedFields** | Pointer to [**ManuallyUpdatedFieldsDTO**](manually-updated-fields-dto) |  | [optional] 
+**ManuallyUpdatedFields** | Pointer to [**NullableManuallyUpdatedFieldsDTO**](manually-updated-fields-dto) |  | [optional] 
 **ContainsDataAccess** | Pointer to **bool** | True if the entitlement has DAS data | [optional] [default to false]
 **DataAccess** | Pointer to [**DataAccess2**](data-access2) |  | [optional] 
 
@@ -304,6 +304,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *PassThroughEntitlement) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *PassThroughEntitlement) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetRequestable
 
 `func (o *PassThroughEntitlement) GetRequestable() bool`
@@ -404,6 +414,16 @@ SetOwner sets Owner field to given value.
 
 HasOwner returns a boolean if a field has been set.
 
+### SetOwnerNil
+
+`func (o *PassThroughEntitlement) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *PassThroughEntitlement) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetDirectPermissions
 
 `func (o *PassThroughEntitlement) GetDirectPermissions() []PermissionDTO`
@@ -479,6 +499,16 @@ SetManuallyUpdatedFields sets ManuallyUpdatedFields field to given value.
 
 HasManuallyUpdatedFields returns a boolean if a field has been set.
 
+### SetManuallyUpdatedFieldsNil
+
+`func (o *PassThroughEntitlement) SetManuallyUpdatedFieldsNil(b bool)`
+
+ SetManuallyUpdatedFieldsNil sets the value for ManuallyUpdatedFields to be an explicit nil
+
+### UnsetManuallyUpdatedFields
+`func (o *PassThroughEntitlement) UnsetManuallyUpdatedFields()`
+
+UnsetManuallyUpdatedFields ensures that no value is present for ManuallyUpdatedFields, not even an explicit nil
 ### GetContainsDataAccess
 
 `func (o *PassThroughEntitlement) GetContainsDataAccess() bool`

@@ -35,7 +35,7 @@ type ReviewableEntitlementAccount struct {
 	Created NullableTime `json:"created,omitempty"`
 	// When the account was last modified
 	Modified NullableTime `json:"modified,omitempty"`
-	ActivityInsights *ActivityInsights `json:"activityInsights,omitempty"`
+	ActivityInsights NullableActivityInsights `json:"activityInsights,omitempty"`
 	// Information about the account
 	Description NullableString `json:"description,omitempty"`
 	// The id associated with the machine Account Governance Group
@@ -367,36 +367,46 @@ func (o *ReviewableEntitlementAccount) UnsetModified() {
 	o.Modified.Unset()
 }
 
-// GetActivityInsights returns the ActivityInsights field value if set, zero value otherwise.
+// GetActivityInsights returns the ActivityInsights field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewableEntitlementAccount) GetActivityInsights() ActivityInsights {
-	if o == nil || IsNil(o.ActivityInsights) {
+	if o == nil || IsNil(o.ActivityInsights.Get()) {
 		var ret ActivityInsights
 		return ret
 	}
-	return *o.ActivityInsights
+	return *o.ActivityInsights.Get()
 }
 
 // GetActivityInsightsOk returns a tuple with the ActivityInsights field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewableEntitlementAccount) GetActivityInsightsOk() (*ActivityInsights, bool) {
-	if o == nil || IsNil(o.ActivityInsights) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ActivityInsights, true
+	return o.ActivityInsights.Get(), o.ActivityInsights.IsSet()
 }
 
 // HasActivityInsights returns a boolean if a field has been set.
 func (o *ReviewableEntitlementAccount) HasActivityInsights() bool {
-	if o != nil && !IsNil(o.ActivityInsights) {
+	if o != nil && o.ActivityInsights.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetActivityInsights gets a reference to the given ActivityInsights and assigns it to the ActivityInsights field.
+// SetActivityInsights gets a reference to the given NullableActivityInsights and assigns it to the ActivityInsights field.
 func (o *ReviewableEntitlementAccount) SetActivityInsights(v ActivityInsights) {
-	o.ActivityInsights = &v
+	o.ActivityInsights.Set(&v)
+}
+// SetActivityInsightsNil sets the value for ActivityInsights to be an explicit nil
+func (o *ReviewableEntitlementAccount) SetActivityInsightsNil() {
+	o.ActivityInsights.Set(nil)
+}
+
+// UnsetActivityInsights ensures that no value is present for ActivityInsights, not even an explicit nil
+func (o *ReviewableEntitlementAccount) UnsetActivityInsights() {
+	o.ActivityInsights.Unset()
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -559,8 +569,8 @@ func (o ReviewableEntitlementAccount) ToMap() (map[string]interface{}, error) {
 	if o.Modified.IsSet() {
 		toSerialize["modified"] = o.Modified.Get()
 	}
-	if !IsNil(o.ActivityInsights) {
-		toSerialize["activityInsights"] = o.ActivityInsights
+	if o.ActivityInsights.IsSet() {
+		toSerialize["activityInsights"] = o.ActivityInsights.Get()
 	}
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()

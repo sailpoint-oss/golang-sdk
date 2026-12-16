@@ -15,8 +15,8 @@ tags: ['SDK', 'Software Development Kit', 'BulkReassignRequestDTO', 'V1BulkReass
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ApprovalIds** | Pointer to **[]string** | Array of Approval IDs to be bulk reassigned | [optional] 
-**Comment** | Pointer to **string** | Optional comment to include with the bulk reassignment request | [optional] 
+**ApprovalIds** | **[]string** | Array of Approval IDs (UUIDs) to be bulk reassigned. At least one ID is required (400 otherwise). | 
+**Comment** | **string** | Comment to include with the bulk reassignment request. Required; an empty or blank comment is rejected with 400. | 
 **ReassignFrom** | Pointer to **string** | Identity ID from which the approval requests are being reassigned | [optional] 
 **ReassignTo** | Pointer to **string** | ReassignTo signifies the Identity ID that the approval request is being reassigned to | [optional] 
 
@@ -24,7 +24,7 @@ Name | Type | Description | Notes
 
 ### NewBulkReassignRequestDTO
 
-`func NewBulkReassignRequestDTO() *BulkReassignRequestDTO`
+`func NewBulkReassignRequestDTO(approvalIds []string, comment string, ) *BulkReassignRequestDTO`
 
 NewBulkReassignRequestDTO instantiates a new BulkReassignRequestDTO object
 This constructor will assign default values to properties that have it defined,
@@ -58,11 +58,6 @@ and a boolean to check if the value has been set.
 
 SetApprovalIds sets ApprovalIds field to given value.
 
-### HasApprovalIds
-
-`func (o *BulkReassignRequestDTO) HasApprovalIds() bool`
-
-HasApprovalIds returns a boolean if a field has been set.
 
 ### GetComment
 
@@ -83,11 +78,6 @@ and a boolean to check if the value has been set.
 
 SetComment sets Comment field to given value.
 
-### HasComment
-
-`func (o *BulkReassignRequestDTO) HasComment() bool`
-
-HasComment returns a boolean if a field has been set.
 
 ### GetReassignFrom
 

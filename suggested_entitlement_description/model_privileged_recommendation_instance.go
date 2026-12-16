@@ -22,6 +22,10 @@ var _ MappedNullable = &PrivilegedRecommendationInstance{}
 type PrivilegedRecommendationInstance struct {
 	// The unique identifier for this entitlement instance.
 	Id *string `json:"id,omitempty"`
+	// The ID of the entitlement.
+	EntitlementId NullableString `json:"entitlementId,omitempty"`
+	// The name of the entitlement.
+	EntitlementName NullableString `json:"entitlementName,omitempty"`
 	// The entitlement attribute name.
 	Attribute *string `json:"attribute,omitempty"`
 	// The ID of the source that owns this entitlement.
@@ -40,6 +44,10 @@ type PrivilegedRecommendationInstance struct {
 	Description NullableString `json:"description,omitempty"`
 	// The timestamp when this instance was recommended.
 	RecommendedAt *SailPointTime `json:"recommendedAt,omitempty"`
+	// The ID of the identity that owns the source of the entitlement.
+	SourceOwnerId NullableString `json:"sourceOwnerId,omitempty"`
+	// The name of the owner of the entitlement. It is null when the entitlement has no owner.
+	EntitlementOwnerName NullableString `json:"entitlementOwnerName,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -92,6 +100,90 @@ func (o *PrivilegedRecommendationInstance) HasId() bool {
 // SetId gets a reference to the given string and assigns it to the Id field.
 func (o *PrivilegedRecommendationInstance) SetId(v string) {
 	o.Id = &v
+}
+
+// GetEntitlementId returns the EntitlementId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PrivilegedRecommendationInstance) GetEntitlementId() string {
+	if o == nil || IsNil(o.EntitlementId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EntitlementId.Get()
+}
+
+// GetEntitlementIdOk returns a tuple with the EntitlementId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PrivilegedRecommendationInstance) GetEntitlementIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EntitlementId.Get(), o.EntitlementId.IsSet()
+}
+
+// HasEntitlementId returns a boolean if a field has been set.
+func (o *PrivilegedRecommendationInstance) HasEntitlementId() bool {
+	if o != nil && o.EntitlementId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEntitlementId gets a reference to the given NullableString and assigns it to the EntitlementId field.
+func (o *PrivilegedRecommendationInstance) SetEntitlementId(v string) {
+	o.EntitlementId.Set(&v)
+}
+// SetEntitlementIdNil sets the value for EntitlementId to be an explicit nil
+func (o *PrivilegedRecommendationInstance) SetEntitlementIdNil() {
+	o.EntitlementId.Set(nil)
+}
+
+// UnsetEntitlementId ensures that no value is present for EntitlementId, not even an explicit nil
+func (o *PrivilegedRecommendationInstance) UnsetEntitlementId() {
+	o.EntitlementId.Unset()
+}
+
+// GetEntitlementName returns the EntitlementName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PrivilegedRecommendationInstance) GetEntitlementName() string {
+	if o == nil || IsNil(o.EntitlementName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EntitlementName.Get()
+}
+
+// GetEntitlementNameOk returns a tuple with the EntitlementName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PrivilegedRecommendationInstance) GetEntitlementNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EntitlementName.Get(), o.EntitlementName.IsSet()
+}
+
+// HasEntitlementName returns a boolean if a field has been set.
+func (o *PrivilegedRecommendationInstance) HasEntitlementName() bool {
+	if o != nil && o.EntitlementName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEntitlementName gets a reference to the given NullableString and assigns it to the EntitlementName field.
+func (o *PrivilegedRecommendationInstance) SetEntitlementName(v string) {
+	o.EntitlementName.Set(&v)
+}
+// SetEntitlementNameNil sets the value for EntitlementName to be an explicit nil
+func (o *PrivilegedRecommendationInstance) SetEntitlementNameNil() {
+	o.EntitlementName.Set(nil)
+}
+
+// UnsetEntitlementName ensures that no value is present for EntitlementName, not even an explicit nil
+func (o *PrivilegedRecommendationInstance) UnsetEntitlementName() {
+	o.EntitlementName.Unset()
 }
 
 // GetAttribute returns the Attribute field value if set, zero value otherwise.
@@ -402,6 +494,90 @@ func (o *PrivilegedRecommendationInstance) SetRecommendedAt(v SailPointTime) {
 	o.RecommendedAt = &v
 }
 
+// GetSourceOwnerId returns the SourceOwnerId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PrivilegedRecommendationInstance) GetSourceOwnerId() string {
+	if o == nil || IsNil(o.SourceOwnerId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.SourceOwnerId.Get()
+}
+
+// GetSourceOwnerIdOk returns a tuple with the SourceOwnerId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PrivilegedRecommendationInstance) GetSourceOwnerIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SourceOwnerId.Get(), o.SourceOwnerId.IsSet()
+}
+
+// HasSourceOwnerId returns a boolean if a field has been set.
+func (o *PrivilegedRecommendationInstance) HasSourceOwnerId() bool {
+	if o != nil && o.SourceOwnerId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSourceOwnerId gets a reference to the given NullableString and assigns it to the SourceOwnerId field.
+func (o *PrivilegedRecommendationInstance) SetSourceOwnerId(v string) {
+	o.SourceOwnerId.Set(&v)
+}
+// SetSourceOwnerIdNil sets the value for SourceOwnerId to be an explicit nil
+func (o *PrivilegedRecommendationInstance) SetSourceOwnerIdNil() {
+	o.SourceOwnerId.Set(nil)
+}
+
+// UnsetSourceOwnerId ensures that no value is present for SourceOwnerId, not even an explicit nil
+func (o *PrivilegedRecommendationInstance) UnsetSourceOwnerId() {
+	o.SourceOwnerId.Unset()
+}
+
+// GetEntitlementOwnerName returns the EntitlementOwnerName field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PrivilegedRecommendationInstance) GetEntitlementOwnerName() string {
+	if o == nil || IsNil(o.EntitlementOwnerName.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EntitlementOwnerName.Get()
+}
+
+// GetEntitlementOwnerNameOk returns a tuple with the EntitlementOwnerName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PrivilegedRecommendationInstance) GetEntitlementOwnerNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EntitlementOwnerName.Get(), o.EntitlementOwnerName.IsSet()
+}
+
+// HasEntitlementOwnerName returns a boolean if a field has been set.
+func (o *PrivilegedRecommendationInstance) HasEntitlementOwnerName() bool {
+	if o != nil && o.EntitlementOwnerName.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEntitlementOwnerName gets a reference to the given NullableString and assigns it to the EntitlementOwnerName field.
+func (o *PrivilegedRecommendationInstance) SetEntitlementOwnerName(v string) {
+	o.EntitlementOwnerName.Set(&v)
+}
+// SetEntitlementOwnerNameNil sets the value for EntitlementOwnerName to be an explicit nil
+func (o *PrivilegedRecommendationInstance) SetEntitlementOwnerNameNil() {
+	o.EntitlementOwnerName.Set(nil)
+}
+
+// UnsetEntitlementOwnerName ensures that no value is present for EntitlementOwnerName, not even an explicit nil
+func (o *PrivilegedRecommendationInstance) UnsetEntitlementOwnerName() {
+	o.EntitlementOwnerName.Unset()
+}
+
 func (o PrivilegedRecommendationInstance) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -414,6 +590,12 @@ func (o PrivilegedRecommendationInstance) ToMap() (map[string]interface{}, error
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if o.EntitlementId.IsSet() {
+		toSerialize["entitlementId"] = o.EntitlementId.Get()
+	}
+	if o.EntitlementName.IsSet() {
+		toSerialize["entitlementName"] = o.EntitlementName.Get()
 	}
 	if !IsNil(o.Attribute) {
 		toSerialize["attribute"] = o.Attribute
@@ -442,6 +624,12 @@ func (o PrivilegedRecommendationInstance) ToMap() (map[string]interface{}, error
 	if !IsNil(o.RecommendedAt) {
 		toSerialize["recommendedAt"] = o.RecommendedAt
 	}
+	if o.SourceOwnerId.IsSet() {
+		toSerialize["sourceOwnerId"] = o.SourceOwnerId.Get()
+	}
+	if o.EntitlementOwnerName.IsSet() {
+		toSerialize["entitlementOwnerName"] = o.EntitlementOwnerName.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -465,6 +653,8 @@ func (o *PrivilegedRecommendationInstance) UnmarshalJSON(data []byte) (err error
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "entitlementId")
+		delete(additionalProperties, "entitlementName")
 		delete(additionalProperties, "attribute")
 		delete(additionalProperties, "sourceId")
 		delete(additionalProperties, "sourceName")
@@ -474,6 +664,8 @@ func (o *PrivilegedRecommendationInstance) UnmarshalJSON(data []byte) (err error
 		delete(additionalProperties, "privilegeLevel")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "recommendedAt")
+		delete(additionalProperties, "sourceOwnerId")
+		delete(additionalProperties, "entitlementOwnerName")
 		o.AdditionalProperties = additionalProperties
 	}
 

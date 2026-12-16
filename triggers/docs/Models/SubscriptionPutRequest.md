@@ -17,7 +17,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** | Subscription name. | [optional] 
 **Description** | Pointer to **string** | Subscription description. | [optional] 
-**Type** | Pointer to **SubscriptionType** |  | [optional] 
+**TriggerId** | **string** | ID of the trigger that the subscription is for. It is required, and it must be the same as the trigger ID of the existing subscription, because the trigger of a subscription cannot be changed. | 
+**Type** | **SubscriptionType** |  | 
 **ResponseDeadline** | Pointer to **string** | Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format. | [optional] [default to "PT1H"]
 **HttpConfig** | Pointer to [**HttpConfig**](http-config) |  | [optional] 
 **EventBridgeConfig** | Pointer to [**EventBridgeConfig**](event-bridge-config) |  | [optional] 
@@ -28,7 +29,7 @@ Name | Type | Description | Notes
 
 ### NewSubscriptionPutRequest
 
-`func NewSubscriptionPutRequest() *SubscriptionPutRequest`
+`func NewSubscriptionPutRequest(triggerId string, type_ SubscriptionType, ) *SubscriptionPutRequest`
 
 NewSubscriptionPutRequest instantiates a new SubscriptionPutRequest object
 This constructor will assign default values to properties that have it defined,
@@ -93,6 +94,26 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### GetTriggerId
+
+`func (o *SubscriptionPutRequest) GetTriggerId() string`
+
+GetTriggerId returns the TriggerId field if non-nil, zero value otherwise.
+
+### GetTriggerIdOk
+
+`func (o *SubscriptionPutRequest) GetTriggerIdOk() (*string, bool)`
+
+GetTriggerIdOk returns a tuple with the TriggerId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTriggerId
+
+`func (o *SubscriptionPutRequest) SetTriggerId(v string)`
+
+SetTriggerId sets TriggerId field to given value.
+
+
 ### GetType
 
 `func (o *SubscriptionPutRequest) GetType() SubscriptionType`
@@ -112,11 +133,6 @@ and a boolean to check if the value has been set.
 
 SetType sets Type field to given value.
 
-### HasType
-
-`func (o *SubscriptionPutRequest) HasType() bool`
-
-HasType returns a boolean if a field has been set.
 
 ### GetResponseDeadline
 

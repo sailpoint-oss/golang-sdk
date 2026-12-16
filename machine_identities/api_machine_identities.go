@@ -2514,7 +2514,7 @@ func (r ApiGetMachineIdentityDailyCountsV1Request) Days(days int32) ApiGetMachin
 	return r
 }
 
-// Return counts for this entity type only. Other values return &#x60;400&#x60;.
+// Return counts for this entity type only. &#x60;credential_secret&#x60; is accepted only when Entro credential counts are enabled for the tenant. Other values return &#x60;400&#x60;.
 func (r ApiGetMachineIdentityDailyCountsV1Request) EntityType(entityType string) ApiGetMachineIdentityDailyCountsV1Request {
 	r.entityType = &entityType
 	return r
@@ -3472,7 +3472,7 @@ func (r ApiListMachineIdentitiesV1Request) XSailPointExperimental(xSailPointExpe
 	return r
 }
 
-// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **displayName**: *eq, in, sw*  **cisIdentityId**: *eq, in, sw*  **nativeIdentity**: *eq, in, sw*  **attributes**: *eq*  **manuallyEdited**: *eq*  **subtype**: *eq, in*  **owners.primaryIdentity.id**: *eq, in, sw*  **owners.primaryIdentity.name**: *eq, in, isnull, pr*  **owners.secondaryIdentity.id**: *eq, in, sw*  **owners.secondaryIdentity.name**: *eq, in, isnull, pr*  **source.name**: *eq, in, sw*  **source.id**: *eq, in*  **entitlement.id**: *eq, in*  **entitlement.name**: *eq, in, sw*
+// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*  **cisIdentityId**: *eq, in, sw*  **nativeIdentity**: *eq, in, sw*  **attributes**: *eq*  **manuallyEdited**: *eq*  **subtype**: *eq, in*  **owners.primaryIdentity.id**: *eq, in, sw*  **owners.primaryIdentity.name**: *eq, in, isnull, pr*  **owners.secondaryIdentity.id**: *eq, in, sw*  **owners.secondaryIdentity.name**: *eq, in, isnull, pr*  **source.name**: *eq, in, sw*  **source.id**: *eq, in*  **entitlement.id**: *eq, in*  **entitlement.name**: *eq, in, sw*
 func (r ApiListMachineIdentitiesV1Request) Filters(filters string) ApiListMachineIdentitiesV1Request {
 	r.filters = &filters
 	return r
@@ -3712,7 +3712,7 @@ func (r ApiListMachineIdentitiesV2Request) XSailPointExperimental(xSailPointExpe
 	return r
 }
 
-// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **displayName**: *eq, in, sw*  **nativeIdentity**: *eq, in, sw*  **attributes**: *eq*  **manuallyEdited**: *eq*  **subtype**: *eq, in*  **owners.primaryIdentity.id**: *eq, in, sw*  **owners.primaryIdentity.name**: *eq, ne, in, sw, co, isnull*  **owners.secondaryIdentity.id**: *eq, in, sw*  **owners.secondaryIdentity.name**: *eq, ne, in, sw, co, isnull*  **owners.secondaryGovernanceGroup.id**: *eq, in*  **owners.secondaryGovernanceGroup.name**: *eq, ne, in, sw, co, isnull*  **source.id**: *eq, in*  **source.name**: *eq, in, sw*  **entitlement.id**: *eq, in*  **entitlement.name**: *eq, in, sw*  **risk.severity**: *eq, in*  **businessApplicationRefs.id**: *eq*  **effectiveSanctionedStatus**: *eq*  **sessionCount**: *eq, gt, ge, lt, le, isnull*  **suspiciousSessionCount**: *eq, gt, ge, lt, le, isnull*  **entroId**: *eq*  **insights**: *eq*  **attributes.hostname**: *eq, ne, in, sw, co, isnull*  **attributes.connectedServices.serviceName**: *in*  **attributes.owners**: *isnull*  Business Application filters require Business Applications to be enabled for the tenant. When Business Applications is not enabled, these filters are not allowed and return &#x60;400&#x60;.  &#x60;attributes.hostname&#x60;, &#x60;nativeIdentity&#x60;, &#x60;source.name&#x60;, &#x60;owners.primaryIdentity.name&#x60;, &#x60;owners.secondaryIdentity.name&#x60;, and &#x60;owners.secondaryGovernanceGroup.name&#x60; are compared case and accent insensitively.  There is no &#x60;notnull&#x60; operator. A field that accepts &#x60;isnull&#x60; also accepts &#x60;not (&lt;field&gt; isnull)&#x60;. &#x60;entroId&#x60; and &#x60;insights&#x60; do not accept &#x60;isnull&#x60;.  &#x60;sessionCount&#x60;, &#x60;suspiciousSessionCount&#x60;, &#x60;entroId&#x60;, &#x60;insights&#x60;, and &#x60;attributes.connectedServices.serviceName&#x60; require Entro enrichment to be enabled for the tenant. When it is not, those filters return &#x60;400&#x60;. &#x60;entroId&#x60; is an exact, case-sensitive match. &#x60;insights&#x60; matches one whole array element and does not match a substring. &#x60;attributes.connectedServices.serviceName&#x60; matches an object whose &#x60;serviceName&#x60; equals the value, or a legacy string element of the same text. The match is case-sensitive. &#x60;sessionCount&#x60; and &#x60;suspiciousSessionCount&#x60; treat null as not enriched; &#x60;0&#x60; is a real count.  &#x60;attributes.owners&#x60; accepts &#x60;isnull&#x60; only. &#x60;isnull&#x60; means the key is absent or json null. An empty array is not null. There is no &#x60;notnull&#x60; operator. Not-null is &#x60;not (attributes.owners isnull)&#x60;. &#x60;attributes.owners&#x60; is not gated by Entro enrichment.
+// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw*  **nativeIdentity**: *eq, in, sw*  **attributes**: *eq*  **manuallyEdited**: *eq*  **subtype**: *eq, in*  **owners.primaryIdentity.id**: *eq, in, sw*  **owners.primaryIdentity.name**: *eq, ne, in, sw, co, isnull*  **owners.secondaryIdentity.id**: *eq, in, sw*  **owners.secondaryIdentity.name**: *eq, ne, in, sw, co, isnull*  **owners.secondaryGovernanceGroup.id**: *eq, in*  **owners.secondaryGovernanceGroup.name**: *eq, ne, in, sw, co, isnull*  **source.id**: *eq, in*  **source.name**: *eq, in, sw*  **entitlement.id**: *eq, in*  **entitlement.name**: *eq, in, sw*  **risk.severity**: *eq, in*  **businessApplicationRefs.id**: *eq*  **effectiveSanctionedStatus**: *eq*  **sessionCount**: *eq, gt, ge, lt, le, isnull*  **suspiciousSessionCount**: *eq, gt, ge, lt, le, isnull*  **entroId**: *eq*  **insights**: *eq*  **attributes.hostname**: *eq, ne, in, sw, co, isnull*  **attributes.connectedServices.serviceName**: *in*  **attributes.owners**: *isnull*  Business Application filters require Business Applications to be enabled for the tenant. When Business Applications is not enabled, these filters are not allowed and return &#x60;400&#x60;.  &#x60;attributes.hostname&#x60;, &#x60;nativeIdentity&#x60;, &#x60;source.name&#x60;, &#x60;owners.primaryIdentity.name&#x60;, &#x60;owners.secondaryIdentity.name&#x60;, and &#x60;owners.secondaryGovernanceGroup.name&#x60; are compared case and accent insensitively.  There is no &#x60;notnull&#x60; operator. A field that accepts &#x60;isnull&#x60; also accepts &#x60;not (&lt;field&gt; isnull)&#x60;. &#x60;entroId&#x60; and &#x60;insights&#x60; do not accept &#x60;isnull&#x60;.  &#x60;sessionCount&#x60;, &#x60;suspiciousSessionCount&#x60;, &#x60;entroId&#x60;, &#x60;insights&#x60;, and &#x60;attributes.connectedServices.serviceName&#x60; require Entro enrichment to be enabled for the tenant. When it is not, those filters return &#x60;400&#x60;. &#x60;entroId&#x60; is an exact, case-sensitive match. &#x60;insights&#x60; matches one whole array element and does not match a substring. &#x60;attributes.connectedServices.serviceName&#x60; matches an object whose &#x60;serviceName&#x60; equals the value, or a legacy string element of the same text. The match is case-sensitive. &#x60;sessionCount&#x60; and &#x60;suspiciousSessionCount&#x60; treat null as not enriched; &#x60;0&#x60; is a real count.  &#x60;attributes.owners&#x60; accepts &#x60;isnull&#x60; only. &#x60;isnull&#x60; means the key is absent or json null. An empty array is not null. There is no &#x60;notnull&#x60; operator. Not-null is &#x60;not (attributes.owners isnull)&#x60;. &#x60;attributes.owners&#x60; is not gated by Entro enrichment.
 func (r ApiListMachineIdentitiesV2Request) Filters(filters string) ApiListMachineIdentitiesV2Request {
 	r.filters = &filters
 	return r
@@ -5362,7 +5362,7 @@ func (r ApiListOwnershipCorrelationConfigsV1Request) Offset(offset int32) ApiLis
 	return r
 }
 
-func (r ApiListOwnershipCorrelationConfigsV1Request) Execute() ([]CorrelationConfig, *http.Response, error) {
+func (r ApiListOwnershipCorrelationConfigsV1Request) Execute() (*ListOwnershipCorrelationConfigsV1200Response, *http.Response, error) {
 	return r.ApiService.ListOwnershipCorrelationConfigsV1Execute(r)
 }
 
@@ -5386,13 +5386,13 @@ func (a *MachineIdentitiesAPIService) ListOwnershipCorrelationConfigsV1(ctx cont
 }
 
 // Execute executes the request
-//  @return []CorrelationConfig
-func (a *MachineIdentitiesAPIService) ListOwnershipCorrelationConfigsV1Execute(r ApiListOwnershipCorrelationConfigsV1Request) ([]CorrelationConfig, *http.Response, error) {
+//  @return ListOwnershipCorrelationConfigsV1200Response
+func (a *MachineIdentitiesAPIService) ListOwnershipCorrelationConfigsV1Execute(r ApiListOwnershipCorrelationConfigsV1Request) (*ListOwnershipCorrelationConfigsV1200Response, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []CorrelationConfig
+		localVarReturnValue  *ListOwnershipCorrelationConfigsV1200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "MachineIdentitiesAPIService.ListOwnershipCorrelationConfigsV1")

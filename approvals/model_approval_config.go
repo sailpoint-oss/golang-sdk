@@ -19,21 +19,28 @@ var _ MappedNullable = &ApprovalConfig{}
 
 // ApprovalConfig Approval config Object
 type ApprovalConfig struct {
-	ReminderConfig *ApprovalConfigReminderConfig `json:"reminderConfig,omitempty"`
-	EscalationConfig *ApprovalConfigEscalationConfig `json:"escalationConfig,omitempty"`
-	TimeoutConfig *ApprovalConfigTimeoutConfig `json:"timeoutConfig,omitempty"`
-	CronTimezone *ApprovalConfigCronTimezone `json:"cronTimezone,omitempty"`
+	// ID of the object that this configuration applies to. It depends on `scope`: the approval ID, the domain object ID (role, access profile, entitlement or other object), the approval type, or the tenant ID. Returned in lower case.
+	Id *string `json:"id,omitempty"`
+	// Level that this configuration applies to. Configurations put with scope ROLE, ACCESS_PROFILE or ENTITLEMENT are stored and returned as DOMAIN_OBJECT.
+	Scope *string `json:"scope,omitempty"`
+	ReminderConfig NullableApprovalConfigReminderConfig `json:"reminderConfig,omitempty"`
+	EscalationConfig NullableApprovalConfigEscalationConfig `json:"escalationConfig,omitempty"`
+	TimeoutConfig NullableApprovalConfigTimeoutConfig `json:"timeoutConfig,omitempty"`
+	CronTimezone NullableApprovalConfigCronTimezone `json:"cronTimezone,omitempty"`
 	// If the approval request has an approvalCriteria of SERIAL this chain will be used to determine the assignment order.
 	SerialChain []ApprovalConfigSerialChainInner `json:"serialChain,omitempty"`
 	// Determines whether a comment is required when approving or rejecting the approval request.
-	RequiresComment *string `json:"requiresComment,omitempty"`
-	FallbackApprover *ApprovalConfigFallbackApprover `json:"fallbackApprover,omitempty"`
-	// Specifies how to treat the identity type \"MANAGER_OF\" when the requestee is a machine identity.
-	MachineIdentityManagerAssignment *string `json:"machineIdentityManagerAssignment,omitempty"`
+	RequiresComment NullableString `json:"requiresComment,omitempty"`
+	FallbackApprover NullableApprovalConfigFallbackApprover `json:"fallbackApprover,omitempty"`
+	// Specifies how to treat the identity type \"MANAGER_OF\" when the requestee is a machine identity. If it is not set, the default is MANAGER_OF_REQUESTER.
+	MachineIdentityManagerAssignment NullableString `json:"machineIdentityManagerAssignment,omitempty"`
 	// When true, all approvals will be created with the status \"PASSED\" effectively skipping the approval process. Note this field should only be used for Machine Account or Machine related approvals.
-	CircumventApprovalProcess *bool `json:"circumventApprovalProcess,omitempty"`
+	CircumventApprovalProcess NullableBool `json:"circumventApprovalProcess,omitempty"`
 	// OFF will prevent the approval request from being assigned to the requester or requestee by assigning it to their manager instead. DIRECT when the requester != requestee this will cause steps assigned directly to the requester to be auto-approved. INDIRECT when the requester != requestee this will cause steps assigned to the requester or a group containing the requester to be auto-approved. SELF_REQUEST will cause steps assigned to the requester or a group containing the requester to be auto-approved whether or not the requester is the same as the requestee. This field will only be effective if requestedTarget.reauthRequired is set to false, otherwise the approval will have to be manually approved.
-	AutoApprove *string `json:"autoApprove,omitempty"`
+	AutoApprove NullableString `json:"autoApprove,omitempty"`
+	EmailConfig NullableApprovalConfigEmailConfig `json:"emailConfig,omitempty"`
+	TeamsConfig NullableApprovalConfigTeamsConfig `json:"teamsConfig,omitempty"`
+	SlackConfig NullableApprovalConfigSlackConfig `json:"slackConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -45,10 +52,8 @@ type _ApprovalConfig ApprovalConfig
 // will change when the set of required properties is changed
 func NewApprovalConfig() *ApprovalConfig {
 	this := ApprovalConfig{}
-	var machineIdentityManagerAssignment string = "MANAGER_OF_REQUESTER"
-	this.MachineIdentityManagerAssignment = &machineIdentityManagerAssignment
 	var circumventApprovalProcess bool = false
-	this.CircumventApprovalProcess = &circumventApprovalProcess
+	this.CircumventApprovalProcess = *NewNullableBool(&circumventApprovalProcess)
 	return &this
 }
 
@@ -57,144 +62,246 @@ func NewApprovalConfig() *ApprovalConfig {
 // but it doesn't guarantee that properties required by API are set
 func NewApprovalConfigWithDefaults() *ApprovalConfig {
 	this := ApprovalConfig{}
-	var machineIdentityManagerAssignment string = "MANAGER_OF_REQUESTER"
-	this.MachineIdentityManagerAssignment = &machineIdentityManagerAssignment
 	var circumventApprovalProcess bool = false
-	this.CircumventApprovalProcess = &circumventApprovalProcess
+	this.CircumventApprovalProcess = *NewNullableBool(&circumventApprovalProcess)
 	return &this
 }
 
-// GetReminderConfig returns the ReminderConfig field value if set, zero value otherwise.
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *ApprovalConfig) GetId() string {
+	if o == nil || IsNil(o.Id) {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApprovalConfig) GetIdOk() (*string, bool) {
+	if o == nil || IsNil(o.Id) {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *ApprovalConfig) HasId() bool {
+	if o != nil && !IsNil(o.Id) {
+		return true
+	}
+
+	return false
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *ApprovalConfig) SetId(v string) {
+	o.Id = &v
+}
+
+// GetScope returns the Scope field value if set, zero value otherwise.
+func (o *ApprovalConfig) GetScope() string {
+	if o == nil || IsNil(o.Scope) {
+		var ret string
+		return ret
+	}
+	return *o.Scope
+}
+
+// GetScopeOk returns a tuple with the Scope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApprovalConfig) GetScopeOk() (*string, bool) {
+	if o == nil || IsNil(o.Scope) {
+		return nil, false
+	}
+	return o.Scope, true
+}
+
+// HasScope returns a boolean if a field has been set.
+func (o *ApprovalConfig) HasScope() bool {
+	if o != nil && !IsNil(o.Scope) {
+		return true
+	}
+
+	return false
+}
+
+// SetScope gets a reference to the given string and assigns it to the Scope field.
+func (o *ApprovalConfig) SetScope(v string) {
+	o.Scope = &v
+}
+
+// GetReminderConfig returns the ReminderConfig field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetReminderConfig() ApprovalConfigReminderConfig {
-	if o == nil || IsNil(o.ReminderConfig) {
+	if o == nil || IsNil(o.ReminderConfig.Get()) {
 		var ret ApprovalConfigReminderConfig
 		return ret
 	}
-	return *o.ReminderConfig
+	return *o.ReminderConfig.Get()
 }
 
 // GetReminderConfigOk returns a tuple with the ReminderConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetReminderConfigOk() (*ApprovalConfigReminderConfig, bool) {
-	if o == nil || IsNil(o.ReminderConfig) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ReminderConfig, true
+	return o.ReminderConfig.Get(), o.ReminderConfig.IsSet()
 }
 
 // HasReminderConfig returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasReminderConfig() bool {
-	if o != nil && !IsNil(o.ReminderConfig) {
+	if o != nil && o.ReminderConfig.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetReminderConfig gets a reference to the given ApprovalConfigReminderConfig and assigns it to the ReminderConfig field.
+// SetReminderConfig gets a reference to the given NullableApprovalConfigReminderConfig and assigns it to the ReminderConfig field.
 func (o *ApprovalConfig) SetReminderConfig(v ApprovalConfigReminderConfig) {
-	o.ReminderConfig = &v
+	o.ReminderConfig.Set(&v)
+}
+// SetReminderConfigNil sets the value for ReminderConfig to be an explicit nil
+func (o *ApprovalConfig) SetReminderConfigNil() {
+	o.ReminderConfig.Set(nil)
 }
 
-// GetEscalationConfig returns the EscalationConfig field value if set, zero value otherwise.
+// UnsetReminderConfig ensures that no value is present for ReminderConfig, not even an explicit nil
+func (o *ApprovalConfig) UnsetReminderConfig() {
+	o.ReminderConfig.Unset()
+}
+
+// GetEscalationConfig returns the EscalationConfig field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetEscalationConfig() ApprovalConfigEscalationConfig {
-	if o == nil || IsNil(o.EscalationConfig) {
+	if o == nil || IsNil(o.EscalationConfig.Get()) {
 		var ret ApprovalConfigEscalationConfig
 		return ret
 	}
-	return *o.EscalationConfig
+	return *o.EscalationConfig.Get()
 }
 
 // GetEscalationConfigOk returns a tuple with the EscalationConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetEscalationConfigOk() (*ApprovalConfigEscalationConfig, bool) {
-	if o == nil || IsNil(o.EscalationConfig) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EscalationConfig, true
+	return o.EscalationConfig.Get(), o.EscalationConfig.IsSet()
 }
 
 // HasEscalationConfig returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasEscalationConfig() bool {
-	if o != nil && !IsNil(o.EscalationConfig) {
+	if o != nil && o.EscalationConfig.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEscalationConfig gets a reference to the given ApprovalConfigEscalationConfig and assigns it to the EscalationConfig field.
+// SetEscalationConfig gets a reference to the given NullableApprovalConfigEscalationConfig and assigns it to the EscalationConfig field.
 func (o *ApprovalConfig) SetEscalationConfig(v ApprovalConfigEscalationConfig) {
-	o.EscalationConfig = &v
+	o.EscalationConfig.Set(&v)
+}
+// SetEscalationConfigNil sets the value for EscalationConfig to be an explicit nil
+func (o *ApprovalConfig) SetEscalationConfigNil() {
+	o.EscalationConfig.Set(nil)
 }
 
-// GetTimeoutConfig returns the TimeoutConfig field value if set, zero value otherwise.
+// UnsetEscalationConfig ensures that no value is present for EscalationConfig, not even an explicit nil
+func (o *ApprovalConfig) UnsetEscalationConfig() {
+	o.EscalationConfig.Unset()
+}
+
+// GetTimeoutConfig returns the TimeoutConfig field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetTimeoutConfig() ApprovalConfigTimeoutConfig {
-	if o == nil || IsNil(o.TimeoutConfig) {
+	if o == nil || IsNil(o.TimeoutConfig.Get()) {
 		var ret ApprovalConfigTimeoutConfig
 		return ret
 	}
-	return *o.TimeoutConfig
+	return *o.TimeoutConfig.Get()
 }
 
 // GetTimeoutConfigOk returns a tuple with the TimeoutConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetTimeoutConfigOk() (*ApprovalConfigTimeoutConfig, bool) {
-	if o == nil || IsNil(o.TimeoutConfig) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TimeoutConfig, true
+	return o.TimeoutConfig.Get(), o.TimeoutConfig.IsSet()
 }
 
 // HasTimeoutConfig returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasTimeoutConfig() bool {
-	if o != nil && !IsNil(o.TimeoutConfig) {
+	if o != nil && o.TimeoutConfig.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTimeoutConfig gets a reference to the given ApprovalConfigTimeoutConfig and assigns it to the TimeoutConfig field.
+// SetTimeoutConfig gets a reference to the given NullableApprovalConfigTimeoutConfig and assigns it to the TimeoutConfig field.
 func (o *ApprovalConfig) SetTimeoutConfig(v ApprovalConfigTimeoutConfig) {
-	o.TimeoutConfig = &v
+	o.TimeoutConfig.Set(&v)
+}
+// SetTimeoutConfigNil sets the value for TimeoutConfig to be an explicit nil
+func (o *ApprovalConfig) SetTimeoutConfigNil() {
+	o.TimeoutConfig.Set(nil)
 }
 
-// GetCronTimezone returns the CronTimezone field value if set, zero value otherwise.
+// UnsetTimeoutConfig ensures that no value is present for TimeoutConfig, not even an explicit nil
+func (o *ApprovalConfig) UnsetTimeoutConfig() {
+	o.TimeoutConfig.Unset()
+}
+
+// GetCronTimezone returns the CronTimezone field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetCronTimezone() ApprovalConfigCronTimezone {
-	if o == nil || IsNil(o.CronTimezone) {
+	if o == nil || IsNil(o.CronTimezone.Get()) {
 		var ret ApprovalConfigCronTimezone
 		return ret
 	}
-	return *o.CronTimezone
+	return *o.CronTimezone.Get()
 }
 
 // GetCronTimezoneOk returns a tuple with the CronTimezone field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetCronTimezoneOk() (*ApprovalConfigCronTimezone, bool) {
-	if o == nil || IsNil(o.CronTimezone) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CronTimezone, true
+	return o.CronTimezone.Get(), o.CronTimezone.IsSet()
 }
 
 // HasCronTimezone returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasCronTimezone() bool {
-	if o != nil && !IsNil(o.CronTimezone) {
+	if o != nil && o.CronTimezone.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCronTimezone gets a reference to the given ApprovalConfigCronTimezone and assigns it to the CronTimezone field.
+// SetCronTimezone gets a reference to the given NullableApprovalConfigCronTimezone and assigns it to the CronTimezone field.
 func (o *ApprovalConfig) SetCronTimezone(v ApprovalConfigCronTimezone) {
-	o.CronTimezone = &v
+	o.CronTimezone.Set(&v)
+}
+// SetCronTimezoneNil sets the value for CronTimezone to be an explicit nil
+func (o *ApprovalConfig) SetCronTimezoneNil() {
+	o.CronTimezone.Set(nil)
 }
 
-// GetSerialChain returns the SerialChain field value if set, zero value otherwise.
+// UnsetCronTimezone ensures that no value is present for CronTimezone, not even an explicit nil
+func (o *ApprovalConfig) UnsetCronTimezone() {
+	o.CronTimezone.Unset()
+}
+
+// GetSerialChain returns the SerialChain field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetSerialChain() []ApprovalConfigSerialChainInner {
-	if o == nil || IsNil(o.SerialChain) {
+	if o == nil {
 		var ret []ApprovalConfigSerialChainInner
 		return ret
 	}
@@ -203,6 +310,7 @@ func (o *ApprovalConfig) GetSerialChain() []ApprovalConfigSerialChainInner {
 
 // GetSerialChainOk returns a tuple with the SerialChain field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetSerialChainOk() ([]ApprovalConfigSerialChainInner, bool) {
 	if o == nil || IsNil(o.SerialChain) {
 		return nil, false
@@ -224,164 +332,340 @@ func (o *ApprovalConfig) SetSerialChain(v []ApprovalConfigSerialChainInner) {
 	o.SerialChain = v
 }
 
-// GetRequiresComment returns the RequiresComment field value if set, zero value otherwise.
+// GetRequiresComment returns the RequiresComment field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetRequiresComment() string {
-	if o == nil || IsNil(o.RequiresComment) {
+	if o == nil || IsNil(o.RequiresComment.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.RequiresComment
+	return *o.RequiresComment.Get()
 }
 
 // GetRequiresCommentOk returns a tuple with the RequiresComment field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetRequiresCommentOk() (*string, bool) {
-	if o == nil || IsNil(o.RequiresComment) {
+	if o == nil {
 		return nil, false
 	}
-	return o.RequiresComment, true
+	return o.RequiresComment.Get(), o.RequiresComment.IsSet()
 }
 
 // HasRequiresComment returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasRequiresComment() bool {
-	if o != nil && !IsNil(o.RequiresComment) {
+	if o != nil && o.RequiresComment.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRequiresComment gets a reference to the given string and assigns it to the RequiresComment field.
+// SetRequiresComment gets a reference to the given NullableString and assigns it to the RequiresComment field.
 func (o *ApprovalConfig) SetRequiresComment(v string) {
-	o.RequiresComment = &v
+	o.RequiresComment.Set(&v)
+}
+// SetRequiresCommentNil sets the value for RequiresComment to be an explicit nil
+func (o *ApprovalConfig) SetRequiresCommentNil() {
+	o.RequiresComment.Set(nil)
 }
 
-// GetFallbackApprover returns the FallbackApprover field value if set, zero value otherwise.
+// UnsetRequiresComment ensures that no value is present for RequiresComment, not even an explicit nil
+func (o *ApprovalConfig) UnsetRequiresComment() {
+	o.RequiresComment.Unset()
+}
+
+// GetFallbackApprover returns the FallbackApprover field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetFallbackApprover() ApprovalConfigFallbackApprover {
-	if o == nil || IsNil(o.FallbackApprover) {
+	if o == nil || IsNil(o.FallbackApprover.Get()) {
 		var ret ApprovalConfigFallbackApprover
 		return ret
 	}
-	return *o.FallbackApprover
+	return *o.FallbackApprover.Get()
 }
 
 // GetFallbackApproverOk returns a tuple with the FallbackApprover field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetFallbackApproverOk() (*ApprovalConfigFallbackApprover, bool) {
-	if o == nil || IsNil(o.FallbackApprover) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FallbackApprover, true
+	return o.FallbackApprover.Get(), o.FallbackApprover.IsSet()
 }
 
 // HasFallbackApprover returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasFallbackApprover() bool {
-	if o != nil && !IsNil(o.FallbackApprover) {
+	if o != nil && o.FallbackApprover.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetFallbackApprover gets a reference to the given ApprovalConfigFallbackApprover and assigns it to the FallbackApprover field.
+// SetFallbackApprover gets a reference to the given NullableApprovalConfigFallbackApprover and assigns it to the FallbackApprover field.
 func (o *ApprovalConfig) SetFallbackApprover(v ApprovalConfigFallbackApprover) {
-	o.FallbackApprover = &v
+	o.FallbackApprover.Set(&v)
+}
+// SetFallbackApproverNil sets the value for FallbackApprover to be an explicit nil
+func (o *ApprovalConfig) SetFallbackApproverNil() {
+	o.FallbackApprover.Set(nil)
 }
 
-// GetMachineIdentityManagerAssignment returns the MachineIdentityManagerAssignment field value if set, zero value otherwise.
+// UnsetFallbackApprover ensures that no value is present for FallbackApprover, not even an explicit nil
+func (o *ApprovalConfig) UnsetFallbackApprover() {
+	o.FallbackApprover.Unset()
+}
+
+// GetMachineIdentityManagerAssignment returns the MachineIdentityManagerAssignment field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetMachineIdentityManagerAssignment() string {
-	if o == nil || IsNil(o.MachineIdentityManagerAssignment) {
+	if o == nil || IsNil(o.MachineIdentityManagerAssignment.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.MachineIdentityManagerAssignment
+	return *o.MachineIdentityManagerAssignment.Get()
 }
 
 // GetMachineIdentityManagerAssignmentOk returns a tuple with the MachineIdentityManagerAssignment field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetMachineIdentityManagerAssignmentOk() (*string, bool) {
-	if o == nil || IsNil(o.MachineIdentityManagerAssignment) {
+	if o == nil {
 		return nil, false
 	}
-	return o.MachineIdentityManagerAssignment, true
+	return o.MachineIdentityManagerAssignment.Get(), o.MachineIdentityManagerAssignment.IsSet()
 }
 
 // HasMachineIdentityManagerAssignment returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasMachineIdentityManagerAssignment() bool {
-	if o != nil && !IsNil(o.MachineIdentityManagerAssignment) {
+	if o != nil && o.MachineIdentityManagerAssignment.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMachineIdentityManagerAssignment gets a reference to the given string and assigns it to the MachineIdentityManagerAssignment field.
+// SetMachineIdentityManagerAssignment gets a reference to the given NullableString and assigns it to the MachineIdentityManagerAssignment field.
 func (o *ApprovalConfig) SetMachineIdentityManagerAssignment(v string) {
-	o.MachineIdentityManagerAssignment = &v
+	o.MachineIdentityManagerAssignment.Set(&v)
+}
+// SetMachineIdentityManagerAssignmentNil sets the value for MachineIdentityManagerAssignment to be an explicit nil
+func (o *ApprovalConfig) SetMachineIdentityManagerAssignmentNil() {
+	o.MachineIdentityManagerAssignment.Set(nil)
 }
 
-// GetCircumventApprovalProcess returns the CircumventApprovalProcess field value if set, zero value otherwise.
+// UnsetMachineIdentityManagerAssignment ensures that no value is present for MachineIdentityManagerAssignment, not even an explicit nil
+func (o *ApprovalConfig) UnsetMachineIdentityManagerAssignment() {
+	o.MachineIdentityManagerAssignment.Unset()
+}
+
+// GetCircumventApprovalProcess returns the CircumventApprovalProcess field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetCircumventApprovalProcess() bool {
-	if o == nil || IsNil(o.CircumventApprovalProcess) {
+	if o == nil || IsNil(o.CircumventApprovalProcess.Get()) {
 		var ret bool
 		return ret
 	}
-	return *o.CircumventApprovalProcess
+	return *o.CircumventApprovalProcess.Get()
 }
 
 // GetCircumventApprovalProcessOk returns a tuple with the CircumventApprovalProcess field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetCircumventApprovalProcessOk() (*bool, bool) {
-	if o == nil || IsNil(o.CircumventApprovalProcess) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CircumventApprovalProcess, true
+	return o.CircumventApprovalProcess.Get(), o.CircumventApprovalProcess.IsSet()
 }
 
 // HasCircumventApprovalProcess returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasCircumventApprovalProcess() bool {
-	if o != nil && !IsNil(o.CircumventApprovalProcess) {
+	if o != nil && o.CircumventApprovalProcess.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCircumventApprovalProcess gets a reference to the given bool and assigns it to the CircumventApprovalProcess field.
+// SetCircumventApprovalProcess gets a reference to the given NullableBool and assigns it to the CircumventApprovalProcess field.
 func (o *ApprovalConfig) SetCircumventApprovalProcess(v bool) {
-	o.CircumventApprovalProcess = &v
+	o.CircumventApprovalProcess.Set(&v)
+}
+// SetCircumventApprovalProcessNil sets the value for CircumventApprovalProcess to be an explicit nil
+func (o *ApprovalConfig) SetCircumventApprovalProcessNil() {
+	o.CircumventApprovalProcess.Set(nil)
 }
 
-// GetAutoApprove returns the AutoApprove field value if set, zero value otherwise.
+// UnsetCircumventApprovalProcess ensures that no value is present for CircumventApprovalProcess, not even an explicit nil
+func (o *ApprovalConfig) UnsetCircumventApprovalProcess() {
+	o.CircumventApprovalProcess.Unset()
+}
+
+// GetAutoApprove returns the AutoApprove field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalConfig) GetAutoApprove() string {
-	if o == nil || IsNil(o.AutoApprove) {
+	if o == nil || IsNil(o.AutoApprove.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.AutoApprove
+	return *o.AutoApprove.Get()
 }
 
 // GetAutoApproveOk returns a tuple with the AutoApprove field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ApprovalConfig) GetAutoApproveOk() (*string, bool) {
-	if o == nil || IsNil(o.AutoApprove) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AutoApprove, true
+	return o.AutoApprove.Get(), o.AutoApprove.IsSet()
 }
 
 // HasAutoApprove returns a boolean if a field has been set.
 func (o *ApprovalConfig) HasAutoApprove() bool {
-	if o != nil && !IsNil(o.AutoApprove) {
+	if o != nil && o.AutoApprove.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAutoApprove gets a reference to the given string and assigns it to the AutoApprove field.
+// SetAutoApprove gets a reference to the given NullableString and assigns it to the AutoApprove field.
 func (o *ApprovalConfig) SetAutoApprove(v string) {
-	o.AutoApprove = &v
+	o.AutoApprove.Set(&v)
+}
+// SetAutoApproveNil sets the value for AutoApprove to be an explicit nil
+func (o *ApprovalConfig) SetAutoApproveNil() {
+	o.AutoApprove.Set(nil)
+}
+
+// UnsetAutoApprove ensures that no value is present for AutoApprove, not even an explicit nil
+func (o *ApprovalConfig) UnsetAutoApprove() {
+	o.AutoApprove.Unset()
+}
+
+// GetEmailConfig returns the EmailConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalConfig) GetEmailConfig() ApprovalConfigEmailConfig {
+	if o == nil || IsNil(o.EmailConfig.Get()) {
+		var ret ApprovalConfigEmailConfig
+		return ret
+	}
+	return *o.EmailConfig.Get()
+}
+
+// GetEmailConfigOk returns a tuple with the EmailConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalConfig) GetEmailConfigOk() (*ApprovalConfigEmailConfig, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EmailConfig.Get(), o.EmailConfig.IsSet()
+}
+
+// HasEmailConfig returns a boolean if a field has been set.
+func (o *ApprovalConfig) HasEmailConfig() bool {
+	if o != nil && o.EmailConfig.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEmailConfig gets a reference to the given NullableApprovalConfigEmailConfig and assigns it to the EmailConfig field.
+func (o *ApprovalConfig) SetEmailConfig(v ApprovalConfigEmailConfig) {
+	o.EmailConfig.Set(&v)
+}
+// SetEmailConfigNil sets the value for EmailConfig to be an explicit nil
+func (o *ApprovalConfig) SetEmailConfigNil() {
+	o.EmailConfig.Set(nil)
+}
+
+// UnsetEmailConfig ensures that no value is present for EmailConfig, not even an explicit nil
+func (o *ApprovalConfig) UnsetEmailConfig() {
+	o.EmailConfig.Unset()
+}
+
+// GetTeamsConfig returns the TeamsConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalConfig) GetTeamsConfig() ApprovalConfigTeamsConfig {
+	if o == nil || IsNil(o.TeamsConfig.Get()) {
+		var ret ApprovalConfigTeamsConfig
+		return ret
+	}
+	return *o.TeamsConfig.Get()
+}
+
+// GetTeamsConfigOk returns a tuple with the TeamsConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalConfig) GetTeamsConfigOk() (*ApprovalConfigTeamsConfig, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TeamsConfig.Get(), o.TeamsConfig.IsSet()
+}
+
+// HasTeamsConfig returns a boolean if a field has been set.
+func (o *ApprovalConfig) HasTeamsConfig() bool {
+	if o != nil && o.TeamsConfig.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTeamsConfig gets a reference to the given NullableApprovalConfigTeamsConfig and assigns it to the TeamsConfig field.
+func (o *ApprovalConfig) SetTeamsConfig(v ApprovalConfigTeamsConfig) {
+	o.TeamsConfig.Set(&v)
+}
+// SetTeamsConfigNil sets the value for TeamsConfig to be an explicit nil
+func (o *ApprovalConfig) SetTeamsConfigNil() {
+	o.TeamsConfig.Set(nil)
+}
+
+// UnsetTeamsConfig ensures that no value is present for TeamsConfig, not even an explicit nil
+func (o *ApprovalConfig) UnsetTeamsConfig() {
+	o.TeamsConfig.Unset()
+}
+
+// GetSlackConfig returns the SlackConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalConfig) GetSlackConfig() ApprovalConfigSlackConfig {
+	if o == nil || IsNil(o.SlackConfig.Get()) {
+		var ret ApprovalConfigSlackConfig
+		return ret
+	}
+	return *o.SlackConfig.Get()
+}
+
+// GetSlackConfigOk returns a tuple with the SlackConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalConfig) GetSlackConfigOk() (*ApprovalConfigSlackConfig, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SlackConfig.Get(), o.SlackConfig.IsSet()
+}
+
+// HasSlackConfig returns a boolean if a field has been set.
+func (o *ApprovalConfig) HasSlackConfig() bool {
+	if o != nil && o.SlackConfig.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSlackConfig gets a reference to the given NullableApprovalConfigSlackConfig and assigns it to the SlackConfig field.
+func (o *ApprovalConfig) SetSlackConfig(v ApprovalConfigSlackConfig) {
+	o.SlackConfig.Set(&v)
+}
+// SetSlackConfigNil sets the value for SlackConfig to be an explicit nil
+func (o *ApprovalConfig) SetSlackConfigNil() {
+	o.SlackConfig.Set(nil)
+}
+
+// UnsetSlackConfig ensures that no value is present for SlackConfig, not even an explicit nil
+func (o *ApprovalConfig) UnsetSlackConfig() {
+	o.SlackConfig.Unset()
 }
 
 func (o ApprovalConfig) MarshalJSON() ([]byte, error) {
@@ -394,35 +678,50 @@ func (o ApprovalConfig) MarshalJSON() ([]byte, error) {
 
 func (o ApprovalConfig) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ReminderConfig) {
-		toSerialize["reminderConfig"] = o.ReminderConfig
+	if !IsNil(o.Id) {
+		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.EscalationConfig) {
-		toSerialize["escalationConfig"] = o.EscalationConfig
+	if !IsNil(o.Scope) {
+		toSerialize["scope"] = o.Scope
 	}
-	if !IsNil(o.TimeoutConfig) {
-		toSerialize["timeoutConfig"] = o.TimeoutConfig
+	if o.ReminderConfig.IsSet() {
+		toSerialize["reminderConfig"] = o.ReminderConfig.Get()
 	}
-	if !IsNil(o.CronTimezone) {
-		toSerialize["cronTimezone"] = o.CronTimezone
+	if o.EscalationConfig.IsSet() {
+		toSerialize["escalationConfig"] = o.EscalationConfig.Get()
 	}
-	if !IsNil(o.SerialChain) {
+	if o.TimeoutConfig.IsSet() {
+		toSerialize["timeoutConfig"] = o.TimeoutConfig.Get()
+	}
+	if o.CronTimezone.IsSet() {
+		toSerialize["cronTimezone"] = o.CronTimezone.Get()
+	}
+	if o.SerialChain != nil {
 		toSerialize["serialChain"] = o.SerialChain
 	}
-	if !IsNil(o.RequiresComment) {
-		toSerialize["requiresComment"] = o.RequiresComment
+	if o.RequiresComment.IsSet() {
+		toSerialize["requiresComment"] = o.RequiresComment.Get()
 	}
-	if !IsNil(o.FallbackApprover) {
-		toSerialize["fallbackApprover"] = o.FallbackApprover
+	if o.FallbackApprover.IsSet() {
+		toSerialize["fallbackApprover"] = o.FallbackApprover.Get()
 	}
-	if !IsNil(o.MachineIdentityManagerAssignment) {
-		toSerialize["machineIdentityManagerAssignment"] = o.MachineIdentityManagerAssignment
+	if o.MachineIdentityManagerAssignment.IsSet() {
+		toSerialize["machineIdentityManagerAssignment"] = o.MachineIdentityManagerAssignment.Get()
 	}
-	if !IsNil(o.CircumventApprovalProcess) {
-		toSerialize["circumventApprovalProcess"] = o.CircumventApprovalProcess
+	if o.CircumventApprovalProcess.IsSet() {
+		toSerialize["circumventApprovalProcess"] = o.CircumventApprovalProcess.Get()
 	}
-	if !IsNil(o.AutoApprove) {
-		toSerialize["autoApprove"] = o.AutoApprove
+	if o.AutoApprove.IsSet() {
+		toSerialize["autoApprove"] = o.AutoApprove.Get()
+	}
+	if o.EmailConfig.IsSet() {
+		toSerialize["emailConfig"] = o.EmailConfig.Get()
+	}
+	if o.TeamsConfig.IsSet() {
+		toSerialize["teamsConfig"] = o.TeamsConfig.Get()
+	}
+	if o.SlackConfig.IsSet() {
+		toSerialize["slackConfig"] = o.SlackConfig.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -446,6 +745,8 @@ func (o *ApprovalConfig) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "id")
+		delete(additionalProperties, "scope")
 		delete(additionalProperties, "reminderConfig")
 		delete(additionalProperties, "escalationConfig")
 		delete(additionalProperties, "timeoutConfig")
@@ -456,6 +757,9 @@ func (o *ApprovalConfig) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "machineIdentityManagerAssignment")
 		delete(additionalProperties, "circumventApprovalProcess")
 		delete(additionalProperties, "autoApprove")
+		delete(additionalProperties, "emailConfig")
+		delete(additionalProperties, "teamsConfig")
+		delete(additionalProperties, "slackConfig")
 		o.AdditionalProperties = additionalProperties
 	}
 

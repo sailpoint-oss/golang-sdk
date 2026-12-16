@@ -31,7 +31,7 @@ type RoleMiningPotentialRoleSummary struct {
 	EntitlementCount *int32 `json:"entitlementCount,omitempty"`
 	// The status for this identity group which can be \"REQUESTED\" or \"OBTAINED\"
 	IdentityGroupStatus *string `json:"identityGroupStatus,omitempty"`
-	ProvisionState *RoleMiningPotentialRoleProvisionState `json:"provisionState,omitempty"`
+	ProvisionState NullableRoleMiningPotentialRoleProvisionState `json:"provisionState,omitempty"`
 	// ID of the provisioned role in IIQ or IDN.  Null if this potential role has not been provisioned.
 	RoleId NullableString `json:"roleId,omitempty"`
 	// The density metric (0-100) of this potential role. Higher density values indicate higher similarity amongst the identities.
@@ -267,36 +267,46 @@ func (o *RoleMiningPotentialRoleSummary) SetIdentityGroupStatus(v string) {
 	o.IdentityGroupStatus = &v
 }
 
-// GetProvisionState returns the ProvisionState field value if set, zero value otherwise.
+// GetProvisionState returns the ProvisionState field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RoleMiningPotentialRoleSummary) GetProvisionState() RoleMiningPotentialRoleProvisionState {
-	if o == nil || IsNil(o.ProvisionState) {
+	if o == nil || IsNil(o.ProvisionState.Get()) {
 		var ret RoleMiningPotentialRoleProvisionState
 		return ret
 	}
-	return *o.ProvisionState
+	return *o.ProvisionState.Get()
 }
 
 // GetProvisionStateOk returns a tuple with the ProvisionState field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RoleMiningPotentialRoleSummary) GetProvisionStateOk() (*RoleMiningPotentialRoleProvisionState, bool) {
-	if o == nil || IsNil(o.ProvisionState) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ProvisionState, true
+	return o.ProvisionState.Get(), o.ProvisionState.IsSet()
 }
 
 // HasProvisionState returns a boolean if a field has been set.
 func (o *RoleMiningPotentialRoleSummary) HasProvisionState() bool {
-	if o != nil && !IsNil(o.ProvisionState) {
+	if o != nil && o.ProvisionState.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetProvisionState gets a reference to the given RoleMiningPotentialRoleProvisionState and assigns it to the ProvisionState field.
+// SetProvisionState gets a reference to the given NullableRoleMiningPotentialRoleProvisionState and assigns it to the ProvisionState field.
 func (o *RoleMiningPotentialRoleSummary) SetProvisionState(v RoleMiningPotentialRoleProvisionState) {
-	o.ProvisionState = &v
+	o.ProvisionState.Set(&v)
+}
+// SetProvisionStateNil sets the value for ProvisionState to be an explicit nil
+func (o *RoleMiningPotentialRoleSummary) SetProvisionStateNil() {
+	o.ProvisionState.Set(nil)
+}
+
+// UnsetProvisionState ensures that no value is present for ProvisionState, not even an explicit nil
+func (o *RoleMiningPotentialRoleSummary) UnsetProvisionState() {
+	o.ProvisionState.Unset()
 }
 
 // GetRoleId returns the RoleId field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -667,8 +677,8 @@ func (o RoleMiningPotentialRoleSummary) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.IdentityGroupStatus) {
 		toSerialize["identityGroupStatus"] = o.IdentityGroupStatus
 	}
-	if !IsNil(o.ProvisionState) {
-		toSerialize["provisionState"] = o.ProvisionState
+	if o.ProvisionState.IsSet() {
+		toSerialize["provisionState"] = o.ProvisionState.Get()
 	}
 	if o.RoleId.IsSet() {
 		toSerialize["roleId"] = o.RoleId.Get()

@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'WorkflowTrigger', 'V1WorkflowTrigger'
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Type** | **string** | The trigger type | 
+**Type** | **string** | The trigger type. `AccessRequestTrigger` is used by workflows that are attached to access requests. | 
 **DisplayName** | Pointer to **NullableString** | The trigger display name | [optional] 
 **Mode** | Pointer to **string** | Mode used by the trigger. | [optional] 
 **Attributes** | **map[string]interface{}** | Workflow Trigger Attributes. | 

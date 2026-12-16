@@ -13,6 +13,7 @@ docs/ErrorResponseDto.md
 docs/FeatureValueDto.md
 docs/GetRecommendationsV1401Response.md
 docs/GetRecommendationsV1429Response.md
+docs/IAIErrorResponseDto.md
 docs/IAIRecommendationsAPI.md
 docs/IAIRecommendationsAPIdeveloperSite_code_examples.yaml
 docs/LocaleOrigin.md
@@ -34,6 +35,7 @@ model_error_response_dto.go
 model_feature_value_dto.go
 model_get_recommendations_v1_401_response.go
 model_get_recommendations_v1_429_response.go
+model_iai_error_response_dto.go
 model_locale_origin.go
 model_recommendation_config_dto.go
 model_recommendation_request.go

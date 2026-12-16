@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to **string** | Deleted lifecycle state's DTO type. | [optional] 
 **Id** | Pointer to **string** | Deleted lifecycle state ID. | [optional] 
-**Name** | Pointer to **string** | Deleted lifecycle state's display name. | [optional] 
+**Name** | Pointer to **NullableString** | Deleted lifecycle state's display name. Can be null, for example for a task result reference. | [optional] 
 
 ## Methods
 
@@ -113,4 +113,14 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
+### SetNameNil
+
+`func (o *LifecyclestateDeleted) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *LifecyclestateDeleted) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 

@@ -21,14 +21,14 @@ var _ MappedNullable = &FieldDetailsDtoV2{}
 type FieldDetailsDtoV2 struct {
 	// The name of the attribute.
 	Name *string `json:"name,omitempty"`
-	// The transform to apply to the field
+	// The transform to apply to the field. This is null when the field has no transform.
 	Transform map[string]interface{} `json:"transform,omitempty"`
 	// Attributes required for the transform
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
 	// Flag indicating whether or not the attribute is required.
 	IsRequired *bool `json:"isRequired,omitempty"`
-	// The type of the attribute.  string: For text-based data.  int: For whole numbers.  long: For larger whole numbers.  date: For date and time values.  boolean: For true/false values.  secret: For sensitive data like passwords, which will be masked and encrypted. 
-	Type *string `json:"type,omitempty"`
+	// The type of the attribute. This is null when no type is set.  string: For text-based data.  int: For whole numbers.  long: For larger whole numbers.  date: For date and time values.  boolean: For true/false values.  secret: For sensitive data like passwords, which will be masked and encrypted. 
+	Type NullableString `json:"type,omitempty"`
 	// Flag indicating whether or not the attribute is multi-valued.
 	IsMultiValued *bool `json:"isMultiValued,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -89,9 +89,9 @@ func (o *FieldDetailsDtoV2) SetName(v string) {
 	o.Name = &v
 }
 
-// GetTransform returns the Transform field value if set, zero value otherwise.
+// GetTransform returns the Transform field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *FieldDetailsDtoV2) GetTransform() map[string]interface{} {
-	if o == nil || IsNil(o.Transform) {
+	if o == nil {
 		var ret map[string]interface{}
 		return ret
 	}
@@ -100,6 +100,7 @@ func (o *FieldDetailsDtoV2) GetTransform() map[string]interface{} {
 
 // GetTransformOk returns a tuple with the Transform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FieldDetailsDtoV2) GetTransformOk() (map[string]interface{}, bool) {
 	if o == nil || IsNil(o.Transform) {
 		return map[string]interface{}{}, false
@@ -185,36 +186,46 @@ func (o *FieldDetailsDtoV2) SetIsRequired(v bool) {
 	o.IsRequired = &v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *FieldDetailsDtoV2) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil || IsNil(o.Type.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Type
+	return *o.Type.Get()
 }
 
 // GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *FieldDetailsDtoV2) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return o.Type.Get(), o.Type.IsSet()
 }
 
 // HasType returns a boolean if a field has been set.
 func (o *FieldDetailsDtoV2) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
+	if o != nil && o.Type.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType gets a reference to the given NullableString and assigns it to the Type field.
 func (o *FieldDetailsDtoV2) SetType(v string) {
-	o.Type = &v
+	o.Type.Set(&v)
+}
+// SetTypeNil sets the value for Type to be an explicit nil
+func (o *FieldDetailsDtoV2) SetTypeNil() {
+	o.Type.Set(nil)
+}
+
+// UnsetType ensures that no value is present for Type, not even an explicit nil
+func (o *FieldDetailsDtoV2) UnsetType() {
+	o.Type.Unset()
 }
 
 // GetIsMultiValued returns the IsMultiValued field value if set, zero value otherwise.
@@ -262,7 +273,7 @@ func (o FieldDetailsDtoV2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Transform) {
+	if o.Transform != nil {
 		toSerialize["transform"] = o.Transform
 	}
 	if !IsNil(o.Attributes) {
@@ -271,8 +282,8 @@ func (o FieldDetailsDtoV2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IsRequired) {
 		toSerialize["isRequired"] = o.IsRequired
 	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
+	if o.Type.IsSet() {
+		toSerialize["type"] = o.Type.Get()
 	}
 	if !IsNil(o.IsMultiValued) {
 		toSerialize["isMultiValued"] = o.IsMultiValued

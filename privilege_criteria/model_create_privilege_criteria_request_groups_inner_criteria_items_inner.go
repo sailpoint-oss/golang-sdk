@@ -21,7 +21,9 @@ var _ MappedNullable = &CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsIn
 type CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner struct {
 	// The target type of the criteria item.
 	TargetType *string `json:"targetType,omitempty"`
-	Operator NullableString `json:"operator,omitempty"`
+	// The operator to apply to the property and values.
+	Operator *string `json:"operator,omitempty"`
+	Property NullableString `json:"property,omitempty"`
 	// The values to evaluate the property against.
 	Values []string `json:"values,omitempty"`
 	// Whether to ignore case when evaluating the property against the values.
@@ -84,46 +86,78 @@ func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) SetTargetT
 	o.TargetType = &v
 }
 
-// GetOperator returns the Operator field value if set, zero value otherwise (both if not set or set to explicit null).
+// GetOperator returns the Operator field value if set, zero value otherwise.
 func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) GetOperator() string {
-	if o == nil || IsNil(o.Operator.Get()) {
+	if o == nil || IsNil(o.Operator) {
 		var ret string
 		return ret
 	}
-	return *o.Operator.Get()
+	return *o.Operator
 }
 
 // GetOperatorOk returns a tuple with the Operator field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) GetOperatorOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Operator) {
 		return nil, false
 	}
-	return o.Operator.Get(), o.Operator.IsSet()
+	return o.Operator, true
 }
 
 // HasOperator returns a boolean if a field has been set.
 func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) HasOperator() bool {
-	if o != nil && o.Operator.IsSet() {
+	if o != nil && !IsNil(o.Operator) {
 		return true
 	}
 
 	return false
 }
 
-// SetOperator gets a reference to the given NullableString and assigns it to the Operator field.
+// SetOperator gets a reference to the given string and assigns it to the Operator field.
 func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) SetOperator(v string) {
-	o.Operator.Set(&v)
-}
-// SetOperatorNil sets the value for Operator to be an explicit nil
-func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) SetOperatorNil() {
-	o.Operator.Set(nil)
+	o.Operator = &v
 }
 
-// UnsetOperator ensures that no value is present for Operator, not even an explicit nil
-func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) UnsetOperator() {
-	o.Operator.Unset()
+// GetProperty returns the Property field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) GetProperty() string {
+	if o == nil || IsNil(o.Property.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Property.Get()
+}
+
+// GetPropertyOk returns a tuple with the Property field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) GetPropertyOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Property.Get(), o.Property.IsSet()
+}
+
+// HasProperty returns a boolean if a field has been set.
+func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) HasProperty() bool {
+	if o != nil && o.Property.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProperty gets a reference to the given NullableString and assigns it to the Property field.
+func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) SetProperty(v string) {
+	o.Property.Set(&v)
+}
+// SetPropertyNil sets the value for Property to be an explicit nil
+func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) SetPropertyNil() {
+	o.Property.Set(nil)
+}
+
+// UnsetProperty ensures that no value is present for Property, not even an explicit nil
+func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) UnsetProperty() {
+	o.Property.Unset()
 }
 
 // GetValues returns the Values field value if set, zero value otherwise.
@@ -203,8 +237,11 @@ func (o CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) ToMap() (ma
 	if !IsNil(o.TargetType) {
 		toSerialize["targetType"] = o.TargetType
 	}
-	if o.Operator.IsSet() {
-		toSerialize["operator"] = o.Operator.Get()
+	if !IsNil(o.Operator) {
+		toSerialize["operator"] = o.Operator
+	}
+	if o.Property.IsSet() {
+		toSerialize["property"] = o.Property.Get()
 	}
 	if !IsNil(o.Values) {
 		toSerialize["values"] = o.Values
@@ -236,6 +273,7 @@ func (o *CreatePrivilegeCriteriaRequestGroupsInnerCriteriaItemsInner) UnmarshalJ
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "targetType")
 		delete(additionalProperties, "operator")
+		delete(additionalProperties, "property")
 		delete(additionalProperties, "values")
 		delete(additionalProperties, "ignoreCase")
 		o.AdditionalProperties = additionalProperties

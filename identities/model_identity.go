@@ -44,7 +44,12 @@ type Identity struct {
 	LastRefresh *SailPointTime `json:"lastRefresh,omitempty"`
 	// A map with the identity attributes for the identity
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
-	LifecycleState *IdentityLifecycleState `json:"lifecycleState,omitempty"`
+	// Lifecycle state details that include lifecycle state name and whether this lifecycle state has been set manually. Null when the identity has no lifecycle state.
+	LifecycleState NullableLifecycleStateDto `json:"lifecycleState,omitempty"`
+	// Whether the identity is protected from accidental deletion or modification.
+	IsProtected *bool `json:"isProtected,omitempty"`
+	// Details of the last processing failure of the identity: when it failed, in which stage, how many retries were made and the error message. Null when the identity has no processing error.
+	ProcessingDetails NullableProcessingDetails `json:"processingDetails,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -59,6 +64,8 @@ func NewIdentity(name string) *Identity {
 	this.Name = name
 	var isManager bool = false
 	this.IsManager = &isManager
+	var isProtected bool = false
+	this.IsProtected = &isProtected
 	return &this
 }
 
@@ -69,6 +76,8 @@ func NewIdentityWithDefaults() *Identity {
 	this := Identity{}
 	var isManager bool = false
 	this.IsManager = &isManager
+	var isProtected bool = false
+	this.IsProtected = &isProtected
 	return &this
 }
 
@@ -478,36 +487,120 @@ func (o *Identity) SetAttributes(v map[string]interface{}) {
 	o.Attributes = v
 }
 
-// GetLifecycleState returns the LifecycleState field value if set, zero value otherwise.
-func (o *Identity) GetLifecycleState() IdentityLifecycleState {
-	if o == nil || IsNil(o.LifecycleState) {
-		var ret IdentityLifecycleState
+// GetLifecycleState returns the LifecycleState field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Identity) GetLifecycleState() LifecycleStateDto {
+	if o == nil || IsNil(o.LifecycleState.Get()) {
+		var ret LifecycleStateDto
 		return ret
 	}
-	return *o.LifecycleState
+	return *o.LifecycleState.Get()
 }
 
 // GetLifecycleStateOk returns a tuple with the LifecycleState field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Identity) GetLifecycleStateOk() (*IdentityLifecycleState, bool) {
-	if o == nil || IsNil(o.LifecycleState) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Identity) GetLifecycleStateOk() (*LifecycleStateDto, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.LifecycleState, true
+	return o.LifecycleState.Get(), o.LifecycleState.IsSet()
 }
 
 // HasLifecycleState returns a boolean if a field has been set.
 func (o *Identity) HasLifecycleState() bool {
-	if o != nil && !IsNil(o.LifecycleState) {
+	if o != nil && o.LifecycleState.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetLifecycleState gets a reference to the given IdentityLifecycleState and assigns it to the LifecycleState field.
-func (o *Identity) SetLifecycleState(v IdentityLifecycleState) {
-	o.LifecycleState = &v
+// SetLifecycleState gets a reference to the given NullableLifecycleStateDto and assigns it to the LifecycleState field.
+func (o *Identity) SetLifecycleState(v LifecycleStateDto) {
+	o.LifecycleState.Set(&v)
+}
+// SetLifecycleStateNil sets the value for LifecycleState to be an explicit nil
+func (o *Identity) SetLifecycleStateNil() {
+	o.LifecycleState.Set(nil)
+}
+
+// UnsetLifecycleState ensures that no value is present for LifecycleState, not even an explicit nil
+func (o *Identity) UnsetLifecycleState() {
+	o.LifecycleState.Unset()
+}
+
+// GetIsProtected returns the IsProtected field value if set, zero value otherwise.
+func (o *Identity) GetIsProtected() bool {
+	if o == nil || IsNil(o.IsProtected) {
+		var ret bool
+		return ret
+	}
+	return *o.IsProtected
+}
+
+// GetIsProtectedOk returns a tuple with the IsProtected field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Identity) GetIsProtectedOk() (*bool, bool) {
+	if o == nil || IsNil(o.IsProtected) {
+		return nil, false
+	}
+	return o.IsProtected, true
+}
+
+// HasIsProtected returns a boolean if a field has been set.
+func (o *Identity) HasIsProtected() bool {
+	if o != nil && !IsNil(o.IsProtected) {
+		return true
+	}
+
+	return false
+}
+
+// SetIsProtected gets a reference to the given bool and assigns it to the IsProtected field.
+func (o *Identity) SetIsProtected(v bool) {
+	o.IsProtected = &v
+}
+
+// GetProcessingDetails returns the ProcessingDetails field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Identity) GetProcessingDetails() ProcessingDetails {
+	if o == nil || IsNil(o.ProcessingDetails.Get()) {
+		var ret ProcessingDetails
+		return ret
+	}
+	return *o.ProcessingDetails.Get()
+}
+
+// GetProcessingDetailsOk returns a tuple with the ProcessingDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Identity) GetProcessingDetailsOk() (*ProcessingDetails, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ProcessingDetails.Get(), o.ProcessingDetails.IsSet()
+}
+
+// HasProcessingDetails returns a boolean if a field has been set.
+func (o *Identity) HasProcessingDetails() bool {
+	if o != nil && o.ProcessingDetails.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetProcessingDetails gets a reference to the given NullableProcessingDetails and assigns it to the ProcessingDetails field.
+func (o *Identity) SetProcessingDetails(v ProcessingDetails) {
+	o.ProcessingDetails.Set(&v)
+}
+// SetProcessingDetailsNil sets the value for ProcessingDetails to be an explicit nil
+func (o *Identity) SetProcessingDetailsNil() {
+	o.ProcessingDetails.Set(nil)
+}
+
+// UnsetProcessingDetails ensures that no value is present for ProcessingDetails, not even an explicit nil
+func (o *Identity) UnsetProcessingDetails() {
+	o.ProcessingDetails.Unset()
 }
 
 func (o Identity) MarshalJSON() ([]byte, error) {
@@ -554,8 +647,14 @@ func (o Identity) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Attributes) {
 		toSerialize["attributes"] = o.Attributes
 	}
-	if !IsNil(o.LifecycleState) {
-		toSerialize["lifecycleState"] = o.LifecycleState
+	if o.LifecycleState.IsSet() {
+		toSerialize["lifecycleState"] = o.LifecycleState.Get()
+	}
+	if !IsNil(o.IsProtected) {
+		toSerialize["isProtected"] = o.IsProtected
+	}
+	if o.ProcessingDetails.IsSet() {
+		toSerialize["processingDetails"] = o.ProcessingDetails.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -613,6 +712,8 @@ func (o *Identity) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "lastRefresh")
 		delete(additionalProperties, "attributes")
 		delete(additionalProperties, "lifecycleState")
+		delete(additionalProperties, "isProtected")
+		delete(additionalProperties, "processingDetails")
 		o.AdditionalProperties = additionalProperties
 	}
 

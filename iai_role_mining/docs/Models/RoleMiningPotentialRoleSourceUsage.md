@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The identity ID | [optional] 
 **DisplayName** | Pointer to **string** | Display name for the identity | [optional] 
-**Email** | Pointer to **string** | Email address for the identity | [optional] 
+**Email** | Pointer to **NullableString** | Email address for the identity | [optional] 
 **UsageCount** | Pointer to **int32** | The number of days there has been usage of the source by the identity. | [optional] 
 
 ## Methods
@@ -114,6 +114,16 @@ SetEmail sets Email field to given value.
 
 HasEmail returns a boolean if a field has been set.
 
+### SetEmailNil
+
+`func (o *RoleMiningPotentialRoleSourceUsage) SetEmailNil(b bool)`
+
+ SetEmailNil sets the value for Email to be an explicit nil
+
+### UnsetEmail
+`func (o *RoleMiningPotentialRoleSourceUsage) UnsetEmail()`
+
+UnsetEmail ensures that no value is present for Email, not even an explicit nil
 ### GetUsageCount
 
 `func (o *RoleMiningPotentialRoleSourceUsage) GetUsageCount() int32`

@@ -15,8 +15,9 @@ tags: ['SDK', 'Software Development Kit', 'IdentityEntitlements', 'V1IdentityEnt
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ObjectRef** | Pointer to [**TaggedObjectDto**](tagged-object-dto) |  | [optional] 
-**Tags** | Pointer to **[]string** | Labels to be applied to object. | [optional] 
+**Type** | Pointer to **string** | DTO type. Always ENTITLEMENT. | [optional] 
+**Id** | Pointer to **string** | ID of the entitlement. | [optional] 
+**Name** | Pointer to **NullableString** | Name of the entitlement. | [optional] 
 
 ## Methods
 
@@ -37,54 +38,89 @@ NewIdentityEntitlementsWithDefaults instantiates a new IdentityEntitlements obje
 This constructor will only assign default values to properties that have it defined,
 but it doesn't guarantee that properties required by API are set
 
-### GetObjectRef
+### GetType
 
-`func (o *IdentityEntitlements) GetObjectRef() TaggedObjectDto`
+`func (o *IdentityEntitlements) GetType() string`
 
-GetObjectRef returns the ObjectRef field if non-nil, zero value otherwise.
+GetType returns the Type field if non-nil, zero value otherwise.
 
-### GetObjectRefOk
+### GetTypeOk
 
-`func (o *IdentityEntitlements) GetObjectRefOk() (*TaggedObjectDto, bool)`
+`func (o *IdentityEntitlements) GetTypeOk() (*string, bool)`
 
-GetObjectRefOk returns a tuple with the ObjectRef field if it's non-nil, zero value otherwise
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetObjectRef
+### SetType
 
-`func (o *IdentityEntitlements) SetObjectRef(v TaggedObjectDto)`
+`func (o *IdentityEntitlements) SetType(v string)`
 
-SetObjectRef sets ObjectRef field to given value.
+SetType sets Type field to given value.
 
-### HasObjectRef
+### HasType
 
-`func (o *IdentityEntitlements) HasObjectRef() bool`
+`func (o *IdentityEntitlements) HasType() bool`
 
-HasObjectRef returns a boolean if a field has been set.
+HasType returns a boolean if a field has been set.
 
-### GetTags
+### GetId
 
-`func (o *IdentityEntitlements) GetTags() []string`
+`func (o *IdentityEntitlements) GetId() string`
 
-GetTags returns the Tags field if non-nil, zero value otherwise.
+GetId returns the Id field if non-nil, zero value otherwise.
 
-### GetTagsOk
+### GetIdOk
 
-`func (o *IdentityEntitlements) GetTagsOk() (*[]string, bool)`
+`func (o *IdentityEntitlements) GetIdOk() (*string, bool)`
 
-GetTagsOk returns a tuple with the Tags field if it's non-nil, zero value otherwise
+GetIdOk returns a tuple with the Id field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetTags
+### SetId
 
-`func (o *IdentityEntitlements) SetTags(v []string)`
+`func (o *IdentityEntitlements) SetId(v string)`
 
-SetTags sets Tags field to given value.
+SetId sets Id field to given value.
 
-### HasTags
+### HasId
 
-`func (o *IdentityEntitlements) HasTags() bool`
+`func (o *IdentityEntitlements) HasId() bool`
 
-HasTags returns a boolean if a field has been set.
+HasId returns a boolean if a field has been set.
 
+### GetName
+
+`func (o *IdentityEntitlements) GetName() string`
+
+GetName returns the Name field if non-nil, zero value otherwise.
+
+### GetNameOk
+
+`func (o *IdentityEntitlements) GetNameOk() (*string, bool)`
+
+GetNameOk returns a tuple with the Name field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetName
+
+`func (o *IdentityEntitlements) SetName(v string)`
+
+SetName sets Name field to given value.
+
+### HasName
+
+`func (o *IdentityEntitlements) HasName() bool`
+
+HasName returns a boolean if a field has been set.
+
+### SetNameNil
+
+`func (o *IdentityEntitlements) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *IdentityEntitlements) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 

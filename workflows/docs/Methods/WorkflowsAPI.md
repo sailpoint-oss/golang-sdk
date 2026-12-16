@@ -993,6 +993,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **limit** | **int32** | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [default to 250]
  **offset** | **int32** | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. | [default to 0]
+ **includeExecCount** | **bool** | Whether to return the daily execution counters of each workflow (&#x60;dailyExecutionCount&#x60;, &#x60;dailyExecutionCountWarningThreshold&#x60; and &#x60;dailyExecutionCountLimitThreshold&#x60;). Any value other than &#x60;false&#x60; returns them. | [default to true]
 
 ### Return type
 
@@ -1020,13 +1021,14 @@ import (
 func main() {
     limit := 250 // int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250) # int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
     offset := 0 // int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0) # int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
+    includeExecCount := false // bool | Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them. (optional) (default to true) # bool | Whether to return the daily execution counters of each workflow (`dailyExecutionCount`, `dailyExecutionCountWarningThreshold` and `dailyExecutionCountLimitThreshold`). Any value other than `false` returns them. (optional) (default to true)
 
     
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
     resp, r, err := apiClient.WorkflowsAPI.ListWorkflowsV1(context.Background()).Execute()
-	  //resp, r, err := apiClient.WorkflowsAPI.ListWorkflowsV1(context.Background()).Limit(limit).Offset(offset).Execute()
+	  //resp, r, err := apiClient.WorkflowsAPI.ListWorkflowsV1(context.Background()).Limit(limit).Offset(offset).IncludeExecCount(includeExecCount).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `WorkflowsAPI.ListWorkflowsV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)

@@ -87,6 +87,7 @@
           sourceId := `ef38f94347e94562b5bb8424a56397d8` // string | Source ID. # string | Source ID.
           xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
            machineclassificationconfigJson := []byte(`{
+          "sourceId" : "2c9180835d191a86015d28455b4a2329",
           "criteria" : {
             "children" : [ {
               "children" : [ {

@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **SubscriptionId** | **string** | Subscription ID | 
 **Type** | **InvocationStatusType** |  | 
 **Created** | **SailPointTime** | Invocation created timestamp. ISO-8601 in UTC. | 
-**Completed** | Pointer to **SailPointTime** | Invocation completed timestamp; empty fields imply invocation is in-flight or not completed. ISO-8601 in UTC. | [optional] 
+**Completed** | Pointer to **NullableTime** | Invocation completed timestamp; empty fields imply invocation is in-flight or not completed. ISO-8601 in UTC. | [optional] 
 **StartInvocationInput** | [**StartInvocationInput**](start-invocation-input) |  | 
 **CompleteInvocationInput** | Pointer to [**CompleteInvocationInput**](complete-invocation-input) |  | [optional] 
 
@@ -189,6 +189,16 @@ SetCompleted sets Completed field to given value.
 
 HasCompleted returns a boolean if a field has been set.
 
+### SetCompletedNil
+
+`func (o *InvocationStatus) SetCompletedNil(b bool)`
+
+ SetCompletedNil sets the value for Completed to be an explicit nil
+
+### UnsetCompleted
+`func (o *InvocationStatus) UnsetCompleted()`
+
+UnsetCompleted ensures that no value is present for Completed, not even an explicit nil
 ### GetStartInvocationInput
 
 `func (o *InvocationStatus) GetStartInvocationInput() StartInvocationInput`

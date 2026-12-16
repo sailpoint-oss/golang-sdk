@@ -20,4 +20,6 @@ tags: ['SDK', 'Software Development Kit', 'ConfigTypeEnumCamel', 'V1ConfigTypeEn
 
 * `MANUAL_TASKS` (value: `"manualTasks"`)
 
+* `GENERIC_APPROVALS` (value: `"genericApprovals"`)
+
 

@@ -16,6 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'IdentityAttributeNames', 'V1IdentityA
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Ids** | Pointer to **[]string** | List of identity attributes' technical names. | [optional] 
+**EnsureNotUsedInCorrelation** | Pointer to **bool** | If true, the service checks that no identity attribute in the list is used in a correlation configuration before it deletes them. | [optional] [default to false]
 
 ## Methods
 
@@ -60,5 +61,30 @@ SetIds sets Ids field to given value.
 `func (o *IdentityAttributeNames) HasIds() bool`
 
 HasIds returns a boolean if a field has been set.
+
+### GetEnsureNotUsedInCorrelation
+
+`func (o *IdentityAttributeNames) GetEnsureNotUsedInCorrelation() bool`
+
+GetEnsureNotUsedInCorrelation returns the EnsureNotUsedInCorrelation field if non-nil, zero value otherwise.
+
+### GetEnsureNotUsedInCorrelationOk
+
+`func (o *IdentityAttributeNames) GetEnsureNotUsedInCorrelationOk() (*bool, bool)`
+
+GetEnsureNotUsedInCorrelationOk returns a tuple with the EnsureNotUsedInCorrelation field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnsureNotUsedInCorrelation
+
+`func (o *IdentityAttributeNames) SetEnsureNotUsedInCorrelation(v bool)`
+
+SetEnsureNotUsedInCorrelation sets EnsureNotUsedInCorrelation field to given value.
+
+### HasEnsureNotUsedInCorrelation
+
+`func (o *IdentityAttributeNames) HasEnsureNotUsedInCorrelation() bool`
+
+HasEnsureNotUsedInCorrelation returns a boolean if a field has been set.
 
 

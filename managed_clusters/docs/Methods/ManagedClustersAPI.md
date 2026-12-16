@@ -173,7 +173,7 @@ func main() {
 
 ## get-client-log-configuration-v1
 Get managed cluster log configuration
-Get a managed cluster's log configuration.
+Get a managed cluster's log configuration. The API returns 204 when the cluster has no log configuration. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-client-log-configuration-v-1)
 
@@ -373,7 +373,7 @@ func main() {
 
 ## put-client-log-configuration-v1
 Update managed cluster log configuration
-Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240.
+Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
 [API Spec](https://developer.sailpoint.com/docs/api/put-client-log-configuration-v-1)
 

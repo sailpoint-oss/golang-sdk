@@ -20,6 +20,13 @@
            datasegmentJson := []byte(`{
           "memberFilter" : {
             "expression" : {
+              "metadata" : {
+                "sourceId" : "2c9180835d2e5168015d32f890ca1581",
+                "schemaId" : "2c9180835d2e5168015d32f890ca1582",
+                "isAMM" : false,
+                "schemaName" : "account",
+                "extraExpression" : ""
+              },
               "children" : [ ],
               "attribute" : "location",
               "value" : {
@@ -52,6 +59,7 @@
           } ],
           "membership" : "ALL",
           "published" : true,
+          "hasCounterpart" : false,
           "enabled" : true
         }`) // DataSegment | 
 
@@ -164,6 +172,7 @@
         func main() {
           segmentId := `ef38f943-47e9-4562-b5bb-8424a56397d8` // string | The segment ID to retrieve. # string | The segment ID to retrieve.
           xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+          published := true // bool | This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`. (optional) (default to true) # bool | This determines which version of the segment to return: the published version (`true`) or the unpublished draft (`false`). A segment that was never published has only a draft, so it returns 404 unless this is `false`. (optional) (default to true)
 
           
 
@@ -171,7 +180,7 @@
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
           resp, r, err := apiClient.DataSegmentationAPI.GetDataSegmentV1(context.Background(), segmentId).XSailPointExperimental(xSailPointExperimental).Execute()
-          //resp, r, err := apiClient.DataSegmentationAPI.GetDataSegmentV1(context.Background(), segmentId).XSailPointExperimental(xSailPointExperimental).Execute()
+          //resp, r, err := apiClient.DataSegmentationAPI.GetDataSegmentV1(context.Background(), segmentId).XSailPointExperimental(xSailPointExperimental).Published(published).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `DataSegmentationAPI.GetDataSegmentV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -236,10 +245,10 @@
           enabled := true // bool | This boolean indicates whether the segment is currently active. Inactive segments have no effect. (optional) (default to true) # bool | This boolean indicates whether the segment is currently active. Inactive segments have no effect. (optional) (default to true)
           unique := false // bool | This returns only one record if set to true and that would be the published record if exists. (optional) (default to false) # bool | This returns only one record if set to true and that would be the published record if exists. (optional) (default to false)
           published := true // bool | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published (optional) (default to true) # bool | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified until published (optional) (default to true)
-          limit := 250 // int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250) # int32 | Max number of results to return. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 250)
+          limit := 50 // int32 | Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 50) # int32 | Max number of results to return. This endpoint returns at most 50 results per request. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 50)
           offset := 0 // int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0) # int32 | Offset into the full result set. Usually specified with *limit* to paginate through the results. See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to 0)
           count := true // bool | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to false) # bool | If *true* it will populate the *X-Total-Count* response header with the number of results that would be returned if *limit* and *offset* were ignored.  Since requesting a total count can have a performance impact, it is recommended not to send **count=true** if that value will not be used.  See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information. (optional) (default to false)
-          filters := `name eq ""` // string | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw* (optional) # string | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, in, sw*  **name**: *eq, in, sw* (optional)
+          filters := `name eq ""` // string | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le* (optional) # string | Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **id**: *eq, ne, in*  **name**: *eq, ne, in, sw, co*  **description**: *eq, ne, in, sw, co*  **membership**: *eq, ne, in*  **created**: *gt, ge, lt, le*  **modified**: *gt, ge, lt, le* (optional)
 
           
 
@@ -297,7 +306,7 @@
           // response from `PatchDataSegmentV1`: DataSegment
           fmt.Fprintf(os.Stdout, "Response from `DataSegmentationAPI.PatchDataSegmentV1`: %v\n", resp)
         }
-- path: /data-segments/v1/{segmentId}
+- path: /data-segments/v1/publish
   method: Post
   xCodeSample:
     - lang: Go
@@ -316,9 +325,8 @@
 
         func main() {
           xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
-          segmentId := `segmentId_example` // string | The segmentId. # string | The segmentId.
-          requestbody := []byte(``) // []string | A list of segment ids that you wish to publish
-          publishAll := true // bool | This flag decides whether you want to publish all unpublished or a list of specific segment ids (optional) (default to true) # bool | This flag decides whether you want to publish all unpublished or a list of specific segment ids (optional) (default to true)
+          requestbody := []byte(`["ef38f943-47e9-4562-b5bb-8424a56397d8"]`) // []string | A list of segment ids that you wish to publish. Send an empty list when `PublishAll` is `true`.
+          publishAll := false // bool | This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID. (optional) (default to false) # bool | This flag decides whether you want to publish all unpublished segments (`true`) or only the segment IDs in the request body (`false`). When it is `true`, the request body must be an empty list. When it is `false`, the request body must hold at least one segment ID. (optional) (default to false)
 
           
           var requestBody []data_segmentation.RequestBody
@@ -331,8 +339,8 @@
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          r, err := apiClient.DataSegmentationAPI.PublishDataSegmentV1(context.Background(), segmentId).XSailPointExperimental(xSailPointExperimental).RequestBody(requestBody).Execute()
-          //r, err := apiClient.DataSegmentationAPI.PublishDataSegmentV1(context.Background(), segmentId).XSailPointExperimental(xSailPointExperimental).RequestBody(requestBody).PublishAll(publishAll).Execute()
+          r, err := apiClient.DataSegmentationAPI.PublishDataSegmentV1(context.Background()).XSailPointExperimental(xSailPointExperimental).RequestBody(requestBody).Execute()
+          //r, err := apiClient.DataSegmentationAPI.PublishDataSegmentV1(context.Background()).XSailPointExperimental(xSailPointExperimental).RequestBody(requestBody).PublishAll(publishAll).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `DataSegmentationAPI.PublishDataSegmentV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)

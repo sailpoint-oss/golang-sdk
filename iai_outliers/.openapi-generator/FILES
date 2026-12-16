@@ -14,6 +14,7 @@ docs/GetIdentityOutlierSnapshotsV1429Response.md
 docs/IAIOutliersAPI.md
 docs/IAIOutliersAPIdeveloperSite_code_examples.yaml
 docs/LatestOutlierSummary.md
+docs/ListOutliersContributingFeatureAccessItemsV1404Response.md
 docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/Outlier.md
@@ -33,6 +34,7 @@ model_error_response_dto.go
 model_get_identity_outlier_snapshots_v1_401_response.go
 model_get_identity_outlier_snapshots_v1_429_response.go
 model_latest_outlier_summary.go
+model_list_outliers_contributing_feature_access_items_v1_404_response.go
 model_locale_origin.go
 model_outlier.go
 model_outlier_contributing_feature.go

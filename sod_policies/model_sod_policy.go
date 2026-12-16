@@ -31,6 +31,7 @@ type SodPolicy struct {
 	// Optional description of the SOD policy
 	Description NullableString `json:"description,omitempty"`
 	OwnerRef *SodPolicyOwnerRef `json:"ownerRef,omitempty"`
+	CreatorRef NullableSodPolicyCreatorRef `json:"creatorRef,omitempty"`
 	// Additional owners of the SOD policy.(Max 10). Applicable only to Conflicting Access Based policies.
 	SecondaryOwnerRefs []SodPolicySecondaryOwnerRefsInner `json:"secondaryOwnerRefs,omitempty"`
 	// Compensating or other controls allowed for this policy.(Max 10). Applicable only to Conflicting Access Based policies.
@@ -59,6 +60,10 @@ type SodPolicy struct {
 	// whether a policy is query based or conflicting access based
 	Type *string `json:"type,omitempty"`
 	ConflictingAccessCriteria NullableConflictingAccessCriteria `json:"conflictingAccessCriteria,omitempty"`
+	// Preventive setting of the policy. It controls what happens to an access request that would cause a violation of this policy, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. `null` when no preventive setting is configured for the policy.
+	PreventSetting NullableString `json:"preventSetting,omitempty"`
+	// Guidance text that is shown to approvers of an access request that would cause a violation of this policy. `null` when no guidance is configured.
+	ApprovalGuidance NullableString `json:"approvalGuidance,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -289,6 +294,48 @@ func (o *SodPolicy) HasOwnerRef() bool {
 // SetOwnerRef gets a reference to the given SodPolicyOwnerRef and assigns it to the OwnerRef field.
 func (o *SodPolicy) SetOwnerRef(v SodPolicyOwnerRef) {
 	o.OwnerRef = &v
+}
+
+// GetCreatorRef returns the CreatorRef field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SodPolicy) GetCreatorRef() SodPolicyCreatorRef {
+	if o == nil || IsNil(o.CreatorRef.Get()) {
+		var ret SodPolicyCreatorRef
+		return ret
+	}
+	return *o.CreatorRef.Get()
+}
+
+// GetCreatorRefOk returns a tuple with the CreatorRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SodPolicy) GetCreatorRefOk() (*SodPolicyCreatorRef, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CreatorRef.Get(), o.CreatorRef.IsSet()
+}
+
+// HasCreatorRef returns a boolean if a field has been set.
+func (o *SodPolicy) HasCreatorRef() bool {
+	if o != nil && o.CreatorRef.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCreatorRef gets a reference to the given NullableSodPolicyCreatorRef and assigns it to the CreatorRef field.
+func (o *SodPolicy) SetCreatorRef(v SodPolicyCreatorRef) {
+	o.CreatorRef.Set(&v)
+}
+// SetCreatorRefNil sets the value for CreatorRef to be an explicit nil
+func (o *SodPolicy) SetCreatorRefNil() {
+	o.CreatorRef.Set(nil)
+}
+
+// UnsetCreatorRef ensures that no value is present for CreatorRef, not even an explicit nil
+func (o *SodPolicy) UnsetCreatorRef() {
+	o.CreatorRef.Unset()
 }
 
 // GetSecondaryOwnerRefs returns the SecondaryOwnerRefs field value if set, zero value otherwise.
@@ -841,6 +888,90 @@ func (o *SodPolicy) UnsetConflictingAccessCriteria() {
 	o.ConflictingAccessCriteria.Unset()
 }
 
+// GetPreventSetting returns the PreventSetting field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SodPolicy) GetPreventSetting() string {
+	if o == nil || IsNil(o.PreventSetting.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PreventSetting.Get()
+}
+
+// GetPreventSettingOk returns a tuple with the PreventSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SodPolicy) GetPreventSettingOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PreventSetting.Get(), o.PreventSetting.IsSet()
+}
+
+// HasPreventSetting returns a boolean if a field has been set.
+func (o *SodPolicy) HasPreventSetting() bool {
+	if o != nil && o.PreventSetting.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPreventSetting gets a reference to the given NullableString and assigns it to the PreventSetting field.
+func (o *SodPolicy) SetPreventSetting(v string) {
+	o.PreventSetting.Set(&v)
+}
+// SetPreventSettingNil sets the value for PreventSetting to be an explicit nil
+func (o *SodPolicy) SetPreventSettingNil() {
+	o.PreventSetting.Set(nil)
+}
+
+// UnsetPreventSetting ensures that no value is present for PreventSetting, not even an explicit nil
+func (o *SodPolicy) UnsetPreventSetting() {
+	o.PreventSetting.Unset()
+}
+
+// GetApprovalGuidance returns the ApprovalGuidance field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SodPolicy) GetApprovalGuidance() string {
+	if o == nil || IsNil(o.ApprovalGuidance.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ApprovalGuidance.Get()
+}
+
+// GetApprovalGuidanceOk returns a tuple with the ApprovalGuidance field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SodPolicy) GetApprovalGuidanceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ApprovalGuidance.Get(), o.ApprovalGuidance.IsSet()
+}
+
+// HasApprovalGuidance returns a boolean if a field has been set.
+func (o *SodPolicy) HasApprovalGuidance() bool {
+	if o != nil && o.ApprovalGuidance.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetApprovalGuidance gets a reference to the given NullableString and assigns it to the ApprovalGuidance field.
+func (o *SodPolicy) SetApprovalGuidance(v string) {
+	o.ApprovalGuidance.Set(&v)
+}
+// SetApprovalGuidanceNil sets the value for ApprovalGuidance to be an explicit nil
+func (o *SodPolicy) SetApprovalGuidanceNil() {
+	o.ApprovalGuidance.Set(nil)
+}
+
+// UnsetApprovalGuidance ensures that no value is present for ApprovalGuidance, not even an explicit nil
+func (o *SodPolicy) UnsetApprovalGuidance() {
+	o.ApprovalGuidance.Unset()
+}
+
 func (o SodPolicy) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -868,6 +999,9 @@ func (o SodPolicy) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.OwnerRef) {
 		toSerialize["ownerRef"] = o.OwnerRef
+	}
+	if o.CreatorRef.IsSet() {
+		toSerialize["creatorRef"] = o.CreatorRef.Get()
 	}
 	if !IsNil(o.SecondaryOwnerRefs) {
 		toSerialize["secondaryOwnerRefs"] = o.SecondaryOwnerRefs
@@ -914,6 +1048,12 @@ func (o SodPolicy) ToMap() (map[string]interface{}, error) {
 	if o.ConflictingAccessCriteria.IsSet() {
 		toSerialize["conflictingAccessCriteria"] = o.ConflictingAccessCriteria.Get()
 	}
+	if o.PreventSetting.IsSet() {
+		toSerialize["preventSetting"] = o.PreventSetting.Get()
+	}
+	if o.ApprovalGuidance.IsSet() {
+		toSerialize["approvalGuidance"] = o.ApprovalGuidance.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -942,6 +1082,7 @@ func (o *SodPolicy) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "modified")
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "ownerRef")
+		delete(additionalProperties, "creatorRef")
 		delete(additionalProperties, "secondaryOwnerRefs")
 		delete(additionalProperties, "allowedControls")
 		delete(additionalProperties, "level")
@@ -957,6 +1098,8 @@ func (o *SodPolicy) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "scheduled")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "conflictingAccessCriteria")
+		delete(additionalProperties, "preventSetting")
+		delete(additionalProperties, "approvalGuidance")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Op** | **string** | The operation to be performed | 
 **Path** | **string** | A string JSON Pointer representing the target path to an element to be affected by the operation | 
-**Value** | Pointer to [**JsonPatchOperationValue**](json-patch-operation-value) |  | [optional] 
+**Value** | Pointer to [**NullableJsonPatchOperationValue**](json-patch-operation-value) |  | [optional] 
 
 ## Methods
 
@@ -103,4 +103,14 @@ SetValue sets Value field to given value.
 
 HasValue returns a boolean if a field has been set.
 
+### SetValueNil
+
+`func (o *JsonPatchOperation) SetValueNil(b bool)`
+
+ SetValueNil sets the value for Value to be an explicit nil
+
+### UnsetValue
+`func (o *JsonPatchOperation) UnsetValue()`
+
+UnsetValue ensures that no value is present for Value, not even an explicit nil
 

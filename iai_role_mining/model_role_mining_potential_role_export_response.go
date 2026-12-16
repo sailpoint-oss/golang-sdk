@@ -25,6 +25,8 @@ type RoleMiningPotentialRoleExportResponse struct {
 	IncludeCommonAccess *bool `json:"includeCommonAccess,omitempty"`
 	// ID used to reference this export
 	ExportId *string `json:"exportId,omitempty"`
+	// The progress of this export, in percent.
+	Progress *int32 `json:"progress,omitempty"`
 	Status *RoleMiningPotentialRoleExportState `json:"status,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -144,6 +146,38 @@ func (o *RoleMiningPotentialRoleExportResponse) SetExportId(v string) {
 	o.ExportId = &v
 }
 
+// GetProgress returns the Progress field value if set, zero value otherwise.
+func (o *RoleMiningPotentialRoleExportResponse) GetProgress() int32 {
+	if o == nil || IsNil(o.Progress) {
+		var ret int32
+		return ret
+	}
+	return *o.Progress
+}
+
+// GetProgressOk returns a tuple with the Progress field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RoleMiningPotentialRoleExportResponse) GetProgressOk() (*int32, bool) {
+	if o == nil || IsNil(o.Progress) {
+		return nil, false
+	}
+	return o.Progress, true
+}
+
+// HasProgress returns a boolean if a field has been set.
+func (o *RoleMiningPotentialRoleExportResponse) HasProgress() bool {
+	if o != nil && !IsNil(o.Progress) {
+		return true
+	}
+
+	return false
+}
+
+// SetProgress gets a reference to the given int32 and assigns it to the Progress field.
+func (o *RoleMiningPotentialRoleExportResponse) SetProgress(v int32) {
+	o.Progress = &v
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *RoleMiningPotentialRoleExportResponse) GetStatus() RoleMiningPotentialRoleExportState {
 	if o == nil || IsNil(o.Status) {
@@ -195,6 +229,9 @@ func (o RoleMiningPotentialRoleExportResponse) ToMap() (map[string]interface{}, 
 	if !IsNil(o.ExportId) {
 		toSerialize["exportId"] = o.ExportId
 	}
+	if !IsNil(o.Progress) {
+		toSerialize["progress"] = o.Progress
+	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
@@ -223,6 +260,7 @@ func (o *RoleMiningPotentialRoleExportResponse) UnmarshalJSON(data []byte) (err 
 		delete(additionalProperties, "minEntitlementPopularity")
 		delete(additionalProperties, "includeCommonAccess")
 		delete(additionalProperties, "exportId")
+		delete(additionalProperties, "progress")
 		delete(additionalProperties, "status")
 		o.AdditionalProperties = additionalProperties
 	}

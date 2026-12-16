@@ -39,8 +39,8 @@ type MachineAccountV2 struct {
 	Uuid NullableString `json:"uuid,omitempty"`
 	// The identity that owns this machine account.
 	OwnerIdentity NullableBaseReferenceDto `json:"ownerIdentity,omitempty"`
-	Owners NullableMachineAccountV2AllOfOwners `json:"owners,omitempty"`
-	Subtype NullableMachineAccountV2AllOfSubtype `json:"subtype,omitempty"`
+	Owners NullableMachineAccountAllOfOwners `json:"owners,omitempty"`
+	Subtype NullableMachineAccountAllOfSubtype `json:"subtype,omitempty"`
 	// The connection type of the source this account is from.
 	AccessType NullableString `json:"accessType,omitempty"`
 	// The environment of the machine account.
@@ -63,7 +63,7 @@ type MachineAccountV2 struct {
 	HasEntitlements *bool `json:"hasEntitlements,omitempty"`
 	// The source this machine account belongs to.
 	Source *BaseReferenceDto `json:"source,omitempty"`
-	Resource NullableMachineAccountV2AllOfResource `json:"resource,omitempty"`
+	Resource NullableMachineAccountAllOfResource `json:"resource,omitempty"`
 	// ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset.
 	DatasetId NullableString `json:"datasetId,omitempty"`
 	// The classification of the machine account.
@@ -434,9 +434,9 @@ func (o *MachineAccountV2) UnsetOwnerIdentity() {
 }
 
 // GetOwners returns the Owners field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MachineAccountV2) GetOwners() MachineAccountV2AllOfOwners {
+func (o *MachineAccountV2) GetOwners() MachineAccountAllOfOwners {
 	if o == nil || IsNil(o.Owners.Get()) {
-		var ret MachineAccountV2AllOfOwners
+		var ret MachineAccountAllOfOwners
 		return ret
 	}
 	return *o.Owners.Get()
@@ -445,7 +445,7 @@ func (o *MachineAccountV2) GetOwners() MachineAccountV2AllOfOwners {
 // GetOwnersOk returns a tuple with the Owners field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MachineAccountV2) GetOwnersOk() (*MachineAccountV2AllOfOwners, bool) {
+func (o *MachineAccountV2) GetOwnersOk() (*MachineAccountAllOfOwners, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -461,8 +461,8 @@ func (o *MachineAccountV2) HasOwners() bool {
 	return false
 }
 
-// SetOwners gets a reference to the given NullableMachineAccountV2AllOfOwners and assigns it to the Owners field.
-func (o *MachineAccountV2) SetOwners(v MachineAccountV2AllOfOwners) {
+// SetOwners gets a reference to the given NullableMachineAccountAllOfOwners and assigns it to the Owners field.
+func (o *MachineAccountV2) SetOwners(v MachineAccountAllOfOwners) {
 	o.Owners.Set(&v)
 }
 // SetOwnersNil sets the value for Owners to be an explicit nil
@@ -476,9 +476,9 @@ func (o *MachineAccountV2) UnsetOwners() {
 }
 
 // GetSubtype returns the Subtype field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MachineAccountV2) GetSubtype() MachineAccountV2AllOfSubtype {
+func (o *MachineAccountV2) GetSubtype() MachineAccountAllOfSubtype {
 	if o == nil || IsNil(o.Subtype.Get()) {
-		var ret MachineAccountV2AllOfSubtype
+		var ret MachineAccountAllOfSubtype
 		return ret
 	}
 	return *o.Subtype.Get()
@@ -487,7 +487,7 @@ func (o *MachineAccountV2) GetSubtype() MachineAccountV2AllOfSubtype {
 // GetSubtypeOk returns a tuple with the Subtype field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MachineAccountV2) GetSubtypeOk() (*MachineAccountV2AllOfSubtype, bool) {
+func (o *MachineAccountV2) GetSubtypeOk() (*MachineAccountAllOfSubtype, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -503,8 +503,8 @@ func (o *MachineAccountV2) HasSubtype() bool {
 	return false
 }
 
-// SetSubtype gets a reference to the given NullableMachineAccountV2AllOfSubtype and assigns it to the Subtype field.
-func (o *MachineAccountV2) SetSubtype(v MachineAccountV2AllOfSubtype) {
+// SetSubtype gets a reference to the given NullableMachineAccountAllOfSubtype and assigns it to the Subtype field.
+func (o *MachineAccountV2) SetSubtype(v MachineAccountAllOfSubtype) {
 	o.Subtype.Set(&v)
 }
 // SetSubtypeNil sets the value for Subtype to be an explicit nil
@@ -902,9 +902,9 @@ func (o *MachineAccountV2) SetSource(v BaseReferenceDto) {
 }
 
 // GetResource returns the Resource field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MachineAccountV2) GetResource() MachineAccountV2AllOfResource {
+func (o *MachineAccountV2) GetResource() MachineAccountAllOfResource {
 	if o == nil || IsNil(o.Resource.Get()) {
-		var ret MachineAccountV2AllOfResource
+		var ret MachineAccountAllOfResource
 		return ret
 	}
 	return *o.Resource.Get()
@@ -913,7 +913,7 @@ func (o *MachineAccountV2) GetResource() MachineAccountV2AllOfResource {
 // GetResourceOk returns a tuple with the Resource field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MachineAccountV2) GetResourceOk() (*MachineAccountV2AllOfResource, bool) {
+func (o *MachineAccountV2) GetResourceOk() (*MachineAccountAllOfResource, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -929,8 +929,8 @@ func (o *MachineAccountV2) HasResource() bool {
 	return false
 }
 
-// SetResource gets a reference to the given NullableMachineAccountV2AllOfResource and assigns it to the Resource field.
-func (o *MachineAccountV2) SetResource(v MachineAccountV2AllOfResource) {
+// SetResource gets a reference to the given NullableMachineAccountAllOfResource and assigns it to the Resource field.
+func (o *MachineAccountV2) SetResource(v MachineAccountAllOfResource) {
 	o.Resource.Set(&v)
 }
 // SetResourceNil sets the value for Resource to be an explicit nil

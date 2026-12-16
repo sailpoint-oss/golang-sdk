@@ -20,14 +20,15 @@ Name | Type | Description | Notes
 **Completed** | Pointer to **bool** | Indicates whether the review item is complete | [optional] [default to false]
 **NewAccess** | Pointer to **bool** | Indicates whether the review item is for new access to a source | [optional] [default to false]
 **Decision** | Pointer to **CertificationDecision** |  | [optional] 
-**ProposedEndDate** | Pointer to **SailPointTime** | The end date proposed as part of decision to sunset a user's access | [optional] 
-**Comments** | Pointer to **string** | Comments for this review item | [optional] 
+**ProposedEndDate** | Pointer to **NullableTime** | The end date proposed as part of decision to sunset a user's access | [optional] 
+**Comments** | Pointer to **NullableString** | Comments for this review item | [optional] 
 **ReviewData** | Pointer to [**ReviewData**](review-data) |  | [optional] 
 **CertificationSubjectSummary** | Pointer to [**CertificationSubjectSummary**](certification-subject-summary) |  | [optional] 
-**Actor** | Pointer to [**IdentityReference**](identity-reference) |  | [optional] 
-**AccountName** | Pointer to **string** | The name of the account to which this access profile belongs | [optional] 
-**SourceName** | Pointer to **string** | The name of the source for which this access profile belongs | [optional] 
+**Actor** | Pointer to [**NullableIdentityReference**](identity-reference) |  | [optional] 
+**AccountName** | Pointer to **NullableString** | The name of the account to which this access profile belongs. It can be null. | [optional] 
+**SourceName** | Pointer to **NullableString** | The name of the source for which this access profile belongs. It can be null. | [optional] 
 **ReauthRequired** | Pointer to **bool** | Indicates whether the review item requires a reauthentication for the approver | [optional] [default to false]
+**EffectivePrivilege** | Pointer to **NullableString** | The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known. | [optional] 
 
 ## Methods
 
@@ -198,6 +199,16 @@ SetProposedEndDate sets ProposedEndDate field to given value.
 
 HasProposedEndDate returns a boolean if a field has been set.
 
+### SetProposedEndDateNil
+
+`func (o *ReviewItem) SetProposedEndDateNil(b bool)`
+
+ SetProposedEndDateNil sets the value for ProposedEndDate to be an explicit nil
+
+### UnsetProposedEndDate
+`func (o *ReviewItem) UnsetProposedEndDate()`
+
+UnsetProposedEndDate ensures that no value is present for ProposedEndDate, not even an explicit nil
 ### GetComments
 
 `func (o *ReviewItem) GetComments() string`
@@ -223,6 +234,16 @@ SetComments sets Comments field to given value.
 
 HasComments returns a boolean if a field has been set.
 
+### SetCommentsNil
+
+`func (o *ReviewItem) SetCommentsNil(b bool)`
+
+ SetCommentsNil sets the value for Comments to be an explicit nil
+
+### UnsetComments
+`func (o *ReviewItem) UnsetComments()`
+
+UnsetComments ensures that no value is present for Comments, not even an explicit nil
 ### GetReviewData
 
 `func (o *ReviewItem) GetReviewData() ReviewData`
@@ -298,6 +319,16 @@ SetActor sets Actor field to given value.
 
 HasActor returns a boolean if a field has been set.
 
+### SetActorNil
+
+`func (o *ReviewItem) SetActorNil(b bool)`
+
+ SetActorNil sets the value for Actor to be an explicit nil
+
+### UnsetActor
+`func (o *ReviewItem) UnsetActor()`
+
+UnsetActor ensures that no value is present for Actor, not even an explicit nil
 ### GetAccountName
 
 `func (o *ReviewItem) GetAccountName() string`
@@ -323,6 +354,16 @@ SetAccountName sets AccountName field to given value.
 
 HasAccountName returns a boolean if a field has been set.
 
+### SetAccountNameNil
+
+`func (o *ReviewItem) SetAccountNameNil(b bool)`
+
+ SetAccountNameNil sets the value for AccountName to be an explicit nil
+
+### UnsetAccountName
+`func (o *ReviewItem) UnsetAccountName()`
+
+UnsetAccountName ensures that no value is present for AccountName, not even an explicit nil
 ### GetSourceName
 
 `func (o *ReviewItem) GetSourceName() string`
@@ -348,6 +389,16 @@ SetSourceName sets SourceName field to given value.
 
 HasSourceName returns a boolean if a field has been set.
 
+### SetSourceNameNil
+
+`func (o *ReviewItem) SetSourceNameNil(b bool)`
+
+ SetSourceNameNil sets the value for SourceName to be an explicit nil
+
+### UnsetSourceName
+`func (o *ReviewItem) UnsetSourceName()`
+
+UnsetSourceName ensures that no value is present for SourceName, not even an explicit nil
 ### GetReauthRequired
 
 `func (o *ReviewItem) GetReauthRequired() bool`
@@ -373,4 +424,39 @@ SetReauthRequired sets ReauthRequired field to given value.
 
 HasReauthRequired returns a boolean if a field has been set.
 
+### GetEffectivePrivilege
+
+`func (o *ReviewItem) GetEffectivePrivilege() string`
+
+GetEffectivePrivilege returns the EffectivePrivilege field if non-nil, zero value otherwise.
+
+### GetEffectivePrivilegeOk
+
+`func (o *ReviewItem) GetEffectivePrivilegeOk() (*string, bool)`
+
+GetEffectivePrivilegeOk returns a tuple with the EffectivePrivilege field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEffectivePrivilege
+
+`func (o *ReviewItem) SetEffectivePrivilege(v string)`
+
+SetEffectivePrivilege sets EffectivePrivilege field to given value.
+
+### HasEffectivePrivilege
+
+`func (o *ReviewItem) HasEffectivePrivilege() bool`
+
+HasEffectivePrivilege returns a boolean if a field has been set.
+
+### SetEffectivePrivilegeNil
+
+`func (o *ReviewItem) SetEffectivePrivilegeNil(b bool)`
+
+ SetEffectivePrivilegeNil sets the value for EffectivePrivilege to be an explicit nil
+
+### UnsetEffectivePrivilege
+`func (o *ReviewItem) UnsetEffectivePrivilege()`
+
+UnsetEffectivePrivilege ensures that no value is present for EffectivePrivilege, not even an explicit nil
 

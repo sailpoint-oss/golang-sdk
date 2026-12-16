@@ -212,7 +212,7 @@ func (r ApiDeleteCustomConnectorV1Request) Execute() (*http.Response, error) {
 /*
 DeleteCustomConnectorV1 Delete connector by script name
 
-Delete a custom connector that using its script name.
+Delete a custom connector using its script name. The delete is idempotent: if no connector with this script name exists, the API returns 204 and deletes nothing.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param scriptName The scriptName value of the connector. ScriptName is the unique id generated at connector creation.

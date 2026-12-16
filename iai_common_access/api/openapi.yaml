@@ -110,7 +110,7 @@ paths:
       - description: |-
           Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
-          Sorting is supported for the following fields: **access.name, status**
+          Sorting is supported for the following fields: **access.name, status, modified**
 
           By default the common access items are sorted by name, ascending.
         example: access.name
@@ -145,7 +145,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -221,17 +221,17 @@ paths:
               $ref: '#/components/schemas/CommonAccessItemRequest'
         required: true
       responses:
-        "202":
+        "201":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/CommonAccessItemResponse'
-          description: Returns details of the common access classification request.
+          description: Created. Returns the common access item that was created.
         "400":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -258,6 +258,9 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "409":
+          description: Conflict - Returned if a common access item already exists
+            for this access item.
         "429":
           content:
             application/json:
@@ -311,26 +314,21 @@ paths:
         content:
           application/json:
             schema:
-              items:
-                $ref: '#/components/schemas/CommonAccessIDStatus'
-              type: array
+              $ref: '#/components/schemas/CommonAccessIDStatus'
         description: Confirm or deny in bulk the common access ids that are (or aren't)
           common access
         required: true
       responses:
-        "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+        "204":
+          description: No content - indicates the request was successful but there
+            is no content to be returned in the response.
         "400":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
+                $ref: '#/components/schemas/IAIErrorResponseDto'
+          description: "Client Error - Returned if the request body is missing or\
+            \ invalid, or if one of the IDs does not exist."
         "401":
           content:
             application/json:
@@ -439,18 +437,14 @@ components:
         type: boolean
       style: form
   responses:
-    "202":
-      content:
-        application/json:
-          schema:
-            type: object
-      description: Accepted - Returned if the request was successfully accepted into
-        the system.
+    "204":
+      description: No content - indicates the request was successful but there is
+        no content to be returned in the response.
     "400":
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponseDto'
+            $ref: '#/components/schemas/IAIErrorResponseDto'
       description: Client Error - Returned if the request body is invalid.
     "401":
       content:
@@ -512,6 +506,7 @@ components:
       example:
         ownerName: ownerName
         name: name
+        commonAccessType: UNSET
         description: description
         id: id
         type: ACCESS_PROFILE
@@ -522,6 +517,18 @@ components:
           type: string
         type:
           $ref: '#/components/schemas/CommonAccessType'
+        commonAccessType:
+          description: How this access item was identified as common access.
+          enum:
+          - USER_LABELED
+          - ROLE_DISCOVERY
+          - EXISTING_NON_OUTLIER
+          - EXISTING_OUTLIER
+          - FUNCTIONAL_OUTLIER
+          - UNSET
+          example: UNSET
+          nullable: true
+          type: string
         name:
           description: Common access name
           type: string
@@ -543,12 +550,12 @@ components:
         access:
           ownerName: ownerName
           name: name
+          commonAccessType: UNSET
           description: description
           id: id
           type: ACCESS_PROFILE
           ownerId: ownerId
         createdByUser: false
-        commonAccessType: UNSET
         id: 555ab47a-0d32-4813-906f-adf3567de6a4
         reviewedByUser: true
         status: status
@@ -562,9 +569,6 @@ components:
           $ref: '#/components/schemas/CommonAccessItemAccess'
         status:
           description: CONFIRMED or DENIED
-          type: string
-        commonAccessType:
-          example: UNSET
           type: string
         lastUpdated:
           format: date-time
@@ -661,6 +665,40 @@ components:
           type: array
       title: Error Response Dto
       type: object
+    IAIErrorResponseDto:
+      allOf:
+      - $ref: '#/components/schemas/ErrorResponseDto'
+      - properties:
+          message:
+            allOf:
+            - $ref: '#/components/schemas/ErrorMessageDto'
+            description: The localized message that describes the error.
+        type: object
+      description: "The standard error response, with the extra `message` field that\
+        \ the IAI services add to their error bodies."
+      example:
+        causes:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        messages:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        message: ""
+        detailCode: 400.1 Bad Request Content
+        trackingId: e7eab60924f64aa284175b9fa3309599
+      title: IAI Error Response Dto
     CommonAccessItemState:
       description: State of common access item.
       enum:
@@ -672,6 +710,7 @@ components:
         access:
           ownerName: ownerName
           name: name
+          commonAccessType: UNSET
           description: description
           id: id
           type: ACCESS_PROFILE
@@ -690,6 +729,7 @@ components:
         access:
           ownerName: ownerName
           name: name
+          commonAccessType: UNSET
           description: description
           id: id
           type: ACCESS_PROFILE
@@ -742,11 +782,16 @@ components:
       type: object
     getCommonAccessV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     createCommonAccessV1_429_response:
       example:

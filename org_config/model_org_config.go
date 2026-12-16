@@ -37,6 +37,29 @@ type OrgConfig struct {
 	ArmSsoUrl NullableString `json:"armSsoUrl,omitempty"`
 	// Flag to determine whether IAI Certification Recommendations are enabled for the current org
 	IaiEnableCertificationRecommendations *bool `json:"iaiEnableCertificationRecommendations,omitempty"`
+	// Flag to determine whether IAI Access Request Recommendations are enabled for the current org.
+	IaiEnableAccessRequestRecommendations *bool `json:"iaiEnableAccessRequestRecommendations,omitempty"`
+	// Flag to determine whether segmentation is enabled for the current org.
+	SegmentationEnabled *bool `json:"segmentationEnabled,omitempty"`
+	// The object types that segmentation can apply to, and whether segmentation is enabled for each type.
+	SegmentationScopes []OrgConfigSegmentationScopesInner `json:"segmentationScopes,omitempty"`
+	// Flag to determine whether Harbor Pilot is enabled for the current org.
+	HarborPilotEnabled *bool `json:"harborPilotEnabled,omitempty"`
+	// Flag to determine whether natural language search is enabled for the current org.
+	NaturalLanguageSearchEnabled *bool `json:"naturalLanguageSearchEnabled,omitempty"`
+	// Flag to determine whether entitlement stickiness is disabled for the current org.
+	EntitlementStickinessDisabled *bool `json:"entitlementStickinessDisabled,omitempty"`
+	// Flag to determine whether users who are not org admins can manage Identity Security Cloud entitlements.
+	NonOrgAdminsCanManageIscEntitlements *bool `json:"nonOrgAdminsCanManageIscEntitlements,omitempty"`
+	// Flag to determine whether machine account discovery is enabled for the current org.
+	MachineAccountDiscoveryEnabled *bool `json:"machineAccountDiscoveryEnabled,omitempty"`
+	// Flag to determine whether SAF is activated for the current org.
+	SafActivated *bool `json:"safActivated,omitempty"`
+	RequestableAccessDefaultFilterConfig *OrgConfigRequestableAccessDefaultFilterConfig `json:"requestableAccessDefaultFilterConfig,omitempty"`
+	// Flag to determine whether a revoke access request also removes direct entitlement assignments.
+	RevokeRequestRemovesDirectEntitlementAssignments *bool `json:"revokeRequestRemovesDirectEntitlementAssignments,omitempty"`
+	// Flag to determine whether a certification revocation also removes direct entitlement assignments.
+	CertificationRevokeRemovesDirectEntitlementAssignments *bool `json:"certificationRevokeRemovesDirectEntitlementAssignments,omitempty"`
 	// Org opt-in flag that enables AI Agent delete-at-source lifecycle requests for the current org.
 	AiAgentDeleteRequestEnabled *bool `json:"aiAgentDeleteRequestEnabled,omitempty"`
 	// The number of times a provisioning request is retried.
@@ -63,6 +86,26 @@ func NewOrgConfig() *OrgConfig {
 	this.LcsChangeHonorsSourceEnableFeature = &lcsChangeHonorsSourceEnableFeature
 	var iaiEnableCertificationRecommendations bool = true
 	this.IaiEnableCertificationRecommendations = &iaiEnableCertificationRecommendations
+	var iaiEnableAccessRequestRecommendations bool = false
+	this.IaiEnableAccessRequestRecommendations = &iaiEnableAccessRequestRecommendations
+	var segmentationEnabled bool = false
+	this.SegmentationEnabled = &segmentationEnabled
+	var harborPilotEnabled bool = false
+	this.HarborPilotEnabled = &harborPilotEnabled
+	var naturalLanguageSearchEnabled bool = false
+	this.NaturalLanguageSearchEnabled = &naturalLanguageSearchEnabled
+	var entitlementStickinessDisabled bool = false
+	this.EntitlementStickinessDisabled = &entitlementStickinessDisabled
+	var nonOrgAdminsCanManageIscEntitlements bool = false
+	this.NonOrgAdminsCanManageIscEntitlements = &nonOrgAdminsCanManageIscEntitlements
+	var machineAccountDiscoveryEnabled bool = false
+	this.MachineAccountDiscoveryEnabled = &machineAccountDiscoveryEnabled
+	var safActivated bool = false
+	this.SafActivated = &safActivated
+	var revokeRequestRemovesDirectEntitlementAssignments bool = false
+	this.RevokeRequestRemovesDirectEntitlementAssignments = &revokeRequestRemovesDirectEntitlementAssignments
+	var certificationRevokeRemovesDirectEntitlementAssignments bool = false
+	this.CertificationRevokeRemovesDirectEntitlementAssignments = &certificationRevokeRemovesDirectEntitlementAssignments
 	var aiAgentDeleteRequestEnabled bool = false
 	this.AiAgentDeleteRequestEnabled = &aiAgentDeleteRequestEnabled
 	return &this
@@ -77,6 +120,26 @@ func NewOrgConfigWithDefaults() *OrgConfig {
 	this.LcsChangeHonorsSourceEnableFeature = &lcsChangeHonorsSourceEnableFeature
 	var iaiEnableCertificationRecommendations bool = true
 	this.IaiEnableCertificationRecommendations = &iaiEnableCertificationRecommendations
+	var iaiEnableAccessRequestRecommendations bool = false
+	this.IaiEnableAccessRequestRecommendations = &iaiEnableAccessRequestRecommendations
+	var segmentationEnabled bool = false
+	this.SegmentationEnabled = &segmentationEnabled
+	var harborPilotEnabled bool = false
+	this.HarborPilotEnabled = &harborPilotEnabled
+	var naturalLanguageSearchEnabled bool = false
+	this.NaturalLanguageSearchEnabled = &naturalLanguageSearchEnabled
+	var entitlementStickinessDisabled bool = false
+	this.EntitlementStickinessDisabled = &entitlementStickinessDisabled
+	var nonOrgAdminsCanManageIscEntitlements bool = false
+	this.NonOrgAdminsCanManageIscEntitlements = &nonOrgAdminsCanManageIscEntitlements
+	var machineAccountDiscoveryEnabled bool = false
+	this.MachineAccountDiscoveryEnabled = &machineAccountDiscoveryEnabled
+	var safActivated bool = false
+	this.SafActivated = &safActivated
+	var revokeRequestRemovesDirectEntitlementAssignments bool = false
+	this.RevokeRequestRemovesDirectEntitlementAssignments = &revokeRequestRemovesDirectEntitlementAssignments
+	var certificationRevokeRemovesDirectEntitlementAssignments bool = false
+	this.CertificationRevokeRemovesDirectEntitlementAssignments = &certificationRevokeRemovesDirectEntitlementAssignments
 	var aiAgentDeleteRequestEnabled bool = false
 	this.AiAgentDeleteRequestEnabled = &aiAgentDeleteRequestEnabled
 	return &this
@@ -411,6 +474,390 @@ func (o *OrgConfig) SetIaiEnableCertificationRecommendations(v bool) {
 	o.IaiEnableCertificationRecommendations = &v
 }
 
+// GetIaiEnableAccessRequestRecommendations returns the IaiEnableAccessRequestRecommendations field value if set, zero value otherwise.
+func (o *OrgConfig) GetIaiEnableAccessRequestRecommendations() bool {
+	if o == nil || IsNil(o.IaiEnableAccessRequestRecommendations) {
+		var ret bool
+		return ret
+	}
+	return *o.IaiEnableAccessRequestRecommendations
+}
+
+// GetIaiEnableAccessRequestRecommendationsOk returns a tuple with the IaiEnableAccessRequestRecommendations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetIaiEnableAccessRequestRecommendationsOk() (*bool, bool) {
+	if o == nil || IsNil(o.IaiEnableAccessRequestRecommendations) {
+		return nil, false
+	}
+	return o.IaiEnableAccessRequestRecommendations, true
+}
+
+// HasIaiEnableAccessRequestRecommendations returns a boolean if a field has been set.
+func (o *OrgConfig) HasIaiEnableAccessRequestRecommendations() bool {
+	if o != nil && !IsNil(o.IaiEnableAccessRequestRecommendations) {
+		return true
+	}
+
+	return false
+}
+
+// SetIaiEnableAccessRequestRecommendations gets a reference to the given bool and assigns it to the IaiEnableAccessRequestRecommendations field.
+func (o *OrgConfig) SetIaiEnableAccessRequestRecommendations(v bool) {
+	o.IaiEnableAccessRequestRecommendations = &v
+}
+
+// GetSegmentationEnabled returns the SegmentationEnabled field value if set, zero value otherwise.
+func (o *OrgConfig) GetSegmentationEnabled() bool {
+	if o == nil || IsNil(o.SegmentationEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.SegmentationEnabled
+}
+
+// GetSegmentationEnabledOk returns a tuple with the SegmentationEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetSegmentationEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.SegmentationEnabled) {
+		return nil, false
+	}
+	return o.SegmentationEnabled, true
+}
+
+// HasSegmentationEnabled returns a boolean if a field has been set.
+func (o *OrgConfig) HasSegmentationEnabled() bool {
+	if o != nil && !IsNil(o.SegmentationEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetSegmentationEnabled gets a reference to the given bool and assigns it to the SegmentationEnabled field.
+func (o *OrgConfig) SetSegmentationEnabled(v bool) {
+	o.SegmentationEnabled = &v
+}
+
+// GetSegmentationScopes returns the SegmentationScopes field value if set, zero value otherwise.
+func (o *OrgConfig) GetSegmentationScopes() []OrgConfigSegmentationScopesInner {
+	if o == nil || IsNil(o.SegmentationScopes) {
+		var ret []OrgConfigSegmentationScopesInner
+		return ret
+	}
+	return o.SegmentationScopes
+}
+
+// GetSegmentationScopesOk returns a tuple with the SegmentationScopes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetSegmentationScopesOk() ([]OrgConfigSegmentationScopesInner, bool) {
+	if o == nil || IsNil(o.SegmentationScopes) {
+		return nil, false
+	}
+	return o.SegmentationScopes, true
+}
+
+// HasSegmentationScopes returns a boolean if a field has been set.
+func (o *OrgConfig) HasSegmentationScopes() bool {
+	if o != nil && !IsNil(o.SegmentationScopes) {
+		return true
+	}
+
+	return false
+}
+
+// SetSegmentationScopes gets a reference to the given []OrgConfigSegmentationScopesInner and assigns it to the SegmentationScopes field.
+func (o *OrgConfig) SetSegmentationScopes(v []OrgConfigSegmentationScopesInner) {
+	o.SegmentationScopes = v
+}
+
+// GetHarborPilotEnabled returns the HarborPilotEnabled field value if set, zero value otherwise.
+func (o *OrgConfig) GetHarborPilotEnabled() bool {
+	if o == nil || IsNil(o.HarborPilotEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.HarborPilotEnabled
+}
+
+// GetHarborPilotEnabledOk returns a tuple with the HarborPilotEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetHarborPilotEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.HarborPilotEnabled) {
+		return nil, false
+	}
+	return o.HarborPilotEnabled, true
+}
+
+// HasHarborPilotEnabled returns a boolean if a field has been set.
+func (o *OrgConfig) HasHarborPilotEnabled() bool {
+	if o != nil && !IsNil(o.HarborPilotEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetHarborPilotEnabled gets a reference to the given bool and assigns it to the HarborPilotEnabled field.
+func (o *OrgConfig) SetHarborPilotEnabled(v bool) {
+	o.HarborPilotEnabled = &v
+}
+
+// GetNaturalLanguageSearchEnabled returns the NaturalLanguageSearchEnabled field value if set, zero value otherwise.
+func (o *OrgConfig) GetNaturalLanguageSearchEnabled() bool {
+	if o == nil || IsNil(o.NaturalLanguageSearchEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.NaturalLanguageSearchEnabled
+}
+
+// GetNaturalLanguageSearchEnabledOk returns a tuple with the NaturalLanguageSearchEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetNaturalLanguageSearchEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.NaturalLanguageSearchEnabled) {
+		return nil, false
+	}
+	return o.NaturalLanguageSearchEnabled, true
+}
+
+// HasNaturalLanguageSearchEnabled returns a boolean if a field has been set.
+func (o *OrgConfig) HasNaturalLanguageSearchEnabled() bool {
+	if o != nil && !IsNil(o.NaturalLanguageSearchEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetNaturalLanguageSearchEnabled gets a reference to the given bool and assigns it to the NaturalLanguageSearchEnabled field.
+func (o *OrgConfig) SetNaturalLanguageSearchEnabled(v bool) {
+	o.NaturalLanguageSearchEnabled = &v
+}
+
+// GetEntitlementStickinessDisabled returns the EntitlementStickinessDisabled field value if set, zero value otherwise.
+func (o *OrgConfig) GetEntitlementStickinessDisabled() bool {
+	if o == nil || IsNil(o.EntitlementStickinessDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.EntitlementStickinessDisabled
+}
+
+// GetEntitlementStickinessDisabledOk returns a tuple with the EntitlementStickinessDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetEntitlementStickinessDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.EntitlementStickinessDisabled) {
+		return nil, false
+	}
+	return o.EntitlementStickinessDisabled, true
+}
+
+// HasEntitlementStickinessDisabled returns a boolean if a field has been set.
+func (o *OrgConfig) HasEntitlementStickinessDisabled() bool {
+	if o != nil && !IsNil(o.EntitlementStickinessDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetEntitlementStickinessDisabled gets a reference to the given bool and assigns it to the EntitlementStickinessDisabled field.
+func (o *OrgConfig) SetEntitlementStickinessDisabled(v bool) {
+	o.EntitlementStickinessDisabled = &v
+}
+
+// GetNonOrgAdminsCanManageIscEntitlements returns the NonOrgAdminsCanManageIscEntitlements field value if set, zero value otherwise.
+func (o *OrgConfig) GetNonOrgAdminsCanManageIscEntitlements() bool {
+	if o == nil || IsNil(o.NonOrgAdminsCanManageIscEntitlements) {
+		var ret bool
+		return ret
+	}
+	return *o.NonOrgAdminsCanManageIscEntitlements
+}
+
+// GetNonOrgAdminsCanManageIscEntitlementsOk returns a tuple with the NonOrgAdminsCanManageIscEntitlements field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetNonOrgAdminsCanManageIscEntitlementsOk() (*bool, bool) {
+	if o == nil || IsNil(o.NonOrgAdminsCanManageIscEntitlements) {
+		return nil, false
+	}
+	return o.NonOrgAdminsCanManageIscEntitlements, true
+}
+
+// HasNonOrgAdminsCanManageIscEntitlements returns a boolean if a field has been set.
+func (o *OrgConfig) HasNonOrgAdminsCanManageIscEntitlements() bool {
+	if o != nil && !IsNil(o.NonOrgAdminsCanManageIscEntitlements) {
+		return true
+	}
+
+	return false
+}
+
+// SetNonOrgAdminsCanManageIscEntitlements gets a reference to the given bool and assigns it to the NonOrgAdminsCanManageIscEntitlements field.
+func (o *OrgConfig) SetNonOrgAdminsCanManageIscEntitlements(v bool) {
+	o.NonOrgAdminsCanManageIscEntitlements = &v
+}
+
+// GetMachineAccountDiscoveryEnabled returns the MachineAccountDiscoveryEnabled field value if set, zero value otherwise.
+func (o *OrgConfig) GetMachineAccountDiscoveryEnabled() bool {
+	if o == nil || IsNil(o.MachineAccountDiscoveryEnabled) {
+		var ret bool
+		return ret
+	}
+	return *o.MachineAccountDiscoveryEnabled
+}
+
+// GetMachineAccountDiscoveryEnabledOk returns a tuple with the MachineAccountDiscoveryEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetMachineAccountDiscoveryEnabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.MachineAccountDiscoveryEnabled) {
+		return nil, false
+	}
+	return o.MachineAccountDiscoveryEnabled, true
+}
+
+// HasMachineAccountDiscoveryEnabled returns a boolean if a field has been set.
+func (o *OrgConfig) HasMachineAccountDiscoveryEnabled() bool {
+	if o != nil && !IsNil(o.MachineAccountDiscoveryEnabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetMachineAccountDiscoveryEnabled gets a reference to the given bool and assigns it to the MachineAccountDiscoveryEnabled field.
+func (o *OrgConfig) SetMachineAccountDiscoveryEnabled(v bool) {
+	o.MachineAccountDiscoveryEnabled = &v
+}
+
+// GetSafActivated returns the SafActivated field value if set, zero value otherwise.
+func (o *OrgConfig) GetSafActivated() bool {
+	if o == nil || IsNil(o.SafActivated) {
+		var ret bool
+		return ret
+	}
+	return *o.SafActivated
+}
+
+// GetSafActivatedOk returns a tuple with the SafActivated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetSafActivatedOk() (*bool, bool) {
+	if o == nil || IsNil(o.SafActivated) {
+		return nil, false
+	}
+	return o.SafActivated, true
+}
+
+// HasSafActivated returns a boolean if a field has been set.
+func (o *OrgConfig) HasSafActivated() bool {
+	if o != nil && !IsNil(o.SafActivated) {
+		return true
+	}
+
+	return false
+}
+
+// SetSafActivated gets a reference to the given bool and assigns it to the SafActivated field.
+func (o *OrgConfig) SetSafActivated(v bool) {
+	o.SafActivated = &v
+}
+
+// GetRequestableAccessDefaultFilterConfig returns the RequestableAccessDefaultFilterConfig field value if set, zero value otherwise.
+func (o *OrgConfig) GetRequestableAccessDefaultFilterConfig() OrgConfigRequestableAccessDefaultFilterConfig {
+	if o == nil || IsNil(o.RequestableAccessDefaultFilterConfig) {
+		var ret OrgConfigRequestableAccessDefaultFilterConfig
+		return ret
+	}
+	return *o.RequestableAccessDefaultFilterConfig
+}
+
+// GetRequestableAccessDefaultFilterConfigOk returns a tuple with the RequestableAccessDefaultFilterConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetRequestableAccessDefaultFilterConfigOk() (*OrgConfigRequestableAccessDefaultFilterConfig, bool) {
+	if o == nil || IsNil(o.RequestableAccessDefaultFilterConfig) {
+		return nil, false
+	}
+	return o.RequestableAccessDefaultFilterConfig, true
+}
+
+// HasRequestableAccessDefaultFilterConfig returns a boolean if a field has been set.
+func (o *OrgConfig) HasRequestableAccessDefaultFilterConfig() bool {
+	if o != nil && !IsNil(o.RequestableAccessDefaultFilterConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetRequestableAccessDefaultFilterConfig gets a reference to the given OrgConfigRequestableAccessDefaultFilterConfig and assigns it to the RequestableAccessDefaultFilterConfig field.
+func (o *OrgConfig) SetRequestableAccessDefaultFilterConfig(v OrgConfigRequestableAccessDefaultFilterConfig) {
+	o.RequestableAccessDefaultFilterConfig = &v
+}
+
+// GetRevokeRequestRemovesDirectEntitlementAssignments returns the RevokeRequestRemovesDirectEntitlementAssignments field value if set, zero value otherwise.
+func (o *OrgConfig) GetRevokeRequestRemovesDirectEntitlementAssignments() bool {
+	if o == nil || IsNil(o.RevokeRequestRemovesDirectEntitlementAssignments) {
+		var ret bool
+		return ret
+	}
+	return *o.RevokeRequestRemovesDirectEntitlementAssignments
+}
+
+// GetRevokeRequestRemovesDirectEntitlementAssignmentsOk returns a tuple with the RevokeRequestRemovesDirectEntitlementAssignments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetRevokeRequestRemovesDirectEntitlementAssignmentsOk() (*bool, bool) {
+	if o == nil || IsNil(o.RevokeRequestRemovesDirectEntitlementAssignments) {
+		return nil, false
+	}
+	return o.RevokeRequestRemovesDirectEntitlementAssignments, true
+}
+
+// HasRevokeRequestRemovesDirectEntitlementAssignments returns a boolean if a field has been set.
+func (o *OrgConfig) HasRevokeRequestRemovesDirectEntitlementAssignments() bool {
+	if o != nil && !IsNil(o.RevokeRequestRemovesDirectEntitlementAssignments) {
+		return true
+	}
+
+	return false
+}
+
+// SetRevokeRequestRemovesDirectEntitlementAssignments gets a reference to the given bool and assigns it to the RevokeRequestRemovesDirectEntitlementAssignments field.
+func (o *OrgConfig) SetRevokeRequestRemovesDirectEntitlementAssignments(v bool) {
+	o.RevokeRequestRemovesDirectEntitlementAssignments = &v
+}
+
+// GetCertificationRevokeRemovesDirectEntitlementAssignments returns the CertificationRevokeRemovesDirectEntitlementAssignments field value if set, zero value otherwise.
+func (o *OrgConfig) GetCertificationRevokeRemovesDirectEntitlementAssignments() bool {
+	if o == nil || IsNil(o.CertificationRevokeRemovesDirectEntitlementAssignments) {
+		var ret bool
+		return ret
+	}
+	return *o.CertificationRevokeRemovesDirectEntitlementAssignments
+}
+
+// GetCertificationRevokeRemovesDirectEntitlementAssignmentsOk returns a tuple with the CertificationRevokeRemovesDirectEntitlementAssignments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OrgConfig) GetCertificationRevokeRemovesDirectEntitlementAssignmentsOk() (*bool, bool) {
+	if o == nil || IsNil(o.CertificationRevokeRemovesDirectEntitlementAssignments) {
+		return nil, false
+	}
+	return o.CertificationRevokeRemovesDirectEntitlementAssignments, true
+}
+
+// HasCertificationRevokeRemovesDirectEntitlementAssignments returns a boolean if a field has been set.
+func (o *OrgConfig) HasCertificationRevokeRemovesDirectEntitlementAssignments() bool {
+	if o != nil && !IsNil(o.CertificationRevokeRemovesDirectEntitlementAssignments) {
+		return true
+	}
+
+	return false
+}
+
+// SetCertificationRevokeRemovesDirectEntitlementAssignments gets a reference to the given bool and assigns it to the CertificationRevokeRemovesDirectEntitlementAssignments field.
+func (o *OrgConfig) SetCertificationRevokeRemovesDirectEntitlementAssignments(v bool) {
+	o.CertificationRevokeRemovesDirectEntitlementAssignments = &v
+}
+
 // GetAiAgentDeleteRequestEnabled returns the AiAgentDeleteRequestEnabled field value if set, zero value otherwise.
 func (o *OrgConfig) GetAiAgentDeleteRequestEnabled() bool {
 	if o == nil || IsNil(o.AiAgentDeleteRequestEnabled) {
@@ -680,6 +1127,42 @@ func (o OrgConfig) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IaiEnableCertificationRecommendations) {
 		toSerialize["iaiEnableCertificationRecommendations"] = o.IaiEnableCertificationRecommendations
 	}
+	if !IsNil(o.IaiEnableAccessRequestRecommendations) {
+		toSerialize["iaiEnableAccessRequestRecommendations"] = o.IaiEnableAccessRequestRecommendations
+	}
+	if !IsNil(o.SegmentationEnabled) {
+		toSerialize["segmentationEnabled"] = o.SegmentationEnabled
+	}
+	if !IsNil(o.SegmentationScopes) {
+		toSerialize["segmentationScopes"] = o.SegmentationScopes
+	}
+	if !IsNil(o.HarborPilotEnabled) {
+		toSerialize["harborPilotEnabled"] = o.HarborPilotEnabled
+	}
+	if !IsNil(o.NaturalLanguageSearchEnabled) {
+		toSerialize["naturalLanguageSearchEnabled"] = o.NaturalLanguageSearchEnabled
+	}
+	if !IsNil(o.EntitlementStickinessDisabled) {
+		toSerialize["entitlementStickinessDisabled"] = o.EntitlementStickinessDisabled
+	}
+	if !IsNil(o.NonOrgAdminsCanManageIscEntitlements) {
+		toSerialize["nonOrgAdminsCanManageIscEntitlements"] = o.NonOrgAdminsCanManageIscEntitlements
+	}
+	if !IsNil(o.MachineAccountDiscoveryEnabled) {
+		toSerialize["machineAccountDiscoveryEnabled"] = o.MachineAccountDiscoveryEnabled
+	}
+	if !IsNil(o.SafActivated) {
+		toSerialize["safActivated"] = o.SafActivated
+	}
+	if !IsNil(o.RequestableAccessDefaultFilterConfig) {
+		toSerialize["requestableAccessDefaultFilterConfig"] = o.RequestableAccessDefaultFilterConfig
+	}
+	if !IsNil(o.RevokeRequestRemovesDirectEntitlementAssignments) {
+		toSerialize["revokeRequestRemovesDirectEntitlementAssignments"] = o.RevokeRequestRemovesDirectEntitlementAssignments
+	}
+	if !IsNil(o.CertificationRevokeRemovesDirectEntitlementAssignments) {
+		toSerialize["certificationRevokeRemovesDirectEntitlementAssignments"] = o.CertificationRevokeRemovesDirectEntitlementAssignments
+	}
 	if !IsNil(o.AiAgentDeleteRequestEnabled) {
 		toSerialize["aiAgentDeleteRequestEnabled"] = o.AiAgentDeleteRequestEnabled
 	}
@@ -729,6 +1212,18 @@ func (o *OrgConfig) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "armDb")
 		delete(additionalProperties, "armSsoUrl")
 		delete(additionalProperties, "iaiEnableCertificationRecommendations")
+		delete(additionalProperties, "iaiEnableAccessRequestRecommendations")
+		delete(additionalProperties, "segmentationEnabled")
+		delete(additionalProperties, "segmentationScopes")
+		delete(additionalProperties, "harborPilotEnabled")
+		delete(additionalProperties, "naturalLanguageSearchEnabled")
+		delete(additionalProperties, "entitlementStickinessDisabled")
+		delete(additionalProperties, "nonOrgAdminsCanManageIscEntitlements")
+		delete(additionalProperties, "machineAccountDiscoveryEnabled")
+		delete(additionalProperties, "safActivated")
+		delete(additionalProperties, "requestableAccessDefaultFilterConfig")
+		delete(additionalProperties, "revokeRequestRemovesDirectEntitlementAssignments")
+		delete(additionalProperties, "certificationRevokeRemovesDirectEntitlementAssignments")
 		delete(additionalProperties, "aiAgentDeleteRequestEnabled")
 		delete(additionalProperties, "provisioningMaxRetries")
 		delete(additionalProperties, "provisioningRetryThreshold")

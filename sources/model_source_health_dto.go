@@ -12,6 +12,7 @@ package sources
 
 import (
 	"encoding/json"
+	
 )
 
 // checks if the SourceHealthDto type satisfies the MappedNullable interface at compile time
@@ -21,6 +22,8 @@ var _ MappedNullable = &SourceHealthDto{}
 type SourceHealthDto struct {
 	// the id of the Source
 	Id *string `json:"id,omitempty"`
+	// External (legacy numeric) ID of the source. This is null for a source that has no external ID yet.
+	ExternalId NullableString `json:"externalId,omitempty"`
 	// Specifies the type of system being managed e.g. Active Directory, Workday, etc.. If you are creating a Delimited File source, you must set the `provisionasCsv` query parameter to `true`. 
 	Type *string `json:"type,omitempty"`
 	// the name of the source
@@ -39,6 +42,8 @@ type SourceHealthDto struct {
 	IqServiceVersion NullableString `json:"iqServiceVersion,omitempty"`
 	// connection test result
 	Status *string `json:"status,omitempty"`
+	// Date-time when the source got its current health status.
+	Since NullableTime `json:"since,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -91,6 +96,48 @@ func (o *SourceHealthDto) HasId() bool {
 // SetId gets a reference to the given string and assigns it to the Id field.
 func (o *SourceHealthDto) SetId(v string) {
 	o.Id = &v
+}
+
+// GetExternalId returns the ExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SourceHealthDto) GetExternalId() string {
+	if o == nil || IsNil(o.ExternalId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExternalId.Get()
+}
+
+// GetExternalIdOk returns a tuple with the ExternalId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SourceHealthDto) GetExternalIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExternalId.Get(), o.ExternalId.IsSet()
+}
+
+// HasExternalId returns a boolean if a field has been set.
+func (o *SourceHealthDto) HasExternalId() bool {
+	if o != nil && o.ExternalId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExternalId gets a reference to the given NullableString and assigns it to the ExternalId field.
+func (o *SourceHealthDto) SetExternalId(v string) {
+	o.ExternalId.Set(&v)
+}
+// SetExternalIdNil sets the value for ExternalId to be an explicit nil
+func (o *SourceHealthDto) SetExternalIdNil() {
+	o.ExternalId.Set(nil)
+}
+
+// UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
+func (o *SourceHealthDto) UnsetExternalId() {
+	o.ExternalId.Unset()
 }
 
 // GetType returns the Type field value if set, zero value otherwise.
@@ -391,6 +438,48 @@ func (o *SourceHealthDto) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetSince returns the Since field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SourceHealthDto) GetSince() SailPointTime {
+	if o == nil || IsNil(o.Since.Get()) {
+		var ret SailPointTime
+		return ret
+	}
+	return *o.Since.Get()
+}
+
+// GetSinceOk returns a tuple with the Since field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SourceHealthDto) GetSinceOk() (*SailPointTime, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Since.Get(), o.Since.IsSet()
+}
+
+// HasSince returns a boolean if a field has been set.
+func (o *SourceHealthDto) HasSince() bool {
+	if o != nil && o.Since.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSince gets a reference to the given NullableTime and assigns it to the Since field.
+func (o *SourceHealthDto) SetSince(v SailPointTime) {
+	o.Since.Set(&v)
+}
+// SetSinceNil sets the value for Since to be an explicit nil
+func (o *SourceHealthDto) SetSinceNil() {
+	o.Since.Set(nil)
+}
+
+// UnsetSince ensures that no value is present for Since, not even an explicit nil
+func (o *SourceHealthDto) UnsetSince() {
+	o.Since.Unset()
+}
+
 func (o SourceHealthDto) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -403,6 +492,9 @@ func (o SourceHealthDto) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
+	}
+	if o.ExternalId.IsSet() {
+		toSerialize["externalId"] = o.ExternalId.Get()
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
@@ -431,6 +523,9 @@ func (o SourceHealthDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+	if o.Since.IsSet() {
+		toSerialize["since"] = o.Since.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -454,6 +549,7 @@ func (o *SourceHealthDto) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
+		delete(additionalProperties, "externalId")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "org")
@@ -463,6 +559,7 @@ func (o *SourceHealthDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "pod")
 		delete(additionalProperties, "iqServiceVersion")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "since")
 		o.AdditionalProperties = additionalProperties
 	}
 

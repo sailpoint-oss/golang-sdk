@@ -320,6 +320,17 @@ func (a *ManagedClustersAPIService) DeleteManagedClusterV1Execute(r ApiDeleteMan
 					newErr.model = v
 			return localVarHTTPResponse, newErr
 		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
 		if localVarHTTPResponse.StatusCode == 429 {
 			var v GetManagedClustersV1429Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
@@ -360,7 +371,7 @@ func (r ApiGetClientLogConfigurationV1Request) Execute() (*ClientLogConfiguratio
 /*
 GetClientLogConfigurationV1 Get managed cluster log configuration
 
-Get a managed cluster's log configuration.
+Get a managed cluster's log configuration. The API returns 204 when the cluster has no log configuration. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of managed cluster to get log configuration for.
@@ -905,7 +916,7 @@ func (r ApiPutClientLogConfigurationV1Request) Execute() (*ClientLogConfiguratio
 /*
 PutClientLogConfigurationV1 Update managed cluster log configuration
 
-Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240.
+Update a managed cluster's log configuration. You may only specify one of `durationMinutes` or `expiration`, up to 1440 minutes (24 hours) in the future. If neither is specified, the default value for `durationMinutes` is 240. If no managed cluster with the given ID exists, the API returns 400 (not 404).
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the managed cluster to update the log configuration for.

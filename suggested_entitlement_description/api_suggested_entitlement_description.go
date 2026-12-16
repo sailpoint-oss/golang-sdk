@@ -42,7 +42,7 @@ func (r ApiApproveBulkEntitlementRecommendationsV1Request) BulkApproveEntitlemen
 	return r
 }
 
-func (r ApiApproveBulkEntitlementRecommendationsV1Request) Execute() ([]BulkApproveEntitlementRecommendationResult, *http.Response, error) {
+func (r ApiApproveBulkEntitlementRecommendationsV1Request) Execute() (*BulkApproveEntitlementRecommendationResponse, *http.Response, error) {
 	return r.ApiService.ApproveBulkEntitlementRecommendationsV1Execute(r)
 }
 
@@ -62,13 +62,13 @@ func (a *SuggestedEntitlementDescriptionAPIService) ApproveBulkEntitlementRecomm
 }
 
 // Execute executes the request
-//  @return []BulkApproveEntitlementRecommendationResult
-func (a *SuggestedEntitlementDescriptionAPIService) ApproveBulkEntitlementRecommendationsV1Execute(r ApiApproveBulkEntitlementRecommendationsV1Request) ([]BulkApproveEntitlementRecommendationResult, *http.Response, error) {
+//  @return BulkApproveEntitlementRecommendationResponse
+func (a *SuggestedEntitlementDescriptionAPIService) ApproveBulkEntitlementRecommendationsV1Execute(r ApiApproveBulkEntitlementRecommendationsV1Request) (*BulkApproveEntitlementRecommendationResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodPost
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []BulkApproveEntitlementRecommendationResult
+		localVarReturnValue  *BulkApproveEntitlementRecommendationResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SuggestedEntitlementDescriptionAPIService.ApproveBulkEntitlementRecommendationsV1")
@@ -1775,7 +1775,7 @@ func (a *SuggestedEntitlementDescriptionAPIService) PatchEntitlementRecommendati
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v PatchEntitlementRecommendationV1404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1870,7 +1870,7 @@ func (a *SuggestedEntitlementDescriptionAPIService) PatchSedV1Execute(r ApiPatch
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/suggested-entitlement-descriptions/v1"
+	localVarPath := localBasePath + "/suggested-entitlement-descriptions/v1/{id}"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -1955,7 +1955,7 @@ func (a *SuggestedEntitlementDescriptionAPIService) PatchSedV1Execute(r ApiPatch
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v PatchEntitlementRecommendationV1404Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2192,11 +2192,11 @@ func (a *SuggestedEntitlementDescriptionAPIService) SubmitEntitlementRecommendat
 type ApiSubmitSedApprovalV1Request struct {
 	ctx context.Context
 	ApiService *SuggestedEntitlementDescriptionAPIService
-	sedApproval *[]SedApproval
+	sedApproval *SedApproval
 }
 
 // Sed Approval
-func (r ApiSubmitSedApprovalV1Request) SedApproval(sedApproval []SedApproval) ApiSubmitSedApprovalV1Request {
+func (r ApiSubmitSedApprovalV1Request) SedApproval(sedApproval SedApproval) ApiSubmitSedApprovalV1Request {
 	r.sedApproval = &sedApproval
 	return r
 }
@@ -2246,7 +2246,7 @@ func (a *SuggestedEntitlementDescriptionAPIService) SubmitSedApprovalV1Execute(r
 	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json-patch+json"}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -2343,6 +2343,17 @@ func (a *SuggestedEntitlementDescriptionAPIService) SubmitSedApprovalV1Execute(r
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
 			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 501 {
+			var v SubmitSedApprovalV1501Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

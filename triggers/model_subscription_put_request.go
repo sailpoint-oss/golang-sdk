@@ -12,6 +12,7 @@ package triggers
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the SubscriptionPutRequest type satisfies the MappedNullable interface at compile time
@@ -23,7 +24,9 @@ type SubscriptionPutRequest struct {
 	Name *string `json:"name,omitempty"`
 	// Subscription description.
 	Description *string `json:"description,omitempty"`
-	Type *SubscriptionType `json:"type,omitempty"`
+	// ID of the trigger that the subscription is for. It is required, and it must be the same as the trigger ID of the existing subscription, because the trigger of a subscription cannot be changed.
+	TriggerId string `json:"triggerId"`
+	Type SubscriptionType `json:"type"`
 	// Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format.
 	ResponseDeadline *string `json:"responseDeadline,omitempty"`
 	HttpConfig *HttpConfig `json:"httpConfig,omitempty"`
@@ -41,8 +44,10 @@ type _SubscriptionPutRequest SubscriptionPutRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSubscriptionPutRequest() *SubscriptionPutRequest {
+func NewSubscriptionPutRequest(triggerId string, type_ SubscriptionType) *SubscriptionPutRequest {
 	this := SubscriptionPutRequest{}
+	this.TriggerId = triggerId
+	this.Type = type_
 	var responseDeadline string = "PT1H"
 	this.ResponseDeadline = &responseDeadline
 	var enabled bool = true
@@ -126,36 +131,52 @@ func (o *SubscriptionPutRequest) SetDescription(v string) {
 	o.Description = &v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetTriggerId returns the TriggerId field value
+func (o *SubscriptionPutRequest) GetTriggerId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.TriggerId
+}
+
+// GetTriggerIdOk returns a tuple with the TriggerId field value
+// and a boolean to check if the value has been set.
+func (o *SubscriptionPutRequest) GetTriggerIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TriggerId, true
+}
+
+// SetTriggerId sets field value
+func (o *SubscriptionPutRequest) SetTriggerId(v string) {
+	o.TriggerId = v
+}
+
+// GetType returns the Type field value
 func (o *SubscriptionPutRequest) GetType() SubscriptionType {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		var ret SubscriptionType
 		return ret
 	}
-	return *o.Type
+
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *SubscriptionPutRequest) GetTypeOk() (*SubscriptionType, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *SubscriptionPutRequest) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
-		return true
-	}
-
-	return false
-}
-
-// SetType gets a reference to the given SubscriptionType and assigns it to the Type field.
+// SetType sets field value
 func (o *SubscriptionPutRequest) SetType(v SubscriptionType) {
-	o.Type = &v
+	o.Type = v
 }
 
 // GetResponseDeadline returns the ResponseDeadline field value if set, zero value otherwise.
@@ -334,9 +355,8 @@ func (o SubscriptionPutRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
-	}
+	toSerialize["triggerId"] = o.TriggerId
+	toSerialize["type"] = o.Type
 	if !IsNil(o.ResponseDeadline) {
 		toSerialize["responseDeadline"] = o.ResponseDeadline
 	}
@@ -361,6 +381,28 @@ func (o SubscriptionPutRequest) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *SubscriptionPutRequest) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"triggerId",
+		"type",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varSubscriptionPutRequest := _SubscriptionPutRequest{}
 
 	err = json.Unmarshal(data, &varSubscriptionPutRequest)
@@ -376,6 +418,7 @@ func (o *SubscriptionPutRequest) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "triggerId")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "responseDeadline")
 		delete(additionalProperties, "httpConfig")

@@ -13,9 +13,7 @@ docs/BaseReferenceDto.md
 docs/BusinessApplication.md
 docs/BusinessApplicationAdditionalOwnersInner.md
 docs/BusinessApplicationOrigin.md
-docs/BusinessApplicationOwner.md
 docs/BusinessApplicationSignature.md
-docs/BusinessApplicationSource.md
 docs/BusinessApplicationsAPI.md
 docs/BusinessApplicationsAPIdeveloperSite_code_examples.yaml
 docs/DtoType.md
@@ -45,9 +43,7 @@ model_base_reference_dto.go
 model_business_application.go
 model_business_application_additional_owners_inner.go
 model_business_application_origin.go
-model_business_application_owner.go
 model_business_application_signature.go
-model_business_application_source.go
 model_dto_type.go
 model_error_message_dto.go
 model_error_response_dto.go

@@ -17,12 +17,12 @@ import (
 // checks if the MachineIdentityV2Risk type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MachineIdentityV2Risk{}
 
-// MachineIdentityV2Risk Risk data for the machine identity; null when no risk data has landed yet.
+// MachineIdentityV2Risk Risk data for the machine identity; null when no risk data has landed yet. A machine identity that is not classified yet returns `severity` `UNKNOWN` with a null `score`.
 type MachineIdentityV2Risk struct {
-	// Normalised risk score 0.0-100.0.
-	Score *float64 `json:"score,omitempty"`
-	// Risk severity bucket.
-	Severity *string `json:"severity,omitempty"`
+	// Normalised risk score 0.0-100.0. Null when the machine identity is not classified yet.
+	Score NullableFloat64 `json:"score,omitempty"`
+	// Risk severity bucket. `UNKNOWN` when the machine identity is not classified yet.
+	Severity NullableString `json:"severity,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -45,68 +45,88 @@ func NewMachineIdentityV2RiskWithDefaults() *MachineIdentityV2Risk {
 	return &this
 }
 
-// GetScore returns the Score field value if set, zero value otherwise.
+// GetScore returns the Score field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentityV2Risk) GetScore() float64 {
-	if o == nil || IsNil(o.Score) {
+	if o == nil || IsNil(o.Score.Get()) {
 		var ret float64
 		return ret
 	}
-	return *o.Score
+	return *o.Score.Get()
 }
 
 // GetScoreOk returns a tuple with the Score field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentityV2Risk) GetScoreOk() (*float64, bool) {
-	if o == nil || IsNil(o.Score) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Score, true
+	return o.Score.Get(), o.Score.IsSet()
 }
 
 // HasScore returns a boolean if a field has been set.
 func (o *MachineIdentityV2Risk) HasScore() bool {
-	if o != nil && !IsNil(o.Score) {
+	if o != nil && o.Score.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetScore gets a reference to the given float64 and assigns it to the Score field.
+// SetScore gets a reference to the given NullableFloat64 and assigns it to the Score field.
 func (o *MachineIdentityV2Risk) SetScore(v float64) {
-	o.Score = &v
+	o.Score.Set(&v)
+}
+// SetScoreNil sets the value for Score to be an explicit nil
+func (o *MachineIdentityV2Risk) SetScoreNil() {
+	o.Score.Set(nil)
 }
 
-// GetSeverity returns the Severity field value if set, zero value otherwise.
+// UnsetScore ensures that no value is present for Score, not even an explicit nil
+func (o *MachineIdentityV2Risk) UnsetScore() {
+	o.Score.Unset()
+}
+
+// GetSeverity returns the Severity field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentityV2Risk) GetSeverity() string {
-	if o == nil || IsNil(o.Severity) {
+	if o == nil || IsNil(o.Severity.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Severity
+	return *o.Severity.Get()
 }
 
 // GetSeverityOk returns a tuple with the Severity field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentityV2Risk) GetSeverityOk() (*string, bool) {
-	if o == nil || IsNil(o.Severity) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Severity, true
+	return o.Severity.Get(), o.Severity.IsSet()
 }
 
 // HasSeverity returns a boolean if a field has been set.
 func (o *MachineIdentityV2Risk) HasSeverity() bool {
-	if o != nil && !IsNil(o.Severity) {
+	if o != nil && o.Severity.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSeverity gets a reference to the given string and assigns it to the Severity field.
+// SetSeverity gets a reference to the given NullableString and assigns it to the Severity field.
 func (o *MachineIdentityV2Risk) SetSeverity(v string) {
-	o.Severity = &v
+	o.Severity.Set(&v)
+}
+// SetSeverityNil sets the value for Severity to be an explicit nil
+func (o *MachineIdentityV2Risk) SetSeverityNil() {
+	o.Severity.Set(nil)
+}
+
+// UnsetSeverity ensures that no value is present for Severity, not even an explicit nil
+func (o *MachineIdentityV2Risk) UnsetSeverity() {
+	o.Severity.Unset()
 }
 
 func (o MachineIdentityV2Risk) MarshalJSON() ([]byte, error) {
@@ -119,11 +139,11 @@ func (o MachineIdentityV2Risk) MarshalJSON() ([]byte, error) {
 
 func (o MachineIdentityV2Risk) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Score) {
-		toSerialize["score"] = o.Score
+	if o.Score.IsSet() {
+		toSerialize["score"] = o.Score.Get()
 	}
-	if !IsNil(o.Severity) {
-		toSerialize["severity"] = o.Severity
+	if o.Severity.IsSet() {
+		toSerialize["severity"] = o.Severity.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

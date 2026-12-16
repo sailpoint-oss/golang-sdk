@@ -31,13 +31,13 @@ type BusinessApplication struct {
 	Vendor NullableString `json:"vendor,omitempty"`
 	// Signatures used to automatically correlate machine identities to this Business Application. Modifying this field requires the custom Business Application feature to be enabled.
 	Signatures []BusinessApplicationSignature `json:"signatures,omitempty"`
-	Owner NullableBusinessApplicationOwner `json:"owner,omitempty"`
+	Owner NullableBaseReferenceDto `json:"owner,omitempty"`
 	// Additional (secondary) owners of the Business Application.
 	AdditionalOwners []BusinessApplicationAdditionalOwnersInner `json:"additionalOwners,omitempty"`
 	// Sanctioned status of the Business Application. Defaults to `UNKNOWN`.
 	SanctionedStatus *SanctionedStatus `json:"sanctionedStatus,omitempty"`
 	Origin *BusinessApplicationOrigin `json:"origin,omitempty"`
-	Source NullableBusinessApplicationSource `json:"source,omitempty"`
+	Source NullableBaseReferenceDto `json:"source,omitempty"`
 	// Time the Business Application was created.
 	Created *SailPointTime `json:"created,omitempty"`
 	// Time the Business Application was last modified.
@@ -238,9 +238,9 @@ func (o *BusinessApplication) SetSignatures(v []BusinessApplicationSignature) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BusinessApplication) GetOwner() BusinessApplicationOwner {
+func (o *BusinessApplication) GetOwner() BaseReferenceDto {
 	if o == nil || IsNil(o.Owner.Get()) {
-		var ret BusinessApplicationOwner
+		var ret BaseReferenceDto
 		return ret
 	}
 	return *o.Owner.Get()
@@ -249,7 +249,7 @@ func (o *BusinessApplication) GetOwner() BusinessApplicationOwner {
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BusinessApplication) GetOwnerOk() (*BusinessApplicationOwner, bool) {
+func (o *BusinessApplication) GetOwnerOk() (*BaseReferenceDto, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -265,8 +265,8 @@ func (o *BusinessApplication) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given NullableBusinessApplicationOwner and assigns it to the Owner field.
-func (o *BusinessApplication) SetOwner(v BusinessApplicationOwner) {
+// SetOwner gets a reference to the given NullableBaseReferenceDto and assigns it to the Owner field.
+func (o *BusinessApplication) SetOwner(v BaseReferenceDto) {
 	o.Owner.Set(&v)
 }
 // SetOwnerNil sets the value for Owner to be an explicit nil
@@ -377,9 +377,9 @@ func (o *BusinessApplication) SetOrigin(v BusinessApplicationOrigin) {
 }
 
 // GetSource returns the Source field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *BusinessApplication) GetSource() BusinessApplicationSource {
+func (o *BusinessApplication) GetSource() BaseReferenceDto {
 	if o == nil || IsNil(o.Source.Get()) {
-		var ret BusinessApplicationSource
+		var ret BaseReferenceDto
 		return ret
 	}
 	return *o.Source.Get()
@@ -388,7 +388,7 @@ func (o *BusinessApplication) GetSource() BusinessApplicationSource {
 // GetSourceOk returns a tuple with the Source field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *BusinessApplication) GetSourceOk() (*BusinessApplicationSource, bool) {
+func (o *BusinessApplication) GetSourceOk() (*BaseReferenceDto, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -404,8 +404,8 @@ func (o *BusinessApplication) HasSource() bool {
 	return false
 }
 
-// SetSource gets a reference to the given NullableBusinessApplicationSource and assigns it to the Source field.
-func (o *BusinessApplication) SetSource(v BusinessApplicationSource) {
+// SetSource gets a reference to the given NullableBaseReferenceDto and assigns it to the Source field.
+func (o *BusinessApplication) SetSource(v BaseReferenceDto) {
 	o.Source.Set(&v)
 }
 // SetSourceNil sets the value for Source to be an explicit nil

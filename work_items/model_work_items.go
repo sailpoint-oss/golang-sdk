@@ -48,7 +48,7 @@ type WorkItems struct {
 	Completed NullableTime `json:"completed,omitempty"`
 	// The number of items in the work item
 	NumItems NullableInt32 `json:"numItems,omitempty"`
-	Form *WorkItemsForm `json:"form,omitempty"`
+	Form NullableFormDetails `json:"form,omitempty"`
 	// An array of errors that ocurred during the work item
 	Errors []string `json:"errors,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -625,36 +625,46 @@ func (o *WorkItems) UnsetNumItems() {
 	o.NumItems.Unset()
 }
 
-// GetForm returns the Form field value if set, zero value otherwise.
-func (o *WorkItems) GetForm() WorkItemsForm {
-	if o == nil || IsNil(o.Form) {
-		var ret WorkItemsForm
+// GetForm returns the Form field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkItems) GetForm() FormDetails {
+	if o == nil || IsNil(o.Form.Get()) {
+		var ret FormDetails
 		return ret
 	}
-	return *o.Form
+	return *o.Form.Get()
 }
 
 // GetFormOk returns a tuple with the Form field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WorkItems) GetFormOk() (*WorkItemsForm, bool) {
-	if o == nil || IsNil(o.Form) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkItems) GetFormOk() (*FormDetails, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Form, true
+	return o.Form.Get(), o.Form.IsSet()
 }
 
 // HasForm returns a boolean if a field has been set.
 func (o *WorkItems) HasForm() bool {
-	if o != nil && !IsNil(o.Form) {
+	if o != nil && o.Form.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetForm gets a reference to the given WorkItemsForm and assigns it to the Form field.
-func (o *WorkItems) SetForm(v WorkItemsForm) {
-	o.Form = &v
+// SetForm gets a reference to the given NullableFormDetails and assigns it to the Form field.
+func (o *WorkItems) SetForm(v FormDetails) {
+	o.Form.Set(&v)
+}
+// SetFormNil sets the value for Form to be an explicit nil
+func (o *WorkItems) SetFormNil() {
+	o.Form.Set(nil)
+}
+
+// UnsetForm ensures that no value is present for Form, not even an explicit nil
+func (o *WorkItems) UnsetForm() {
+	o.Form.Unset()
 }
 
 // GetErrors returns the Errors field value if set, zero value otherwise.
@@ -744,8 +754,8 @@ func (o WorkItems) ToMap() (map[string]interface{}, error) {
 	if o.NumItems.IsSet() {
 		toSerialize["numItems"] = o.NumItems.Get()
 	}
-	if !IsNil(o.Form) {
-		toSerialize["form"] = o.Form
+	if o.Form.IsSet() {
+		toSerialize["form"] = o.Form.Get()
 	}
 	if !IsNil(o.Errors) {
 		toSerialize["errors"] = o.Errors

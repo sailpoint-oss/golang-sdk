@@ -15,8 +15,8 @@ tags: ['SDK', 'Software Development Kit', 'SpConfigRules', 'V1SpConfigRules']
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TakeFromTargetRules** | Pointer to [**[]SpConfigRule**](sp-config-rule) |  | [optional] 
-**DefaultRules** | Pointer to [**[]SpConfigRule**](sp-config-rule) |  | [optional] 
+**TakeFromTargetRules** | Pointer to [**[]SpConfigRule**](sp-config-rule) | Rules that take the value of a path from the target object instead of the source object. Null when the object type has no such rules. | [optional] 
+**DefaultRules** | Pointer to [**[]SpConfigRule**](sp-config-rule) | Rules that set a default value for a path in the object. Null when the object type has no default rules. | [optional] 
 **Editable** | Pointer to **bool** | Indicates whether the object can be edited. | [optional] [default to false]
 
 ## Methods
@@ -63,6 +63,16 @@ SetTakeFromTargetRules sets TakeFromTargetRules field to given value.
 
 HasTakeFromTargetRules returns a boolean if a field has been set.
 
+### SetTakeFromTargetRulesNil
+
+`func (o *SpConfigRules) SetTakeFromTargetRulesNil(b bool)`
+
+ SetTakeFromTargetRulesNil sets the value for TakeFromTargetRules to be an explicit nil
+
+### UnsetTakeFromTargetRules
+`func (o *SpConfigRules) UnsetTakeFromTargetRules()`
+
+UnsetTakeFromTargetRules ensures that no value is present for TakeFromTargetRules, not even an explicit nil
 ### GetDefaultRules
 
 `func (o *SpConfigRules) GetDefaultRules() []SpConfigRule`
@@ -88,6 +98,16 @@ SetDefaultRules sets DefaultRules field to given value.
 
 HasDefaultRules returns a boolean if a field has been set.
 
+### SetDefaultRulesNil
+
+`func (o *SpConfigRules) SetDefaultRulesNil(b bool)`
+
+ SetDefaultRulesNil sets the value for DefaultRules to be an explicit nil
+
+### UnsetDefaultRules
+`func (o *SpConfigRules) UnsetDefaultRules()`
+
+UnsetDefaultRules ensures that no value is present for DefaultRules, not even an explicit nil
 ### GetEditable
 
 `func (o *SpConfigRules) GetEditable() bool`

@@ -33,7 +33,7 @@ type InvocationStatus struct {
 	// Invocation created timestamp. ISO-8601 in UTC.
 	Created SailPointTime `json:"created"`
 	// Invocation completed timestamp; empty fields imply invocation is in-flight or not completed. ISO-8601 in UTC.
-	Completed *SailPointTime `json:"completed,omitempty"`
+	Completed NullableTime `json:"completed,omitempty"`
 	StartInvocationInput StartInvocationInput `json:"startInvocationInput"`
 	CompleteInvocationInput *CompleteInvocationInput `json:"completeInvocationInput,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -209,36 +209,46 @@ func (o *InvocationStatus) SetCreated(v SailPointTime) {
 	o.Created = v
 }
 
-// GetCompleted returns the Completed field value if set, zero value otherwise.
+// GetCompleted returns the Completed field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *InvocationStatus) GetCompleted() SailPointTime {
-	if o == nil || IsNil(o.Completed) {
+	if o == nil || IsNil(o.Completed.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Completed
+	return *o.Completed.Get()
 }
 
 // GetCompletedOk returns a tuple with the Completed field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *InvocationStatus) GetCompletedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Completed) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Completed, true
+	return o.Completed.Get(), o.Completed.IsSet()
 }
 
 // HasCompleted returns a boolean if a field has been set.
 func (o *InvocationStatus) HasCompleted() bool {
-	if o != nil && !IsNil(o.Completed) {
+	if o != nil && o.Completed.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCompleted gets a reference to the given SailPointTime and assigns it to the Completed field.
+// SetCompleted gets a reference to the given NullableTime and assigns it to the Completed field.
 func (o *InvocationStatus) SetCompleted(v SailPointTime) {
-	o.Completed = &v
+	o.Completed.Set(&v)
+}
+// SetCompletedNil sets the value for Completed to be an explicit nil
+func (o *InvocationStatus) SetCompletedNil() {
+	o.Completed.Set(nil)
+}
+
+// UnsetCompleted ensures that no value is present for Completed, not even an explicit nil
+func (o *InvocationStatus) UnsetCompleted() {
+	o.Completed.Unset()
 }
 
 // GetStartInvocationInput returns the StartInvocationInput field value
@@ -313,8 +323,8 @@ func (o InvocationStatus) ToMap() (map[string]interface{}, error) {
 	toSerialize["subscriptionId"] = o.SubscriptionId
 	toSerialize["type"] = o.Type
 	toSerialize["created"] = o.Created
-	if !IsNil(o.Completed) {
-		toSerialize["completed"] = o.Completed
+	if o.Completed.IsSet() {
+		toSerialize["completed"] = o.Completed.Get()
 	}
 	toSerialize["startInvocationInput"] = o.StartInvocationInput
 	if !IsNil(o.CompleteInvocationInput) {

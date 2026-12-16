@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **Type** | Pointer to **string** | SOD policy violation report result DTO type. | [optional] 
 **Id** | Pointer to **string** | SOD policy violation report result ID. | [optional] 
 **Name** | Pointer to **string** | Human-readable name of the SOD policy violation report result. | [optional] 
-**Status** | Pointer to **string** | Status of a SOD policy violation report. | [optional] 
+**Status** | Pointer to **string** | Status of the report. NOT_GENERATED means that the report has not been run yet for this campaign. | [optional] 
 **ReportType** | **ReportType** |  | 
 **LastRunAt** | Pointer to **SailPointTime** | The most recent date and time this report was run | [optional] [readonly] 
 

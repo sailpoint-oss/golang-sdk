@@ -215,8 +215,19 @@ paths:
               $ref: '#/components/schemas/TaggedObject'
         required: true
       responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaggedObject'
+          description: The object already had tags. The tags in the request were added
+            to them.
         "201":
-          description: Created.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaggedObject'
+          description: Created. The object had no tags before.
         "400":
           content:
             application/json:
@@ -506,6 +517,8 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          description: Not found. The object has no tags. The response has no body.
         "429":
           content:
             application/json:
@@ -771,9 +784,10 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/BulkTaggedObjectResponse'
+                  $ref: '#/components/schemas/TaggedObject'
                 type: array
-          description: Request succeeded.
+          description: "Request succeeded. The response holds one tagged object, with\
+            \ all of its tags, for each object reference in the request."
         "400":
           content:
             application/json:
@@ -1213,33 +1227,6 @@ components:
           type: string
       title: Bulk Add Tagged Object
       type: object
-    BulkTaggedObjectResponse:
-      example:
-        objectRefs:
-        - name: William Wilson
-          id: 2c91808568c529c60168cca6f90c1313
-          type: IDENTITY
-        - name: William Wilson
-          id: 2c91808568c529c60168cca6f90c1313
-          type: IDENTITY
-        tags:
-        - BU_FINANCE
-        - PCI
-      properties:
-        objectRefs:
-          items:
-            $ref: '#/components/schemas/TaggedObjectDto'
-          type: array
-        tags:
-          description: Label to be applied to an Object
-          example:
-          - BU_FINANCE
-          - PCI
-          items:
-            type: string
-          type: array
-      title: Bulk Tagged Object Response
-      type: object
     BulkRemoveTaggedObject:
       example:
         objectRefs:
@@ -1269,11 +1256,16 @@ components:
       type: object
     listTaggedObjectsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listTaggedObjectsV1_429_response:
       example:

@@ -41,7 +41,6 @@ type SourceApp struct {
 	// True if the app is visible in the request center
 	AppCenterEnabled *bool `json:"appCenterEnabled,omitempty"`
 	AccountSource NullableSourceAppAccountSource `json:"accountSource,omitempty"`
-	// The owner of source app
 	Owner NullableBaseReferenceDto `json:"owner,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

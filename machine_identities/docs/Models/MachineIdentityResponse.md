@@ -25,12 +25,16 @@ Name | Type | Description | Notes
 **Subtype** | **string** | The subtype value associated to the machine identity | 
 **Owners** | Pointer to [**NullableMachineIdentityDtoOwners**](machine-identity-dto-owners) |  | [optional] 
 **SourceId** | Pointer to **string** | The source id associated to the machine identity | [optional] 
-**Uuid** | Pointer to **string** | The UUID associated to the machine identity directly aggregated from a source | [optional] 
+**Uuid** | Pointer to **NullableString** | The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually. | [optional] 
 **ManuallyEdited** | Pointer to **bool** | Indicates if the machine identity has been manually edited | [optional] [default to false]
 **ManuallyCreated** | Pointer to **bool** | Indicates if the machine identity has been manually created | [optional] [default to false]
 **Source** | Pointer to **map[string]interface{}** | The source of the machine identity | [optional] 
-**DatasetId** | Pointer to **string** | The dataset id associated to the source in which the identity was retrieved from | [optional] 
+**DatasetId** | Pointer to **NullableString** | The dataset id associated to the source in which the identity was retrieved from. Null for machine identities that were created manually. | [optional] 
 **UserEntitlements** | Pointer to [**[]MachineIdentityResponseUserEntitlements**](machine-identity-response-user-entitlements) | The user entitlements associated to the machine identity | [optional] 
+**ExistsOnSource** | Pointer to **NullableString** | Indicates whether the machine identity still exists on its source. Manually created machine identities return `FALSE`. | [optional] [readonly] 
+**BusinessApplicationRefs** | Pointer to [**[]BusinessApplicationRef**](business-application-ref) | Business Application references associated with this machine identity. Available when Business Applications is enabled for the tenant; null when it is not enabled. On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation. | [optional] 
+**EffectiveSanctionedStatus** | Pointer to **NullableSanctionedStatus** | Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present. Available when Business Applications is enabled for the tenant; null when it is not enabled. | [optional] [readonly] 
+**PrivilegeLevel** | Pointer to **NullableString** | Privilege level of the machine identity. Null when no privilege level is known. | [optional] [readonly] 
 
 ## Methods
 
@@ -331,6 +335,16 @@ SetUuid sets Uuid field to given value.
 
 HasUuid returns a boolean if a field has been set.
 
+### SetUuidNil
+
+`func (o *MachineIdentityResponse) SetUuidNil(b bool)`
+
+ SetUuidNil sets the value for Uuid to be an explicit nil
+
+### UnsetUuid
+`func (o *MachineIdentityResponse) UnsetUuid()`
+
+UnsetUuid ensures that no value is present for Uuid, not even an explicit nil
 ### GetManuallyEdited
 
 `func (o *MachineIdentityResponse) GetManuallyEdited() bool`
@@ -431,6 +445,16 @@ SetDatasetId sets DatasetId field to given value.
 
 HasDatasetId returns a boolean if a field has been set.
 
+### SetDatasetIdNil
+
+`func (o *MachineIdentityResponse) SetDatasetIdNil(b bool)`
+
+ SetDatasetIdNil sets the value for DatasetId to be an explicit nil
+
+### UnsetDatasetId
+`func (o *MachineIdentityResponse) UnsetDatasetId()`
+
+UnsetDatasetId ensures that no value is present for DatasetId, not even an explicit nil
 ### GetUserEntitlements
 
 `func (o *MachineIdentityResponse) GetUserEntitlements() []MachineIdentityResponseUserEntitlements`
@@ -456,4 +480,144 @@ SetUserEntitlements sets UserEntitlements field to given value.
 
 HasUserEntitlements returns a boolean if a field has been set.
 
+### GetExistsOnSource
+
+`func (o *MachineIdentityResponse) GetExistsOnSource() string`
+
+GetExistsOnSource returns the ExistsOnSource field if non-nil, zero value otherwise.
+
+### GetExistsOnSourceOk
+
+`func (o *MachineIdentityResponse) GetExistsOnSourceOk() (*string, bool)`
+
+GetExistsOnSourceOk returns a tuple with the ExistsOnSource field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExistsOnSource
+
+`func (o *MachineIdentityResponse) SetExistsOnSource(v string)`
+
+SetExistsOnSource sets ExistsOnSource field to given value.
+
+### HasExistsOnSource
+
+`func (o *MachineIdentityResponse) HasExistsOnSource() bool`
+
+HasExistsOnSource returns a boolean if a field has been set.
+
+### SetExistsOnSourceNil
+
+`func (o *MachineIdentityResponse) SetExistsOnSourceNil(b bool)`
+
+ SetExistsOnSourceNil sets the value for ExistsOnSource to be an explicit nil
+
+### UnsetExistsOnSource
+`func (o *MachineIdentityResponse) UnsetExistsOnSource()`
+
+UnsetExistsOnSource ensures that no value is present for ExistsOnSource, not even an explicit nil
+### GetBusinessApplicationRefs
+
+`func (o *MachineIdentityResponse) GetBusinessApplicationRefs() []BusinessApplicationRef`
+
+GetBusinessApplicationRefs returns the BusinessApplicationRefs field if non-nil, zero value otherwise.
+
+### GetBusinessApplicationRefsOk
+
+`func (o *MachineIdentityResponse) GetBusinessApplicationRefsOk() (*[]BusinessApplicationRef, bool)`
+
+GetBusinessApplicationRefsOk returns a tuple with the BusinessApplicationRefs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetBusinessApplicationRefs
+
+`func (o *MachineIdentityResponse) SetBusinessApplicationRefs(v []BusinessApplicationRef)`
+
+SetBusinessApplicationRefs sets BusinessApplicationRefs field to given value.
+
+### HasBusinessApplicationRefs
+
+`func (o *MachineIdentityResponse) HasBusinessApplicationRefs() bool`
+
+HasBusinessApplicationRefs returns a boolean if a field has been set.
+
+### SetBusinessApplicationRefsNil
+
+`func (o *MachineIdentityResponse) SetBusinessApplicationRefsNil(b bool)`
+
+ SetBusinessApplicationRefsNil sets the value for BusinessApplicationRefs to be an explicit nil
+
+### UnsetBusinessApplicationRefs
+`func (o *MachineIdentityResponse) UnsetBusinessApplicationRefs()`
+
+UnsetBusinessApplicationRefs ensures that no value is present for BusinessApplicationRefs, not even an explicit nil
+### GetEffectiveSanctionedStatus
+
+`func (o *MachineIdentityResponse) GetEffectiveSanctionedStatus() SanctionedStatus`
+
+GetEffectiveSanctionedStatus returns the EffectiveSanctionedStatus field if non-nil, zero value otherwise.
+
+### GetEffectiveSanctionedStatusOk
+
+`func (o *MachineIdentityResponse) GetEffectiveSanctionedStatusOk() (*SanctionedStatus, bool)`
+
+GetEffectiveSanctionedStatusOk returns a tuple with the EffectiveSanctionedStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEffectiveSanctionedStatus
+
+`func (o *MachineIdentityResponse) SetEffectiveSanctionedStatus(v SanctionedStatus)`
+
+SetEffectiveSanctionedStatus sets EffectiveSanctionedStatus field to given value.
+
+### HasEffectiveSanctionedStatus
+
+`func (o *MachineIdentityResponse) HasEffectiveSanctionedStatus() bool`
+
+HasEffectiveSanctionedStatus returns a boolean if a field has been set.
+
+### SetEffectiveSanctionedStatusNil
+
+`func (o *MachineIdentityResponse) SetEffectiveSanctionedStatusNil(b bool)`
+
+ SetEffectiveSanctionedStatusNil sets the value for EffectiveSanctionedStatus to be an explicit nil
+
+### UnsetEffectiveSanctionedStatus
+`func (o *MachineIdentityResponse) UnsetEffectiveSanctionedStatus()`
+
+UnsetEffectiveSanctionedStatus ensures that no value is present for EffectiveSanctionedStatus, not even an explicit nil
+### GetPrivilegeLevel
+
+`func (o *MachineIdentityResponse) GetPrivilegeLevel() string`
+
+GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
+
+### GetPrivilegeLevelOk
+
+`func (o *MachineIdentityResponse) GetPrivilegeLevelOk() (*string, bool)`
+
+GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeLevel
+
+`func (o *MachineIdentityResponse) SetPrivilegeLevel(v string)`
+
+SetPrivilegeLevel sets PrivilegeLevel field to given value.
+
+### HasPrivilegeLevel
+
+`func (o *MachineIdentityResponse) HasPrivilegeLevel() bool`
+
+HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *MachineIdentityResponse) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *MachineIdentityResponse) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 

@@ -20,15 +20,15 @@ Name | Type | Description | Notes
 **Type** | **TriggerType** |  | 
 **Description** | Pointer to **string** | Trigger Description. | [optional] 
 **InputSchema** | **string** | The JSON schema of the payload that will be sent by the trigger to the subscribed service. | 
-**ExampleInput** | [**TriggerExampleInput**](trigger-example-input) |  | 
+**ExampleInput** | **map[string]interface{}** | An example of the JSON payload that will be sent by the trigger to the subscribed service. The shape of the payload depends on the trigger; it matches the trigger's `inputSchema`. The per-trigger payloads are documented in the webhooks section of this API (for example, `accessrequestdynamicapprover.yaml`, `identitycreated.yaml`). | 
 **OutputSchema** | Pointer to **NullableString** | The JSON schema of the response that will be sent by the subscribed service to the trigger in response to an event.  This only applies to a trigger type of `REQUEST_RESPONSE`. | [optional] 
-**ExampleOutput** | Pointer to [**NullableTriggerExampleOutput**](trigger-example-output) |  | [optional] 
+**ExampleOutput** | Pointer to **map[string]interface{}** | An example of the JSON payload that will be sent by the subscribed service to the trigger in response to an event. This only applies to a trigger type of `REQUEST_RESPONSE`; it is null for `FIRE_AND_FORGET` triggers. | [optional] 
 
 ## Methods
 
 ### NewTrigger
 
-`func NewTrigger(id string, name string, type_ TriggerType, inputSchema string, exampleInput TriggerExampleInput, ) *Trigger`
+`func NewTrigger(id string, name string, type_ TriggerType, inputSchema string, exampleInput map[string]interface{}, ) *Trigger`
 
 NewTrigger instantiates a new Trigger object
 This constructor will assign default values to properties that have it defined,
@@ -150,20 +150,20 @@ SetInputSchema sets InputSchema field to given value.
 
 ### GetExampleInput
 
-`func (o *Trigger) GetExampleInput() TriggerExampleInput`
+`func (o *Trigger) GetExampleInput() map[string]interface{}`
 
 GetExampleInput returns the ExampleInput field if non-nil, zero value otherwise.
 
 ### GetExampleInputOk
 
-`func (o *Trigger) GetExampleInputOk() (*TriggerExampleInput, bool)`
+`func (o *Trigger) GetExampleInputOk() (*map[string]interface{}, bool)`
 
 GetExampleInputOk returns a tuple with the ExampleInput field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExampleInput
 
-`func (o *Trigger) SetExampleInput(v TriggerExampleInput)`
+`func (o *Trigger) SetExampleInput(v map[string]interface{})`
 
 SetExampleInput sets ExampleInput field to given value.
 
@@ -205,20 +205,20 @@ HasOutputSchema returns a boolean if a field has been set.
 UnsetOutputSchema ensures that no value is present for OutputSchema, not even an explicit nil
 ### GetExampleOutput
 
-`func (o *Trigger) GetExampleOutput() TriggerExampleOutput`
+`func (o *Trigger) GetExampleOutput() map[string]interface{}`
 
 GetExampleOutput returns the ExampleOutput field if non-nil, zero value otherwise.
 
 ### GetExampleOutputOk
 
-`func (o *Trigger) GetExampleOutputOk() (*TriggerExampleOutput, bool)`
+`func (o *Trigger) GetExampleOutputOk() (*map[string]interface{}, bool)`
 
 GetExampleOutputOk returns a tuple with the ExampleOutput field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetExampleOutput
 
-`func (o *Trigger) SetExampleOutput(v TriggerExampleOutput)`
+`func (o *Trigger) SetExampleOutput(v map[string]interface{})`
 
 SetExampleOutput sets ExampleOutput field to given value.
 

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The unique identifier of the processed recommendation record. | [optional] 
 **Status** | Pointer to **string** | The outcome of the approval for this item. | [optional] 
-**FailedReason** | Pointer to **NullableString** | The reason for failure if status is FAILURE; null on success. | [optional] 
+**FailedReason** | Pointer to **NullableString** | The reason for failure if status is FAILED; null on success. | [optional] 
 
 ## Methods
 

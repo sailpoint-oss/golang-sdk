@@ -101,8 +101,13 @@ Class | Method | HTTP request | Description
  - [ParameterStorageJsonPatch](docs/ParameterStorageJsonPatch.md)
  - [ParameterStorageNewParameter](docs/ParameterStorageNewParameter.md)
  - [ParameterStorageParameter](docs/ParameterStorageParameter.md)
+ - [ParameterStorageParameterOwner](docs/ParameterStorageParameterOwner.md)
  - [ParameterStorageReference](docs/ParameterStorageReference.md)
  - [ParameterStorageUpdateParameter](docs/ParameterStorageUpdateParameter.md)
+ - [Parameterstoragefieldspecification](docs/Parameterstoragefieldspecification.md)
+ - [ParameterstoragefieldspecificationOptionsInner](docs/ParameterstoragefieldspecificationOptionsInner.md)
+ - [Parameterstoragetypegroup](docs/Parameterstoragetypegroup.md)
+ - [Parameterstoragetypespecification](docs/Parameterstoragetypespecification.md)
 
 
 ## Documentation For Authorization

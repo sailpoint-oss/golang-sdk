@@ -55,6 +55,17 @@ paths:
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listIdentitiesV1
+      - description: Use `full` to also get `capabilityDetails` in the response. This
+          works only when the feature is enabled for the tenant. Other values are
+          ignored.
+        example: full
+        explode: true
+        in: query
+        name: detailLevel
+        required: false
+        schema:
+          type: string
+        style: form
       responses:
         "200":
           content:
@@ -347,11 +358,21 @@ components:
         profile: 2c91808458ae7a4f0158b1bbf8af0756
         lastPasswordChangeDate: 2021-03-08T22:37:33.901Z
         currentLoginTimestamp: 1656327185832
+        enabled: true
         personalEmail: william.smith@example.com
         lastname: Smith
         lastLoginTimestamp: 1656327185832
         uid: will.smith
         phone: "5555555555"
+        capabilityDetails:
+        - name: Admin
+          legacyId: ORG_ADMIN
+          description: Full access to all of Identity Security Cloud.
+          id: ORG_ADMIN
+        - name: Admin
+          legacyId: ORG_ADMIN
+          description: Full access to all of Identity Security Cloud.
+          id: ORG_ADMIN
         identificationNumber: 19-5588452
         alias: will.smith
         workPhone: "5555555555"
@@ -472,6 +493,25 @@ components:
             type: string
           nullable: true
           type: array
+        capabilityDetails:
+          description: "Details of the auth user's capabilities, sorted by capability\
+            \ ID. The API returns this list only when the request has the query parameter\
+            \ `detailLevel=full` and the feature is enabled for the tenant. Otherwise\
+            \ it is null."
+          items:
+            $ref: '#/components/schemas/AuthUser_capabilityDetails_inner'
+          nullable: true
+          type: array
+          x-sailpoint-lint-ignore:
+            schema-arrays-must-not-be-nullable: The API returns null for capabilityDetails
+              unless the request asks for detailLevel=full. An empty array is not
+              what the API returns.
+          example: null
+        enabled:
+          default: false
+          description: Indicates whether the auth user is enabled.
+          example: true
+          type: boolean
       title: Auth User
       type: object
     LocaleOrigin:
@@ -583,11 +623,16 @@ components:
       type: object
     getAuthUserV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getAuthUserV1_429_response:
       example:
@@ -596,6 +641,33 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
+      type: object
+    AuthUser_capabilityDetails_inner:
+      example:
+        name: Admin
+        legacyId: ORG_ADMIN
+        description: Full access to all of Identity Security Cloud.
+        id: ORG_ADMIN
+      properties:
+        id:
+          description: ID of the capability.
+          example: ORG_ADMIN
+          type: string
+        legacyId:
+          description: Legacy ID of the capability. Same as `id` when the capability
+            has no legacy ID.
+          example: ORG_ADMIN
+          type: string
+        name:
+          description: "Display name of the capability, translated when a translation\
+            \ exists."
+          example: Admin
+          type: string
+        description:
+          description: Description of the capability.
+          example: Full access to all of Identity Security Cloud.
+          nullable: true
+          type: string
       type: object
     array_inner:
       anyOf:
@@ -610,6 +682,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

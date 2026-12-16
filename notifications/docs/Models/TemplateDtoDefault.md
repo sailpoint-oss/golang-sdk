@@ -28,6 +28,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **NullableString** | The description of the default template | [optional] 
 **SlackTemplate** | Pointer to [**NullableTemplateSlack**](template-slack) |  | [optional] 
 **TeamsTemplate** | Pointer to [**NullableTemplateTeams**](template-teams) |  | [optional] 
+**InboxTemplate** | Pointer to **map[string]interface{}** | The in-app inbox version of the template, for the INBOX medium. It is null for templates that have no inbox version. | [optional] 
 
 ## Methods
 
@@ -453,4 +454,39 @@ HasTeamsTemplate returns a boolean if a field has been set.
 `func (o *TemplateDtoDefault) UnsetTeamsTemplate()`
 
 UnsetTeamsTemplate ensures that no value is present for TeamsTemplate, not even an explicit nil
+### GetInboxTemplate
+
+`func (o *TemplateDtoDefault) GetInboxTemplate() map[string]interface{}`
+
+GetInboxTemplate returns the InboxTemplate field if non-nil, zero value otherwise.
+
+### GetInboxTemplateOk
+
+`func (o *TemplateDtoDefault) GetInboxTemplateOk() (*map[string]interface{}, bool)`
+
+GetInboxTemplateOk returns a tuple with the InboxTemplate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetInboxTemplate
+
+`func (o *TemplateDtoDefault) SetInboxTemplate(v map[string]interface{})`
+
+SetInboxTemplate sets InboxTemplate field to given value.
+
+### HasInboxTemplate
+
+`func (o *TemplateDtoDefault) HasInboxTemplate() bool`
+
+HasInboxTemplate returns a boolean if a field has been set.
+
+### SetInboxTemplateNil
+
+`func (o *TemplateDtoDefault) SetInboxTemplateNil(b bool)`
+
+ SetInboxTemplateNil sets the value for InboxTemplate to be an explicit nil
+
+### UnsetInboxTemplate
+`func (o *TemplateDtoDefault) UnsetInboxTemplate()`
+
+UnsetInboxTemplate ensures that no value is present for InboxTemplate, not even an explicit nil
 

@@ -58,7 +58,7 @@ Method | HTTP request | Description
 [**delete-non-employee-source-schema-attributes-v1**](#delete-non-employee-source-schema-attributes-v1) | **Delete** `/non-employee-sources/v1/{sourceId}/schema-attributes` | Delete all custom schema attributes for non-employee source
 [**delete-non-employee-source-v1**](#delete-non-employee-source-v1) | **Delete** `/non-employee-sources/v1/{sourceId}` | Delete non-employee source
 [**export-non-employee-records-v1**](#export-non-employee-records-v1) | **Get** `/non-employee-sources/v1/{id}/non-employees/download` | Exports non-employee records to csv
-[**export-non-employee-source-schema-template-v1**](#export-non-employee-source-schema-template-v1) | **Get** `/non-employee-sources/v1/{id}/schema-attributes-template/download` | Exports source schema template
+[**export-non-employee-source-schema-template-v1**](#export-non-employee-source-schema-template-v1) | **Get** `/non-employee-sources/v1/{id}/schema-attribute-template/download` | Exports source schema template
 [**get-non-employee-approval-summary-v1**](#get-non-employee-approval-summary-v1) | **Get** `/non-employee-approvals/v1/summary/{requested-for}` | Get summary of non-employee approval requests
 [**get-non-employee-approval-v1**](#get-non-employee-approval-v1) | **Get** `/non-employee-approvals/v1/{id}` | Get a non-employee approval item detail
 [**get-non-employee-bulk-upload-status-v1**](#get-non-employee-bulk-upload-status-v1) | **Get** `/non-employee-sources/v1/{id}/non-employee-bulk-upload/status` | Obtain the status of bulk upload on the source

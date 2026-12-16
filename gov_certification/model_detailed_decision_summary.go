@@ -21,7 +21,7 @@ var _ MappedNullable = &DetailedDecisionSummary{}
 type DetailedDecisionSummary struct {
 	EntitlementDecisions *DecisionStatistics `json:"entitlementDecisions,omitempty"`
 	AccessProfileDecisions *DecisionStatistics `json:"accessProfileDecisions,omitempty"`
-	RoleDecisions *DecisionStatistics `json:"roleDecisions,omitempty"`
+	RoleDecisions NullableDecisionStatistics `json:"roleDecisions,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -108,36 +108,46 @@ func (o *DetailedDecisionSummary) SetAccessProfileDecisions(v DecisionStatistics
 	o.AccessProfileDecisions = &v
 }
 
-// GetRoleDecisions returns the RoleDecisions field value if set, zero value otherwise.
+// GetRoleDecisions returns the RoleDecisions field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *DetailedDecisionSummary) GetRoleDecisions() DecisionStatistics {
-	if o == nil || IsNil(o.RoleDecisions) {
+	if o == nil || IsNil(o.RoleDecisions.Get()) {
 		var ret DecisionStatistics
 		return ret
 	}
-	return *o.RoleDecisions
+	return *o.RoleDecisions.Get()
 }
 
 // GetRoleDecisionsOk returns a tuple with the RoleDecisions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *DetailedDecisionSummary) GetRoleDecisionsOk() (*DecisionStatistics, bool) {
-	if o == nil || IsNil(o.RoleDecisions) {
+	if o == nil {
 		return nil, false
 	}
-	return o.RoleDecisions, true
+	return o.RoleDecisions.Get(), o.RoleDecisions.IsSet()
 }
 
 // HasRoleDecisions returns a boolean if a field has been set.
 func (o *DetailedDecisionSummary) HasRoleDecisions() bool {
-	if o != nil && !IsNil(o.RoleDecisions) {
+	if o != nil && o.RoleDecisions.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRoleDecisions gets a reference to the given DecisionStatistics and assigns it to the RoleDecisions field.
+// SetRoleDecisions gets a reference to the given NullableDecisionStatistics and assigns it to the RoleDecisions field.
 func (o *DetailedDecisionSummary) SetRoleDecisions(v DecisionStatistics) {
-	o.RoleDecisions = &v
+	o.RoleDecisions.Set(&v)
+}
+// SetRoleDecisionsNil sets the value for RoleDecisions to be an explicit nil
+func (o *DetailedDecisionSummary) SetRoleDecisionsNil() {
+	o.RoleDecisions.Set(nil)
+}
+
+// UnsetRoleDecisions ensures that no value is present for RoleDecisions, not even an explicit nil
+func (o *DetailedDecisionSummary) UnsetRoleDecisions() {
+	o.RoleDecisions.Unset()
 }
 
 func (o DetailedDecisionSummary) MarshalJSON() ([]byte, error) {
@@ -156,8 +166,8 @@ func (o DetailedDecisionSummary) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AccessProfileDecisions) {
 		toSerialize["accessProfileDecisions"] = o.AccessProfileDecisions
 	}
-	if !IsNil(o.RoleDecisions) {
-		toSerialize["roleDecisions"] = o.RoleDecisions
+	if o.RoleDecisions.IsSet() {
+		toSerialize["roleDecisions"] = o.RoleDecisions.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

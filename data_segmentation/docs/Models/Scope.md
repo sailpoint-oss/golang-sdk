@@ -17,8 +17,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Scope** | Pointer to **ScopeType** |  | [optional] 
 **Visibility** | Pointer to **ScopeVisibilityType** |  | [optional] 
-**ScopeFilter** | Pointer to [**VisibilityCriteria**](visibility-criteria) |  | [optional] 
-**ScopeSelection** | Pointer to [**[]Ref**](ref) | List of Identities that are assigned to the segment | [optional] 
+**ScopeFilter** | Pointer to [**NullableVisibilityCriteria**](visibility-criteria) | The filter that selects the objects of the scope. `null` when the visibility is not `FILTER`. | [optional] 
+**ScopeSelection** | Pointer to [**[]Ref**](ref) | The objects selected for the scope. `null` when the visibility is not `SELECTION`. | [optional] 
 
 ## Methods
 
@@ -114,6 +114,16 @@ SetScopeFilter sets ScopeFilter field to given value.
 
 HasScopeFilter returns a boolean if a field has been set.
 
+### SetScopeFilterNil
+
+`func (o *Scope) SetScopeFilterNil(b bool)`
+
+ SetScopeFilterNil sets the value for ScopeFilter to be an explicit nil
+
+### UnsetScopeFilter
+`func (o *Scope) UnsetScopeFilter()`
+
+UnsetScopeFilter ensures that no value is present for ScopeFilter, not even an explicit nil
 ### GetScopeSelection
 
 `func (o *Scope) GetScopeSelection() []Ref`
@@ -139,4 +149,14 @@ SetScopeSelection sets ScopeSelection field to given value.
 
 HasScopeSelection returns a boolean if a field has been set.
 
+### SetScopeSelectionNil
+
+`func (o *Scope) SetScopeSelectionNil(b bool)`
+
+ SetScopeSelectionNil sets the value for ScopeSelection to be an explicit nil
+
+### UnsetScopeSelection
+`func (o *Scope) UnsetScopeSelection()`
+
+UnsetScopeSelection ensures that no value is present for ScopeSelection, not even an explicit nil
 

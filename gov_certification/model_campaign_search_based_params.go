@@ -22,7 +22,7 @@ type CampaignSearchBasedParams struct {
 	// If the campaign type is `Identity`, then the searchType must be set.
 	SearchType *string `json:"searchType,omitempty"`
 	// The scope for the campaign. If the searchType is `Identity`, then one of `query` or `identityIds` must be set.
-	Query *string `json:"query,omitempty"`
+	Query NullableString `json:"query,omitempty"`
 	// A direct list of identities to include in this campaign. If the searchType is `Identity`, then one of `query` or `identityIds` must be set.
 	IdentityIds []string `json:"identityIds,omitempty"`
 	// Further reduces the scope of the campaign by excluding identities (from `query` or `identityIds`) that do not have this access.
@@ -81,36 +81,46 @@ func (o *CampaignSearchBasedParams) SetSearchType(v string) {
 	o.SearchType = &v
 }
 
-// GetQuery returns the Query field value if set, zero value otherwise.
+// GetQuery returns the Query field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignSearchBasedParams) GetQuery() string {
-	if o == nil || IsNil(o.Query) {
+	if o == nil || IsNil(o.Query.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Query
+	return *o.Query.Get()
 }
 
 // GetQueryOk returns a tuple with the Query field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignSearchBasedParams) GetQueryOk() (*string, bool) {
-	if o == nil || IsNil(o.Query) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Query, true
+	return o.Query.Get(), o.Query.IsSet()
 }
 
 // HasQuery returns a boolean if a field has been set.
 func (o *CampaignSearchBasedParams) HasQuery() bool {
-	if o != nil && !IsNil(o.Query) {
+	if o != nil && o.Query.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetQuery gets a reference to the given string and assigns it to the Query field.
+// SetQuery gets a reference to the given NullableString and assigns it to the Query field.
 func (o *CampaignSearchBasedParams) SetQuery(v string) {
-	o.Query = &v
+	o.Query.Set(&v)
+}
+// SetQueryNil sets the value for Query to be an explicit nil
+func (o *CampaignSearchBasedParams) SetQueryNil() {
+	o.Query.Set(nil)
+}
+
+// UnsetQuery ensures that no value is present for Query, not even an explicit nil
+func (o *CampaignSearchBasedParams) UnsetQuery() {
+	o.Query.Unset()
 }
 
 // GetIdentityIds returns the IdentityIds field value if set, zero value otherwise.
@@ -190,8 +200,8 @@ func (o CampaignSearchBasedParams) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SearchType) {
 		toSerialize["searchType"] = o.SearchType
 	}
-	if !IsNil(o.Query) {
-		toSerialize["query"] = o.Query
+	if o.Query.IsSet() {
+		toSerialize["query"] = o.Query.Get()
 	}
 	if !IsNil(o.IdentityIds) {
 		toSerialize["identityIds"] = o.IdentityIds

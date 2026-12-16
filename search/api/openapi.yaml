@@ -185,6 +185,9 @@ paths:
                 filter-terms:
                   $ref: '#/components/examples/filterterms'
               schema:
+                description: "Matching documents. For a `TYPEAHEAD` query, the list\
+                  \ contains the matching values of the requested field as strings\
+                  \ instead of documents."
                 items:
                   $ref: '#/components/schemas/SearchDocuments'
                 type: array
@@ -590,7 +593,7 @@ paths:
                 workflowSummary:
                   $ref: '#/components/examples/workflowsummary'
               schema:
-                $ref: '#/components/schemas/SearchDocument'
+                $ref: '#/components/schemas/SearchDocuments'
           description: The requested document.
         "400":
           content:
@@ -2784,8 +2787,7 @@ components:
         aggregations:
           nested:
             name: Access
-            field: access
-            type: TERMS
+            type: access
           bucket:
             name: Access Source Name
             type: TERMS
@@ -2813,8 +2815,7 @@ components:
         aggregations:
           nested:
             name: Access
-            field: access
-            type: TERMS
+            type: access
           filter:
             name: Entitlements
             field: access.type
@@ -3646,7 +3647,10 @@ components:
       example:
         query: name:a*
         timeZone: America/Chicago
-        fields: "[\"firstName,lastName,email\"]"
+        fields:
+        - firstName
+        - lastName
+        - email
         innerHit:
           query: source.name:\"Active Directory\"
           type: access
@@ -3668,8 +3672,13 @@ components:
             \ but you couldn't use \"firstName\" with a search on \"access profiles\"\
             .  Refer to the response schema for the respective lists of available\
             \ fields. "
-          example: "[\"firstName,lastName,email\"]"
-          type: string
+          example:
+          - firstName
+          - lastName
+          - email
+          items:
+            type: string
+          type: array
         timeZone:
           description: The time zone to be applied to any range query related to dates.
           example: America/Chicago
@@ -4164,7 +4173,10 @@ components:
         query:
           query: name:a*
           timeZone: America/Chicago
-          fields: "[\"firstName,lastName,email\"]"
+          fields:
+          - firstName
+          - lastName
+          - email
           innerHit:
             query: source.name:\"Active Directory\"
             type: access
@@ -4506,15 +4518,18 @@ components:
         ,\"Tokyo,20\",\"Taipei,16\",\"London,64\",\"Austin,109\",\"Sao Paulo,24\"\
         ,\"San Jose,27\"]"
       type: string
-    SearchDocument:
-      type: object
     searchPostV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     searchPostV1_429_response:
       example:

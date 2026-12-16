@@ -180,10 +180,10 @@ func (a *TenantContextAPIService) GetTenantContextV1Execute(r ApiGetTenantContex
 type ApiPatchTenantContextV1Request struct {
 	ctx context.Context
 	ApiService *TenantContextAPIService
-	jsonPatchOperation *JsonPatchOperation
+	jsonPatchOperation *[]JsonPatchOperation
 }
 
-func (r ApiPatchTenantContextV1Request) JsonPatchOperation(jsonPatchOperation JsonPatchOperation) ApiPatchTenantContextV1Request {
+func (r ApiPatchTenantContextV1Request) JsonPatchOperation(jsonPatchOperation []JsonPatchOperation) ApiPatchTenantContextV1Request {
 	r.jsonPatchOperation = &jsonPatchOperation
 	return r
 }

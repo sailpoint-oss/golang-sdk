@@ -21,13 +21,14 @@ Name | Type | Description | Notes
 **Modified** | Pointer to **SailPointTime** | The date and time the Service Desk integration was last modified | [optional] 
 **Description** | **string** | Service Desk integration's description. | 
 **Type** | **string** | Service Desk integration types:  - ServiceNowSDIM - ServiceNow  | [default to "ServiceNowSDIM"]
-**OwnerRef** | Pointer to [**OwnerDto**](owner-dto) |  | [optional] 
+**OwnerRef** | Pointer to [**NullableOwnerDto**](owner-dto) | Owner of the Service Desk integration. This is null when the integration has no owner. | [optional] 
 **ClusterRef** | Pointer to [**SourceClusterDto**](source-cluster-dto) |  | [optional] 
 **Cluster** | Pointer to **NullableString** | Deprecated. Use clusterRef instead. Cluster ID for the Service Desk integration. | [optional] 
 **ManagedSources** | Pointer to **[]string** | Deprecated. Use provisioningConfig.managedResourceRefs instead. Source IDs for the Service Desk integration. | [optional] 
 **ProvisioningConfig** | Pointer to [**ProvisioningConfig**](provisioning-config) |  | [optional] 
 **Attributes** | **map[string]interface{}** | Service Desk integration's attributes. Validation constraints enforced by the implementation. | 
 **BeforeProvisioningRule** | Pointer to [**BeforeProvisioningRuleDto**](before-provisioning-rule-dto) |  | [optional] 
+**CredentialProviderEnabled** | Pointer to **bool** | Indicates whether a credential provider is used for this Service Desk integration. | [optional] [default to false]
 
 ## Methods
 
@@ -218,6 +219,16 @@ SetOwnerRef sets OwnerRef field to given value.
 
 HasOwnerRef returns a boolean if a field has been set.
 
+### SetOwnerRefNil
+
+`func (o *ServiceDeskIntegrationDto) SetOwnerRefNil(b bool)`
+
+ SetOwnerRefNil sets the value for OwnerRef to be an explicit nil
+
+### UnsetOwnerRef
+`func (o *ServiceDeskIntegrationDto) UnsetOwnerRef()`
+
+UnsetOwnerRef ensures that no value is present for OwnerRef, not even an explicit nil
 ### GetClusterRef
 
 `func (o *ServiceDeskIntegrationDto) GetClusterRef() SourceClusterDto`
@@ -372,5 +383,30 @@ SetBeforeProvisioningRule sets BeforeProvisioningRule field to given value.
 `func (o *ServiceDeskIntegrationDto) HasBeforeProvisioningRule() bool`
 
 HasBeforeProvisioningRule returns a boolean if a field has been set.
+
+### GetCredentialProviderEnabled
+
+`func (o *ServiceDeskIntegrationDto) GetCredentialProviderEnabled() bool`
+
+GetCredentialProviderEnabled returns the CredentialProviderEnabled field if non-nil, zero value otherwise.
+
+### GetCredentialProviderEnabledOk
+
+`func (o *ServiceDeskIntegrationDto) GetCredentialProviderEnabledOk() (*bool, bool)`
+
+GetCredentialProviderEnabledOk returns a tuple with the CredentialProviderEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCredentialProviderEnabled
+
+`func (o *ServiceDeskIntegrationDto) SetCredentialProviderEnabled(v bool)`
+
+SetCredentialProviderEnabled sets CredentialProviderEnabled field to given value.
+
+### HasCredentialProviderEnabled
+
+`func (o *ServiceDeskIntegrationDto) HasCredentialProviderEnabled() bool`
+
+HasCredentialProviderEnabled returns a boolean if a field has been set.
 
 

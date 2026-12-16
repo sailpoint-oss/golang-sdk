@@ -62,7 +62,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -102,14 +102,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.SearchAttributeConfigurationAPI.CreateSearchAttributeConfigV1(context.Background()).SearchAttributeConfig(searchAttributeConfig).Execute()
-	  //resp, r, err := apiClient.SearchAttributeConfigurationAPI.CreateSearchAttributeConfigV1(context.Background()).SearchAttributeConfig(searchAttributeConfig).Execute()
+    r, err := apiClient.SearchAttributeConfigurationAPI.CreateSearchAttributeConfigV1(context.Background()).SearchAttributeConfig(searchAttributeConfig).Execute()
+	  //r, err := apiClient.SearchAttributeConfigurationAPI.CreateSearchAttributeConfigV1(context.Background()).SearchAttributeConfig(searchAttributeConfig).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `SearchAttributeConfigurationAPI.CreateSearchAttributeConfigV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CreateSearchAttributeConfigV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `SearchAttributeConfigurationAPI.CreateSearchAttributeConfigV1`: %v\n", resp)
+    
 }
 ```
 

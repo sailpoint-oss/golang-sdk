@@ -52,8 +52,6 @@ Method | HTTP request | Description
 Create a deploy
 This API performs a deploy based on an existing daft.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-deploy-v-1)
 
 ### Path Parameters
@@ -388,8 +386,6 @@ Configuration files can be managed and deployed via Configuration Hub by uploadi
 
 Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
 
-**This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-uploaded-configuration-v-1)
 
 ### Path Parameters
@@ -594,6 +590,9 @@ This deletes an existing object mapping.
 Source org should be "default" when deleting an object mapping that is not associated to any particular org.
 The request will need the following security scope:
 - sp:config-object-mapping:manage
+
+If no object mapping with the given ID exists, the API returns 400 with detail code
+"400.1.409 Reference conflict" (not 404). The API returns 404 when no connection to the source org exists.
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-object-mapping-v-1)
 
@@ -1405,7 +1404,7 @@ Other parameters are passed through a pointer to a apiUpdateScheduledActionV1Req
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **jsonPatch** | [**JsonPatch**](../models/json-patch) | The JSON Patch document containing the changes to apply to the scheduled action. | 
+ **jsonPatchOperation** | [**[]JsonPatchOperation**](../models/json-patch-operation) | The JSON Patch document containing the changes to apply to the scheduled action. | 
 
 ### Return type
 
@@ -1413,7 +1412,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: application/json-patch+json
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 ### Example
@@ -1432,20 +1431,10 @@ import (
 
 func main() {
     id := `0f11f2a4-7c94-4bf3-a2bd-742580fe3bde` // string | The ID of the scheduled action. # string | The ID of the scheduled action.
-    jsonpatchJson := []byte(`{
-          "operations" : [ {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          }, {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          } ]
-        }`) // JsonPatch | The JSON Patch document containing the changes to apply to the scheduled action.
+    jsonpatchoperationJson := []byte(`[{"op":"replace","path":"/content/name","value":"Updated Backup Name"},{"op":"replace","path":"/cronString","value":"0 0 9 * * ?"}]`) // []JsonPatchOperation | The JSON Patch document containing the changes to apply to the scheduled action.
 
-    var jsonPatch configuration_hub.JsonPatch
-    if err := json.Unmarshal(jsonpatchJson, &jsonPatch); err != nil {
+    var jsonPatchOperation []configuration_hub.JsonPatchOperation
+    if err := json.Unmarshal(jsonpatchoperationJson, &jsonPatchOperation); err != nil {
       fmt.Println("Error:", err)
       return
     }
@@ -1453,8 +1442,8 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.ConfigurationHubAPI.UpdateScheduledActionV1(context.Background(), id).JsonPatch(jsonPatch).Execute()
-	  //resp, r, err := apiClient.ConfigurationHubAPI.UpdateScheduledActionV1(context.Background(), id).JsonPatch(jsonPatch).Execute()
+    resp, r, err := apiClient.ConfigurationHubAPI.UpdateScheduledActionV1(context.Background(), id).JsonPatchOperation(jsonPatchOperation).Execute()
+	  //resp, r, err := apiClient.ConfigurationHubAPI.UpdateScheduledActionV1(context.Background(), id).JsonPatchOperation(jsonPatchOperation).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `ConfigurationHubAPI.UpdateScheduledActionV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)

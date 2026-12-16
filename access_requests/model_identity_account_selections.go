@@ -22,7 +22,9 @@ type IdentityAccountSelections struct {
 	// Available account selections for the identity, per requested item
 	RequestedItems []RequestedItemAccountSelections `json:"requestedItems,omitempty"`
 	// A boolean indicating whether any account selections will be required for the user to raise an access request
-	AccountsSelectionRequired *bool `json:"accountsSelectionRequired,omitempty"`
+	AccountsSelectionRequiredForUser *bool `json:"accountsSelectionRequiredForUser,omitempty"`
+	// True when at least one requested item is blocked for this identity with reason `NO_ACCOUNT_ON_SOURCE` (machine identities only). An access request for this identity and these items cannot be submitted. 
+	AccessRequestBlocked NullableBool `json:"accessRequestBlocked,omitempty"`
 	Type *DtoType `json:"type,omitempty"`
 	// The identity id for the requested-for identity. * `IDENTITY`: the human identity id. * `MACHINE_IDENTITY`: the machine identity id (not the correlated human identity). 
 	Id *string `json:"id,omitempty"`
@@ -39,8 +41,10 @@ type _IdentityAccountSelections IdentityAccountSelections
 // will change when the set of required properties is changed
 func NewIdentityAccountSelections() *IdentityAccountSelections {
 	this := IdentityAccountSelections{}
-	var accountsSelectionRequired bool = false
-	this.AccountsSelectionRequired = &accountsSelectionRequired
+	var accountsSelectionRequiredForUser bool = false
+	this.AccountsSelectionRequiredForUser = &accountsSelectionRequiredForUser
+	var accessRequestBlocked bool = false
+	this.AccessRequestBlocked = *NewNullableBool(&accessRequestBlocked)
 	return &this
 }
 
@@ -49,8 +53,10 @@ func NewIdentityAccountSelections() *IdentityAccountSelections {
 // but it doesn't guarantee that properties required by API are set
 func NewIdentityAccountSelectionsWithDefaults() *IdentityAccountSelections {
 	this := IdentityAccountSelections{}
-	var accountsSelectionRequired bool = false
-	this.AccountsSelectionRequired = &accountsSelectionRequired
+	var accountsSelectionRequiredForUser bool = false
+	this.AccountsSelectionRequiredForUser = &accountsSelectionRequiredForUser
+	var accessRequestBlocked bool = false
+	this.AccessRequestBlocked = *NewNullableBool(&accessRequestBlocked)
 	return &this
 }
 
@@ -86,36 +92,78 @@ func (o *IdentityAccountSelections) SetRequestedItems(v []RequestedItemAccountSe
 	o.RequestedItems = v
 }
 
-// GetAccountsSelectionRequired returns the AccountsSelectionRequired field value if set, zero value otherwise.
-func (o *IdentityAccountSelections) GetAccountsSelectionRequired() bool {
-	if o == nil || IsNil(o.AccountsSelectionRequired) {
+// GetAccountsSelectionRequiredForUser returns the AccountsSelectionRequiredForUser field value if set, zero value otherwise.
+func (o *IdentityAccountSelections) GetAccountsSelectionRequiredForUser() bool {
+	if o == nil || IsNil(o.AccountsSelectionRequiredForUser) {
 		var ret bool
 		return ret
 	}
-	return *o.AccountsSelectionRequired
+	return *o.AccountsSelectionRequiredForUser
 }
 
-// GetAccountsSelectionRequiredOk returns a tuple with the AccountsSelectionRequired field value if set, nil otherwise
+// GetAccountsSelectionRequiredForUserOk returns a tuple with the AccountsSelectionRequiredForUser field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IdentityAccountSelections) GetAccountsSelectionRequiredOk() (*bool, bool) {
-	if o == nil || IsNil(o.AccountsSelectionRequired) {
+func (o *IdentityAccountSelections) GetAccountsSelectionRequiredForUserOk() (*bool, bool) {
+	if o == nil || IsNil(o.AccountsSelectionRequiredForUser) {
 		return nil, false
 	}
-	return o.AccountsSelectionRequired, true
+	return o.AccountsSelectionRequiredForUser, true
 }
 
-// HasAccountsSelectionRequired returns a boolean if a field has been set.
-func (o *IdentityAccountSelections) HasAccountsSelectionRequired() bool {
-	if o != nil && !IsNil(o.AccountsSelectionRequired) {
+// HasAccountsSelectionRequiredForUser returns a boolean if a field has been set.
+func (o *IdentityAccountSelections) HasAccountsSelectionRequiredForUser() bool {
+	if o != nil && !IsNil(o.AccountsSelectionRequiredForUser) {
 		return true
 	}
 
 	return false
 }
 
-// SetAccountsSelectionRequired gets a reference to the given bool and assigns it to the AccountsSelectionRequired field.
-func (o *IdentityAccountSelections) SetAccountsSelectionRequired(v bool) {
-	o.AccountsSelectionRequired = &v
+// SetAccountsSelectionRequiredForUser gets a reference to the given bool and assigns it to the AccountsSelectionRequiredForUser field.
+func (o *IdentityAccountSelections) SetAccountsSelectionRequiredForUser(v bool) {
+	o.AccountsSelectionRequiredForUser = &v
+}
+
+// GetAccessRequestBlocked returns the AccessRequestBlocked field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityAccountSelections) GetAccessRequestBlocked() bool {
+	if o == nil || IsNil(o.AccessRequestBlocked.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.AccessRequestBlocked.Get()
+}
+
+// GetAccessRequestBlockedOk returns a tuple with the AccessRequestBlocked field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityAccountSelections) GetAccessRequestBlockedOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccessRequestBlocked.Get(), o.AccessRequestBlocked.IsSet()
+}
+
+// HasAccessRequestBlocked returns a boolean if a field has been set.
+func (o *IdentityAccountSelections) HasAccessRequestBlocked() bool {
+	if o != nil && o.AccessRequestBlocked.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessRequestBlocked gets a reference to the given NullableBool and assigns it to the AccessRequestBlocked field.
+func (o *IdentityAccountSelections) SetAccessRequestBlocked(v bool) {
+	o.AccessRequestBlocked.Set(&v)
+}
+// SetAccessRequestBlockedNil sets the value for AccessRequestBlocked to be an explicit nil
+func (o *IdentityAccountSelections) SetAccessRequestBlockedNil() {
+	o.AccessRequestBlocked.Set(nil)
+}
+
+// UnsetAccessRequestBlocked ensures that no value is present for AccessRequestBlocked, not even an explicit nil
+func (o *IdentityAccountSelections) UnsetAccessRequestBlocked() {
+	o.AccessRequestBlocked.Unset()
 }
 
 // GetType returns the Type field value if set, zero value otherwise.
@@ -227,8 +275,11 @@ func (o IdentityAccountSelections) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.RequestedItems) {
 		toSerialize["requestedItems"] = o.RequestedItems
 	}
-	if !IsNil(o.AccountsSelectionRequired) {
-		toSerialize["accountsSelectionRequired"] = o.AccountsSelectionRequired
+	if !IsNil(o.AccountsSelectionRequiredForUser) {
+		toSerialize["accountsSelectionRequiredForUser"] = o.AccountsSelectionRequiredForUser
+	}
+	if o.AccessRequestBlocked.IsSet() {
+		toSerialize["accessRequestBlocked"] = o.AccessRequestBlocked.Get()
 	}
 	if !IsNil(o.Type) {
 		toSerialize["type"] = o.Type
@@ -262,7 +313,8 @@ func (o *IdentityAccountSelections) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "requestedItems")
-		delete(additionalProperties, "accountsSelectionRequired")
+		delete(additionalProperties, "accountsSelectionRequiredForUser")
+		delete(additionalProperties, "accessRequestBlocked")
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")

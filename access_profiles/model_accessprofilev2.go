@@ -47,7 +47,8 @@ type Accessprofilev2 struct {
 	ProvisioningCriteria NullableProvisioningCriteriaLevel1 `json:"provisioningCriteria,omitempty"`
 	// List of additional owner references beyond the primary owner. Each entry may be an identity (IDENTITY) or a governance group (GOVERNANCE_GROUP).
 	AdditionalOwners []AdditionalOwnerRef `json:"additionalOwners,omitempty"`
-	PrivilegeLevel *Accessprofilev2PrivilegeLevel `json:"privilegeLevel,omitempty"`
+	// Effective privilege level of the access profile. Read-only. It is null when the privilege level has not been calculated.
+	PrivilegeLevel NullableAccessProfilePrivilegeLevel `json:"privilegeLevel,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -614,36 +615,46 @@ func (o *Accessprofilev2) SetAdditionalOwners(v []AdditionalOwnerRef) {
 	o.AdditionalOwners = v
 }
 
-// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise.
-func (o *Accessprofilev2) GetPrivilegeLevel() Accessprofilev2PrivilegeLevel {
-	if o == nil || IsNil(o.PrivilegeLevel) {
-		var ret Accessprofilev2PrivilegeLevel
+// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Accessprofilev2) GetPrivilegeLevel() AccessProfilePrivilegeLevel {
+	if o == nil || IsNil(o.PrivilegeLevel.Get()) {
+		var ret AccessProfilePrivilegeLevel
 		return ret
 	}
-	return *o.PrivilegeLevel
+	return *o.PrivilegeLevel.Get()
 }
 
 // GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *Accessprofilev2) GetPrivilegeLevelOk() (*Accessprofilev2PrivilegeLevel, bool) {
-	if o == nil || IsNil(o.PrivilegeLevel) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Accessprofilev2) GetPrivilegeLevelOk() (*AccessProfilePrivilegeLevel, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PrivilegeLevel, true
+	return o.PrivilegeLevel.Get(), o.PrivilegeLevel.IsSet()
 }
 
 // HasPrivilegeLevel returns a boolean if a field has been set.
 func (o *Accessprofilev2) HasPrivilegeLevel() bool {
-	if o != nil && !IsNil(o.PrivilegeLevel) {
+	if o != nil && o.PrivilegeLevel.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPrivilegeLevel gets a reference to the given Accessprofilev2PrivilegeLevel and assigns it to the PrivilegeLevel field.
-func (o *Accessprofilev2) SetPrivilegeLevel(v Accessprofilev2PrivilegeLevel) {
-	o.PrivilegeLevel = &v
+// SetPrivilegeLevel gets a reference to the given NullableAccessProfilePrivilegeLevel and assigns it to the PrivilegeLevel field.
+func (o *Accessprofilev2) SetPrivilegeLevel(v AccessProfilePrivilegeLevel) {
+	o.PrivilegeLevel.Set(&v)
+}
+// SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+func (o *Accessprofilev2) SetPrivilegeLevelNil() {
+	o.PrivilegeLevel.Set(nil)
+}
+
+// UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+func (o *Accessprofilev2) UnsetPrivilegeLevel() {
+	o.PrivilegeLevel.Unset()
 }
 
 func (o Accessprofilev2) MarshalJSON() ([]byte, error) {
@@ -698,8 +709,8 @@ func (o Accessprofilev2) ToMap() (map[string]interface{}, error) {
 	if o.AdditionalOwners != nil {
 		toSerialize["additionalOwners"] = o.AdditionalOwners
 	}
-	if !IsNil(o.PrivilegeLevel) {
-		toSerialize["privilegeLevel"] = o.PrivilegeLevel
+	if o.PrivilegeLevel.IsSet() {
+		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

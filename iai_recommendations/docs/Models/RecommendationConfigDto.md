@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **RecommenderFeatures** | Pointer to **[]string** | List of identity attributes to use for calculating certification recommendations | [optional] 
 **PeerGroupPercentageThreshold** | Pointer to **float32** | The percent value that the recommendation calculation must surpass to produce a YES recommendation | [optional] 
+**RevokeOverDaysNotUsed** | Pointer to **NullableInt32** | The number of days that an entitlement can stay unused before the recommendation calculation recommends that it is revoked. | [optional] 
 **RunAutoSelectOnce** | Pointer to **bool** | If true, rulesRecommenderConfig will be refreshed with new programatically selected attribute and threshold values on the next pipeline run | [optional] [default to false]
 **OnlyTuneThreshold** | Pointer to **bool** | If true, rulesRecommenderConfig will be refreshed with new programatically selected threshold values on the next pipeline run | [optional] [default to false]
 
@@ -89,6 +90,41 @@ SetPeerGroupPercentageThreshold sets PeerGroupPercentageThreshold field to given
 
 HasPeerGroupPercentageThreshold returns a boolean if a field has been set.
 
+### GetRevokeOverDaysNotUsed
+
+`func (o *RecommendationConfigDto) GetRevokeOverDaysNotUsed() int32`
+
+GetRevokeOverDaysNotUsed returns the RevokeOverDaysNotUsed field if non-nil, zero value otherwise.
+
+### GetRevokeOverDaysNotUsedOk
+
+`func (o *RecommendationConfigDto) GetRevokeOverDaysNotUsedOk() (*int32, bool)`
+
+GetRevokeOverDaysNotUsedOk returns a tuple with the RevokeOverDaysNotUsed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetRevokeOverDaysNotUsed
+
+`func (o *RecommendationConfigDto) SetRevokeOverDaysNotUsed(v int32)`
+
+SetRevokeOverDaysNotUsed sets RevokeOverDaysNotUsed field to given value.
+
+### HasRevokeOverDaysNotUsed
+
+`func (o *RecommendationConfigDto) HasRevokeOverDaysNotUsed() bool`
+
+HasRevokeOverDaysNotUsed returns a boolean if a field has been set.
+
+### SetRevokeOverDaysNotUsedNil
+
+`func (o *RecommendationConfigDto) SetRevokeOverDaysNotUsedNil(b bool)`
+
+ SetRevokeOverDaysNotUsedNil sets the value for RevokeOverDaysNotUsed to be an explicit nil
+
+### UnsetRevokeOverDaysNotUsed
+`func (o *RecommendationConfigDto) UnsetRevokeOverDaysNotUsed()`
+
+UnsetRevokeOverDaysNotUsed ensures that no value is present for RevokeOverDaysNotUsed, not even an explicit nil
 ### GetRunAutoSelectOnce
 
 `func (o *RecommendationConfigDto) GetRunAutoSelectOnce() bool`

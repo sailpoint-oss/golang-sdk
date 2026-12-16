@@ -24,11 +24,13 @@ type RoleInsightsRole struct {
 	// Role id
 	Id *string `json:"id,omitempty"`
 	// Role description
-	Description *string `json:"description,omitempty"`
+	Description NullableString `json:"description,omitempty"`
 	// Role owner name
 	OwnerName *string `json:"ownerName,omitempty"`
 	// Role owner id
 	OwnerId *string `json:"ownerId,omitempty"`
+	// The privilege level of the role.
+	PrivilegeLevel NullableString `json:"privilegeLevel,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -115,36 +117,46 @@ func (o *RoleInsightsRole) SetId(v string) {
 	o.Id = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RoleInsightsRole) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RoleInsightsRole) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *RoleInsightsRole) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *RoleInsightsRole) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *RoleInsightsRole) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *RoleInsightsRole) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetOwnerName returns the OwnerName field value if set, zero value otherwise.
@@ -211,6 +223,48 @@ func (o *RoleInsightsRole) SetOwnerId(v string) {
 	o.OwnerId = &v
 }
 
+// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RoleInsightsRole) GetPrivilegeLevel() string {
+	if o == nil || IsNil(o.PrivilegeLevel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrivilegeLevel.Get()
+}
+
+// GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RoleInsightsRole) GetPrivilegeLevelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrivilegeLevel.Get(), o.PrivilegeLevel.IsSet()
+}
+
+// HasPrivilegeLevel returns a boolean if a field has been set.
+func (o *RoleInsightsRole) HasPrivilegeLevel() bool {
+	if o != nil && o.PrivilegeLevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivilegeLevel gets a reference to the given NullableString and assigns it to the PrivilegeLevel field.
+func (o *RoleInsightsRole) SetPrivilegeLevel(v string) {
+	o.PrivilegeLevel.Set(&v)
+}
+// SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+func (o *RoleInsightsRole) SetPrivilegeLevelNil() {
+	o.PrivilegeLevel.Set(nil)
+}
+
+// UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+func (o *RoleInsightsRole) UnsetPrivilegeLevel() {
+	o.PrivilegeLevel.Unset()
+}
+
 func (o RoleInsightsRole) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -227,14 +281,17 @@ func (o RoleInsightsRole) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Id) {
 		toSerialize["id"] = o.Id
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
 	if !IsNil(o.OwnerName) {
 		toSerialize["ownerName"] = o.OwnerName
 	}
 	if !IsNil(o.OwnerId) {
 		toSerialize["ownerId"] = o.OwnerId
+	}
+	if o.PrivilegeLevel.IsSet() {
+		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -263,6 +320,7 @@ func (o *RoleInsightsRole) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "ownerName")
 		delete(additionalProperties, "ownerId")
+		delete(additionalProperties, "privilegeLevel")
 		o.AdditionalProperties = additionalProperties
 	}
 

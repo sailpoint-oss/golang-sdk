@@ -95,12 +95,14 @@ Class | Method | HTTP request | Description
  - [GetLaunchersV1401Response](docs/GetLaunchersV1401Response.md)
  - [GetLaunchersV1429Response](docs/GetLaunchersV1429Response.md)
  - [Launcher](docs/Launcher.md)
+ - [LauncherError](docs/LauncherError.md)
  - [LauncherOwner](docs/LauncherOwner.md)
  - [LauncherReference](docs/LauncherReference.md)
  - [LauncherRequest](docs/LauncherRequest.md)
  - [LauncherRequestReference](docs/LauncherRequestReference.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)
  - [StartLauncherV1200Response](docs/StartLauncherV1200Response.md)
+ - [StartLauncherV1401Response](docs/StartLauncherV1401Response.md)
 
 
 ## Documentation For Authorization

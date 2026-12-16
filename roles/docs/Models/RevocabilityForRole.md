@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **CommentsRequired** | Pointer to **NullableBool** | Whether the requester of the containing object must provide comments justifying the request | [optional] [default to false]
 **DenialCommentsRequired** | Pointer to **NullableBool** | Whether an approver must provide comments when denying the request | [optional] [default to false]
-**ApprovalSchemes** | Pointer to [**[]ApprovalSchemeForRole**](approval-scheme-for-role) | List describing the steps in approving the revocation request | [optional] 
+**ApprovalSchemes** | Pointer to [**[]ApprovalSchemeForRole**](approval-scheme-for-role) | List describing the steps in approving the revocation request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes. | [optional] 
 
 ## Methods
 
@@ -133,4 +133,14 @@ SetApprovalSchemes sets ApprovalSchemes field to given value.
 
 HasApprovalSchemes returns a boolean if a field has been set.
 
+### SetApprovalSchemesNil
+
+`func (o *RevocabilityForRole) SetApprovalSchemesNil(b bool)`
+
+ SetApprovalSchemesNil sets the value for ApprovalSchemes to be an explicit nil
+
+### UnsetApprovalSchemes
+`func (o *RevocabilityForRole) UnsetApprovalSchemes()`
+
+UnsetApprovalSchemes ensures that no value is present for ApprovalSchemes, not even an explicit nil
 

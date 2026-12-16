@@ -97,6 +97,7 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [ApprovalItemDetails](docs/ApprovalItemDetails.md)
+ - [ApprovalItemsPayload](docs/ApprovalItemsPayload.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [FormDetails](docs/FormDetails.md)
@@ -112,7 +113,6 @@ Class | Method | HTTP request | Description
  - [WorkItemTypeManualWorkItems](docs/WorkItemTypeManualWorkItems.md)
  - [WorkItems](docs/WorkItems.md)
  - [WorkItemsCount](docs/WorkItemsCount.md)
- - [WorkItemsForm](docs/WorkItemsForm.md)
  - [WorkItemsSummary](docs/WorkItemsSummary.md)
 
 

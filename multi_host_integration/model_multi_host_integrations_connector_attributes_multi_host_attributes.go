@@ -20,13 +20,13 @@ var _ MappedNullable = &MultiHostIntegrationsConnectorAttributesMultiHostAttribu
 // MultiHostIntegrationsConnectorAttributesMultiHostAttributes Attributes of Multi-Host Integration
 type MultiHostIntegrationsConnectorAttributesMultiHostAttributes struct {
 	// Password.
-	Password *string `json:"password,omitempty"`
+	Password NullableString `json:"password,omitempty"`
 	// Connector file.
-	ConnectorFiles *string `json:"connector_files,omitempty"`
+	ConnectorFiles NullableString `json:"connector_files,omitempty"`
 	// Authentication type.
 	AuthType *string `json:"authType,omitempty"`
 	// Username.
-	User *string `json:"user,omitempty"`
+	User NullableString `json:"user,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -49,68 +49,88 @@ func NewMultiHostIntegrationsConnectorAttributesMultiHostAttributesWithDefaults(
 	return &this
 }
 
-// GetPassword returns the Password field value if set, zero value otherwise.
+// GetPassword returns the Password field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) GetPassword() string {
-	if o == nil || IsNil(o.Password) {
+	if o == nil || IsNil(o.Password.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Password
+	return *o.Password.Get()
 }
 
 // GetPasswordOk returns a tuple with the Password field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) GetPasswordOk() (*string, bool) {
-	if o == nil || IsNil(o.Password) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Password, true
+	return o.Password.Get(), o.Password.IsSet()
 }
 
 // HasPassword returns a boolean if a field has been set.
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) HasPassword() bool {
-	if o != nil && !IsNil(o.Password) {
+	if o != nil && o.Password.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPassword gets a reference to the given string and assigns it to the Password field.
+// SetPassword gets a reference to the given NullableString and assigns it to the Password field.
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetPassword(v string) {
-	o.Password = &v
+	o.Password.Set(&v)
+}
+// SetPasswordNil sets the value for Password to be an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetPasswordNil() {
+	o.Password.Set(nil)
 }
 
-// GetConnectorFiles returns the ConnectorFiles field value if set, zero value otherwise.
+// UnsetPassword ensures that no value is present for Password, not even an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) UnsetPassword() {
+	o.Password.Unset()
+}
+
+// GetConnectorFiles returns the ConnectorFiles field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) GetConnectorFiles() string {
-	if o == nil || IsNil(o.ConnectorFiles) {
+	if o == nil || IsNil(o.ConnectorFiles.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ConnectorFiles
+	return *o.ConnectorFiles.Get()
 }
 
 // GetConnectorFilesOk returns a tuple with the ConnectorFiles field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) GetConnectorFilesOk() (*string, bool) {
-	if o == nil || IsNil(o.ConnectorFiles) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ConnectorFiles, true
+	return o.ConnectorFiles.Get(), o.ConnectorFiles.IsSet()
 }
 
 // HasConnectorFiles returns a boolean if a field has been set.
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) HasConnectorFiles() bool {
-	if o != nil && !IsNil(o.ConnectorFiles) {
+	if o != nil && o.ConnectorFiles.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetConnectorFiles gets a reference to the given string and assigns it to the ConnectorFiles field.
+// SetConnectorFiles gets a reference to the given NullableString and assigns it to the ConnectorFiles field.
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetConnectorFiles(v string) {
-	o.ConnectorFiles = &v
+	o.ConnectorFiles.Set(&v)
+}
+// SetConnectorFilesNil sets the value for ConnectorFiles to be an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetConnectorFilesNil() {
+	o.ConnectorFiles.Set(nil)
+}
+
+// UnsetConnectorFiles ensures that no value is present for ConnectorFiles, not even an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) UnsetConnectorFiles() {
+	o.ConnectorFiles.Unset()
 }
 
 // GetAuthType returns the AuthType field value if set, zero value otherwise.
@@ -145,36 +165,46 @@ func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetAuthTyp
 	o.AuthType = &v
 }
 
-// GetUser returns the User field value if set, zero value otherwise.
+// GetUser returns the User field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) GetUser() string {
-	if o == nil || IsNil(o.User) {
+	if o == nil || IsNil(o.User.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.User
+	return *o.User.Get()
 }
 
 // GetUserOk returns a tuple with the User field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) GetUserOk() (*string, bool) {
-	if o == nil || IsNil(o.User) {
+	if o == nil {
 		return nil, false
 	}
-	return o.User, true
+	return o.User.Get(), o.User.IsSet()
 }
 
 // HasUser returns a boolean if a field has been set.
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) HasUser() bool {
-	if o != nil && !IsNil(o.User) {
+	if o != nil && o.User.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetUser gets a reference to the given string and assigns it to the User field.
+// SetUser gets a reference to the given NullableString and assigns it to the User field.
 func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetUser(v string) {
-	o.User = &v
+	o.User.Set(&v)
+}
+// SetUserNil sets the value for User to be an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) SetUserNil() {
+	o.User.Set(nil)
+}
+
+// UnsetUser ensures that no value is present for User, not even an explicit nil
+func (o *MultiHostIntegrationsConnectorAttributesMultiHostAttributes) UnsetUser() {
+	o.User.Unset()
 }
 
 func (o MultiHostIntegrationsConnectorAttributesMultiHostAttributes) MarshalJSON() ([]byte, error) {
@@ -187,17 +217,17 @@ func (o MultiHostIntegrationsConnectorAttributesMultiHostAttributes) MarshalJSON
 
 func (o MultiHostIntegrationsConnectorAttributesMultiHostAttributes) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Password) {
-		toSerialize["password"] = o.Password
+	if o.Password.IsSet() {
+		toSerialize["password"] = o.Password.Get()
 	}
-	if !IsNil(o.ConnectorFiles) {
-		toSerialize["connector_files"] = o.ConnectorFiles
+	if o.ConnectorFiles.IsSet() {
+		toSerialize["connector_files"] = o.ConnectorFiles.Get()
 	}
 	if !IsNil(o.AuthType) {
 		toSerialize["authType"] = o.AuthType
 	}
-	if !IsNil(o.User) {
-		toSerialize["user"] = o.User
+	if o.User.IsSet() {
+		toSerialize["user"] = o.User.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

@@ -13,83 +13,49 @@ package managed_clusters
 import (
 	"encoding/json"
 	"fmt"
-	"gopkg.in/validator.v2"
 )
 
-// PutClientLogConfigurationV1Request - struct for PutClientLogConfigurationV1Request
+
+// PutClientLogConfigurationV1Request struct for PutClientLogConfigurationV1Request
 type PutClientLogConfigurationV1Request struct {
 	ClientLogConfigurationDurationMinutes *ClientLogConfigurationDurationMinutes
 	ClientLogConfigurationExpiration *ClientLogConfigurationExpiration
 }
 
-// ClientLogConfigurationDurationMinutesAsPutClientLogConfigurationV1Request is a convenience function that returns ClientLogConfigurationDurationMinutes wrapped in PutClientLogConfigurationV1Request
-func ClientLogConfigurationDurationMinutesAsPutClientLogConfigurationV1Request(v *ClientLogConfigurationDurationMinutes) PutClientLogConfigurationV1Request {
-	return PutClientLogConfigurationV1Request{
-		ClientLogConfigurationDurationMinutes: v,
-	}
-}
-
-// ClientLogConfigurationExpirationAsPutClientLogConfigurationV1Request is a convenience function that returns ClientLogConfigurationExpiration wrapped in PutClientLogConfigurationV1Request
-func ClientLogConfigurationExpirationAsPutClientLogConfigurationV1Request(v *ClientLogConfigurationExpiration) PutClientLogConfigurationV1Request {
-	return PutClientLogConfigurationV1Request{
-		ClientLogConfigurationExpiration: v,
-	}
-}
-
-
-// Unmarshal JSON data into one of the pointers in the struct
+// Unmarshal JSON data into any of the pointers in the struct
 func (dst *PutClientLogConfigurationV1Request) UnmarshalJSON(data []byte) error {
 	var err error
-	match := 0
-	// try to unmarshal data into ClientLogConfigurationDurationMinutes
-	err = newStrictDecoder(data).Decode(&dst.ClientLogConfigurationDurationMinutes)
+	// try to unmarshal JSON data into ClientLogConfigurationDurationMinutes
+	err = json.Unmarshal(data, &dst.ClientLogConfigurationDurationMinutes);
 	if err == nil {
 		jsonClientLogConfigurationDurationMinutes, _ := json.Marshal(dst.ClientLogConfigurationDurationMinutes)
 		if string(jsonClientLogConfigurationDurationMinutes) == "{}" { // empty struct
 			dst.ClientLogConfigurationDurationMinutes = nil
 		} else {
-			if err = validator.Validate(dst.ClientLogConfigurationDurationMinutes); err != nil {
-				dst.ClientLogConfigurationDurationMinutes = nil
-			} else {
-				match++
-			}
+			return nil // data stored in dst.ClientLogConfigurationDurationMinutes, return on the first match
 		}
 	} else {
 		dst.ClientLogConfigurationDurationMinutes = nil
 	}
 
-	// try to unmarshal data into ClientLogConfigurationExpiration
-	err = newStrictDecoder(data).Decode(&dst.ClientLogConfigurationExpiration)
+	// try to unmarshal JSON data into ClientLogConfigurationExpiration
+	err = json.Unmarshal(data, &dst.ClientLogConfigurationExpiration);
 	if err == nil {
 		jsonClientLogConfigurationExpiration, _ := json.Marshal(dst.ClientLogConfigurationExpiration)
 		if string(jsonClientLogConfigurationExpiration) == "{}" { // empty struct
 			dst.ClientLogConfigurationExpiration = nil
 		} else {
-			if err = validator.Validate(dst.ClientLogConfigurationExpiration); err != nil {
-				dst.ClientLogConfigurationExpiration = nil
-			} else {
-				match++
-			}
+			return nil // data stored in dst.ClientLogConfigurationExpiration, return on the first match
 		}
 	} else {
 		dst.ClientLogConfigurationExpiration = nil
 	}
 
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.ClientLogConfigurationDurationMinutes = nil
-		dst.ClientLogConfigurationExpiration = nil
-
-		return fmt.Errorf("data matches more than one schema in oneOf(PutClientLogConfigurationV1Request)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		return fmt.Errorf("data failed to match schemas in oneOf(PutClientLogConfigurationV1Request)")
-	}
+	return fmt.Errorf("data failed to match schemas in anyOf(PutClientLogConfigurationV1Request)")
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
-func (src PutClientLogConfigurationV1Request) MarshalJSON() ([]byte, error) {
+func (src *PutClientLogConfigurationV1Request) MarshalJSON() ([]byte, error) {
 	if src.ClientLogConfigurationDurationMinutes != nil {
 		return json.Marshal(&src.ClientLogConfigurationDurationMinutes)
 	}
@@ -98,39 +64,9 @@ func (src PutClientLogConfigurationV1Request) MarshalJSON() ([]byte, error) {
 		return json.Marshal(&src.ClientLogConfigurationExpiration)
 	}
 
-	return nil, nil // no data in oneOf schemas
+	return nil, nil // no data in anyOf schemas
 }
 
-// Get the actual instance
-func (obj *PutClientLogConfigurationV1Request) GetActualInstance() (interface{}) {
-	if obj == nil {
-		return nil
-	}
-	if obj.ClientLogConfigurationDurationMinutes != nil {
-		return obj.ClientLogConfigurationDurationMinutes
-	}
-
-	if obj.ClientLogConfigurationExpiration != nil {
-		return obj.ClientLogConfigurationExpiration
-	}
-
-	// all schemas are nil
-	return nil
-}
-
-// Get the actual instance value
-func (obj PutClientLogConfigurationV1Request) GetActualInstanceValue() (interface{}) {
-	if obj.ClientLogConfigurationDurationMinutes != nil {
-		return *obj.ClientLogConfigurationDurationMinutes
-	}
-
-	if obj.ClientLogConfigurationExpiration != nil {
-		return *obj.ClientLogConfigurationExpiration
-	}
-
-	// all schemas are nil
-	return nil
-}
 
 type NullablePutClientLogConfigurationV1Request struct {
 	value *PutClientLogConfigurationV1Request

@@ -12,6 +12,7 @@ package work_items
 
 import (
 	"encoding/json"
+	
 )
 
 // checks if the ApprovalItemDetails type satisfies the MappedNullable interface at compile time
@@ -32,6 +33,10 @@ type ApprovalItemDetails struct {
 	// The attribute's value
 	Value NullableString `json:"value,omitempty"`
 	State *WorkItemState `json:"state,omitempty"`
+	// Comment that the reviewer added when deciding this approval item. Null when there is no comment.
+	ReviewerComment NullableString `json:"reviewerComment,omitempty"`
+	// When the reviewer added the comment. Null when there is no comment.
+	ReviewerCommentDate NullableTime `json:"reviewerCommentDate,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -308,6 +313,90 @@ func (o *ApprovalItemDetails) SetState(v WorkItemState) {
 	o.State = &v
 }
 
+// GetReviewerComment returns the ReviewerComment field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalItemDetails) GetReviewerComment() string {
+	if o == nil || IsNil(o.ReviewerComment.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ReviewerComment.Get()
+}
+
+// GetReviewerCommentOk returns a tuple with the ReviewerComment field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalItemDetails) GetReviewerCommentOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReviewerComment.Get(), o.ReviewerComment.IsSet()
+}
+
+// HasReviewerComment returns a boolean if a field has been set.
+func (o *ApprovalItemDetails) HasReviewerComment() bool {
+	if o != nil && o.ReviewerComment.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReviewerComment gets a reference to the given NullableString and assigns it to the ReviewerComment field.
+func (o *ApprovalItemDetails) SetReviewerComment(v string) {
+	o.ReviewerComment.Set(&v)
+}
+// SetReviewerCommentNil sets the value for ReviewerComment to be an explicit nil
+func (o *ApprovalItemDetails) SetReviewerCommentNil() {
+	o.ReviewerComment.Set(nil)
+}
+
+// UnsetReviewerComment ensures that no value is present for ReviewerComment, not even an explicit nil
+func (o *ApprovalItemDetails) UnsetReviewerComment() {
+	o.ReviewerComment.Unset()
+}
+
+// GetReviewerCommentDate returns the ReviewerCommentDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalItemDetails) GetReviewerCommentDate() SailPointTime {
+	if o == nil || IsNil(o.ReviewerCommentDate.Get()) {
+		var ret SailPointTime
+		return ret
+	}
+	return *o.ReviewerCommentDate.Get()
+}
+
+// GetReviewerCommentDateOk returns a tuple with the ReviewerCommentDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalItemDetails) GetReviewerCommentDateOk() (*SailPointTime, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReviewerCommentDate.Get(), o.ReviewerCommentDate.IsSet()
+}
+
+// HasReviewerCommentDate returns a boolean if a field has been set.
+func (o *ApprovalItemDetails) HasReviewerCommentDate() bool {
+	if o != nil && o.ReviewerCommentDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReviewerCommentDate gets a reference to the given NullableTime and assigns it to the ReviewerCommentDate field.
+func (o *ApprovalItemDetails) SetReviewerCommentDate(v SailPointTime) {
+	o.ReviewerCommentDate.Set(&v)
+}
+// SetReviewerCommentDateNil sets the value for ReviewerCommentDate to be an explicit nil
+func (o *ApprovalItemDetails) SetReviewerCommentDateNil() {
+	o.ReviewerCommentDate.Set(nil)
+}
+
+// UnsetReviewerCommentDate ensures that no value is present for ReviewerCommentDate, not even an explicit nil
+func (o *ApprovalItemDetails) UnsetReviewerCommentDate() {
+	o.ReviewerCommentDate.Unset()
+}
+
 func (o ApprovalItemDetails) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -339,6 +428,12 @@ func (o ApprovalItemDetails) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.State) {
 		toSerialize["state"] = o.State
 	}
+	if o.ReviewerComment.IsSet() {
+		toSerialize["reviewerComment"] = o.ReviewerComment.Get()
+	}
+	if o.ReviewerCommentDate.IsSet() {
+		toSerialize["reviewerCommentDate"] = o.ReviewerCommentDate.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -368,6 +463,8 @@ func (o *ApprovalItemDetails) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "operation")
 		delete(additionalProperties, "value")
 		delete(additionalProperties, "state")
+		delete(additionalProperties, "reviewerComment")
+		delete(additionalProperties, "reviewerCommentDate")
 		o.AdditionalProperties = additionalProperties
 	}
 

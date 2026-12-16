@@ -25,6 +25,8 @@ type MultiHostIntegrationsSchemasInner struct {
 	Id *string `json:"id,omitempty"`
 	// Schema's human-readable display name.
 	Name *string `json:"name,omitempty"`
+	// Extra configuration of the schema, for example the group member attribute of a group schema. This is an empty object when the schema has no extra configuration.
+	Configuration map[string]interface{} `json:"configuration,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -143,6 +145,38 @@ func (o *MultiHostIntegrationsSchemasInner) SetName(v string) {
 	o.Name = &v
 }
 
+// GetConfiguration returns the Configuration field value if set, zero value otherwise.
+func (o *MultiHostIntegrationsSchemasInner) GetConfiguration() map[string]interface{} {
+	if o == nil || IsNil(o.Configuration) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Configuration
+}
+
+// GetConfigurationOk returns a tuple with the Configuration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MultiHostIntegrationsSchemasInner) GetConfigurationOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Configuration) {
+		return map[string]interface{}{}, false
+	}
+	return o.Configuration, true
+}
+
+// HasConfiguration returns a boolean if a field has been set.
+func (o *MultiHostIntegrationsSchemasInner) HasConfiguration() bool {
+	if o != nil && !IsNil(o.Configuration) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfiguration gets a reference to the given map[string]interface{} and assigns it to the Configuration field.
+func (o *MultiHostIntegrationsSchemasInner) SetConfiguration(v map[string]interface{}) {
+	o.Configuration = v
+}
+
 func (o MultiHostIntegrationsSchemasInner) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -161,6 +195,9 @@ func (o MultiHostIntegrationsSchemasInner) ToMap() (map[string]interface{}, erro
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.Configuration) {
+		toSerialize["configuration"] = o.Configuration
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -187,6 +224,7 @@ func (o *MultiHostIntegrationsSchemasInner) UnmarshalJSON(data []byte) (err erro
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
+		delete(additionalProperties, "configuration")
 		o.AdditionalProperties = additionalProperties
 	}
 

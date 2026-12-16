@@ -19,7 +19,9 @@ var _ MappedNullable = &GetTenantContextV1200ResponseInner{}
 
 // GetTenantContextV1200ResponseInner struct for GetTenantContextV1200ResponseInner
 type GetTenantContextV1200ResponseInner struct {
+	// The name of the context key.
 	Key *string `json:"key,omitempty"`
+	// The value of the context key.
 	Value *string `json:"value,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

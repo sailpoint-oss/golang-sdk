@@ -83,7 +83,7 @@ Class | Method | HTTP request | Description
 *RolesAPI* | [**DeleteBulkRolesV1**](docs/RolesAPI.md#deletebulkrolesv1) | **Post** /roles/v1/bulk-delete | Delete role(s)
 *RolesAPI* | [**DeleteMetadataFromRoleByKeyAndValueV1**](docs/RolesAPI.md#deletemetadatafromrolebykeyandvaluev1) | **Delete** /roles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue} | Remove a metadata from role.
 *RolesAPI* | [**DeleteRoleV1**](docs/RolesAPI.md#deleterolev1) | **Delete** /roles/v1/{id} | Delete a role
-*RolesAPI* | [**GetBulkUpdateStatusByIdV1**](docs/RolesAPI.md#getbulkupdatestatusbyidv1) | **Get** /roles/v1/access-model-metadata/bulk-update/id | Get bulk-update status by id
+*RolesAPI* | [**GetBulkUpdateStatusByIdV1**](docs/RolesAPI.md#getbulkupdatestatusbyidv1) | **Get** /roles/v1/access-model-metadata/bulk-update/{id} | Get bulk-update status by id
 *RolesAPI* | [**GetBulkUpdateStatusV1**](docs/RolesAPI.md#getbulkupdatestatusv1) | **Get** /roles/v1/access-model-metadata/bulk-update | Get bulk-update statuses
 *RolesAPI* | [**GetRoleAssignedIdentitiesV1**](docs/RolesAPI.md#getroleassignedidentitiesv1) | **Get** /roles/v1/{id}/assigned-identities | List identities assigned a role
 *RolesAPI* | [**GetRoleEntitlementsV1**](docs/RolesAPI.md#getroleentitlementsv1) | **Get** /roles/v1/{id}/entitlements | List role&#39;s entitlements
@@ -124,7 +124,6 @@ Class | Method | HTTP request | Description
  - [EntitlementV2](docs/EntitlementV2.md)
  - [EntitlementV2AccessModelMetadata](docs/EntitlementV2AccessModelMetadata.md)
  - [EntitlementV2Owner](docs/EntitlementV2Owner.md)
- - [EntitlementV2PrivilegeLevel](docs/EntitlementV2PrivilegeLevel.md)
  - [EntitlementV2Source](docs/EntitlementV2Source.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
@@ -155,7 +154,6 @@ Class | Method | HTTP request | Description
  - [RoleMembershipSelector](docs/RoleMembershipSelector.md)
  - [RoleMembershipSelectorType](docs/RoleMembershipSelectorType.md)
  - [RoleMetadataBulkUpdateByFilterRequest](docs/RoleMetadataBulkUpdateByFilterRequest.md)
- - [RoleMetadataBulkUpdateByFilterRequestValuesInner](docs/RoleMetadataBulkUpdateByFilterRequestValuesInner.md)
  - [RoleMetadataBulkUpdateByIdRequest](docs/RoleMetadataBulkUpdateByIdRequest.md)
  - [RoleMetadataBulkUpdateByIdRequestValuesInner](docs/RoleMetadataBulkUpdateByIdRequestValuesInner.md)
  - [RoleMetadataBulkUpdateByQueryRequest](docs/RoleMetadataBulkUpdateByQueryRequest.md)

@@ -169,7 +169,7 @@ func (a *IAIRoleMiningAPIService) CreatePotentialRoleProvisionRequestV1Execute(r
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -202,7 +202,18 @@ func (a *IAIRoleMiningAPIService) CreatePotentialRoleProvisionRequestV1Execute(r
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v CreatePotentialRoleProvisionRequestV1409Response
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -357,7 +368,7 @@ func (a *IAIRoleMiningAPIService) CreateRoleMiningSessionsV1Execute(r ApiCreateR
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -539,7 +550,7 @@ func (a *IAIRoleMiningAPIService) DownloadRoleMiningPotentialRoleZipV1Execute(r 
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -714,7 +725,7 @@ func (a *IAIRoleMiningAPIService) ExportRoleMiningPotentialRoleAsyncV1Execute(r 
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -885,7 +896,7 @@ func (a *IAIRoleMiningAPIService) ExportRoleMiningPotentialRoleStatusV1Execute(r
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1052,7 +1063,7 @@ func (a *IAIRoleMiningAPIService) ExportRoleMiningPotentialRoleV1Execute(r ApiEx
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1132,7 +1143,7 @@ func (r ApiGetAllPotentialRoleSummariesV1Request) Sorters(sorters string) ApiGet
 	return r
 }
 
-// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
+// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdBy**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
 func (r ApiGetAllPotentialRoleSummariesV1Request) Filters(filters string) ApiGetAllPotentialRoleSummariesV1Request {
 	r.filters = &filters
 	return r
@@ -1270,7 +1281,7 @@ func (a *IAIRoleMiningAPIService) GetAllPotentialRoleSummariesV1Execute(r ApiGet
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1458,7 +1469,7 @@ func (a *IAIRoleMiningAPIService) GetEntitlementDistributionPotentialRoleV1Execu
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1697,7 +1708,7 @@ func (a *IAIRoleMiningAPIService) GetEntitlementsPotentialRoleV1Execute(r ApiGet
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -1934,7 +1945,7 @@ func (a *IAIRoleMiningAPIService) GetExcludedEntitlementsPotentialRoleV1Execute(
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2160,7 +2171,7 @@ func (a *IAIRoleMiningAPIService) GetIdentitiesPotentialRoleV1Execute(r ApiGetId
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2297,7 +2308,7 @@ func (a *IAIRoleMiningAPIService) GetPotentialRoleApplicationsV1Execute(r ApiGet
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/applications"
+	localVarPath := localBasePath + "/role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/applications"
 	localVarPath = strings.Replace(localVarPath, "{"+"sessionId"+"}", url.PathEscape(parameterValueToString(r.sessionId, "sessionId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"potentialRoleId"+"}", url.PathEscape(parameterValueToString(r.potentialRoleId, "potentialRoleId")), -1)
 
@@ -2376,7 +2387,7 @@ func (a *IAIRoleMiningAPIService) GetPotentialRoleApplicationsV1Execute(r ApiGet
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2524,7 +2535,7 @@ func (a *IAIRoleMiningAPIService) GetPotentialRoleEntitlementsV1Execute(r ApiGet
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/entitlements"
+	localVarPath := localBasePath + "/role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlements"
 	localVarPath = strings.Replace(localVarPath, "{"+"sessionId"+"}", url.PathEscape(parameterValueToString(r.sessionId, "sessionId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"potentialRoleId"+"}", url.PathEscape(parameterValueToString(r.potentialRoleId, "potentialRoleId")), -1)
 
@@ -2603,7 +2614,7 @@ func (a *IAIRoleMiningAPIService) GetPotentialRoleEntitlementsV1Execute(r ApiGet
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2830,7 +2841,7 @@ func (a *IAIRoleMiningAPIService) GetPotentialRoleSourceIdentityUsageV1Execute(r
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -2922,7 +2933,7 @@ func (r ApiGetPotentialRoleSummariesV1Request) Sorters(sorters string) ApiGetPot
 	return r
 }
 
-// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **createdById**: *eq, sw, co*  **createdByName**: *eq, sw, co*  **description**: *sw, co*  **endDate**: *le, lt*  **freshness**: *eq, ge, gt, le, lt*  **name**: *eq, sw, co*  **quality**: *eq, ge, gt, le, lt*  **startDate**: *ge, gt*  **saved**: *eq*  **type**: *eq*
+// Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)  Filtering is supported for the following fields and operators:  **freshness**: *eq, ge, gt, le, lt*  **quality**: *eq, ge, gt, le, lt*  **scopingMethod**: *eq*  **sessionState**: *eq*  **identityAttribute**: *co*
 func (r ApiGetPotentialRoleSummariesV1Request) Filters(filters string) ApiGetPotentialRoleSummariesV1Request {
 	r.filters = &filters
 	return r
@@ -3063,7 +3074,7 @@ func (a *IAIRoleMiningAPIService) GetPotentialRoleSummariesV1Execute(r ApiGetPot
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3241,7 +3252,7 @@ func (a *IAIRoleMiningAPIService) GetPotentialRoleV1Execute(r ApiGetPotentialRol
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3264,6 +3275,17 @@ func (a *IAIRoleMiningAPIService) GetPotentialRoleV1Execute(r ApiGetPotentialRol
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3415,7 +3437,7 @@ func (a *IAIRoleMiningAPIService) GetRoleMiningPotentialRoleV1Execute(r ApiGetRo
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3438,6 +3460,17 @@ func (a *IAIRoleMiningAPIService) GetRoleMiningPotentialRoleV1Execute(r ApiGetRo
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3589,7 +3622,7 @@ func (a *IAIRoleMiningAPIService) GetRoleMiningSessionStatusV1Execute(r ApiGetRo
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3752,7 +3785,7 @@ func (a *IAIRoleMiningAPIService) GetRoleMiningSessionV1Execute(r ApiGetRoleMini
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3763,7 +3796,7 @@ func (a *IAIRoleMiningAPIService) GetRoleMiningSessionV1Execute(r ApiGetRoleMini
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3785,7 +3818,7 @@ func (a *IAIRoleMiningAPIService) GetRoleMiningSessionV1Execute(r ApiGetRoleMini
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -3878,7 +3911,7 @@ func (r ApiGetRoleMiningSessionsV1Request) Count(count bool) ApiGetRoleMiningSes
 	return r
 }
 
-func (r ApiGetRoleMiningSessionsV1Request) Execute() ([]RoleMiningSessionDto, *http.Response, error) {
+func (r ApiGetRoleMiningSessionsV1Request) Execute() ([]RoleMiningSessionResponse, *http.Response, error) {
 	return r.ApiService.GetRoleMiningSessionsV1Execute(r)
 }
 
@@ -3898,13 +3931,13 @@ func (a *IAIRoleMiningAPIService) GetRoleMiningSessionsV1(ctx context.Context) A
 }
 
 // Execute executes the request
-//  @return []RoleMiningSessionDto
-func (a *IAIRoleMiningAPIService) GetRoleMiningSessionsV1Execute(r ApiGetRoleMiningSessionsV1Request) ([]RoleMiningSessionDto, *http.Response, error) {
+//  @return []RoleMiningSessionResponse
+func (a *IAIRoleMiningAPIService) GetRoleMiningSessionsV1Execute(r ApiGetRoleMiningSessionsV1Request) ([]RoleMiningSessionResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []RoleMiningSessionDto
+		localVarReturnValue  []RoleMiningSessionResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IAIRoleMiningAPIService.GetRoleMiningSessionsV1")
@@ -3992,7 +4025,7 @@ func (a *IAIRoleMiningAPIService) GetRoleMiningSessionsV1Execute(r ApiGetRoleMin
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4211,7 +4244,7 @@ func (a *IAIRoleMiningAPIService) GetSavedPotentialRolesV1Execute(r ApiGetSavedP
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4418,7 +4451,7 @@ func (a *IAIRoleMiningAPIService) PatchPotentialRoleSessionV1Execute(r ApiPatchP
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4451,7 +4484,7 @@ func (a *IAIRoleMiningAPIService) PatchPotentialRoleSessionV1Execute(r ApiPatchP
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4500,7 +4533,6 @@ func (a *IAIRoleMiningAPIService) PatchPotentialRoleSessionV1Execute(r ApiPatchP
 type ApiPatchPotentialRoleV1Request struct {
 	ctx context.Context
 	ApiService *IAIRoleMiningAPIService
-	sessionId string
 	potentialRoleId string
 	xSailPointExperimental *string
 	jsonPatchOperationRoleMining *[]JsonPatchOperationRoleMining
@@ -4539,15 +4571,13 @@ The following fields can be modified:
 
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param sessionId The role mining session id
  @param potentialRoleId The potential role summary id
  @return ApiPatchPotentialRoleV1Request
 */
-func (a *IAIRoleMiningAPIService) PatchPotentialRoleV1(ctx context.Context, sessionId string, potentialRoleId string) ApiPatchPotentialRoleV1Request {
+func (a *IAIRoleMiningAPIService) PatchPotentialRoleV1(ctx context.Context, potentialRoleId string) ApiPatchPotentialRoleV1Request {
 	return ApiPatchPotentialRoleV1Request{
 		ApiService: a,
 		ctx: ctx,
-		sessionId: sessionId,
 		potentialRoleId: potentialRoleId,
 	}
 }
@@ -4568,7 +4598,6 @@ func (a *IAIRoleMiningAPIService) PatchPotentialRoleV1Execute(r ApiPatchPotentia
 	}
 
 	localVarPath := localBasePath + "/role-mining-potential-roles/v1/{potentialRoleId}"
-	localVarPath = strings.Replace(localVarPath, "{"+"sessionId"+"}", url.PathEscape(parameterValueToString(r.sessionId, "sessionId")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"potentialRoleId"+"}", url.PathEscape(parameterValueToString(r.potentialRoleId, "potentialRoleId")), -1)
 
 	localVarHeaderParams := make(map[string]string)
@@ -4636,7 +4665,7 @@ func (a *IAIRoleMiningAPIService) PatchPotentialRoleV1Execute(r ApiPatchPotentia
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4669,7 +4698,7 @@ func (a *IAIRoleMiningAPIService) PatchPotentialRoleV1Execute(r ApiPatchPotentia
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4839,7 +4868,7 @@ func (a *IAIRoleMiningAPIService) PatchRoleMiningSessionV1Execute(r ApiPatchRole
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -4872,7 +4901,7 @@ func (a *IAIRoleMiningAPIService) PatchRoleMiningSessionV1Execute(r ApiPatchRole
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5046,7 +5075,7 @@ func (a *IAIRoleMiningAPIService) UpdateEntitlementsPotentialRoleV1Execute(r Api
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v ErrorResponseDto
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()
@@ -5069,6 +5098,17 @@ func (a *IAIRoleMiningAPIService) UpdateEntitlementsPotentialRoleV1Execute(r Api
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
 			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v IAIErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

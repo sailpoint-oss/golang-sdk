@@ -24,10 +24,10 @@ type WorkflowBody struct {
 	Owner *WorkflowBodyOwner `json:"owner,omitempty"`
 	// Description of what the workflow accomplishes
 	Description *string `json:"description,omitempty"`
-	Definition *WorkflowDefinition `json:"definition,omitempty"`
+	Definition NullableWorkflowDefinition `json:"definition,omitempty"`
 	// Enable or disable the workflow.  Workflows cannot be created in an enabled state.
 	Enabled *bool `json:"enabled,omitempty"`
-	Trigger *WorkflowTrigger `json:"trigger,omitempty"`
+	Trigger NullableWorkflowTrigger `json:"trigger,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -150,36 +150,46 @@ func (o *WorkflowBody) SetDescription(v string) {
 	o.Description = &v
 }
 
-// GetDefinition returns the Definition field value if set, zero value otherwise.
+// GetDefinition returns the Definition field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *WorkflowBody) GetDefinition() WorkflowDefinition {
-	if o == nil || IsNil(o.Definition) {
+	if o == nil || IsNil(o.Definition.Get()) {
 		var ret WorkflowDefinition
 		return ret
 	}
-	return *o.Definition
+	return *o.Definition.Get()
 }
 
 // GetDefinitionOk returns a tuple with the Definition field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WorkflowBody) GetDefinitionOk() (*WorkflowDefinition, bool) {
-	if o == nil || IsNil(o.Definition) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Definition, true
+	return o.Definition.Get(), o.Definition.IsSet()
 }
 
 // HasDefinition returns a boolean if a field has been set.
 func (o *WorkflowBody) HasDefinition() bool {
-	if o != nil && !IsNil(o.Definition) {
+	if o != nil && o.Definition.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDefinition gets a reference to the given WorkflowDefinition and assigns it to the Definition field.
+// SetDefinition gets a reference to the given NullableWorkflowDefinition and assigns it to the Definition field.
 func (o *WorkflowBody) SetDefinition(v WorkflowDefinition) {
-	o.Definition = &v
+	o.Definition.Set(&v)
+}
+// SetDefinitionNil sets the value for Definition to be an explicit nil
+func (o *WorkflowBody) SetDefinitionNil() {
+	o.Definition.Set(nil)
+}
+
+// UnsetDefinition ensures that no value is present for Definition, not even an explicit nil
+func (o *WorkflowBody) UnsetDefinition() {
+	o.Definition.Unset()
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
@@ -214,36 +224,46 @@ func (o *WorkflowBody) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
-// GetTrigger returns the Trigger field value if set, zero value otherwise.
+// GetTrigger returns the Trigger field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *WorkflowBody) GetTrigger() WorkflowTrigger {
-	if o == nil || IsNil(o.Trigger) {
+	if o == nil || IsNil(o.Trigger.Get()) {
 		var ret WorkflowTrigger
 		return ret
 	}
-	return *o.Trigger
+	return *o.Trigger.Get()
 }
 
 // GetTriggerOk returns a tuple with the Trigger field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *WorkflowBody) GetTriggerOk() (*WorkflowTrigger, bool) {
-	if o == nil || IsNil(o.Trigger) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Trigger, true
+	return o.Trigger.Get(), o.Trigger.IsSet()
 }
 
 // HasTrigger returns a boolean if a field has been set.
 func (o *WorkflowBody) HasTrigger() bool {
-	if o != nil && !IsNil(o.Trigger) {
+	if o != nil && o.Trigger.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTrigger gets a reference to the given WorkflowTrigger and assigns it to the Trigger field.
+// SetTrigger gets a reference to the given NullableWorkflowTrigger and assigns it to the Trigger field.
 func (o *WorkflowBody) SetTrigger(v WorkflowTrigger) {
-	o.Trigger = &v
+	o.Trigger.Set(&v)
+}
+// SetTriggerNil sets the value for Trigger to be an explicit nil
+func (o *WorkflowBody) SetTriggerNil() {
+	o.Trigger.Set(nil)
+}
+
+// UnsetTrigger ensures that no value is present for Trigger, not even an explicit nil
+func (o *WorkflowBody) UnsetTrigger() {
+	o.Trigger.Unset()
 }
 
 func (o WorkflowBody) MarshalJSON() ([]byte, error) {
@@ -265,14 +285,14 @@ func (o WorkflowBody) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
-	if !IsNil(o.Definition) {
-		toSerialize["definition"] = o.Definition
+	if o.Definition.IsSet() {
+		toSerialize["definition"] = o.Definition.Get()
 	}
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
 	}
-	if !IsNil(o.Trigger) {
-		toSerialize["trigger"] = o.Trigger
+	if o.Trigger.IsSet() {
+		toSerialize["trigger"] = o.Trigger.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

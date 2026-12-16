@@ -97,6 +97,7 @@ Class | Method | HTTP request | Description
 
 ## Documentation For Models
 
+ - [AggregationFile](docs/AggregationFile.md)
  - [ArrayInner](docs/ArrayInner.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
@@ -121,14 +122,17 @@ Class | Method | HTTP request | Description
  - [MultiHostIntegrationsCreateOwner](docs/MultiHostIntegrationsCreateOwner.md)
  - [MultiHostIntegrationsCreateSources](docs/MultiHostIntegrationsCreateSources.md)
  - [MultiHostIntegrationsManagementWorkgroup](docs/MultiHostIntegrationsManagementWorkgroup.md)
- - [MultiHostIntegrationsManagerCorrelationMapping](docs/MultiHostIntegrationsManagerCorrelationMapping.md)
  - [MultiHostIntegrationsManagerCorrelationRule](docs/MultiHostIntegrationsManagerCorrelationRule.md)
+ - [MultiHostIntegrationsMeta](docs/MultiHostIntegrationsMeta.md)
  - [MultiHostIntegrationsOwner](docs/MultiHostIntegrationsOwner.md)
  - [MultiHostIntegrationsPasswordPoliciesInner](docs/MultiHostIntegrationsPasswordPoliciesInner.md)
  - [MultiHostIntegrationsSchemasInner](docs/MultiHostIntegrationsSchemasInner.md)
  - [MultiHostSources](docs/MultiHostSources.md)
  - [MultiHostSourcesBeforeProvisioningRule](docs/MultiHostSourcesBeforeProvisioningRule.md)
+ - [MultiHostSourcesSchemasInner](docs/MultiHostSourcesSchemasInner.md)
  - [SourceCreationErrors](docs/SourceCreationErrors.md)
+ - [SourceMeta](docs/SourceMeta.md)
+ - [SourceMetaWarningsInner](docs/SourceMetaWarningsInner.md)
  - [TestSourceConnectionMultihostV1200Response](docs/TestSourceConnectionMultihostV1200Response.md)
  - [UpdateMultiHostSourcesV1RequestInner](docs/UpdateMultiHostSourcesV1RequestInner.md)
  - [UpdateMultiHostSourcesV1RequestInnerValue](docs/UpdateMultiHostSourcesV1RequestInnerValue.md)

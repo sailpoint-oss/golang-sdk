@@ -35,6 +35,7 @@ type Subscription struct {
 	ResponseDeadline *string `json:"responseDeadline,omitempty"`
 	HttpConfig *HttpConfig `json:"httpConfig,omitempty"`
 	EventBridgeConfig *EventBridgeConfig `json:"eventBridgeConfig,omitempty"`
+	WorkflowConfig *SubscriptionWorkflowConfig `json:"workflowConfig,omitempty"`
 	// Whether subscription should receive real-time trigger invocations or not. Test trigger invocations are always enabled regardless of this option.
 	Enabled bool `json:"enabled"`
 	// JSONPath filter to conditionally invoke trigger when expression evaluates to true.
@@ -321,6 +322,38 @@ func (o *Subscription) SetEventBridgeConfig(v EventBridgeConfig) {
 	o.EventBridgeConfig = &v
 }
 
+// GetWorkflowConfig returns the WorkflowConfig field value if set, zero value otherwise.
+func (o *Subscription) GetWorkflowConfig() SubscriptionWorkflowConfig {
+	if o == nil || IsNil(o.WorkflowConfig) {
+		var ret SubscriptionWorkflowConfig
+		return ret
+	}
+	return *o.WorkflowConfig
+}
+
+// GetWorkflowConfigOk returns a tuple with the WorkflowConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Subscription) GetWorkflowConfigOk() (*SubscriptionWorkflowConfig, bool) {
+	if o == nil || IsNil(o.WorkflowConfig) {
+		return nil, false
+	}
+	return o.WorkflowConfig, true
+}
+
+// HasWorkflowConfig returns a boolean if a field has been set.
+func (o *Subscription) HasWorkflowConfig() bool {
+	if o != nil && !IsNil(o.WorkflowConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkflowConfig gets a reference to the given SubscriptionWorkflowConfig and assigns it to the WorkflowConfig field.
+func (o *Subscription) SetWorkflowConfig(v SubscriptionWorkflowConfig) {
+	o.WorkflowConfig = &v
+}
+
 // GetEnabled returns the Enabled field value
 func (o *Subscription) GetEnabled() bool {
 	if o == nil {
@@ -404,6 +437,9 @@ func (o Subscription) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EventBridgeConfig) {
 		toSerialize["eventBridgeConfig"] = o.EventBridgeConfig
 	}
+	if !IsNil(o.WorkflowConfig) {
+		toSerialize["workflowConfig"] = o.WorkflowConfig
+	}
 	toSerialize["enabled"] = o.Enabled
 	if !IsNil(o.Filter) {
 		toSerialize["filter"] = o.Filter
@@ -465,6 +501,7 @@ func (o *Subscription) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "responseDeadline")
 		delete(additionalProperties, "httpConfig")
 		delete(additionalProperties, "eventBridgeConfig")
+		delete(additionalProperties, "workflowConfig")
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "filter")
 		o.AdditionalProperties = additionalProperties

@@ -126,7 +126,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: '#/components/schemas/RoleMiningSessionDto'
+                  $ref: '#/components/schemas/RoleMiningSessionResponse'
                 type: array
           description: Succeeded. Returns all role mining sessions that match the
             query parameters.
@@ -134,7 +134,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -229,7 +229,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -325,13 +325,13 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "403":
           content:
@@ -365,8 +365,13 @@ paths:
                       localeOrigin: DEFAULT
                       text: The server did not find a current representation for the
                         target resource.
+                    message:
+                      locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                        was not found.
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Not Found - returned if the request URL refers to a resource
             or object that does not exist
         "429":
@@ -469,7 +474,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -510,8 +515,13 @@ paths:
                       localeOrigin: DEFAULT
                       text: The server did not find a current representation for the
                         target resource.
+                    message:
+                      locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                        was not found.
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Not Found - returned if the request URL refers to a resource
             or object that does not exist
         "429":
@@ -583,7 +593,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -671,27 +681,16 @@ paths:
 
           Filtering is supported for the following fields and operators:
 
-          **createdById**: *eq, sw, co*
-
-          **createdByName**: *eq, sw, co*
-
-          **description**: *sw, co*
-
-          **endDate**: *le, lt*
-
           **freshness**: *eq, ge, gt, le, lt*
-
-          **name**: *eq, sw, co*
 
           **quality**: *eq, ge, gt, le, lt*
 
-          **startDate**: *ge, gt*
+          **scopingMethod**: *eq*
 
-          **saved**: *eq*
+          **sessionState**: *eq*
 
-          **type**: *eq*
-        example: (createdByName co "int")and (createdById sw "2c9180907")and (type
-          eq "COMMON")and ((name co "entt")or (saved eq true))
+          **identityAttribute**: *co*
+        example: (quality ge 50) and (freshness ge 70)
         explode: true
         in: query
         name: filters
@@ -767,7 +766,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -877,7 +876,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -904,6 +903,29 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+                    message:
+                      locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                        was not found.
+              schema:
+                $ref: '#/components/schemas/IAIErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -1025,7 +1047,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -1066,8 +1088,13 @@ paths:
                       localeOrigin: DEFAULT
                       text: The server did not find a current representation for the
                         target resource.
+                    message:
+                      locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                        was not found.
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Not Found - returned if the request URL refers to a resource
             or object that does not exist
         "429":
@@ -1107,7 +1134,7 @@ paths:
       - ORG_ADMIN
       - ROLE_ADMIN
       - ROLE_SUBADMIN
-  /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/applications:
+  /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/applications:
     get:
       description: This method returns the applications of a potential role for a
         role mining session.
@@ -1215,7 +1242,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -1279,7 +1306,7 @@ paths:
       - IAI Role Mining
       x-sailpoint-userLevels:
       - ORG_ADMIN
-  /role-mining-sessions/v1/{sessionId}/potential-role-summaries/{potentialRoleId}/entitlements:
+  /role-mining-sessions/v1/{sessionId}/potential-roles/{potentialRoleId}/entitlements:
     get:
       description: This method returns the entitlements of a potential role for a
         role mining session.
@@ -1387,7 +1414,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -1584,7 +1611,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -1705,7 +1732,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -1804,7 +1831,7 @@ paths:
         description: Role mining session parameters
         required: true
       responses:
-        "201":
+        "200":
           content:
             application/json:
               schema:
@@ -1815,7 +1842,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -1842,6 +1869,29 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+                    message:
+                      locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                        was not found.
+              schema:
+                $ref: '#/components/schemas/IAIErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "500":
           content:
             application/json:
@@ -1985,7 +2035,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -2089,7 +2139,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -2197,7 +2247,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -2310,7 +2360,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -2426,7 +2476,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -2544,18 +2594,18 @@ paths:
               $ref: '#/components/schemas/RoleMiningPotentialRoleProvisionRequest'
         description: Required information to create a new role
       responses:
-        "202":
+        "201":
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/RoleMiningPotentialRoleSummary'
-          description: Accepted. Returns a potential role summary including the status
+          description: Created. Returns a potential role summary including the status
             of the provison request
         "400":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -2596,10 +2646,22 @@ paths:
                       localeOrigin: DEFAULT
                       text: The server did not find a current representation for the
                         target resource.
+                    message:
+                      locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                        was not found.
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Not Found - returned if the request URL refers to a resource
             or object that does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/createPotentialRoleProvisionRequestV1_409_response'
+          description: Conflict - Returned if the role name conflicts with an existing
+            role or access profile.
         "500":
           content:
             application/json:
@@ -2747,7 +2809,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -2827,7 +2889,7 @@ paths:
 
           **createdById**: *eq, sw, co*
 
-          **createdByName**: *eq, sw, co*
+          **createdBy**: *eq, sw, co*
 
           **description**: *sw, co*
 
@@ -2850,8 +2912,8 @@ paths:
           **sessionState**: *eq*
 
           **identityAttribute**: *co*
-        example: (createdByName co "int") and (createdById sw "2c9180907") and (type
-          eq "COMMON") and ((name co "entt") or (saved eq true))
+        example: (createdBy co "int") and (createdById sw "2c9180907") and (type eq
+          "COMMON") and ((name co "entt") or (saved eq true))
         explode: true
         in: query
         name: filters
@@ -2927,7 +2989,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -3026,7 +3088,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -3053,6 +3115,29 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+                    message:
+                      locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                        was not found.
+              schema:
+                $ref: '#/components/schemas/IAIErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -3108,16 +3193,6 @@ paths:
         >**NOTE: All other fields cannot be modified.**
       operationId: patchPotentialRoleV1
       parameters:
-      - description: The role mining session id
-        example: 8c190e67-87aa-4ed9-a90b-d9d5344523fb
-        explode: false
-        in: path
-        name: sessionId
-        required: true
-        schema:
-          type: string
-        style: simple
-        x-sailpoint-resource-operation-id: getRoleMiningSessionsV1
       - description: The potential role summary id
         example: 8c190e67-87aa-4ed9-a90b-d9d5344523fb
         explode: false
@@ -3174,7 +3249,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -3215,8 +3290,13 @@ paths:
                       localeOrigin: DEFAULT
                       text: The server did not find a current representation for the
                         target resource.
+                    message:
+                      locale: en-US
+                      localeOrigin: DEFAULT
+                      text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                        was not found.
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Not Found - returned if the request URL refers to a resource
             or object that does not exist
         "429":
@@ -3341,7 +3421,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -3509,7 +3589,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -3632,7 +3712,7 @@ components:
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponseDto'
+            $ref: '#/components/schemas/IAIErrorResponseDto'
       description: Client Error - Returned if the request body is invalid.
     "401":
       content:
@@ -3673,8 +3753,13 @@ components:
                   localeOrigin: DEFAULT
                   text: The server did not find a current representation for the target
                     resource.
+                message:
+                  locale: en-US
+                  localeOrigin: DEFAULT
+                  text: Role mining session with ID or name 8c190e67-87aa-4ed9-a90b-d9d5344523fb
+                    was not found.
           schema:
-            $ref: '#/components/schemas/ErrorResponseDto'
+            $ref: '#/components/schemas/IAIErrorResponseDto'
       description: Not Found - returned if the request URL refers to a resource or
         object that does not exist
     "429":
@@ -3755,176 +3840,6 @@ components:
           type: array
       title: Role Mining Session Scope
       type: object
-    RoleMiningRoleType:
-      description: Role type
-      enum:
-      - SPECIALIZED
-      - COMMON
-      example: SPECIALIZED
-      type: string
-    RoleMiningSessionDto:
-      example:
-        emailRecipientId: 2c918090761a5aac0176215c46a62d58
-        prescribedPruneThreshold: 10
-        pruneThreshold: 50
-        saved: true
-        potentialRolesReadyCount: 0
-        scope:
-          identityIds:
-          - 2c918090761a5aac0176215c46a62d58
-          - 2c918090761a5aac01722015c46a62d42
-          attributeFilterCriteria:
-            displayName:
-              untranslated: "Location: Miami"
-            ariaLabel:
-              untranslated: "Location: Miami"
-            data:
-              displayName:
-                translateKey: IDN.IDENTITY_ATTRIBUTES.LOCATION
-              name: location
-              operator: EQUALS
-              values:
-              - Miami
-          criteria: source.name:DataScienceDataset
-        potentialRoleCount: 0
-        name: Saved RM Session - 07/10
-        minNumIdentitiesInPotentialRole: 20
-        identityCount: 0
-        type: SPECIALIZED
-      properties:
-        scope:
-          $ref: '#/components/schemas/RoleMiningSessionScope'
-        pruneThreshold:
-          description: The prune threshold to be used or null to calculate prescribedPruneThreshold
-          example: 50
-          format: int32
-          nullable: true
-          type: integer
-        prescribedPruneThreshold:
-          description: The calculated prescribedPruneThreshold
-          example: 10
-          format: int32
-          nullable: true
-          type: integer
-        minNumIdentitiesInPotentialRole:
-          description: Minimum number of identities in a potential role
-          example: 20
-          format: int32
-          nullable: true
-          type: integer
-        potentialRoleCount:
-          description: Number of potential roles
-          example: 0
-          format: int32
-          type: integer
-        potentialRolesReadyCount:
-          description: Number of potential roles ready
-          example: 0
-          format: int32
-          type: integer
-        type:
-          $ref: '#/components/schemas/RoleMiningRoleType'
-        emailRecipientId:
-          description: The id of the user who will receive an email about the role
-            mining session
-          example: 2c918090761a5aac0176215c46a62d58
-          nullable: true
-          type: string
-        identityCount:
-          description: Number of identities in the population which meet the search
-            criteria or identity list provided
-          example: 0
-          format: int32
-          type: integer
-        saved:
-          default: false
-          description: The session's saved status
-          example: true
-          type: boolean
-        name:
-          description: The session's saved name
-          example: Saved RM Session - 07/10
-          nullable: true
-          type: string
-      title: Role Mining Session Dto
-      type: object
-    LocaleOrigin:
-      description: "An indicator of how the locale was selected. *DEFAULT* means the\
-        \ locale is the system default. *REQUEST* means the locale was selected from\
-        \ the request context (i.e., best match based on the *Accept-Language* header).\
-        \ Additional values may be added in the future without notice."
-      enum:
-      - DEFAULT
-      - REQUEST
-      - null
-      example: DEFAULT
-      nullable: true
-      type: string
-    ErrorMessageDto:
-      example:
-        localeOrigin: DEFAULT
-        text: The request was syntactically correct but its content is semantically
-          invalid.
-        locale: en-US
-      properties:
-        locale:
-          description: "The locale for the message text, a BCP 47 language tag."
-          example: en-US
-          nullable: true
-          type: string
-        localeOrigin:
-          $ref: '#/components/schemas/LocaleOrigin'
-        text:
-          description: Actual text of the error message in the indicated locale.
-          example: The request was syntactically correct but its content is semantically
-            invalid.
-          type: string
-      title: Error Message Dto
-      type: object
-    ErrorResponseDto:
-      example:
-        causes:
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        messages:
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        - localeOrigin: DEFAULT
-          text: The request was syntactically correct but its content is semantically
-            invalid.
-          locale: en-US
-        detailCode: 400.1 Bad Request Content
-        trackingId: e7eab60924f64aa284175b9fa3309599
-      properties:
-        detailCode:
-          description: Fine-grained error code providing more detail of the error.
-          example: 400.1 Bad Request Content
-          type: string
-        trackingId:
-          description: Unique tracking id for the error.
-          example: e7eab60924f64aa284175b9fa3309599
-          type: string
-        messages:
-          description: Generic localized reason for error
-          items:
-            $ref: '#/components/schemas/ErrorMessageDto'
-          type: array
-        causes:
-          description: Plain-text descriptive reasons to provide additional detail
-            to the text provided in the messages field
-          items:
-            $ref: '#/components/schemas/ErrorMessageDto'
-          type: array
-      title: Error Response Dto
-      type: object
     RoleMiningSessionState:
       description: Role mining session status
       enum:
@@ -3962,6 +3877,13 @@ components:
       description: Workaround to support null
       example: Dummy
       nullable: true
+      type: string
+    RoleMiningRoleType:
+      description: Role type
+      enum:
+      - SPECIALIZED
+      - COMMON
+      example: SPECIALIZED
       type: string
     RoleMiningSessionResponse:
       example:
@@ -4061,6 +3983,203 @@ components:
           $ref: '#/components/schemas/RoleMiningRoleType'
       title: Role Mining Session Response
       type: object
+    LocaleOrigin:
+      description: "An indicator of how the locale was selected. *DEFAULT* means the\
+        \ locale is the system default. *REQUEST* means the locale was selected from\
+        \ the request context (i.e., best match based on the *Accept-Language* header).\
+        \ Additional values may be added in the future without notice."
+      enum:
+      - DEFAULT
+      - REQUEST
+      - null
+      example: DEFAULT
+      nullable: true
+      type: string
+    ErrorMessageDto:
+      example:
+        localeOrigin: DEFAULT
+        text: The request was syntactically correct but its content is semantically
+          invalid.
+        locale: en-US
+      properties:
+        locale:
+          description: "The locale for the message text, a BCP 47 language tag."
+          example: en-US
+          nullable: true
+          type: string
+        localeOrigin:
+          $ref: '#/components/schemas/LocaleOrigin'
+        text:
+          description: Actual text of the error message in the indicated locale.
+          example: The request was syntactically correct but its content is semantically
+            invalid.
+          type: string
+      title: Error Message Dto
+      type: object
+    ErrorResponseDto:
+      example:
+        causes:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        messages:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        detailCode: 400.1 Bad Request Content
+        trackingId: e7eab60924f64aa284175b9fa3309599
+      properties:
+        detailCode:
+          description: Fine-grained error code providing more detail of the error.
+          example: 400.1 Bad Request Content
+          type: string
+        trackingId:
+          description: Unique tracking id for the error.
+          example: e7eab60924f64aa284175b9fa3309599
+          type: string
+        messages:
+          description: Generic localized reason for error
+          items:
+            $ref: '#/components/schemas/ErrorMessageDto'
+          type: array
+        causes:
+          description: Plain-text descriptive reasons to provide additional detail
+            to the text provided in the messages field
+          items:
+            $ref: '#/components/schemas/ErrorMessageDto'
+          type: array
+      title: Error Response Dto
+      type: object
+    IAIErrorResponseDto:
+      allOf:
+      - $ref: '#/components/schemas/ErrorResponseDto'
+      - properties:
+          message:
+            allOf:
+            - $ref: '#/components/schemas/ErrorMessageDto'
+            description: The localized message that describes the error.
+        type: object
+      description: "The standard error response, with the extra `message` field that\
+        \ the IAI services add to their error bodies."
+      example:
+        causes:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        messages:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        message: ""
+        detailCode: 400.1 Bad Request Content
+        trackingId: e7eab60924f64aa284175b9fa3309599
+      title: IAI Error Response Dto
+    RoleMiningSessionDto:
+      example:
+        emailRecipientId: 2c918090761a5aac0176215c46a62d58
+        prescribedPruneThreshold: 10
+        pruneThreshold: 50
+        saved: true
+        potentialRolesReadyCount: 0
+        scope:
+          identityIds:
+          - 2c918090761a5aac0176215c46a62d58
+          - 2c918090761a5aac01722015c46a62d42
+          attributeFilterCriteria:
+            displayName:
+              untranslated: "Location: Miami"
+            ariaLabel:
+              untranslated: "Location: Miami"
+            data:
+              displayName:
+                translateKey: IDN.IDENTITY_ATTRIBUTES.LOCATION
+              name: location
+              operator: EQUALS
+              values:
+              - Miami
+          criteria: source.name:DataScienceDataset
+        potentialRoleCount: 0
+        name: Saved RM Session - 07/10
+        minNumIdentitiesInPotentialRole: 20
+        identityCount: 0
+        type: SPECIALIZED
+      properties:
+        scope:
+          $ref: '#/components/schemas/RoleMiningSessionScope'
+        pruneThreshold:
+          description: The prune threshold to be used or null to calculate prescribedPruneThreshold
+          example: 50
+          format: int32
+          nullable: true
+          type: integer
+        prescribedPruneThreshold:
+          description: The calculated prescribedPruneThreshold
+          example: 10
+          format: int32
+          nullable: true
+          type: integer
+        minNumIdentitiesInPotentialRole:
+          description: Minimum number of identities in a potential role
+          example: 20
+          format: int32
+          nullable: true
+          type: integer
+        potentialRoleCount:
+          description: Number of potential roles
+          example: 0
+          format: int32
+          type: integer
+        potentialRolesReadyCount:
+          description: Number of potential roles ready
+          example: 0
+          format: int32
+          type: integer
+        type:
+          $ref: '#/components/schemas/RoleMiningRoleType'
+        emailRecipientId:
+          description: The id of the user who will receive an email about the role
+            mining session
+          example: 2c918090761a5aac0176215c46a62d58
+          nullable: true
+          type: string
+        identityCount:
+          description: Number of identities in the population which meet the search
+            criteria or identity list provided
+          example: 0
+          format: int32
+          type: integer
+        saved:
+          default: false
+          description: The session's saved status
+          example: true
+          type: boolean
+        name:
+          description: The session's saved name
+          example: Saved RM Session - 07/10
+          nullable: true
+          type: string
+      title: Role Mining Session Dto
+      type: object
     JsonPatchOperation:
       description: "A JSONPatch Operation as defined by [RFC 6902 - JSON Patch](https://tools.ietf.org/html/rfc6902)"
       example:
@@ -4115,6 +4234,7 @@ components:
       - FAILED
       - null
       example: POTENTIAL
+      nullable: true
       type: string
     RoleMiningSessionScopingMethod:
       description: The scoping method used in the current role mining session.
@@ -4365,8 +4485,10 @@ components:
           type: SPECIALIZED
         provisionState: ""
         description: Potential Role for Accounting dept
+        excludePopularity: 0
         identityCount: 25
         freshness: 75
+        nestedLouvainLayer: 1
         type: SPECIALIZED
         potentialRoleRef:
           name: Saved Potential Role - 07/10
@@ -4414,6 +4536,13 @@ components:
           example: 25
           format: int32
           type: integer
+        excludePopularity:
+          description: The minimum entitlement popularity (in percent) used for this
+            potential role. Entitlements below this popularity are excluded.
+          example: 0
+          format: int32
+          nullable: true
+          type: integer
         excludedEntitlements:
           description: The list of entitlement ids to be excluded.
           example:
@@ -4457,6 +4586,13 @@ components:
           description: Name of the potential role.
           example: Saved Potential Role - 07/10
           type: string
+        nestedLouvainLayer:
+          description: The layer of the nested Louvain community detection that produced
+            this potential role.
+          example: 1
+          format: int32
+          nullable: true
+          type: integer
         potentialRoleRef:
           $ref: '#/components/schemas/RoleMiningPotentialRole_potentialRoleRef'
         provisionState:
@@ -4585,6 +4721,7 @@ components:
     RoleMiningEntitlement:
       example:
         sourceId: 2c9180877620c1460176267f336a106f
+        privilegeLevel: HIGH
         popularity: 65.2
         name: Add/modify/delete users
         identityCount: 45
@@ -4623,6 +4760,11 @@ components:
           example: 35.8
           format: float
           type: number
+        privilegeLevel:
+          description: The privilege level of the entitlement.
+          example: HIGH
+          nullable: true
+          type: string
         sourceId:
           description: The ID of the source/application.
           example: 2c9180877620c1460176267f336a106f
@@ -4720,14 +4862,19 @@ components:
       - properties:
           exportId:
             description: ID used to reference this export
-            example: 0c6cdb76-1227-4aaf-af21-192dbdfbfa04
-            format: uuid
+            example: 0dffde95ac7f4b488881646ac2272bae
             type: string
+          progress:
+            description: "The progress of this export, in percent."
+            example: 100
+            format: int32
+            type: integer
           status:
             $ref: '#/components/schemas/RoleMiningPotentialRoleExportState'
         type: object
       example:
-        exportId: 0c6cdb76-1227-4aaf-af21-192dbdfbfa04
+        exportId: 0dffde95ac7f4b488881646ac2272bae
+        progress: 0
         status: QUEUED
         minEntitlementPopularity: 0
         includeCommonAccess: true
@@ -4855,6 +5002,7 @@ components:
         email:
           description: Email address for the identity
           example: kirk.koepp@testmail.identitynow.com
+          nullable: true
           type: string
         usageCount:
           description: The number of days there has been usage of the source by the
@@ -4866,11 +5014,16 @@ components:
       type: object
     getRoleMiningSessionsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getRoleMiningSessionsV1_429_response:
       example:
@@ -4879,6 +5032,17 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
+      type: object
+    createPotentialRoleProvisionRequestV1_409_response:
+      example:
+        errorMessage: "Role name: Finance Role resulted in conflict with existing\
+          \ role/access profile"
+      properties:
+        errorMessage:
+          description: The reason for the conflict.
+          example: "Role name: Finance Role resulted in conflict with existing role/access\
+            \ profile"
+          type: string
       type: object
     RoleMiningSessionResponse_createdBy:
       description: The session created by details
@@ -4898,6 +5062,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

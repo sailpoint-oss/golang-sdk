@@ -15,7 +15,6 @@ docs/AccessProfileApprovalScheme.md
 docs/AccessProfileBulkDeleteRequest.md
 docs/AccessProfileBulkDeleteResponse.md
 docs/AccessProfileBulkUpdateRequestInner.md
-docs/AccessProfileEntitlementPrivilegeLevel.md
 docs/AccessProfileListFilterDTO.md
 docs/AccessProfileListFilterDTOAmmKeyValuesInner.md
 docs/AccessProfileListFilterV2.md
@@ -33,7 +32,6 @@ docs/AccessProfilesAPI.md
 docs/AccessProfilesAPIdeveloperSite_code_examples.yaml
 docs/Accessprofileentitlementv2.md
 docs/Accessprofilev2.md
-docs/Accessprofilev2PrivilegeLevel.md
 docs/AdditionalOwnerRef.md
 docs/ArrayInner.md
 docs/AttributeDTO.md
@@ -73,7 +71,6 @@ model_access_profile_approval_scheme.go
 model_access_profile_bulk_delete_request.go
 model_access_profile_bulk_delete_response.go
 model_access_profile_bulk_update_request_inner.go
-model_access_profile_entitlement_privilege_level.go
 model_access_profile_list_filter_dto.go
 model_access_profile_list_filter_dto_amm_key_values_inner.go
 model_access_profile_list_filter_v2.go
@@ -89,7 +86,6 @@ model_access_profile_usage.go
 model_access_profile_usage_used_by_inner.go
 model_accessprofileentitlementv2.go
 model_accessprofilev2.go
-model_accessprofilev2_privilege_level.go
 model_additional_owner_ref.go
 model_array_inner.go
 model_attribute_dto.go

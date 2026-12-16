@@ -22,8 +22,8 @@ var _ MappedNullable = &Rolepropagationconfigresponse{}
 type Rolepropagationconfigresponse struct {
 	// Indicates if the Role Change Propagation process is enabled for the tenant
 	Enabled *bool `json:"enabled,omitempty"`
-	// The time when Role Change Propagation Process was last enabled on the tenant
-	EnabledDate *SailPointTime `json:"enabledDate,omitempty"`
+	// The time when Role Change Propagation Process was last enabled on the tenant. It is null when the process has never been enabled.
+	EnabledDate NullableTime `json:"enabledDate,omitempty"`
 	// The time when Role Change Propagation Configuration was first created for the tenant
 	CreatedDate *SailPointTime `json:"createdDate,omitempty"`
 	// The time when Role Change Propagation Config was updated on the tenant
@@ -86,36 +86,46 @@ func (o *Rolepropagationconfigresponse) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
-// GetEnabledDate returns the EnabledDate field value if set, zero value otherwise.
+// GetEnabledDate returns the EnabledDate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Rolepropagationconfigresponse) GetEnabledDate() SailPointTime {
-	if o == nil || IsNil(o.EnabledDate) {
+	if o == nil || IsNil(o.EnabledDate.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.EnabledDate
+	return *o.EnabledDate.Get()
 }
 
 // GetEnabledDateOk returns a tuple with the EnabledDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Rolepropagationconfigresponse) GetEnabledDateOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.EnabledDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EnabledDate, true
+	return o.EnabledDate.Get(), o.EnabledDate.IsSet()
 }
 
 // HasEnabledDate returns a boolean if a field has been set.
 func (o *Rolepropagationconfigresponse) HasEnabledDate() bool {
-	if o != nil && !IsNil(o.EnabledDate) {
+	if o != nil && o.EnabledDate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEnabledDate gets a reference to the given SailPointTime and assigns it to the EnabledDate field.
+// SetEnabledDate gets a reference to the given NullableTime and assigns it to the EnabledDate field.
 func (o *Rolepropagationconfigresponse) SetEnabledDate(v SailPointTime) {
-	o.EnabledDate = &v
+	o.EnabledDate.Set(&v)
+}
+// SetEnabledDateNil sets the value for EnabledDate to be an explicit nil
+func (o *Rolepropagationconfigresponse) SetEnabledDateNil() {
+	o.EnabledDate.Set(nil)
+}
+
+// UnsetEnabledDate ensures that no value is present for EnabledDate, not even an explicit nil
+func (o *Rolepropagationconfigresponse) UnsetEnabledDate() {
+	o.EnabledDate.Unset()
 }
 
 // GetCreatedDate returns the CreatedDate field value if set, zero value otherwise.
@@ -195,8 +205,8 @@ func (o Rolepropagationconfigresponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
 	}
-	if !IsNil(o.EnabledDate) {
-		toSerialize["enabledDate"] = o.EnabledDate
+	if o.EnabledDate.IsSet() {
+		toSerialize["enabledDate"] = o.EnabledDate.Get()
 	}
 	if !IsNil(o.CreatedDate) {
 		toSerialize["createdDate"] = o.CreatedDate

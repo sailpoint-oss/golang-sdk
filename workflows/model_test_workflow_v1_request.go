@@ -12,7 +12,6 @@ package workflows
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the TestWorkflowV1Request type satisfies the MappedNullable interface at compile time
@@ -20,8 +19,9 @@ var _ MappedNullable = &TestWorkflowV1Request{}
 
 // TestWorkflowV1Request struct for TestWorkflowV1Request
 type TestWorkflowV1Request struct {
-	// The test input for the workflow.
-	Input map[string]interface{} `json:"input"`
+	// The test input for the workflow. It should resemble the payload that the trigger sends. It is optional; without it, the workflow runs with no trigger input.
+	Input map[string]interface{} `json:"input,omitempty"`
+	Options *TestWorkflowV1RequestOptions `json:"options,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,9 +31,8 @@ type _TestWorkflowV1Request TestWorkflowV1Request
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTestWorkflowV1Request(input map[string]interface{}) *TestWorkflowV1Request {
+func NewTestWorkflowV1Request() *TestWorkflowV1Request {
 	this := TestWorkflowV1Request{}
-	this.Input = input
 	return &this
 }
 
@@ -45,28 +44,68 @@ func NewTestWorkflowV1RequestWithDefaults() *TestWorkflowV1Request {
 	return &this
 }
 
-// GetInput returns the Input field value
+// GetInput returns the Input field value if set, zero value otherwise.
 func (o *TestWorkflowV1Request) GetInput() map[string]interface{} {
-	if o == nil {
+	if o == nil || IsNil(o.Input) {
 		var ret map[string]interface{}
 		return ret
 	}
-
 	return o.Input
 }
 
-// GetInputOk returns a tuple with the Input field value
+// GetInputOk returns a tuple with the Input field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *TestWorkflowV1Request) GetInputOk() (map[string]interface{}, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Input) {
 		return map[string]interface{}{}, false
 	}
 	return o.Input, true
 }
 
-// SetInput sets field value
+// HasInput returns a boolean if a field has been set.
+func (o *TestWorkflowV1Request) HasInput() bool {
+	if o != nil && !IsNil(o.Input) {
+		return true
+	}
+
+	return false
+}
+
+// SetInput gets a reference to the given map[string]interface{} and assigns it to the Input field.
 func (o *TestWorkflowV1Request) SetInput(v map[string]interface{}) {
 	o.Input = v
+}
+
+// GetOptions returns the Options field value if set, zero value otherwise.
+func (o *TestWorkflowV1Request) GetOptions() TestWorkflowV1RequestOptions {
+	if o == nil || IsNil(o.Options) {
+		var ret TestWorkflowV1RequestOptions
+		return ret
+	}
+	return *o.Options
+}
+
+// GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TestWorkflowV1Request) GetOptionsOk() (*TestWorkflowV1RequestOptions, bool) {
+	if o == nil || IsNil(o.Options) {
+		return nil, false
+	}
+	return o.Options, true
+}
+
+// HasOptions returns a boolean if a field has been set.
+func (o *TestWorkflowV1Request) HasOptions() bool {
+	if o != nil && !IsNil(o.Options) {
+		return true
+	}
+
+	return false
+}
+
+// SetOptions gets a reference to the given TestWorkflowV1RequestOptions and assigns it to the Options field.
+func (o *TestWorkflowV1Request) SetOptions(v TestWorkflowV1RequestOptions) {
+	o.Options = &v
 }
 
 func (o TestWorkflowV1Request) MarshalJSON() ([]byte, error) {
@@ -79,7 +118,12 @@ func (o TestWorkflowV1Request) MarshalJSON() ([]byte, error) {
 
 func (o TestWorkflowV1Request) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["input"] = o.Input
+	if !IsNil(o.Input) {
+		toSerialize["input"] = o.Input
+	}
+	if !IsNil(o.Options) {
+		toSerialize["options"] = o.Options
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -89,27 +133,6 @@ func (o TestWorkflowV1Request) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *TestWorkflowV1Request) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"input",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
 	varTestWorkflowV1Request := _TestWorkflowV1Request{}
 
 	err = json.Unmarshal(data, &varTestWorkflowV1Request)
@@ -124,6 +147,7 @@ func (o *TestWorkflowV1Request) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "input")
+		delete(additionalProperties, "options")
 		o.AdditionalProperties = additionalProperties
 	}
 

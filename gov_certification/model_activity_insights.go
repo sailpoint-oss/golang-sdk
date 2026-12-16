@@ -20,7 +20,7 @@ var _ MappedNullable = &ActivityInsights{}
 // ActivityInsights struct for ActivityInsights
 type ActivityInsights struct {
 	// The number of usage days in the last 90 days
-	UsageDays *int32 `json:"usageDays,omitempty"`
+	UsageDays NullableInt32 `json:"usageDays,omitempty"`
 	// The state indicates whether data is missing, or whether there is usage data with no value
 	UsageDaysState *string `json:"usageDaysState,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -45,36 +45,46 @@ func NewActivityInsightsWithDefaults() *ActivityInsights {
 	return &this
 }
 
-// GetUsageDays returns the UsageDays field value if set, zero value otherwise.
+// GetUsageDays returns the UsageDays field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ActivityInsights) GetUsageDays() int32 {
-	if o == nil || IsNil(o.UsageDays) {
+	if o == nil || IsNil(o.UsageDays.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.UsageDays
+	return *o.UsageDays.Get()
 }
 
 // GetUsageDaysOk returns a tuple with the UsageDays field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ActivityInsights) GetUsageDaysOk() (*int32, bool) {
-	if o == nil || IsNil(o.UsageDays) {
+	if o == nil {
 		return nil, false
 	}
-	return o.UsageDays, true
+	return o.UsageDays.Get(), o.UsageDays.IsSet()
 }
 
 // HasUsageDays returns a boolean if a field has been set.
 func (o *ActivityInsights) HasUsageDays() bool {
-	if o != nil && !IsNil(o.UsageDays) {
+	if o != nil && o.UsageDays.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetUsageDays gets a reference to the given int32 and assigns it to the UsageDays field.
+// SetUsageDays gets a reference to the given NullableInt32 and assigns it to the UsageDays field.
 func (o *ActivityInsights) SetUsageDays(v int32) {
-	o.UsageDays = &v
+	o.UsageDays.Set(&v)
+}
+// SetUsageDaysNil sets the value for UsageDays to be an explicit nil
+func (o *ActivityInsights) SetUsageDaysNil() {
+	o.UsageDays.Set(nil)
+}
+
+// UnsetUsageDays ensures that no value is present for UsageDays, not even an explicit nil
+func (o *ActivityInsights) UnsetUsageDays() {
+	o.UsageDays.Unset()
 }
 
 // GetUsageDaysState returns the UsageDaysState field value if set, zero value otherwise.
@@ -119,8 +129,8 @@ func (o ActivityInsights) MarshalJSON() ([]byte, error) {
 
 func (o ActivityInsights) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.UsageDays) {
-		toSerialize["usageDays"] = o.UsageDays
+	if o.UsageDays.IsSet() {
+		toSerialize["usageDays"] = o.UsageDays.Get()
 	}
 	if !IsNil(o.UsageDaysState) {
 		toSerialize["usageDaysState"] = o.UsageDaysState

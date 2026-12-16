@@ -24,6 +24,7 @@ type Schedule3 struct {
 	Type string `json:"type"`
 	// The cron expression of the schedule.
 	CronExpression string `json:"cronExpression"`
+	Config NullableSchedule3Config `json:"config,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,6 +97,48 @@ func (o *Schedule3) SetCronExpression(v string) {
 	o.CronExpression = v
 }
 
+// GetConfig returns the Config field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Schedule3) GetConfig() Schedule3Config {
+	if o == nil || IsNil(o.Config.Get()) {
+		var ret Schedule3Config
+		return ret
+	}
+	return *o.Config.Get()
+}
+
+// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Schedule3) GetConfigOk() (*Schedule3Config, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Config.Get(), o.Config.IsSet()
+}
+
+// HasConfig returns a boolean if a field has been set.
+func (o *Schedule3) HasConfig() bool {
+	if o != nil && o.Config.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetConfig gets a reference to the given NullableSchedule3Config and assigns it to the Config field.
+func (o *Schedule3) SetConfig(v Schedule3Config) {
+	o.Config.Set(&v)
+}
+// SetConfigNil sets the value for Config to be an explicit nil
+func (o *Schedule3) SetConfigNil() {
+	o.Config.Set(nil)
+}
+
+// UnsetConfig ensures that no value is present for Config, not even an explicit nil
+func (o *Schedule3) UnsetConfig() {
+	o.Config.Unset()
+}
+
 func (o Schedule3) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -108,6 +151,9 @@ func (o Schedule3) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
 	toSerialize["cronExpression"] = o.CronExpression
+	if o.Config.IsSet() {
+		toSerialize["config"] = o.Config.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -154,6 +200,7 @@ func (o *Schedule3) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "cronExpression")
+		delete(additionalProperties, "config")
 		o.AdditionalProperties = additionalProperties
 	}
 

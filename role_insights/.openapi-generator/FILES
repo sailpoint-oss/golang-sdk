@@ -11,6 +11,7 @@ docs/CreateRoleInsightRequestsV1401Response.md
 docs/CreateRoleInsightRequestsV1429Response.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
+docs/IAIErrorResponseDto.md
 docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/RoleInsight.md
@@ -30,6 +31,7 @@ model_create_role_insight_requests_v1_401_response.go
 model_create_role_insight_requests_v1_429_response.go
 model_error_message_dto.go
 model_error_response_dto.go
+model_iai_error_response_dto.go
 model_locale_origin.go
 model_role_insight.go
 model_role_insights_entitlement.go

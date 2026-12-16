@@ -538,7 +538,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
- (empty response body)
+[**TaggedObject**](../models/tagged-object)
 
 ### HTTP request headers
 
@@ -578,13 +578,14 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    r, err := apiClient.TaggedObjectsAPI.SetTagToObjectV1(context.Background()).TaggedObject(taggedObject).Execute()
-	  //r, err := apiClient.TaggedObjectsAPI.SetTagToObjectV1(context.Background()).TaggedObject(taggedObject).Execute()
+    resp, r, err := apiClient.TaggedObjectsAPI.SetTagToObjectV1(context.Background()).TaggedObject(taggedObject).Execute()
+	  //resp, r, err := apiClient.TaggedObjectsAPI.SetTagToObjectV1(context.Background()).TaggedObject(taggedObject).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `TaggedObjectsAPI.SetTagToObjectV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    
+    // response from `SetTagToObjectV1`: TaggedObject
+    fmt.Fprintf(os.Stdout, "Response from `TaggedObjectsAPI.SetTagToObjectV1`: %v\n", resp)
 }
 ```
 
@@ -611,7 +612,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**[]BulkTaggedObjectResponse**](../models/bulk-tagged-object-response)
+[**[]TaggedObject**](../models/tagged-object)
 
 ### HTTP request headers
 
@@ -662,7 +663,7 @@ func main() {
 	    fmt.Fprintf(os.Stderr, "Error when calling `TaggedObjectsAPI.SetTagsToManyObjectsV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `SetTagsToManyObjectsV1`: []BulkTaggedObjectResponse
+    // response from `SetTagsToManyObjectsV1`: []TaggedObject
     fmt.Fprintf(os.Stdout, "Response from `TaggedObjectsAPI.SetTagsToManyObjectsV1`: %v\n", resp)
 }
 ```

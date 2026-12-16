@@ -100,6 +100,8 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [IdentityAttributeConfig](docs/IdentityAttributeConfig.md)
  - [IdentityAttributePreview](docs/IdentityAttributePreview.md)
+ - [IdentityAttributePreviewPreviousValue](docs/IdentityAttributePreviewPreviousValue.md)
+ - [IdentityAttributePreviewValue](docs/IdentityAttributePreviewValue.md)
  - [IdentityAttributeTransform](docs/IdentityAttributeTransform.md)
  - [IdentityExceptionReportReference](docs/IdentityExceptionReportReference.md)
  - [IdentityPreviewRequest](docs/IdentityPreviewRequest.md)
@@ -118,7 +120,7 @@ Class | Method | HTTP request | Description
  - [LocaleOrigin](docs/LocaleOrigin.md)
  - [ObjectImportResult](docs/ObjectImportResult.md)
  - [SpConfigMessage](docs/SpConfigMessage.md)
- - [TaskResultSimplified](docs/TaskResultSimplified.md)
+ - [TaskResultReference](docs/TaskResultReference.md)
  - [TransformDefinition](docs/TransformDefinition.md)
 
 

@@ -22,7 +22,7 @@ var _ MappedNullable = &CancelledRequestDetails{}
 type CancelledRequestDetails struct {
 	// Comment made by the owner when cancelling the associated request.
 	Comment *string `json:"comment,omitempty"`
-	Owner *OwnerDto `json:"owner,omitempty"`
+	Owner *IdentityReferenceWithEmail `json:"owner,omitempty"`
 	// Date comment was added by the owner when cancelling the associated request.
 	Modified *SailPointTime `json:"modified,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -80,9 +80,9 @@ func (o *CancelledRequestDetails) SetComment(v string) {
 }
 
 // GetOwner returns the Owner field value if set, zero value otherwise.
-func (o *CancelledRequestDetails) GetOwner() OwnerDto {
+func (o *CancelledRequestDetails) GetOwner() IdentityReferenceWithEmail {
 	if o == nil || IsNil(o.Owner) {
-		var ret OwnerDto
+		var ret IdentityReferenceWithEmail
 		return ret
 	}
 	return *o.Owner
@@ -90,7 +90,7 @@ func (o *CancelledRequestDetails) GetOwner() OwnerDto {
 
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CancelledRequestDetails) GetOwnerOk() (*OwnerDto, bool) {
+func (o *CancelledRequestDetails) GetOwnerOk() (*IdentityReferenceWithEmail, bool) {
 	if o == nil || IsNil(o.Owner) {
 		return nil, false
 	}
@@ -106,8 +106,8 @@ func (o *CancelledRequestDetails) HasOwner() bool {
 	return false
 }
 
-// SetOwner gets a reference to the given OwnerDto and assigns it to the Owner field.
-func (o *CancelledRequestDetails) SetOwner(v OwnerDto) {
+// SetOwner gets a reference to the given IdentityReferenceWithEmail and assigns it to the Owner field.
+func (o *CancelledRequestDetails) SetOwner(v IdentityReferenceWithEmail) {
 	o.Owner = &v
 }
 

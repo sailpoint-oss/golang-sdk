@@ -24,8 +24,8 @@ type Role struct {
 	Id *string `json:"id,omitempty"`
 	// The name of the Role
 	Name *string `json:"name,omitempty"`
-	// Information about the Role
-	Description *string `json:"description,omitempty"`
+	// Information about the Role. It is null when the Role has no description.
+	Description NullableString `json:"description,omitempty"`
 	// Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the role contains any access profiles that are privileged. Retained for backward compatibility.
 	// Deprecated
 	Privileged *bool `json:"privileged,omitempty"`
@@ -34,8 +34,8 @@ type Role struct {
 	Revocable *bool `json:"revocable,omitempty"`
 	// the ID of the role assignment
 	AssignmentId *string `json:"assignmentId,omitempty"`
-	// The date when a user's access expires.
-	EndDate *SailPointTime `json:"endDate,omitempty"`
+	// The date when a user's access expires. It is null when the access has no end date.
+	EndDate NullableTime `json:"endDate,omitempty"`
 	// A list of entitlement references associated to this Role.
 	Entitlements []EntitlementReference `json:"entitlements,omitempty"`
 	// A list of access profile references associated to this Role.
@@ -134,36 +134,46 @@ func (o *Role) SetName(v string) {
 	o.Name = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Role) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Role) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *Role) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *Role) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *Role) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *Role) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetPrivileged returns the Privileged field value if set, zero value otherwise.
@@ -297,36 +307,46 @@ func (o *Role) SetAssignmentId(v string) {
 	o.AssignmentId = &v
 }
 
-// GetEndDate returns the EndDate field value if set, zero value otherwise.
+// GetEndDate returns the EndDate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Role) GetEndDate() SailPointTime {
-	if o == nil || IsNil(o.EndDate) {
+	if o == nil || IsNil(o.EndDate.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.EndDate
+	return *o.EndDate.Get()
 }
 
 // GetEndDateOk returns a tuple with the EndDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Role) GetEndDateOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.EndDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EndDate, true
+	return o.EndDate.Get(), o.EndDate.IsSet()
 }
 
 // HasEndDate returns a boolean if a field has been set.
 func (o *Role) HasEndDate() bool {
-	if o != nil && !IsNil(o.EndDate) {
+	if o != nil && o.EndDate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEndDate gets a reference to the given SailPointTime and assigns it to the EndDate field.
+// SetEndDate gets a reference to the given NullableTime and assigns it to the EndDate field.
 func (o *Role) SetEndDate(v SailPointTime) {
-	o.EndDate = &v
+	o.EndDate.Set(&v)
+}
+// SetEndDateNil sets the value for EndDate to be an explicit nil
+func (o *Role) SetEndDateNil() {
+	o.EndDate.Set(nil)
+}
+
+// UnsetEndDate ensures that no value is present for EndDate, not even an explicit nil
+func (o *Role) UnsetEndDate() {
+	o.EndDate.Unset()
 }
 
 // GetEntitlements returns the Entitlements field value if set, zero value otherwise.
@@ -409,8 +429,8 @@ func (o Role) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
 	if !IsNil(o.Privileged) {
 		toSerialize["privileged"] = o.Privileged
@@ -424,8 +444,8 @@ func (o Role) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AssignmentId) {
 		toSerialize["assignmentId"] = o.AssignmentId
 	}
-	if !IsNil(o.EndDate) {
-		toSerialize["endDate"] = o.EndDate
+	if o.EndDate.IsSet() {
+		toSerialize["endDate"] = o.EndDate.Get()
 	}
 	if !IsNil(o.Entitlements) {
 		toSerialize["entitlements"] = o.Entitlements

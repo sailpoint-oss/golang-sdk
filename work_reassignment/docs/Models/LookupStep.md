@@ -16,7 +16,9 @@ tags: ['SDK', 'Software Development Kit', 'LookupStep', 'V1LookupStep']
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ReassignedToId** | Pointer to **string** | The ID of the Identity who work is reassigned to | [optional] 
+**ReassignedToName** | Pointer to **string** | The name of the Identity who work is reassigned to. Empty when the name is not known. | [optional] 
 **ReassignedFromId** | Pointer to **string** | The ID of the Identity who work is reassigned from | [optional] 
+**ReassignedFromName** | Pointer to **string** | The name of the Identity who work is reassigned from. Empty when the name is not known. | [optional] 
 **ReassignmentType** | Pointer to **ReassignmentTypeEnum** |  | [optional] 
 
 ## Methods
@@ -63,6 +65,31 @@ SetReassignedToId sets ReassignedToId field to given value.
 
 HasReassignedToId returns a boolean if a field has been set.
 
+### GetReassignedToName
+
+`func (o *LookupStep) GetReassignedToName() string`
+
+GetReassignedToName returns the ReassignedToName field if non-nil, zero value otherwise.
+
+### GetReassignedToNameOk
+
+`func (o *LookupStep) GetReassignedToNameOk() (*string, bool)`
+
+GetReassignedToNameOk returns a tuple with the ReassignedToName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReassignedToName
+
+`func (o *LookupStep) SetReassignedToName(v string)`
+
+SetReassignedToName sets ReassignedToName field to given value.
+
+### HasReassignedToName
+
+`func (o *LookupStep) HasReassignedToName() bool`
+
+HasReassignedToName returns a boolean if a field has been set.
+
 ### GetReassignedFromId
 
 `func (o *LookupStep) GetReassignedFromId() string`
@@ -87,6 +114,31 @@ SetReassignedFromId sets ReassignedFromId field to given value.
 `func (o *LookupStep) HasReassignedFromId() bool`
 
 HasReassignedFromId returns a boolean if a field has been set.
+
+### GetReassignedFromName
+
+`func (o *LookupStep) GetReassignedFromName() string`
+
+GetReassignedFromName returns the ReassignedFromName field if non-nil, zero value otherwise.
+
+### GetReassignedFromNameOk
+
+`func (o *LookupStep) GetReassignedFromNameOk() (*string, bool)`
+
+GetReassignedFromNameOk returns a tuple with the ReassignedFromName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReassignedFromName
+
+`func (o *LookupStep) SetReassignedFromName(v string)`
+
+SetReassignedFromName sets ReassignedFromName field to given value.
+
+### HasReassignedFromName
+
+`func (o *LookupStep) HasReassignedFromName() bool`
+
+HasReassignedFromName returns a boolean if a field has been set.
 
 ### GetReassignmentType
 

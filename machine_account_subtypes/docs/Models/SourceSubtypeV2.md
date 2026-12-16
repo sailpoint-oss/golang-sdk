@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **TechnicalName** | **string** | Technical name of the subtype. Unique within the target tier scope. | 
 **DisplayName** | **string** | Display name of the subtype. | 
 **Description** | **string** | Description of the subtype. | 
-**Type** | Pointer to **string** | Entity type of the subtype. Defaults to `MACHINE` when omitted. | [optional] [default to "MACHINE"]
+**Type** | Pointer to **NullableString** | Entity type of the subtype. Defaults to `MACHINE` when omitted on create. Responses can return null for subtypes that have no entity type. | [optional] [default to "MACHINE"]
 **TargetType** | Pointer to **SubtypeTargetType** |  | [optional] 
 **TargetId** | **string** | Scope key for the subtype. Source id when `targetType` is `SOURCE`. Connector type or connector specification id when `targetType` is `CONNECTOR`. | 
 **TargetName** | Pointer to **string** | Human-readable target label. May be omitted on create; the service persists a display name. | [optional] [default to ""]
@@ -159,6 +159,16 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### SetTypeNil
+
+`func (o *SourceSubtypeV2) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *SourceSubtypeV2) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetTargetType
 
 `func (o *SourceSubtypeV2) GetTargetType() SubtypeTargetType`

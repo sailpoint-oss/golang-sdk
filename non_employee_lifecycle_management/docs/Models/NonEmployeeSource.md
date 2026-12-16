@@ -21,8 +21,8 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Source description associated with this non-employee source. | [optional] 
 **Approvers** | Pointer to [**[]NonEmployeeIdentityReferenceWithId**](non-employee-identity-reference-with-id) | List of approvers | [optional] 
 **AccountManagers** | Pointer to [**[]NonEmployeeIdentityReferenceWithId**](non-employee-identity-reference-with-id) | List of account managers | [optional] 
-**Modified** | Pointer to **SailPointTime** | When the request was last modified. | [optional] 
-**Created** | Pointer to **SailPointTime** | When the request was created. | [optional] 
+**Modified** | Pointer to **NullableTime** | When the request was last modified. | [optional] 
+**Created** | Pointer to **NullableTime** | When the request was created. | [optional] 
 
 ## Methods
 
@@ -218,6 +218,16 @@ SetModified sets Modified field to given value.
 
 HasModified returns a boolean if a field has been set.
 
+### SetModifiedNil
+
+`func (o *NonEmployeeSource) SetModifiedNil(b bool)`
+
+ SetModifiedNil sets the value for Modified to be an explicit nil
+
+### UnsetModified
+`func (o *NonEmployeeSource) UnsetModified()`
+
+UnsetModified ensures that no value is present for Modified, not even an explicit nil
 ### GetCreated
 
 `func (o *NonEmployeeSource) GetCreated() SailPointTime`
@@ -243,4 +253,14 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### SetCreatedNil
+
+`func (o *NonEmployeeSource) SetCreatedNil(b bool)`
+
+ SetCreatedNil sets the value for Created to be an explicit nil
+
+### UnsetCreated
+`func (o *NonEmployeeSource) UnsetCreated()`
+
+UnsetCreated ensures that no value is present for Created, not even an explicit nil
 

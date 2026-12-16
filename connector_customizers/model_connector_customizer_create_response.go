@@ -25,7 +25,7 @@ type ConnectorCustomizerCreateResponse struct {
 	// name of the connector customizer.
 	Name *string `json:"name,omitempty"`
 	// Connector customizer tenant id.
-	TenantID *string `json:"tenantID,omitempty"`
+	TenantId *string `json:"tenantId,omitempty"`
 	// Date-time when the connector customizer was created.
 	Created *SailPointTime `json:"created,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -114,36 +114,36 @@ func (o *ConnectorCustomizerCreateResponse) SetName(v string) {
 	o.Name = &v
 }
 
-// GetTenantID returns the TenantID field value if set, zero value otherwise.
-func (o *ConnectorCustomizerCreateResponse) GetTenantID() string {
-	if o == nil || IsNil(o.TenantID) {
+// GetTenantId returns the TenantId field value if set, zero value otherwise.
+func (o *ConnectorCustomizerCreateResponse) GetTenantId() string {
+	if o == nil || IsNil(o.TenantId) {
 		var ret string
 		return ret
 	}
-	return *o.TenantID
+	return *o.TenantId
 }
 
-// GetTenantIDOk returns a tuple with the TenantID field value if set, nil otherwise
+// GetTenantIdOk returns a tuple with the TenantId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ConnectorCustomizerCreateResponse) GetTenantIDOk() (*string, bool) {
-	if o == nil || IsNil(o.TenantID) {
+func (o *ConnectorCustomizerCreateResponse) GetTenantIdOk() (*string, bool) {
+	if o == nil || IsNil(o.TenantId) {
 		return nil, false
 	}
-	return o.TenantID, true
+	return o.TenantId, true
 }
 
-// HasTenantID returns a boolean if a field has been set.
-func (o *ConnectorCustomizerCreateResponse) HasTenantID() bool {
-	if o != nil && !IsNil(o.TenantID) {
+// HasTenantId returns a boolean if a field has been set.
+func (o *ConnectorCustomizerCreateResponse) HasTenantId() bool {
+	if o != nil && !IsNil(o.TenantId) {
 		return true
 	}
 
 	return false
 }
 
-// SetTenantID gets a reference to the given string and assigns it to the TenantID field.
-func (o *ConnectorCustomizerCreateResponse) SetTenantID(v string) {
-	o.TenantID = &v
+// SetTenantId gets a reference to the given string and assigns it to the TenantId field.
+func (o *ConnectorCustomizerCreateResponse) SetTenantId(v string) {
+	o.TenantId = &v
 }
 
 // GetCreated returns the Created field value if set, zero value otherwise.
@@ -194,8 +194,8 @@ func (o ConnectorCustomizerCreateResponse) ToMap() (map[string]interface{}, erro
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.TenantID) {
-		toSerialize["tenantID"] = o.TenantID
+	if !IsNil(o.TenantId) {
+		toSerialize["tenantId"] = o.TenantId
 	}
 	if !IsNil(o.Created) {
 		toSerialize["created"] = o.Created
@@ -224,7 +224,7 @@ func (o *ConnectorCustomizerCreateResponse) UnmarshalJSON(data []byte) (err erro
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "name")
-		delete(additionalProperties, "tenantID")
+		delete(additionalProperties, "tenantId")
 		delete(additionalProperties, "created")
 		o.AdditionalProperties = additionalProperties
 	}

@@ -222,6 +222,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /ai-access-request-recommendations/v1/config:
     get:
       description: This API returns the configurations for Access Request Recommender
@@ -313,6 +319,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
     put:
       description: This API updates the configurations for Access Request Recommender
         for the tenant.
@@ -412,6 +424,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /ai-access-request-recommendations/v1/ignored-items:
     get:
       description: This API returns the list of ignored access request recommendations.
@@ -579,6 +597,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
     post:
       description: "This API ignores a recommended access request item. Once an item\
         \ is ignored, it will be marked as ignored=true if it is still a recommended\
@@ -677,6 +701,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /ai-access-request-recommendations/v1/requested-items:
     get:
       description: This API returns a list of requested access request recommendations.
@@ -844,6 +874,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
     post:
       description: "This API consumes a notification that a recommended access request\
         \ item was requested. This API does not actually make the request, it is just\
@@ -943,6 +979,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /ai-access-request-recommendations/v1/viewed-items:
     get:
       description: This API returns the list of viewed access request recommendations.
@@ -1112,6 +1154,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
     post:
       description: This API consumes a notification that a recommended access request
         item was viewed. Future recommendations with this item will be marked with
@@ -1209,6 +1257,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /ai-access-request-recommendations/v1/viewed-items/bulk-create:
     post:
       description: This API consumes a notification that a set of recommended access
@@ -1311,6 +1365,12 @@ paths:
       - IAI Access Request Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     offset:
@@ -1684,11 +1744,16 @@ components:
       type: object
     getAccessRequestRecommendationsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getAccessRequestRecommendationsV1_429_response:
       example:

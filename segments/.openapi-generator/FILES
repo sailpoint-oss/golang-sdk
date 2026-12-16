@@ -17,7 +17,6 @@ docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/OwnerReferenceSegments.md
 docs/Segment.md
-docs/SegmentVisibilityCriteria.md
 docs/SegmentsAPI.md
 docs/SegmentsAPIdeveloperSite_code_examples.yaml
 docs/Value.md
@@ -34,7 +33,6 @@ model_list_segments_v1_429_response.go
 model_locale_origin.go
 model_owner_reference_segments.go
 model_segment.go
-model_segment_visibility_criteria.go
 model_value.go
 model_visibility_criteria.go
 response.go

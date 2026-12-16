@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'PutClientLogConfigurationV1Request', 
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientId** | Pointer to **string** | Log configuration's client ID | [optional] 
+**ClientId** | Pointer to **NullableString** | Log configuration's client ID. Null when the log configuration applies to all clients of the cluster. | [optional] 
 **DurationMinutes** | Pointer to **int32** | Duration in minutes for log configuration to remain in effect before resetting to defaults. | [optional] [default to 240]
 **RootLevel** | **StandardLevel** |  | 
 **LogLevels** | Pointer to **map[string]StandardLevel** | Mapping of identifiers to Standard Log Level values | [optional] 
@@ -65,6 +65,16 @@ SetClientId sets ClientId field to given value.
 
 HasClientId returns a boolean if a field has been set.
 
+### SetClientIdNil
+
+`func (o *PutClientLogConfigurationV1Request) SetClientIdNil(b bool)`
+
+ SetClientIdNil sets the value for ClientId to be an explicit nil
+
+### UnsetClientId
+`func (o *PutClientLogConfigurationV1Request) UnsetClientId()`
+
+UnsetClientId ensures that no value is present for ClientId, not even an explicit nil
 ### GetDurationMinutes
 
 `func (o *PutClientLogConfigurationV1Request) GetDurationMinutes() int32`

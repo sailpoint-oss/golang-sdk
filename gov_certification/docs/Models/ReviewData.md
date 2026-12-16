@@ -16,9 +16,9 @@ tags: ['SDK', 'Software Development Kit', 'ReviewData', 'V1ReviewData']
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **TargetReference** | Pointer to [**TargetReference**](target-reference) |  | [optional] 
-**Entitlement** | Pointer to [**Entitlement**](entitlement) |  | [optional] 
-**AccessProfile** | Pointer to [**AccessProfile**](access-profile) |  | [optional] 
-**Role** | Pointer to [**Role**](role) |  | [optional] 
+**Entitlement** | Pointer to [**NullableEntitlement**](entitlement) |  | [optional] 
+**AccessProfile** | Pointer to [**NullableAccessProfile**](access-profile) |  | [optional] 
+**Role** | Pointer to [**NullableRole**](role) |  | [optional] 
 
 ## Methods
 
@@ -89,6 +89,16 @@ SetEntitlement sets Entitlement field to given value.
 
 HasEntitlement returns a boolean if a field has been set.
 
+### SetEntitlementNil
+
+`func (o *ReviewData) SetEntitlementNil(b bool)`
+
+ SetEntitlementNil sets the value for Entitlement to be an explicit nil
+
+### UnsetEntitlement
+`func (o *ReviewData) UnsetEntitlement()`
+
+UnsetEntitlement ensures that no value is present for Entitlement, not even an explicit nil
 ### GetAccessProfile
 
 `func (o *ReviewData) GetAccessProfile() AccessProfile`
@@ -114,6 +124,16 @@ SetAccessProfile sets AccessProfile field to given value.
 
 HasAccessProfile returns a boolean if a field has been set.
 
+### SetAccessProfileNil
+
+`func (o *ReviewData) SetAccessProfileNil(b bool)`
+
+ SetAccessProfileNil sets the value for AccessProfile to be an explicit nil
+
+### UnsetAccessProfile
+`func (o *ReviewData) UnsetAccessProfile()`
+
+UnsetAccessProfile ensures that no value is present for AccessProfile, not even an explicit nil
 ### GetRole
 
 `func (o *ReviewData) GetRole() Role`
@@ -139,4 +159,14 @@ SetRole sets Role field to given value.
 
 HasRole returns a boolean if a field has been set.
 
+### SetRoleNil
+
+`func (o *ReviewData) SetRoleNil(b bool)`
+
+ SetRoleNil sets the value for Role to be an explicit nil
+
+### UnsetRole
+`func (o *ReviewData) UnsetRole()`
+
+UnsetRole ensures that no value is present for Role, not even an explicit nil
 

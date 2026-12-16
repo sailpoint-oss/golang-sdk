@@ -66,7 +66,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
+                $ref: '#/components/schemas/IAIErrorResponseDto'
           description: Client Error - Returned if the request body is invalid.
         "401":
           content:
@@ -126,6 +126,12 @@ paths:
       - IAI Recommendations
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /recommendations/v1/config:
     get:
       description: Retrieves configuration attributes used by certification recommendations.
@@ -212,6 +218,12 @@ paths:
       - IAI Recommendations
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     put:
       description: Updates configuration attributes used by certification recommendations.
       operationId: updateRecommendationsConfigV1
@@ -303,13 +315,19 @@ paths:
       - IAI Recommendations
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
 components:
   responses:
     "400":
       content:
         application/json:
           schema:
-            $ref: '#/components/schemas/ErrorResponseDto'
+            $ref: '#/components/schemas/IAIErrorResponseDto'
       description: Client Error - Returned if the request body is invalid.
     "401":
       content:
@@ -360,6 +378,12 @@ components:
           schema:
             $ref: '#/components/schemas/ErrorResponseDto'
       description: Internal Server Error - Returned if there is an unexpected error.
+    "400-2":
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponseDto'
+      description: Client Error - Returned if the request body is invalid.
   schemas:
     AccessItemRef:
       example:
@@ -609,7 +633,7 @@ components:
       type: object
     RecommendationResponseDto:
       example:
-        response:
+        responses:
         - request:
             item:
               id: 2c938083633d259901633d2623ec0375
@@ -677,7 +701,8 @@ components:
           - 42% of identities with the same location have this access. This information
             had a low impact on the overall score.
       properties:
-        response:
+        responses:
+          description: "The recommendations, one for each item of the request."
           items:
             $ref: '#/components/schemas/RecommendationResponse'
           type: array
@@ -760,8 +785,43 @@ components:
           type: array
       title: Error Response Dto
       type: object
+    IAIErrorResponseDto:
+      allOf:
+      - $ref: '#/components/schemas/ErrorResponseDto'
+      - properties:
+          message:
+            allOf:
+            - $ref: '#/components/schemas/ErrorMessageDto'
+            description: The localized message that describes the error.
+        type: object
+      description: "The standard error response, with the extra `message` field that\
+        \ the IAI services add to their error bodies."
+      example:
+        causes:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        messages:
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: The request was syntactically correct but its content is semantically
+            invalid.
+          locale: en-US
+        message: ""
+        detailCode: 400.1 Bad Request Content
+        trackingId: e7eab60924f64aa284175b9fa3309599
+      title: IAI Error Response Dto
     RecommendationConfigDto:
       example:
+        revokeOverDaysNotUsed: 90
         recommenderFeatures:
         - jobTitle
         - location
@@ -792,6 +852,13 @@ components:
           maximum: 1
           minimum: 0
           type: number
+        revokeOverDaysNotUsed:
+          description: The number of days that an entitlement can stay unused before
+            the recommendation calculation recommends that it is revoked.
+          example: 90
+          format: int32
+          nullable: true
+          type: integer
         runAutoSelectOnce:
           default: false
           description: "If true, rulesRecommenderConfig will be refreshed with new\
@@ -809,11 +876,16 @@ components:
       type: object
     getRecommendationsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getRecommendationsV1_429_response:
       example:

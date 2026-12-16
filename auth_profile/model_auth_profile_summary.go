@@ -21,7 +21,7 @@ var _ MappedNullable = &AuthProfileSummary{}
 type AuthProfileSummary struct {
 	// Tenant name.
 	Tenant *string `json:"tenant,omitempty"`
-	// Identity ID.
+	// ID of the Authentication Profile.
 	Id *string `json:"id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

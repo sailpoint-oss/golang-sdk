@@ -45,21 +45,30 @@
           "context"
           "fmt"
           "os"
-            
-            
+             "encoding/json"
+            work_items "github.com/sailpoint-oss/golang-sdk/v3/work_items"
           sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
         )
 
         func main() {
           id := `ef38f94347e94562b5bb8424a56397d8` // string | The ID of the work item # string | The ID of the work item
+           approvalitemspayloadJson := []byte(`{
+          "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+        }`) // ApprovalItemsPayload | 
 
+          
+          var approvalItemsPayload work_items.ApprovalItemsPayload
+          if err := json.Unmarshal(approvalitemspayloadJson, &approvalItemsPayload); err != nil {
+            fmt.Println("Error:", err)
+            return
+          }
           
 
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.WorkItemsAPI.ApproveApprovalItemsInBulkV1(context.Background(), id).Execute()
-          //resp, r, err := apiClient.WorkItemsAPI.ApproveApprovalItemsInBulkV1(context.Background(), id).Execute()
+          resp, r, err := apiClient.WorkItemsAPI.ApproveApprovalItemsInBulkV1(context.Background(), id).ApprovalItemsPayload(approvalItemsPayload).Execute()
+          //resp, r, err := apiClient.WorkItemsAPI.ApproveApprovalItemsInBulkV1(context.Background(), id).ApprovalItemsPayload(approvalItemsPayload).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `WorkItemsAPI.ApproveApprovalItemsInBulkV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -402,21 +411,30 @@
           "context"
           "fmt"
           "os"
-            
-            
+             "encoding/json"
+            work_items "github.com/sailpoint-oss/golang-sdk/v3/work_items"
           sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
         )
 
         func main() {
           id := `ef38f94347e94562b5bb8424a56397d8` // string | The ID of the work item # string | The ID of the work item
+           approvalitemspayloadJson := []byte(`{
+          "approvalItemIds" : [ "1a453d4d756240ac8a68ee829899f083", "2b564e5e867351bd9b79ff939900a194" ]
+        }`) // ApprovalItemsPayload | 
 
+          
+          var approvalItemsPayload work_items.ApprovalItemsPayload
+          if err := json.Unmarshal(approvalitemspayloadJson, &approvalItemsPayload); err != nil {
+            fmt.Println("Error:", err)
+            return
+          }
           
 
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.WorkItemsAPI.RejectApprovalItemsInBulkV1(context.Background(), id).Execute()
-          //resp, r, err := apiClient.WorkItemsAPI.RejectApprovalItemsInBulkV1(context.Background(), id).Execute()
+          resp, r, err := apiClient.WorkItemsAPI.RejectApprovalItemsInBulkV1(context.Background(), id).ApprovalItemsPayload(approvalItemsPayload).Execute()
+          //resp, r, err := apiClient.WorkItemsAPI.RejectApprovalItemsInBulkV1(context.Background(), id).ApprovalItemsPayload(approvalItemsPayload).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `WorkItemsAPI.RejectApprovalItemsInBulkV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)

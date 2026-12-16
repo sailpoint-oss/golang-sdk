@@ -40,18 +40,26 @@ type MachineIdentityResponse struct {
 	Owners NullableMachineIdentityDtoOwners `json:"owners,omitempty"`
 	// The source id associated to the machine identity
 	SourceId *string `json:"sourceId,omitempty"`
-	// The UUID associated to the machine identity directly aggregated from a source
-	Uuid *string `json:"uuid,omitempty"`
+	// The UUID associated to the machine identity directly aggregated from a source. Null for machine identities that were created manually.
+	Uuid NullableString `json:"uuid,omitempty"`
 	// Indicates if the machine identity has been manually edited
 	ManuallyEdited *bool `json:"manuallyEdited,omitempty"`
 	// Indicates if the machine identity has been manually created
 	ManuallyCreated *bool `json:"manuallyCreated,omitempty"`
 	// The source of the machine identity
 	Source map[string]interface{} `json:"source,omitempty"`
-	// The dataset id associated to the source in which the identity was retrieved from
-	DatasetId *string `json:"datasetId,omitempty"`
+	// The dataset id associated to the source in which the identity was retrieved from. Null for machine identities that were created manually.
+	DatasetId NullableString `json:"datasetId,omitempty"`
 	// The user entitlements associated to the machine identity
 	UserEntitlements []MachineIdentityResponseUserEntitlements `json:"userEntitlements,omitempty"`
+	// Indicates whether the machine identity still exists on its source. Manually created machine identities return `FALSE`.
+	ExistsOnSource NullableString `json:"existsOnSource,omitempty"`
+	// Business Application references associated with this machine identity. Available when Business Applications is enabled for the tenant; null when it is not enabled. On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation.
+	BusinessApplicationRefs []BusinessApplicationRef `json:"businessApplicationRefs,omitempty"`
+	// Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present. Available when Business Applications is enabled for the tenant; null when it is not enabled.
+	EffectiveSanctionedStatus NullableSanctionedStatus `json:"effectiveSanctionedStatus,omitempty"`
+	// Privilege level of the machine identity. Null when no privilege level is known.
+	PrivilegeLevel NullableString `json:"privilegeLevel,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -393,36 +401,46 @@ func (o *MachineIdentityResponse) SetSourceId(v string) {
 	o.SourceId = &v
 }
 
-// GetUuid returns the Uuid field value if set, zero value otherwise.
+// GetUuid returns the Uuid field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentityResponse) GetUuid() string {
-	if o == nil || IsNil(o.Uuid) {
+	if o == nil || IsNil(o.Uuid.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Uuid
+	return *o.Uuid.Get()
 }
 
 // GetUuidOk returns a tuple with the Uuid field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentityResponse) GetUuidOk() (*string, bool) {
-	if o == nil || IsNil(o.Uuid) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Uuid, true
+	return o.Uuid.Get(), o.Uuid.IsSet()
 }
 
 // HasUuid returns a boolean if a field has been set.
 func (o *MachineIdentityResponse) HasUuid() bool {
-	if o != nil && !IsNil(o.Uuid) {
+	if o != nil && o.Uuid.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetUuid gets a reference to the given string and assigns it to the Uuid field.
+// SetUuid gets a reference to the given NullableString and assigns it to the Uuid field.
 func (o *MachineIdentityResponse) SetUuid(v string) {
-	o.Uuid = &v
+	o.Uuid.Set(&v)
+}
+// SetUuidNil sets the value for Uuid to be an explicit nil
+func (o *MachineIdentityResponse) SetUuidNil() {
+	o.Uuid.Set(nil)
+}
+
+// UnsetUuid ensures that no value is present for Uuid, not even an explicit nil
+func (o *MachineIdentityResponse) UnsetUuid() {
+	o.Uuid.Unset()
 }
 
 // GetManuallyEdited returns the ManuallyEdited field value if set, zero value otherwise.
@@ -521,36 +539,46 @@ func (o *MachineIdentityResponse) SetSource(v map[string]interface{}) {
 	o.Source = v
 }
 
-// GetDatasetId returns the DatasetId field value if set, zero value otherwise.
+// GetDatasetId returns the DatasetId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineIdentityResponse) GetDatasetId() string {
-	if o == nil || IsNil(o.DatasetId) {
+	if o == nil || IsNil(o.DatasetId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.DatasetId
+	return *o.DatasetId.Get()
 }
 
 // GetDatasetIdOk returns a tuple with the DatasetId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineIdentityResponse) GetDatasetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.DatasetId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DatasetId, true
+	return o.DatasetId.Get(), o.DatasetId.IsSet()
 }
 
 // HasDatasetId returns a boolean if a field has been set.
 func (o *MachineIdentityResponse) HasDatasetId() bool {
-	if o != nil && !IsNil(o.DatasetId) {
+	if o != nil && o.DatasetId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDatasetId gets a reference to the given string and assigns it to the DatasetId field.
+// SetDatasetId gets a reference to the given NullableString and assigns it to the DatasetId field.
 func (o *MachineIdentityResponse) SetDatasetId(v string) {
-	o.DatasetId = &v
+	o.DatasetId.Set(&v)
+}
+// SetDatasetIdNil sets the value for DatasetId to be an explicit nil
+func (o *MachineIdentityResponse) SetDatasetIdNil() {
+	o.DatasetId.Set(nil)
+}
+
+// UnsetDatasetId ensures that no value is present for DatasetId, not even an explicit nil
+func (o *MachineIdentityResponse) UnsetDatasetId() {
+	o.DatasetId.Unset()
 }
 
 // GetUserEntitlements returns the UserEntitlements field value if set, zero value otherwise.
@@ -583,6 +611,165 @@ func (o *MachineIdentityResponse) HasUserEntitlements() bool {
 // SetUserEntitlements gets a reference to the given []MachineIdentityResponseUserEntitlements and assigns it to the UserEntitlements field.
 func (o *MachineIdentityResponse) SetUserEntitlements(v []MachineIdentityResponseUserEntitlements) {
 	o.UserEntitlements = v
+}
+
+// GetExistsOnSource returns the ExistsOnSource field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineIdentityResponse) GetExistsOnSource() string {
+	if o == nil || IsNil(o.ExistsOnSource.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ExistsOnSource.Get()
+}
+
+// GetExistsOnSourceOk returns a tuple with the ExistsOnSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineIdentityResponse) GetExistsOnSourceOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExistsOnSource.Get(), o.ExistsOnSource.IsSet()
+}
+
+// HasExistsOnSource returns a boolean if a field has been set.
+func (o *MachineIdentityResponse) HasExistsOnSource() bool {
+	if o != nil && o.ExistsOnSource.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExistsOnSource gets a reference to the given NullableString and assigns it to the ExistsOnSource field.
+func (o *MachineIdentityResponse) SetExistsOnSource(v string) {
+	o.ExistsOnSource.Set(&v)
+}
+// SetExistsOnSourceNil sets the value for ExistsOnSource to be an explicit nil
+func (o *MachineIdentityResponse) SetExistsOnSourceNil() {
+	o.ExistsOnSource.Set(nil)
+}
+
+// UnsetExistsOnSource ensures that no value is present for ExistsOnSource, not even an explicit nil
+func (o *MachineIdentityResponse) UnsetExistsOnSource() {
+	o.ExistsOnSource.Unset()
+}
+
+// GetBusinessApplicationRefs returns the BusinessApplicationRefs field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineIdentityResponse) GetBusinessApplicationRefs() []BusinessApplicationRef {
+	if o == nil {
+		var ret []BusinessApplicationRef
+		return ret
+	}
+	return o.BusinessApplicationRefs
+}
+
+// GetBusinessApplicationRefsOk returns a tuple with the BusinessApplicationRefs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineIdentityResponse) GetBusinessApplicationRefsOk() ([]BusinessApplicationRef, bool) {
+	if o == nil || IsNil(o.BusinessApplicationRefs) {
+		return nil, false
+	}
+	return o.BusinessApplicationRefs, true
+}
+
+// HasBusinessApplicationRefs returns a boolean if a field has been set.
+func (o *MachineIdentityResponse) HasBusinessApplicationRefs() bool {
+	if o != nil && !IsNil(o.BusinessApplicationRefs) {
+		return true
+	}
+
+	return false
+}
+
+// SetBusinessApplicationRefs gets a reference to the given []BusinessApplicationRef and assigns it to the BusinessApplicationRefs field.
+func (o *MachineIdentityResponse) SetBusinessApplicationRefs(v []BusinessApplicationRef) {
+	o.BusinessApplicationRefs = v
+}
+
+// GetEffectiveSanctionedStatus returns the EffectiveSanctionedStatus field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineIdentityResponse) GetEffectiveSanctionedStatus() SanctionedStatus {
+	if o == nil || IsNil(o.EffectiveSanctionedStatus.Get()) {
+		var ret SanctionedStatus
+		return ret
+	}
+	return *o.EffectiveSanctionedStatus.Get()
+}
+
+// GetEffectiveSanctionedStatusOk returns a tuple with the EffectiveSanctionedStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineIdentityResponse) GetEffectiveSanctionedStatusOk() (*SanctionedStatus, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EffectiveSanctionedStatus.Get(), o.EffectiveSanctionedStatus.IsSet()
+}
+
+// HasEffectiveSanctionedStatus returns a boolean if a field has been set.
+func (o *MachineIdentityResponse) HasEffectiveSanctionedStatus() bool {
+	if o != nil && o.EffectiveSanctionedStatus.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEffectiveSanctionedStatus gets a reference to the given NullableSanctionedStatus and assigns it to the EffectiveSanctionedStatus field.
+func (o *MachineIdentityResponse) SetEffectiveSanctionedStatus(v SanctionedStatus) {
+	o.EffectiveSanctionedStatus.Set(&v)
+}
+// SetEffectiveSanctionedStatusNil sets the value for EffectiveSanctionedStatus to be an explicit nil
+func (o *MachineIdentityResponse) SetEffectiveSanctionedStatusNil() {
+	o.EffectiveSanctionedStatus.Set(nil)
+}
+
+// UnsetEffectiveSanctionedStatus ensures that no value is present for EffectiveSanctionedStatus, not even an explicit nil
+func (o *MachineIdentityResponse) UnsetEffectiveSanctionedStatus() {
+	o.EffectiveSanctionedStatus.Unset()
+}
+
+// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineIdentityResponse) GetPrivilegeLevel() string {
+	if o == nil || IsNil(o.PrivilegeLevel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrivilegeLevel.Get()
+}
+
+// GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineIdentityResponse) GetPrivilegeLevelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrivilegeLevel.Get(), o.PrivilegeLevel.IsSet()
+}
+
+// HasPrivilegeLevel returns a boolean if a field has been set.
+func (o *MachineIdentityResponse) HasPrivilegeLevel() bool {
+	if o != nil && o.PrivilegeLevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivilegeLevel gets a reference to the given NullableString and assigns it to the PrivilegeLevel field.
+func (o *MachineIdentityResponse) SetPrivilegeLevel(v string) {
+	o.PrivilegeLevel.Set(&v)
+}
+// SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+func (o *MachineIdentityResponse) SetPrivilegeLevelNil() {
+	o.PrivilegeLevel.Set(nil)
+}
+
+// UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+func (o *MachineIdentityResponse) UnsetPrivilegeLevel() {
+	o.PrivilegeLevel.Unset()
 }
 
 func (o MachineIdentityResponse) MarshalJSON() ([]byte, error) {
@@ -619,8 +806,8 @@ func (o MachineIdentityResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SourceId) {
 		toSerialize["sourceId"] = o.SourceId
 	}
-	if !IsNil(o.Uuid) {
-		toSerialize["uuid"] = o.Uuid
+	if o.Uuid.IsSet() {
+		toSerialize["uuid"] = o.Uuid.Get()
 	}
 	if !IsNil(o.ManuallyEdited) {
 		toSerialize["manuallyEdited"] = o.ManuallyEdited
@@ -631,11 +818,23 @@ func (o MachineIdentityResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Source) {
 		toSerialize["source"] = o.Source
 	}
-	if !IsNil(o.DatasetId) {
-		toSerialize["datasetId"] = o.DatasetId
+	if o.DatasetId.IsSet() {
+		toSerialize["datasetId"] = o.DatasetId.Get()
 	}
 	if !IsNil(o.UserEntitlements) {
 		toSerialize["userEntitlements"] = o.UserEntitlements
+	}
+	if o.ExistsOnSource.IsSet() {
+		toSerialize["existsOnSource"] = o.ExistsOnSource.Get()
+	}
+	if o.BusinessApplicationRefs != nil {
+		toSerialize["businessApplicationRefs"] = o.BusinessApplicationRefs
+	}
+	if o.EffectiveSanctionedStatus.IsSet() {
+		toSerialize["effectiveSanctionedStatus"] = o.EffectiveSanctionedStatus.Get()
+	}
+	if o.PrivilegeLevel.IsSet() {
+		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -698,6 +897,10 @@ func (o *MachineIdentityResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "source")
 		delete(additionalProperties, "datasetId")
 		delete(additionalProperties, "userEntitlements")
+		delete(additionalProperties, "existsOnSource")
+		delete(additionalProperties, "businessApplicationRefs")
+		delete(additionalProperties, "effectiveSanctionedStatus")
+		delete(additionalProperties, "privilegeLevel")
 		o.AdditionalProperties = additionalProperties
 	}
 

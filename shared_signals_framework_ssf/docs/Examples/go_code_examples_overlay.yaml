@@ -78,7 +78,7 @@
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
         }
-- path: /ssf/v1/jwks
+- path: /ssf/jwks
   method: Get
   xCodeSample:
     - lang: Go
@@ -111,7 +111,7 @@
           // response from `GetJWKSDataV1`: JWKS
           fmt.Fprintf(os.Stdout, "Response from `SharedSignalsFrameworkSSFAPI.GetJWKSDataV1`: %v\n", resp)
         }
-- path: /.well-known/v1/ssf-configuration
+- path: /.well-known/ssf-configuration
   method: Get
   xCodeSample:
     - lang: Go

@@ -137,8 +137,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -168,6 +169,12 @@ paths:
         This API has been deprecated, please refer to [Export form definitions by tenant](https://developer.sailpoint.com/docs/api/export-form-definitions-by-tenant-v-1) for the latest API. The export API supports the standard `count` query parameter and returns the total count in the *X-Total-Count* response header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
     post:
       operationId: createFormDefinitionV1
       requestBody:
@@ -222,8 +229,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -251,6 +259,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
   /form-definitions/v1/{formDefinitionID}:
     delete:
       description: "Parameter `{formDefinitionID}` should match a form definition\
@@ -271,11 +285,8 @@ paths:
         x-go-name: FormDefinitionID
       responses:
         "204":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/Nil'
-          description: Returns an empty body
+          description: No content - indicates the request was successful but there
+            is no content to be returned in the response.
         "400":
           content:
             application/json:
@@ -286,8 +297,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -318,6 +330,12 @@ paths:
       summary: Deletes a form definition.
       tags:
       - Custom Forms
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
     get:
       description: "Parameter `{formDefinitionID}` should match a form definition\
         \ ID."
@@ -352,8 +370,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -385,6 +404,12 @@ paths:
       summary: Return a form definition.
       tags:
       - Custom Forms
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
     patch:
       description: "Parameter `{formDefinitionID}` should match a form definition\
         \ ID."
@@ -431,8 +456,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -464,6 +490,12 @@ paths:
       tags:
       - Custom Forms
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
   /form-definitions/v1/{formDefinitionID}/data-source:
     post:
       operationId: showPreviewDataSourceV1
@@ -558,8 +590,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -593,6 +626,12 @@ paths:
       - Custom Forms
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
   /form-definitions/v1/export:
     get:
       description: No parameters required.
@@ -707,8 +746,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -737,6 +777,12 @@ paths:
       - Custom Forms
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
   /form-definitions/v1/forms-action-dynamic-schema:
     post:
       operationId: createFormDefinitionDynamicSchemaV1
@@ -772,8 +818,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -806,6 +853,12 @@ paths:
       tags:
       - Custom Forms
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
   /form-definitions/v1/import:
     post:
       operationId: importFormDefinitionsV1
@@ -868,7 +921,7 @@ paths:
                 modified: 2022-11-16T20:45:02.172Z
             schema:
               items:
-                $ref: '#/components/schemas/importFormDefinitionsV1_request_inner'
+                $ref: '#/components/schemas/exportFormDefinitionsByTenantV1_200_response_inner'
               type: array
         description: Body is the request payload to import form definitions
         required: false
@@ -889,8 +942,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -917,6 +971,12 @@ paths:
       tags:
       - Custom Forms
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
   /form-definitions/v1/{formDefinitionID}/upload:
     post:
       description: "Parameter `{formDefinitionID}` should match a form definition\
@@ -965,8 +1025,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1016,6 +1077,12 @@ paths:
       tags:
       - Custom Forms
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
   /form-definitions/v1/{formDefinitionID}/file/{fileID}:
     get:
       operationId: getFileFromS3V1
@@ -1090,7 +1157,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
             image/jpeg:
               schema:
                 $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
@@ -1100,7 +1167,8 @@ paths:
             application/octet-stream:
               schema:
                 $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1175,6 +1243,12 @@ paths:
       tags:
       - Custom Forms
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
   /form-instances/v1:
     get:
       description: Returns a list of form instances for the tenant. Optionally filter
@@ -1233,8 +1307,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1264,6 +1339,12 @@ paths:
       - Custom Forms
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds
+          for each client ID.
     post:
       operationId: createFormInstanceV1
       requestBody:
@@ -1299,8 +1380,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1328,6 +1410,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds
+          for each client ID.
   /form-instances/v1/{formInstanceID}:
     get:
       description: |-
@@ -1365,8 +1453,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1398,6 +1487,12 @@ paths:
       - Custom Forms
       x-sailpoint-userLevels:
       - USER
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds
+          for each client ID.
     patch:
       description: |-
         Parameter `{formInstanceID}` should match a form instance ID.
@@ -1452,8 +1547,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1492,6 +1588,12 @@ paths:
       x-sailpoint-userLevels:
       - USER
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds
+          for each client ID.
   /form-instances/v1/{formInstanceID}/data-source/{formElementID}:
     get:
       description: |-
@@ -1594,8 +1696,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1627,6 +1730,12 @@ paths:
       - Custom Forms
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds
+          for each client ID.
   /form-instances/v1/{formInstanceID}/file/{fileID}:
     get:
       operationId: getFormInstanceFileV1
@@ -1701,7 +1810,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
             image/jpeg:
               schema:
                 $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
@@ -1711,7 +1820,8 @@ paths:
             application/octet-stream:
               schema:
                 $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1785,6 +1895,12 @@ paths:
       tags:
       - Custom Forms
       x-codegen-request-body-name: Body
+      x-sailpoint-rate-limit:
+        limit: 50
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 50 requests per 10 seconds
+          for each client ID.
   /form-definitions/v1/predefined-select-options:
     get:
       description: No parameters required.
@@ -1806,8 +1922,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_400_response'
-          description: An error with the authorization occurred
+                $ref: '#/components/schemas/searchFormDefinitionsByTenantV1_401_response'
+          description: An error with the authorization occurred. The API gateway returns
+            only `error` when the token is missing or not valid.
         "403":
           content:
             application/json:
@@ -1833,6 +1950,12 @@ paths:
       summary: List predefined select options.
       tags:
       - Custom Forms
+      x-sailpoint-rate-limit:
+        limit: 200
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 200 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     count:
@@ -1851,10 +1974,15 @@ components:
         default: false
         type: boolean
       style: form
+  responses:
+    "204":
+      description: No content - indicates the request was successful but there is
+        no content to be returned in the response.
   schemas:
     FormOwner:
       example:
         name: Grant Smith
+        fullName: Grant Smith
         id: 2c9180867624cbd7017642d8c8c81f67
         type: IDENTITY
       properties:
@@ -1874,9 +2002,18 @@ components:
           type: string
           x-go-name: ID
         name:
-          description: Name of the form's owner.
+          description: "Name of the form's owner. Only used by the export and import\
+            \ endpoints, where the owner is a reference with type, id and name."
           example: Grant Smith
           type: string
+          x-go-name: Name
+        fullName:
+          description: "Name of the form's owner, read from the identity service.\
+            \ It is returned in responses and ignored in requests."
+          example: Grant Smith
+          readOnly: true
+          type: string
+          x-go-name: FullName
       type: object
       x-go-package: github.com/sailpoint/sp-forms/domain
     FormUsedBy:
@@ -2249,6 +2386,7 @@ components:
       example:
         owner:
           name: Grant Smith
+          fullName: Grant Smith
           id: 2c9180867624cbd7017642d8c8c81f67
           type: IDENTITY
         formInput:
@@ -2399,6 +2537,7 @@ components:
         results:
         - owner:
             name: Grant Smith
+            fullName: Grant Smith
             id: 2c9180867624cbd7017642d8c8c81f67
             type: IDENTITY
           formInput:
@@ -2486,6 +2625,7 @@ components:
             key: department
         - owner:
             name: Grant Smith
+            fullName: Grant Smith
             id: 2c9180867624cbd7017642d8c8c81f67
             type: IDENTITY
           formInput:
@@ -2641,6 +2781,7 @@ components:
       example:
         owner:
           name: Grant Smith
+          fullName: Grant Smith
           id: 2c9180867624cbd7017642d8c8c81f67
           type: IDENTITY
         formConditions:
@@ -2772,14 +2913,37 @@ components:
       - owner
       type: object
       x-go-package: github.com/sailpoint/sp-forms/domain
-    Nil:
-      title: Nil represents the predeclared value nil.
-      type: object
-      x-go-package: go/types
     Operation_2:
-      additionalProperties:
-        properties: {}
-        type: object
+      description: "A JSON Patch operation, as defined in [RFC 6902](https://tools.ietf.org/html/rfc6902)."
+      properties:
+        op:
+          description: The operation to perform.
+          enum:
+          - add
+          - remove
+          - replace
+          - move
+          - copy
+          - test
+          example: replace
+          type: string
+        path:
+          description: JSON Pointer to the field that the operation changes.
+          example: /description
+          type: string
+        from:
+          description: "JSON Pointer to the source field, for the `move` and `copy`\
+            \ operations."
+          example: /name
+          type: string
+        value:
+          description: "The value to add, replace or test. Its type depends on the\
+            \ field at `path`; for example a string for `/description` or an object\
+            \ of form element keys and values for `/formData` of a form instance."
+          example: a new description
+      required:
+      - op
+      - path
       title: "Operation is a single JSON-Patch step, such as a single 'add' operation."
       type: object
       x-go-package: github.com/evanphx/json-patch
@@ -3834,28 +3998,51 @@ components:
           type: string
           x-go-name: TrackingID
       type: object
-    exportFormDefinitionsByTenantV1_200_response_inner_self:
+    searchFormDefinitionsByTenantV1_401_response:
       example:
-        object:
-          name: Temporary User Level Permissions - Requester
-          id: 2c9180835d191a86015d28455b4b232a
-          type: FORM_DEFINITION
+        messages:
+        - localeOrigin: DEFAULT
+          text: This is an error
+          locale: en-US
+        - localeOrigin: DEFAULT
+          text: This is an error
+          locale: en-US
+        error: "JWT validation failed: JWT is expired"
+        detailCode: detailCode
+        statusCode: 6
+        trackingId: trackingId
       properties:
-        object:
-          $ref: '#/components/schemas/FormDefinitionSelfImportExportDto'
+        error:
+          description: A message describing the error. Returned by the API gateway.
+          example: "JWT validation failed: JWT is expired"
+          type: string
+        detailCode:
+          type: string
+          x-go-name: DetailCode
+        messages:
+          items:
+            $ref: '#/components/schemas/ErrorMessage'
+          type: array
+          x-go-name: Messages
+        statusCode:
+          format: int64
+          type: integer
+          x-go-name: StatusCode
+        trackingId:
+          type: string
+          x-go-name: TrackingID
       type: object
-      x-go-name: Self
     exportFormDefinitionsByTenantV1_200_response_inner:
       example:
         self:
-          object:
-            name: Temporary User Level Permissions - Requester
-            id: 2c9180835d191a86015d28455b4b232a
-            type: FORM_DEFINITION
+          name: Temporary User Level Permissions - Requester
+          id: 2c9180835d191a86015d28455b4b232a
+          type: FORM_DEFINITION
         version: 0
         object:
           owner:
             name: Grant Smith
+            fullName: Grant Smith
             id: 2c9180867624cbd7017642d8c8c81f67
             type: IDENTITY
           formInput:
@@ -3945,110 +4132,7 @@ components:
         object:
           $ref: '#/components/schemas/FormDefinitionResponse'
         self:
-          $ref: '#/components/schemas/exportFormDefinitionsByTenantV1_200_response_inner_self'
-        version:
-          format: int32
-          type: integer
-          x-go-name: Version
-      type: object
-    importFormDefinitionsV1_request_inner:
-      example:
-        self: self
-        version: 0
-        object:
-          owner:
-            name: Grant Smith
-            id: 2c9180867624cbd7017642d8c8c81f67
-            type: IDENTITY
-          formInput:
-          - description: "A single dynamic scalar value (i.e. number, string, date,\
-              \ etc.) that can be passed into the form for use in conditional logic"
-            id: 00000000-0000-0000-0000-000000000000
-            label: input1
-            type: STRING
-          - description: "A single dynamic scalar value (i.e. number, string, date,\
-              \ etc.) that can be passed into the form for use in conditional logic"
-            id: 00000000-0000-0000-0000-000000000000
-            label: input1
-            type: STRING
-          formConditions:
-          - ruleOperator: AND
-            effects:
-            - config:
-                defaultValueLabel: Access to Remove
-                element: "8110662963316867"
-              effectType: HIDE
-            - config:
-                defaultValueLabel: Access to Remove
-                element: "8110662963316867"
-              effectType: HIDE
-            rules:
-            - sourceType: ELEMENT
-              valueType: STRING
-              source: department
-              value: Engineering
-              operator: EQ
-            - sourceType: ELEMENT
-              valueType: STRING
-              source: department
-              value: Engineering
-              operator: EQ
-          - ruleOperator: AND
-            effects:
-            - config:
-                defaultValueLabel: Access to Remove
-                element: "8110662963316867"
-              effectType: HIDE
-            - config:
-                defaultValueLabel: Access to Remove
-                element: "8110662963316867"
-              effectType: HIDE
-            rules:
-            - sourceType: ELEMENT
-              valueType: STRING
-              source: department
-              value: Engineering
-              operator: EQ
-            - sourceType: ELEMENT
-              valueType: STRING
-              source: department
-              value: Engineering
-              operator: EQ
-          created: 2023-07-12T20:14:57.74486Z
-          name: My form
-          description: My form description
-          modified: 2023-07-12T20:14:57.74486Z
-          id: 00000000-0000-0000-0000-000000000000
-          usedBy:
-          - name: Access Request Form
-            id: 61940a92-5484-42bc-bc10-b9982b218cdf
-            type: WORKFLOW
-          - name: Access Request Form
-            id: 61940a92-5484-42bc-bc10-b9982b218cdf
-            type: WORKFLOW
-          formElements:
-          - id: 00000000-0000-0000-0000-000000000000
-            validations:
-            - validationType: REQUIRED
-            - validationType: REQUIRED
-            elementType: TEXT
-            config:
-              label: Department
-            key: department
-          - id: 00000000-0000-0000-0000-000000000000
-            validations:
-            - validationType: REQUIRED
-            - validationType: REQUIRED
-            elementType: TEXT
-            config:
-              label: Department
-            key: department
-      properties:
-        object:
-          $ref: '#/components/schemas/FormDefinitionResponse'
-        self:
-          type: string
-          x-go-name: Self
+          $ref: '#/components/schemas/FormDefinitionSelfImportExportDto'
         version:
           format: int32
           type: integer
@@ -4076,186 +4160,12 @@ components:
     importFormDefinitionsV1_202_response:
       example:
         importedObjects:
-        - self: self
-          version: 0
-          object:
-            owner:
-              name: Grant Smith
-              id: 2c9180867624cbd7017642d8c8c81f67
-              type: IDENTITY
-            formInput:
-            - description: "A single dynamic scalar value (i.e. number, string, date,\
-                \ etc.) that can be passed into the form for use in conditional logic"
-              id: 00000000-0000-0000-0000-000000000000
-              label: input1
-              type: STRING
-            - description: "A single dynamic scalar value (i.e. number, string, date,\
-                \ etc.) that can be passed into the form for use in conditional logic"
-              id: 00000000-0000-0000-0000-000000000000
-              label: input1
-              type: STRING
-            formConditions:
-            - ruleOperator: AND
-              effects:
-              - config:
-                  defaultValueLabel: Access to Remove
-                  element: "8110662963316867"
-                effectType: HIDE
-              - config:
-                  defaultValueLabel: Access to Remove
-                  element: "8110662963316867"
-                effectType: HIDE
-              rules:
-              - sourceType: ELEMENT
-                valueType: STRING
-                source: department
-                value: Engineering
-                operator: EQ
-              - sourceType: ELEMENT
-                valueType: STRING
-                source: department
-                value: Engineering
-                operator: EQ
-            - ruleOperator: AND
-              effects:
-              - config:
-                  defaultValueLabel: Access to Remove
-                  element: "8110662963316867"
-                effectType: HIDE
-              - config:
-                  defaultValueLabel: Access to Remove
-                  element: "8110662963316867"
-                effectType: HIDE
-              rules:
-              - sourceType: ELEMENT
-                valueType: STRING
-                source: department
-                value: Engineering
-                operator: EQ
-              - sourceType: ELEMENT
-                valueType: STRING
-                source: department
-                value: Engineering
-                operator: EQ
-            created: 2023-07-12T20:14:57.74486Z
-            name: My form
-            description: My form description
-            modified: 2023-07-12T20:14:57.74486Z
-            id: 00000000-0000-0000-0000-000000000000
-            usedBy:
-            - name: Access Request Form
-              id: 61940a92-5484-42bc-bc10-b9982b218cdf
-              type: WORKFLOW
-            - name: Access Request Form
-              id: 61940a92-5484-42bc-bc10-b9982b218cdf
-              type: WORKFLOW
-            formElements:
-            - id: 00000000-0000-0000-0000-000000000000
-              validations:
-              - validationType: REQUIRED
-              - validationType: REQUIRED
-              elementType: TEXT
-              config:
-                label: Department
-              key: department
-            - id: 00000000-0000-0000-0000-000000000000
-              validations:
-              - validationType: REQUIRED
-              - validationType: REQUIRED
-              elementType: TEXT
-              config:
-                label: Department
-              key: department
-        - self: self
-          version: 0
-          object:
-            owner:
-              name: Grant Smith
-              id: 2c9180867624cbd7017642d8c8c81f67
-              type: IDENTITY
-            formInput:
-            - description: "A single dynamic scalar value (i.e. number, string, date,\
-                \ etc.) that can be passed into the form for use in conditional logic"
-              id: 00000000-0000-0000-0000-000000000000
-              label: input1
-              type: STRING
-            - description: "A single dynamic scalar value (i.e. number, string, date,\
-                \ etc.) that can be passed into the form for use in conditional logic"
-              id: 00000000-0000-0000-0000-000000000000
-              label: input1
-              type: STRING
-            formConditions:
-            - ruleOperator: AND
-              effects:
-              - config:
-                  defaultValueLabel: Access to Remove
-                  element: "8110662963316867"
-                effectType: HIDE
-              - config:
-                  defaultValueLabel: Access to Remove
-                  element: "8110662963316867"
-                effectType: HIDE
-              rules:
-              - sourceType: ELEMENT
-                valueType: STRING
-                source: department
-                value: Engineering
-                operator: EQ
-              - sourceType: ELEMENT
-                valueType: STRING
-                source: department
-                value: Engineering
-                operator: EQ
-            - ruleOperator: AND
-              effects:
-              - config:
-                  defaultValueLabel: Access to Remove
-                  element: "8110662963316867"
-                effectType: HIDE
-              - config:
-                  defaultValueLabel: Access to Remove
-                  element: "8110662963316867"
-                effectType: HIDE
-              rules:
-              - sourceType: ELEMENT
-                valueType: STRING
-                source: department
-                value: Engineering
-                operator: EQ
-              - sourceType: ELEMENT
-                valueType: STRING
-                source: department
-                value: Engineering
-                operator: EQ
-            created: 2023-07-12T20:14:57.74486Z
-            name: My form
-            description: My form description
-            modified: 2023-07-12T20:14:57.74486Z
-            id: 00000000-0000-0000-0000-000000000000
-            usedBy:
-            - name: Access Request Form
-              id: 61940a92-5484-42bc-bc10-b9982b218cdf
-              type: WORKFLOW
-            - name: Access Request Form
-              id: 61940a92-5484-42bc-bc10-b9982b218cdf
-              type: WORKFLOW
-            formElements:
-            - id: 00000000-0000-0000-0000-000000000000
-              validations:
-              - validationType: REQUIRED
-              - validationType: REQUIRED
-              elementType: TEXT
-              config:
-                label: Department
-              key: department
-            - id: 00000000-0000-0000-0000-000000000000
-              validations:
-              - validationType: REQUIRED
-              - validationType: REQUIRED
-              elementType: TEXT
-              config:
-                label: Department
-              key: department
+        - name: Temporary User Level Permissions - Requester
+          id: 2c9180835d191a86015d28455b4b232a
+          type: FORM_DEFINITION
+        - name: Temporary User Level Permissions - Requester
+          id: 2c9180835d191a86015d28455b4b232a
+          type: FORM_DEFINITION
         warnings:
         - detail:
             key: "{}"
@@ -4290,8 +4200,9 @@ components:
           type: array
           x-go-name: Errors
         importedObjects:
+          description: References to the form definitions that were imported.
           items:
-            $ref: '#/components/schemas/importFormDefinitionsV1_request_inner'
+            $ref: '#/components/schemas/FormDefinitionSelfImportExportDto'
           type: array
           x-go-name: ImportedObjects
         infos:

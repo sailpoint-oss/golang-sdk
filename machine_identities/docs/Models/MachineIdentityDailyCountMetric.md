@@ -15,11 +15,11 @@ tags: ['SDK', 'Software Development Kit', 'MachineIdentityDailyCountMetric', 'V1
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**EntityType** | Pointer to **string** | Entity type the counts apply to. | [optional] 
+**EntityType** | Pointer to **string** | Entity type the counts apply to. `credential_secret` metrics come from Entro and are returned only when Entro credential counts are enabled for the tenant. | [optional] 
 **SubType** | Pointer to **string** | Subtype the counts apply to. `UNKNOWN` is used for entities that have no subtype. | [optional] 
 **TotalCount** | Pointer to **int64** | Number of entities of this type and subtype that existed on the day. | [optional] 
-**CreatedCount** | Pointer to **int64** | Number of entities of this type and subtype created on the day. | [optional] 
-**CreatedCount30d** | Pointer to **int64** | Number of entities of this type and subtype created in the 30 days ending on the day. | [optional] 
+**CreatedCount** | Pointer to **NullableInt64** | Number of entities of this type and subtype created on the day. Null when the source does not report creations, for example for `credential_secret`. | [optional] 
+**CreatedCount30d** | Pointer to **NullableInt64** | Number of entities of this type and subtype created in the 30 days ending on the day. Null when the source does not report creations, for example for `credential_secret`. | [optional] 
 
 ## Methods
 
@@ -140,6 +140,16 @@ SetCreatedCount sets CreatedCount field to given value.
 
 HasCreatedCount returns a boolean if a field has been set.
 
+### SetCreatedCountNil
+
+`func (o *MachineIdentityDailyCountMetric) SetCreatedCountNil(b bool)`
+
+ SetCreatedCountNil sets the value for CreatedCount to be an explicit nil
+
+### UnsetCreatedCount
+`func (o *MachineIdentityDailyCountMetric) UnsetCreatedCount()`
+
+UnsetCreatedCount ensures that no value is present for CreatedCount, not even an explicit nil
 ### GetCreatedCount30d
 
 `func (o *MachineIdentityDailyCountMetric) GetCreatedCount30d() int64`
@@ -165,4 +175,14 @@ SetCreatedCount30d sets CreatedCount30d field to given value.
 
 HasCreatedCount30d returns a boolean if a field has been set.
 
+### SetCreatedCount30dNil
+
+`func (o *MachineIdentityDailyCountMetric) SetCreatedCount30dNil(b bool)`
+
+ SetCreatedCount30dNil sets the value for CreatedCount30d to be an explicit nil
+
+### UnsetCreatedCount30d
+`func (o *MachineIdentityDailyCountMetric) UnsetCreatedCount30d()`
+
+UnsetCreatedCount30d ensures that no value is present for CreatedCount30d, not even an explicit nil
 

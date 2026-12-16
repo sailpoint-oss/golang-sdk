@@ -18,9 +18,9 @@ import (
 // checks if the WorkflowTrigger type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WorkflowTrigger{}
 
-// WorkflowTrigger The trigger that starts the workflow
+// WorkflowTrigger The trigger that starts the workflow. It is null in list responses for a workflow that has no trigger.
 type WorkflowTrigger struct {
-	// The trigger type
+	// The trigger type. `AccessRequestTrigger` is used by workflows that are attached to access requests.
 	Type string `json:"type"`
 	// The trigger display name
 	DisplayName NullableString `json:"displayName,omitempty"`

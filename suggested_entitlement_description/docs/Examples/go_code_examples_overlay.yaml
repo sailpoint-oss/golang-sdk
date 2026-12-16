@@ -46,7 +46,7 @@
             fmt.Fprintf(os.Stderr, "Error when calling `SuggestedEntitlementDescriptionAPI.ApproveBulkEntitlementRecommendationsV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `ApproveBulkEntitlementRecommendationsV1`: []BulkApproveEntitlementRecommendationResult
+          // response from `ApproveBulkEntitlementRecommendationsV1`: BulkApproveEntitlementRecommendationResponse
           fmt.Fprintf(os.Stdout, "Response from `SuggestedEntitlementDescriptionAPI.ApproveBulkEntitlementRecommendationsV1`: %v\n", resp)
         }
 - path: /suggested-entitlement-descriptions/v1/auto-write-settings
@@ -353,7 +353,7 @@
           // response from `PatchEntitlementRecommendationV1`: EntitlementRecommendationRecord
           fmt.Fprintf(os.Stdout, "Response from `SuggestedEntitlementDescriptionAPI.PatchEntitlementRecommendationV1`: %v\n", resp)
         }
-- path: /suggested-entitlement-descriptions/v1
+- path: /suggested-entitlement-descriptions/v1/{id}
   method: Patch
   xCodeSample:
     - lang: Go
@@ -459,10 +459,12 @@
         )
 
         func main() {
-          sedapprovalJson := []byte(``) // []SedApproval | Sed Approval
+           sedapprovalJson := []byte(`{
+          "items" : [ "016629d1-1d25-463f-97f3-c66868466502" ]
+        }`) // SedApproval | Sed Approval
 
           
-          var sedApproval []suggested_entitlement_description.SedApproval
+          var sedApproval suggested_entitlement_description.SedApproval
           if err := json.Unmarshal(sedapprovalJson, &sedApproval); err != nil {
             fmt.Println("Error:", err)
             return

@@ -22,10 +22,13 @@ Name | Type | Description | Notes
 **PrimaryField** | Pointer to **string** | The name of the primary field in the public fields. | [optional] 
 **PublicFields** | **map[string]interface{}** | The public fields stored for this parameter. See the types document for information about what can be stored. | 
 **Description** | Pointer to **string** | Describe the parameter | [optional] 
-**LastModifiedAt** | Pointer to **string** | ISO8606 format datetime of the last time any field of the parameter was changed. | [optional] 
+**LastModifiedAt** | Pointer to **SailPointTime** | ISO8606 format datetime of the last time any field of the parameter was changed. | [optional] 
 **LastModifiedBy** | Pointer to **string** | The ID of the user who last modified the parameter. Empty when identity is not known. | [optional] 
-**PrivateFieldsLastModifiedAt** | Pointer to **string** | ISO8606 format datetime of the time the secret fields were changed on the parameter. | [optional] 
+**PrivateFieldsLastModifiedAt** | Pointer to **SailPointTime** | ISO8606 format datetime of the time the secret fields were changed on the parameter. | [optional] 
 **PrivateFieldsLastModifiedBy** | Pointer to **string** | The ID of the user who last modified the private fields. Empty when identity is not known. | [optional] 
+**Enabled** | Pointer to **bool** | Whether the parameter is enabled and can be used by consumers. | [optional] [default to false]
+**HasReferences** | Pointer to **bool** | Whether one or more consumers (for example, sources) reference the parameter. | [optional] [default to false]
+**Owner** | Pointer to [**ParameterStorageParameterOwner**](parameter-storage-parameter-owner) |  | [optional] 
 
 ## Methods
 
@@ -203,20 +206,20 @@ HasDescription returns a boolean if a field has been set.
 
 ### GetLastModifiedAt
 
-`func (o *ParameterStorageParameter) GetLastModifiedAt() string`
+`func (o *ParameterStorageParameter) GetLastModifiedAt() SailPointTime`
 
 GetLastModifiedAt returns the LastModifiedAt field if non-nil, zero value otherwise.
 
 ### GetLastModifiedAtOk
 
-`func (o *ParameterStorageParameter) GetLastModifiedAtOk() (*string, bool)`
+`func (o *ParameterStorageParameter) GetLastModifiedAtOk() (*SailPointTime, bool)`
 
 GetLastModifiedAtOk returns a tuple with the LastModifiedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLastModifiedAt
 
-`func (o *ParameterStorageParameter) SetLastModifiedAt(v string)`
+`func (o *ParameterStorageParameter) SetLastModifiedAt(v SailPointTime)`
 
 SetLastModifiedAt sets LastModifiedAt field to given value.
 
@@ -253,20 +256,20 @@ HasLastModifiedBy returns a boolean if a field has been set.
 
 ### GetPrivateFieldsLastModifiedAt
 
-`func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAt() string`
+`func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAt() SailPointTime`
 
 GetPrivateFieldsLastModifiedAt returns the PrivateFieldsLastModifiedAt field if non-nil, zero value otherwise.
 
 ### GetPrivateFieldsLastModifiedAtOk
 
-`func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAtOk() (*string, bool)`
+`func (o *ParameterStorageParameter) GetPrivateFieldsLastModifiedAtOk() (*SailPointTime, bool)`
 
 GetPrivateFieldsLastModifiedAtOk returns a tuple with the PrivateFieldsLastModifiedAt field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivateFieldsLastModifiedAt
 
-`func (o *ParameterStorageParameter) SetPrivateFieldsLastModifiedAt(v string)`
+`func (o *ParameterStorageParameter) SetPrivateFieldsLastModifiedAt(v SailPointTime)`
 
 SetPrivateFieldsLastModifiedAt sets PrivateFieldsLastModifiedAt field to given value.
 
@@ -300,5 +303,80 @@ SetPrivateFieldsLastModifiedBy sets PrivateFieldsLastModifiedBy field to given v
 `func (o *ParameterStorageParameter) HasPrivateFieldsLastModifiedBy() bool`
 
 HasPrivateFieldsLastModifiedBy returns a boolean if a field has been set.
+
+### GetEnabled
+
+`func (o *ParameterStorageParameter) GetEnabled() bool`
+
+GetEnabled returns the Enabled field if non-nil, zero value otherwise.
+
+### GetEnabledOk
+
+`func (o *ParameterStorageParameter) GetEnabledOk() (*bool, bool)`
+
+GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnabled
+
+`func (o *ParameterStorageParameter) SetEnabled(v bool)`
+
+SetEnabled sets Enabled field to given value.
+
+### HasEnabled
+
+`func (o *ParameterStorageParameter) HasEnabled() bool`
+
+HasEnabled returns a boolean if a field has been set.
+
+### GetHasReferences
+
+`func (o *ParameterStorageParameter) GetHasReferences() bool`
+
+GetHasReferences returns the HasReferences field if non-nil, zero value otherwise.
+
+### GetHasReferencesOk
+
+`func (o *ParameterStorageParameter) GetHasReferencesOk() (*bool, bool)`
+
+GetHasReferencesOk returns a tuple with the HasReferences field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasReferences
+
+`func (o *ParameterStorageParameter) SetHasReferences(v bool)`
+
+SetHasReferences sets HasReferences field to given value.
+
+### HasHasReferences
+
+`func (o *ParameterStorageParameter) HasHasReferences() bool`
+
+HasHasReferences returns a boolean if a field has been set.
+
+### GetOwner
+
+`func (o *ParameterStorageParameter) GetOwner() ParameterStorageParameterOwner`
+
+GetOwner returns the Owner field if non-nil, zero value otherwise.
+
+### GetOwnerOk
+
+`func (o *ParameterStorageParameter) GetOwnerOk() (*ParameterStorageParameterOwner, bool)`
+
+GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwner
+
+`func (o *ParameterStorageParameter) SetOwner(v ParameterStorageParameterOwner)`
+
+SetOwner sets Owner field to given value.
+
+### HasOwner
+
+`func (o *ParameterStorageParameter) HasOwner() bool`
+
+HasOwner returns a boolean if a field has been set.
 
 

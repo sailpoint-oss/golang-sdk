@@ -303,6 +303,9 @@ paths:
         Source org should be "default" when deleting an object mapping that is not associated to any particular org.
         The request will need the following security scope:
         - sp:config-object-mapping:manage
+
+        If no object mapping with the given ID exists, the API returns 400 with detail code
+        "400.1.409 Reference conflict" (not 404). The API returns 404 when no connection to the source org exists.
       operationId: deleteObjectMappingV1
       parameters:
       - description: The name of the source org.
@@ -1013,7 +1016,7 @@ paths:
         x-sailpoint-resource-operation-id: listScheduledActionsV1
       requestBody:
         content:
-          application/json-patch+json:
+          application/json:
             example:
             - op: replace
               path: /content/name
@@ -1022,7 +1025,9 @@ paths:
               path: /cronString
               value: 0 0 9 * * ?
             schema:
-              $ref: '#/components/schemas/JsonPatch'
+              items:
+                $ref: '#/components/schemas/JsonPatchOperation'
+              type: array
         description: The JSON Patch document containing the changes to apply to the
           scheduled action.
         required: true
@@ -1270,8 +1275,6 @@ paths:
         Configuration files can be managed and deployed via Configuration Hub by uploading a json file which contains configuration data. The JSON file should be the same as the one used by our import endpoints. The object types supported by upload configuration file functionality are the same as the ones supported by our regular backup functionality.
 
         Refer to [SaaS Configuration](https://developer.sailpoint.com/docs/extensibility/configuration-management/saas-configuration#supported-objects) for more information about supported objects.
-
-        **This endpoint has a tenant-level rate limit of 10 requests per 20 minutes.**
       operationId: createUploadedConfigurationV1
       requestBody:
         content:
@@ -1440,6 +1443,12 @@ paths:
           requirement; this PR only adds rate-limit documentation.
         path-create-operations-must-return-201: Pre-existing endpoint returns 200
           rather than 201; changing the status code would be a breaking API change.
+      x-sailpoint-rate-limit:
+        limit: 10
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 10 requests per
+          20 minutes.
   /configuration-hub/v1/backups/uploads/{id}:
     delete:
       description: |-
@@ -2202,10 +2211,7 @@ paths:
         path-list-endpoints-must-support-pagination: Pre-existing list endpoint does
           not support offset/limit pagination.
     post:
-      description: |-
-        This API performs a deploy based on an existing daft.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 10 minutes.**
+      description: This API performs a deploy based on an existing daft.
       operationId: createDeployV1
       requestBody:
         content:
@@ -2264,6 +2270,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -2300,6 +2324,12 @@ paths:
           requirement; this PR only adds rate-limit documentation.
         path-create-operations-must-return-201: Pre-existing endpoint returns 200
           rather than 201; changing the status code would be a breaking API change.
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 600
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per
+          10 minutes.
   /configuration-hub/v1/deploys/{id}:
     get:
       description: This API gets an existing deploy for the current tenant.
@@ -2961,24 +2991,6 @@ components:
       - content
       - jobType
       type: object
-    JsonPatch:
-      description: "A JSONPatch document as defined by [RFC 6902 - JSON Patch](https://tools.ietf.org/html/rfc6902)"
-      example:
-        operations:
-        - op: replace
-          path: /description
-          value: New description
-        - op: replace
-          path: /description
-          value: New description
-      properties:
-        operations:
-          description: Operations to be applied
-          items:
-            $ref: '#/components/schemas/JsonPatchOperation'
-          type: array
-      title: Json Patch
-      type: object
     ObjectExportImportNames:
       properties:
         includedNames:
@@ -3041,6 +3053,7 @@ components:
             TRIGGER_SUBSCRIPTION:
               includedNames:
               - Trigger Subscription name
+          nullable: true
           type: object
       type: object
     BackupResponse:
@@ -3433,11 +3446,16 @@ components:
       type: object
     getObjectMappingsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getObjectMappingsV1_429_response:
       example:
@@ -3507,6 +3525,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

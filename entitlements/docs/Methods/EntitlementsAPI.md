@@ -945,6 +945,9 @@ This API applies an update to every entitlement of the list.
 The number of entitlements to update is limited to 50 items maximum.
 
 
+IDs that do not match an entitlement are skipped. The call still returns 204.
+
+
 The JsonPatch update follows the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard.
 examples of allowed operations :
 `**{ "op": "replace", "path": "/requestable","value": boolean }**`

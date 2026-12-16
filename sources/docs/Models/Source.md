@@ -22,12 +22,12 @@ Name | Type | Description | Notes
 **Cluster** | Pointer to [**NullableSourceCluster**](source-cluster) |  | [optional] 
 **AccountCorrelationConfig** | Pointer to [**NullableSourceAccountCorrelationConfig**](source-account-correlation-config) |  | [optional] 
 **AccountCorrelationRule** | Pointer to [**NullableSourceAccountCorrelationRule**](source-account-correlation-rule) |  | [optional] 
-**ManagerCorrelationMapping** | Pointer to [**SourceManagerCorrelationMapping**](source-manager-correlation-mapping) |  | [optional] 
+**ManagerCorrelationMapping** | Pointer to [**NullableSourceManagerCorrelationMapping**](source-manager-correlation-mapping) |  | [optional] 
 **ManagerCorrelationRule** | Pointer to [**NullableSourceManagerCorrelationRule**](source-manager-correlation-rule) |  | [optional] 
 **BeforeProvisioningRule** | Pointer to [**NullableSourceBeforeProvisioningRule**](source-before-provisioning-rule) |  | [optional] 
 **Schemas** | Pointer to [**[]SourceSchemasInner**](source-schemas-inner) | List of references to schema objects. | [optional] 
 **PasswordPolicies** | Pointer to [**[]SourcePasswordPoliciesInner**](source-password-policies-inner) | List of references to the associated PasswordPolicy objects. | [optional] 
-**Features** | Pointer to **[]string** | Optional features that can be supported by a source. Modifying the features array may cause source configuration errors that are unsupportable. It is recommended to not modify this array for SailPoint supported connectors. * AUTHENTICATE: The source supports pass-through authentication. * COMPOSITE: The source supports composite source creation. * DIRECT_PERMISSIONS: The source supports returning DirectPermissions. * DISCOVER_SCHEMA: The source supports discovering schemas for users and groups. * ENABLE The source supports reading if an account is enabled or disabled. * MANAGER_LOOKUP: The source supports looking up managers as they are encountered in a feed. This is the opposite of NO_RANDOM_ACCESS. * NO_RANDOM_ACCESS: The source does not support random access and the getObject() methods should not be called and expected to perform. * PROXY: The source can serve as a proxy for another source. When an source has a proxy, all connector calls made with that source are redirected through the connector for the proxy source. * SEARCH * TEMPLATE * UNLOCK: The source supports reading if an account is locked or unlocked. * UNSTRUCTURED_TARGETS: The source supports returning unstructured Targets. * SHAREPOINT_TARGET: The source supports returning unstructured Target data for SharePoint. It will be typically used by AD, LDAP sources. * PROVISIONING: The source can both read and write accounts. Having this feature implies that the provision() method is implemented. It also means that direct and target permissions can also be provisioned if they can be returned by aggregation. * GROUP_PROVISIONING: The source can both read and write groups. Having this feature implies that the provision() method is implemented. * SYNC_PROVISIONING: The source can provision accounts synchronously. * PASSWORD: The source can provision password changes. Since sources can never read passwords, this is should only be used in conjunction with the PROVISIONING feature. * CURRENT_PASSWORD: Some source types support verification of the current password * ACCOUNT_ONLY_REQUEST: The source supports requesting accounts without entitlements. * ADDITIONAL_ACCOUNT_REQUEST: The source supports requesting additional accounts. * NO_AGGREGATION: A source that does not support aggregation. * GROUPS_HAVE_MEMBERS: The source models group memberships with a member attribute on the group object rather than a groups attribute on the account object. This effects the implementation of delta account aggregation. * NO_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for accounts. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for accounts. * NO_GROUP_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for groups. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for groups. * NO_UNSTRUCTURED_TARGETS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * NO_DIRECT_PERMISSIONS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * USES_UUID: Connectivity 2.0 flag used to indicate that the connector supports a compound naming structure. * PREFER_UUID: Used in SailPoint Identity Security Provisioning AND Aggregation to decide if it should prefer account.uuid to account.nativeIdentity when data is read in through aggregation OR pushed out through provisioning. * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM | [optional] 
+**Features** | Pointer to **[]string** | Optional features that can be supported by a source. Modifying the features array may cause source configuration errors that are unsupportable. It is recommended to not modify this array for SailPoint supported connectors. * AUTHENTICATE: The source supports pass-through authentication. * COMPOSITE: The source supports composite source creation. * DIRECT_PERMISSIONS: The source supports returning DirectPermissions. * DISCOVER_SCHEMA: The source supports discovering schemas for users and groups. * ENABLE The source supports reading if an account is enabled or disabled. * MANAGER_LOOKUP: The source supports looking up managers as they are encountered in a feed. This is the opposite of NO_RANDOM_ACCESS. * NO_RANDOM_ACCESS: The source does not support random access and the getObject() methods should not be called and expected to perform. * PROXY: The source can serve as a proxy for another source. When an source has a proxy, all connector calls made with that source are redirected through the connector for the proxy source. * SEARCH * TEMPLATE * UNLOCK: The source supports reading if an account is locked or unlocked. * UNSTRUCTURED_TARGETS: The source supports returning unstructured Targets. * SHAREPOINT_TARGET: The source supports returning unstructured Target data for SharePoint. It will be typically used by AD, LDAP sources. * PROVISIONING: The source can both read and write accounts. Having this feature implies that the provision() method is implemented. It also means that direct and target permissions can also be provisioned if they can be returned by aggregation. * GROUP_PROVISIONING: The source can both read and write groups. Having this feature implies that the provision() method is implemented. * SYNC_PROVISIONING: The source can provision accounts synchronously. * PASSWORD: The source can provision password changes. Since sources can never read passwords, this is should only be used in conjunction with the PROVISIONING feature. * CURRENT_PASSWORD: Some source types support verification of the current password * ACCOUNT_ONLY_REQUEST: The source supports requesting accounts without entitlements. * ADDITIONAL_ACCOUNT_REQUEST: The source supports requesting additional accounts. * NO_AGGREGATION: A source that does not support aggregation. * GROUPS_HAVE_MEMBERS: The source models group memberships with a member attribute on the group object rather than a groups attribute on the account object. This effects the implementation of delta account aggregation. * NO_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for accounts. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for accounts. * NO_GROUP_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for groups. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for groups. * NO_UNSTRUCTURED_TARGETS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * NO_DIRECT_PERMISSIONS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * USES_UUID: Connectivity 2.0 flag used to indicate that the connector supports a compound naming structure. * PREFER_UUID: Used in SailPoint Identity Security Provisioning AND Aggregation to decide if it should prefer account.uuid to account.nativeIdentity when data is read in through aggregation OR pushed out through provisioning. * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM * APPLICATION_DISCOVERY: The source supports application discovery. * DELETE: The source supports deleting accounts. * AI_AGENT_AGGREGATION: The source can aggregate AI agents. * TICKETS_PROVISIONING: The source provisions through tickets. * MACHINE_IDENTITY_AGGREGATION: The source can aggregate machine identities. | [optional] 
 **Type** | Pointer to **string** | Specifies the type of system being managed e.g. Active Directory, Workday, etc.. If you are creating a delimited file source, you must set the `provisionasCsv` query parameter to `true`.  | [optional] 
 **Connector** | **string** | Connector script name. | 
 **ConnectorClass** | Pointer to **string** | Fully qualified name of the Java class that implements the connector interface. | [optional] 
@@ -46,6 +46,9 @@ Name | Type | Description | Notes
 **Modified** | Pointer to **SailPointTime** | Date-time when the source was last modified. | [optional] 
 **CredentialProviderEnabled** | Pointer to **bool** | If this is true, it enables a credential provider for the source. If credentialProvider is turned on,  then the source can use credential provider(s) to fetch credentials. | [optional] [default to false]
 **Category** | Pointer to **NullableString** | Source category (e.g. null, CredentialProvider). | [optional] 
+**AccountsFile** | Pointer to [**NullableSourceAccountsFile**](source-accounts-file) |  | [optional] 
+**EntitlementFiles** | Pointer to [**map[string]AggregationFile**](aggregation-file) | The last entitlements files that were uploaded to the source for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded. | [optional] [readonly] 
+**Meta** | Pointer to [**NullableSourceMeta**](source-meta) |  | [optional] 
 
 ## Methods
 
@@ -296,6 +299,16 @@ SetManagerCorrelationMapping sets ManagerCorrelationMapping field to given value
 
 HasManagerCorrelationMapping returns a boolean if a field has been set.
 
+### SetManagerCorrelationMappingNil
+
+`func (o *Source) SetManagerCorrelationMappingNil(b bool)`
+
+ SetManagerCorrelationMappingNil sets the value for ManagerCorrelationMapping to be an explicit nil
+
+### UnsetManagerCorrelationMapping
+`func (o *Source) UnsetManagerCorrelationMapping()`
+
+UnsetManagerCorrelationMapping ensures that no value is present for ManagerCorrelationMapping, not even an explicit nil
 ### GetManagerCorrelationRule
 
 `func (o *Source) GetManagerCorrelationRule() SourceManagerCorrelationRule`
@@ -916,4 +929,109 @@ HasCategory returns a boolean if a field has been set.
 `func (o *Source) UnsetCategory()`
 
 UnsetCategory ensures that no value is present for Category, not even an explicit nil
+### GetAccountsFile
+
+`func (o *Source) GetAccountsFile() SourceAccountsFile`
+
+GetAccountsFile returns the AccountsFile field if non-nil, zero value otherwise.
+
+### GetAccountsFileOk
+
+`func (o *Source) GetAccountsFileOk() (*SourceAccountsFile, bool)`
+
+GetAccountsFileOk returns a tuple with the AccountsFile field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountsFile
+
+`func (o *Source) SetAccountsFile(v SourceAccountsFile)`
+
+SetAccountsFile sets AccountsFile field to given value.
+
+### HasAccountsFile
+
+`func (o *Source) HasAccountsFile() bool`
+
+HasAccountsFile returns a boolean if a field has been set.
+
+### SetAccountsFileNil
+
+`func (o *Source) SetAccountsFileNil(b bool)`
+
+ SetAccountsFileNil sets the value for AccountsFile to be an explicit nil
+
+### UnsetAccountsFile
+`func (o *Source) UnsetAccountsFile()`
+
+UnsetAccountsFile ensures that no value is present for AccountsFile, not even an explicit nil
+### GetEntitlementFiles
+
+`func (o *Source) GetEntitlementFiles() map[string]AggregationFile`
+
+GetEntitlementFiles returns the EntitlementFiles field if non-nil, zero value otherwise.
+
+### GetEntitlementFilesOk
+
+`func (o *Source) GetEntitlementFilesOk() (*map[string]AggregationFile, bool)`
+
+GetEntitlementFilesOk returns a tuple with the EntitlementFiles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEntitlementFiles
+
+`func (o *Source) SetEntitlementFiles(v map[string]AggregationFile)`
+
+SetEntitlementFiles sets EntitlementFiles field to given value.
+
+### HasEntitlementFiles
+
+`func (o *Source) HasEntitlementFiles() bool`
+
+HasEntitlementFiles returns a boolean if a field has been set.
+
+### SetEntitlementFilesNil
+
+`func (o *Source) SetEntitlementFilesNil(b bool)`
+
+ SetEntitlementFilesNil sets the value for EntitlementFiles to be an explicit nil
+
+### UnsetEntitlementFiles
+`func (o *Source) UnsetEntitlementFiles()`
+
+UnsetEntitlementFiles ensures that no value is present for EntitlementFiles, not even an explicit nil
+### GetMeta
+
+`func (o *Source) GetMeta() SourceMeta`
+
+GetMeta returns the Meta field if non-nil, zero value otherwise.
+
+### GetMetaOk
+
+`func (o *Source) GetMetaOk() (*SourceMeta, bool)`
+
+GetMetaOk returns a tuple with the Meta field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMeta
+
+`func (o *Source) SetMeta(v SourceMeta)`
+
+SetMeta sets Meta field to given value.
+
+### HasMeta
+
+`func (o *Source) HasMeta() bool`
+
+HasMeta returns a boolean if a field has been set.
+
+### SetMetaNil
+
+`func (o *Source) SetMetaNil(b bool)`
+
+ SetMetaNil sets the value for Meta to be an explicit nil
+
+### UnsetMeta
+`func (o *Source) UnsetMeta()`
+
+UnsetMeta ensures that no value is present for Meta, not even an explicit nil
 

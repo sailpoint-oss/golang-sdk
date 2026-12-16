@@ -214,6 +214,12 @@ paths:
       summary: List campaign filters
       tags:
       - Certification Campaign Filters
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: Use this API to create a campaign filter based on filter details
         and criteria.
@@ -293,6 +299,12 @@ paths:
       summary: Create campaign filter
       tags:
       - Certification Campaign Filters
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaign-filters/v1/{id}:
     get:
       description: Retrieves information for an existing campaign filter using the
@@ -396,6 +408,12 @@ paths:
       summary: Get campaign filter by id
       tags:
       - Certification Campaign Filters
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: Updates an existing campaign filter using the filter's ID.
       operationId: updateCampaignFilterV1
@@ -486,6 +504,12 @@ paths:
       summary: Updates a campaign filter
       tags:
       - Certification Campaign Filters
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaign-filters/v1/delete:
     post:
       description: Deletes campaign filters whose Ids are specified in the provided
@@ -588,6 +612,12 @@ paths:
       summary: Deletes campaign filters
       tags:
       - Certification Campaign Filters
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     limit:
@@ -724,6 +754,7 @@ components:
         name: Identity Attribute Campaign Filter
         description: Campaign filter to certify data based on an identity attribute's
           specified property.
+        migrationStatus: TO_BE_MIGRATED
         id: 5ec18cef39020d6fd7a60ad3970aba61
         criteriaList:
         - type: IDENTITY_ATTRIBUTE
@@ -742,7 +773,9 @@ components:
           example: 5ec18cef39020d6fd7a60ad3970aba61
           type: string
         name:
-          description: Campaign filter name.
+          description: Campaign filter name. Required when you create or update a
+            filter. Legacy filters that have not been migrated yet (see `migrationStatus`)
+            can be returned without a name.
           example: Identity Attribute Campaign Filter
           type: string
         description:
@@ -760,11 +793,25 @@ components:
           description: "Mode/type of filter, either the INCLUSION or EXCLUSION type.\
             \ The INCLUSION type includes the data in generated campaigns  as per\
             \ specified in the criteria, whereas the EXCLUSION type excludes the data\
-            \ in generated campaigns as per specified in criteria."
+            \ in generated campaigns as per specified in criteria. Required when you\
+            \ create or update a filter. Legacy filters that have not been migrated\
+            \ yet (see `migrationStatus`) can be returned without a mode."
           enum:
           - INCLUSION
           - EXCLUSION
           example: INCLUSION
+          type: string
+        migrationStatus:
+          description: "Migration status of a legacy campaign filter. Only returned\
+            \ for legacy filters that have not been migrated to the new certification\
+            \ service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED.\
+            \ Read-only."
+          enum:
+          - MIGRATION_FAILED
+          - MIGRATED
+          - TO_BE_MIGRATED
+          example: TO_BE_MIGRATED
+          readOnly: true
           type: string
         criteriaList:
           description: List of criteria.
@@ -791,8 +838,6 @@ components:
       required:
       - id
       - isSystemFilter
-      - mode
-      - name
       - owner
       title: Campaign Filter Details
       type: object
@@ -883,6 +928,7 @@ components:
           name: Identity Attribute Campaign Filter
           description: Campaign filter to certify data based on an identity attribute's
             specified property.
+          migrationStatus: TO_BE_MIGRATED
           id: 5ec18cef39020d6fd7a60ad3970aba61
           criteriaList:
           - type: IDENTITY_ATTRIBUTE
@@ -901,6 +947,7 @@ components:
           name: Identity Attribute Campaign Filter
           description: Campaign filter to certify data based on an identity attribute's
             specified property.
+          migrationStatus: TO_BE_MIGRATED
           id: 5ec18cef39020d6fd7a60ad3970aba61
           criteriaList:
           - type: IDENTITY_ATTRIBUTE
@@ -926,11 +973,16 @@ components:
       type: object
     listCampaignFiltersV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listCampaignFiltersV1_429_response:
       example:

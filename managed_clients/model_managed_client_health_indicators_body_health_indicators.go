@@ -17,7 +17,7 @@ import (
 // checks if the ManagedClientHealthIndicatorsBodyHealthIndicators type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ManagedClientHealthIndicatorsBodyHealthIndicators{}
 
-// ManagedClientHealthIndicatorsBodyHealthIndicators Health indicators grouped by category
+// ManagedClientHealthIndicatorsBodyHealthIndicators Health indicators grouped by category. The categories are keys reported by the client (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators.
 type ManagedClientHealthIndicatorsBodyHealthIndicators struct {
 	Container *HealthIndicatorCategory `json:"container,omitempty"`
 	Memory *HealthIndicatorCategory `json:"memory,omitempty"`

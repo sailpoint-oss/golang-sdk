@@ -266,6 +266,132 @@ paths:
       - Data Segmentation
       x-sailpoint-userLevels:
       - ORG_ADMIN
+  /data-segments/v1/publish:
+    post:
+      description: This will publish the segment so that it starts applying the segmentation
+        to the desired users if enabled
+      operationId: publishDataSegmentV1
+      parameters:
+      - description: "This flag decides whether you want to publish all unpublished\
+          \ segments (`true`) or only the segment IDs in the request body (`false`).\
+          \ When it is `true`, the request body must be an empty list. When it is\
+          \ `false`, the request body must hold at least one segment ID."
+        example: false
+        explode: true
+        in: query
+        name: PublishAll
+        required: false
+        schema:
+          default: false
+          type: boolean
+        style: form
+      - description: Use this header to enable this experimental API.
+        example: true
+        explode: false
+        in: header
+        name: X-SailPoint-Experimental
+        required: true
+        schema:
+          default: "true"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            example:
+            - ef38f943-47e9-4562-b5bb-8424a56397d8
+            schema:
+              items:
+                type: string
+              type: array
+        description: A list of segment ids that you wish to publish. Send an empty
+          list when `PublishAll` is `true`.
+        required: true
+      responses:
+        "200":
+          description: Segments published. The response has no body.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Client Error - Returned if the request body is invalid.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getDataSegmentIdentityMembershipV1_401_response'
+          description: "Unauthorized - Returned if there is no authorization header,\
+            \ or if the JWT token is expired."
+        "403":
+          content:
+            application/json:
+              examples:
+                "403":
+                  summary: An example of a 403 response object
+                  value:
+                    detailCode: 403 Forbidden
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server understood the request but refuses to authorize
+                        it.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Forbidden - Returned if the user you are running as, doesn't\
+            \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/getDataSegmentIdentityMembershipV1_429_response'
+          description: Too Many Requests - Returned in response to too many requests
+            in a given period of time - rate limited. The Retry-After header in the
+            response includes how long to wait before trying again.
+        "500":
+          content:
+            application/json:
+              examples:
+                "500":
+                  summary: An example of a 500 response object
+                  value:
+                    detailCode: 500.0 Internal Fault
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: An internal fault occurred.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Internal Server Error - Returned if there is an unexpected
+            error.
+      security:
+      - userAuth:
+        - idn:data-segment:manage
+      summary: Publish segments
+      tags:
+      - Data Segmentation
+      x-sailpoint-userLevels:
+      - ORG_ADMIN
   /data-segments/v1/{segmentId}:
     delete:
       description: This API deletes the segment specified by the given ID.
@@ -301,8 +427,8 @@ paths:
           type: string
         style: simple
       responses:
-        "204":
-          description: No content.
+        "202":
+          description: Accepted. The segment is deleted. The response has no body.
         "400":
           content:
             application/json:
@@ -398,6 +524,19 @@ paths:
         schema:
           type: string
         style: simple
+      - description: "This determines which version of the segment to return: the\
+          \ published version (`true`) or the unpublished draft (`false`). A segment\
+          \ that was never published has only a draft, so it returns 404 unless this\
+          \ is `false`."
+        example: true
+        explode: true
+        in: query
+        name: published
+        required: false
+        schema:
+          default: true
+          type: boolean
+        style: form
       - description: Use this header to enable this experimental API.
         example: true
         explode: false
@@ -650,134 +789,6 @@ paths:
       - Data Segmentation
       x-sailpoint-userLevels:
       - ORG_ADMIN
-    post:
-      description: This will publish the segment so that it starts applying the segmentation
-        to the desired users if enabled
-      operationId: publishDataSegmentV1
-      parameters:
-      - description: This flag decides whether you want to publish all unpublished
-          or a list of specific segment ids
-        example: true
-        explode: true
-        in: query
-        name: publishAll
-        required: false
-        schema:
-          default: true
-          type: boolean
-        style: form
-      - description: Use this header to enable this experimental API.
-        example: true
-        explode: false
-        in: header
-        name: X-SailPoint-Experimental
-        required: true
-        schema:
-          default: "true"
-          type: string
-        style: simple
-      - description: The segmentId.
-        explode: false
-        in: path
-        name: segmentId
-        required: true
-        schema:
-          type: string
-        style: simple
-      requestBody:
-        content:
-          application/json:
-            schema:
-              items:
-                type: string
-              type: array
-        description: A list of segment ids that you wish to publish
-        required: true
-      responses:
-        "200":
-          description: Segments published
-        "400":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Client Error - Returned if the request body is invalid.
-        "401":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/getDataSegmentIdentityMembershipV1_401_response'
-          description: "Unauthorized - Returned if there is no authorization header,\
-            \ or if the JWT token is expired."
-        "403":
-          content:
-            application/json:
-              examples:
-                "403":
-                  summary: An example of a 403 response object
-                  value:
-                    detailCode: 403 Forbidden
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server understood the request but refuses to authorize
-                        it.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: "Forbidden - Returned if the user you are running as, doesn't\
-            \ have access to this end-point."
-        "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
-        "429":
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/getDataSegmentIdentityMembershipV1_429_response'
-          description: Too Many Requests - Returned in response to too many requests
-            in a given period of time - rate limited. The Retry-After header in the
-            response includes how long to wait before trying again.
-        "500":
-          content:
-            application/json:
-              examples:
-                "500":
-                  summary: An example of a 500 response object
-                  value:
-                    detailCode: 500.0 Internal Fault
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: An internal fault occurred.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Internal Server Error - Returned if there is an unexpected
-            error.
-      security:
-      - userAuth:
-        - idn:data-segment:manage
-      summary: Publish segment by id
-      tags:
-      - Data Segmentation
-      x-sailpoint-userLevels:
-      - ORG_ADMIN
   /data-segments/v1:
     get:
       description: This API returns the segment specified by the given ID.
@@ -817,17 +828,17 @@ paths:
           type: boolean
         style: form
       - description: |-
-          Max number of results to return.
+          Max number of results to return. This endpoint returns at most 50 results per request.
           See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
-        example: 250
+        example: 50
         explode: true
         in: query
         name: limit
         required: false
         schema:
-          default: 250
+          default: 50
           format: int32
-          maximum: 250
+          maximum: 50
           minimum: 0
           type: integer
         style: form
@@ -865,9 +876,17 @@ paths:
 
           Filtering is supported for the following fields and operators:
 
-          **id**: *eq, in, sw*
+          **id**: *eq, ne, in*
 
-          **name**: *eq, in, sw*
+          **name**: *eq, ne, in, sw, co*
+
+          **description**: *eq, ne, in, sw, co*
+
+          **membership**: *eq, ne, in*
+
+          **created**: *gt, ge, lt, le*
+
+          **modified**: *gt, ge, lt, le*
         explode: true
         in: query
         name: filters
@@ -1071,22 +1090,6 @@ paths:
       - ORG_ADMIN
 components:
   parameters:
-    limit:
-      description: |-
-        Max number of results to return.
-        See [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters) for more information.
-      example: 250
-      explode: true
-      in: query
-      name: limit
-      required: false
-      schema:
-        default: 250
-        format: int32
-        maximum: 250
-        minimum: 0
-        type: integer
-      style: form
     offset:
       description: |-
         Offset into the full result set. Usually specified with *limit* to paginate through the results.
@@ -1339,6 +1342,12 @@ components:
       type: object
     Expression:
       example:
+        metadata:
+          sourceId: 2c9180835d2e5168015d32f890ca1581
+          schemaId: 2c9180835d2e5168015d32f890ca1582
+          isAMM: false
+          schemaName: account
+          extraExpression: ""
         children: []
         attribute: location
         value:
@@ -1360,6 +1369,8 @@ components:
           type: string
         value:
           $ref: '#/components/schemas/Value'
+        metadata:
+          $ref: '#/components/schemas/Expression_metadata'
         children:
           description: List of expressions
           example: []
@@ -1372,6 +1383,12 @@ components:
     VisibilityCriteria:
       example:
         expression:
+          metadata:
+            sourceId: 2c9180835d2e5168015d32f890ca1581
+            schemaId: 2c9180835d2e5168015d32f890ca1582
+            isAMM: false
+            schemaName: account
+            extraExpression: ""
           children: []
           attribute: location
           value:
@@ -1446,18 +1463,17 @@ components:
         visibility:
           $ref: '#/components/schemas/ScopeVisibilityType'
         scopeFilter:
-          $ref: '#/components/schemas/VisibilityCriteria'
+          allOf:
+          - $ref: '#/components/schemas/VisibilityCriteria'
+          description: The filter that selects the objects of the scope. `null` when
+            the visibility is not `FILTER`.
+          nullable: true
         scopeSelection:
-          description: List of Identities that are assigned to the segment
-          example:
-          - type: IDENTITY
-            id: 29cb6c061da843ea8be4b3125f248f2a
-          - type: IDENTITY
-            id: f7b1b8a35fed4fd4ad2982014e137e19
-          items:
-            $ref: '#/components/schemas/Ref'
-          nullable: false
-          type: array
+          allOf:
+          - $ref: '#/components/schemas/Selection'
+          description: The objects selected for the scope. `null` when the visibility
+            is not `SELECTION`.
+          nullable: true
       type: object
     Scopes:
       description: List of Scopes that are assigned to the segment
@@ -1496,6 +1512,12 @@ components:
       example:
         memberFilter:
           expression:
+            metadata:
+              sourceId: 2c9180835d2e5168015d32f890ca1581
+              schemaId: 2c9180835d2e5168015d32f890ca1582
+              isAMM: false
+              schemaName: account
+              extraExpression: ""
             children: []
             attribute: location
             value:
@@ -1521,6 +1543,7 @@ components:
             id: 34d73f611449463ea4fdcf02cda0c397
         membership: ALL
         published: true
+        hasCounterpart: false
         enabled: true
       properties:
         id:
@@ -1585,14 +1608,28 @@ components:
             to the accounts. If unpublished its being actively modified to until published
           example: true
           type: boolean
+        hasCounterpart:
+          default: false
+          description: "Indicates whether the segment also exists in the other state:\
+            \ for a published segment, whether an unpublished draft exists, and for\
+            \ an unpublished segment, whether a published copy exists. Can be `null`,\
+            \ for example in the response of a create request."
+          example: false
+          nullable: true
+          type: boolean
       type: object
     getDataSegmentIdentityMembershipV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getDataSegmentIdentityMembershipV1_429_response:
       example:
@@ -1601,6 +1638,49 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
+      type: object
+    Expression_metadata:
+      description: "Extra information about the attribute that the expression uses,\
+        \ such as the source and account schema it comes from. Usually `null`."
+      example:
+        sourceId: 2c9180835d2e5168015d32f890ca1581
+        schemaId: 2c9180835d2e5168015d32f890ca1582
+        isAMM: false
+        schemaName: account
+        extraExpression: ""
+      nullable: true
+      properties:
+        sourceId:
+          description: The ID of the source whose account attribute the expression
+            uses.
+          example: 2c9180835d2e5168015d32f890ca1581
+          nullable: true
+          type: string
+        schemaId:
+          description: The ID of the account schema whose attribute the expression
+            uses.
+          example: 2c9180835d2e5168015d32f890ca1582
+          nullable: true
+          type: string
+        schemaName:
+          description: The name of the account schema whose attribute the expression
+            uses.
+          example: account
+          nullable: true
+          type: string
+        extraExpression:
+          allOf:
+          - $ref: '#/components/schemas/Expression'
+          description: An additional expression that is evaluated together with this
+            expression.
+          nullable: true
+        isAMM:
+          default: false
+          description: Indicates whether the expression uses an access model metadata
+            attribute.
+          example: false
+          nullable: true
+          type: boolean
       type: object
     Expression_children_inner:
       properties:

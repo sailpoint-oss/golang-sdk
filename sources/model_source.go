@@ -31,14 +31,14 @@ type Source struct {
 	Cluster NullableSourceCluster `json:"cluster,omitempty"`
 	AccountCorrelationConfig NullableSourceAccountCorrelationConfig `json:"accountCorrelationConfig,omitempty"`
 	AccountCorrelationRule NullableSourceAccountCorrelationRule `json:"accountCorrelationRule,omitempty"`
-	ManagerCorrelationMapping *SourceManagerCorrelationMapping `json:"managerCorrelationMapping,omitempty"`
+	ManagerCorrelationMapping NullableSourceManagerCorrelationMapping `json:"managerCorrelationMapping,omitempty"`
 	ManagerCorrelationRule NullableSourceManagerCorrelationRule `json:"managerCorrelationRule,omitempty"`
 	BeforeProvisioningRule NullableSourceBeforeProvisioningRule `json:"beforeProvisioningRule,omitempty"`
 	// List of references to schema objects.
 	Schemas []SourceSchemasInner `json:"schemas,omitempty"`
 	// List of references to the associated PasswordPolicy objects.
 	PasswordPolicies []SourcePasswordPoliciesInner `json:"passwordPolicies,omitempty"`
-	// Optional features that can be supported by a source. Modifying the features array may cause source configuration errors that are unsupportable. It is recommended to not modify this array for SailPoint supported connectors. * AUTHENTICATE: The source supports pass-through authentication. * COMPOSITE: The source supports composite source creation. * DIRECT_PERMISSIONS: The source supports returning DirectPermissions. * DISCOVER_SCHEMA: The source supports discovering schemas for users and groups. * ENABLE The source supports reading if an account is enabled or disabled. * MANAGER_LOOKUP: The source supports looking up managers as they are encountered in a feed. This is the opposite of NO_RANDOM_ACCESS. * NO_RANDOM_ACCESS: The source does not support random access and the getObject() methods should not be called and expected to perform. * PROXY: The source can serve as a proxy for another source. When an source has a proxy, all connector calls made with that source are redirected through the connector for the proxy source. * SEARCH * TEMPLATE * UNLOCK: The source supports reading if an account is locked or unlocked. * UNSTRUCTURED_TARGETS: The source supports returning unstructured Targets. * SHAREPOINT_TARGET: The source supports returning unstructured Target data for SharePoint. It will be typically used by AD, LDAP sources. * PROVISIONING: The source can both read and write accounts. Having this feature implies that the provision() method is implemented. It also means that direct and target permissions can also be provisioned if they can be returned by aggregation. * GROUP_PROVISIONING: The source can both read and write groups. Having this feature implies that the provision() method is implemented. * SYNC_PROVISIONING: The source can provision accounts synchronously. * PASSWORD: The source can provision password changes. Since sources can never read passwords, this is should only be used in conjunction with the PROVISIONING feature. * CURRENT_PASSWORD: Some source types support verification of the current password * ACCOUNT_ONLY_REQUEST: The source supports requesting accounts without entitlements. * ADDITIONAL_ACCOUNT_REQUEST: The source supports requesting additional accounts. * NO_AGGREGATION: A source that does not support aggregation. * GROUPS_HAVE_MEMBERS: The source models group memberships with a member attribute on the group object rather than a groups attribute on the account object. This effects the implementation of delta account aggregation. * NO_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for accounts. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for accounts. * NO_GROUP_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for groups. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for groups. * NO_UNSTRUCTURED_TARGETS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * NO_DIRECT_PERMISSIONS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * USES_UUID: Connectivity 2.0 flag used to indicate that the connector supports a compound naming structure. * PREFER_UUID: Used in SailPoint Identity Security Provisioning AND Aggregation to decide if it should prefer account.uuid to account.nativeIdentity when data is read in through aggregation OR pushed out through provisioning. * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM
+	// Optional features that can be supported by a source. Modifying the features array may cause source configuration errors that are unsupportable. It is recommended to not modify this array for SailPoint supported connectors. * AUTHENTICATE: The source supports pass-through authentication. * COMPOSITE: The source supports composite source creation. * DIRECT_PERMISSIONS: The source supports returning DirectPermissions. * DISCOVER_SCHEMA: The source supports discovering schemas for users and groups. * ENABLE The source supports reading if an account is enabled or disabled. * MANAGER_LOOKUP: The source supports looking up managers as they are encountered in a feed. This is the opposite of NO_RANDOM_ACCESS. * NO_RANDOM_ACCESS: The source does not support random access and the getObject() methods should not be called and expected to perform. * PROXY: The source can serve as a proxy for another source. When an source has a proxy, all connector calls made with that source are redirected through the connector for the proxy source. * SEARCH * TEMPLATE * UNLOCK: The source supports reading if an account is locked or unlocked. * UNSTRUCTURED_TARGETS: The source supports returning unstructured Targets. * SHAREPOINT_TARGET: The source supports returning unstructured Target data for SharePoint. It will be typically used by AD, LDAP sources. * PROVISIONING: The source can both read and write accounts. Having this feature implies that the provision() method is implemented. It also means that direct and target permissions can also be provisioned if they can be returned by aggregation. * GROUP_PROVISIONING: The source can both read and write groups. Having this feature implies that the provision() method is implemented. * SYNC_PROVISIONING: The source can provision accounts synchronously. * PASSWORD: The source can provision password changes. Since sources can never read passwords, this is should only be used in conjunction with the PROVISIONING feature. * CURRENT_PASSWORD: Some source types support verification of the current password * ACCOUNT_ONLY_REQUEST: The source supports requesting accounts without entitlements. * ADDITIONAL_ACCOUNT_REQUEST: The source supports requesting additional accounts. * NO_AGGREGATION: A source that does not support aggregation. * GROUPS_HAVE_MEMBERS: The source models group memberships with a member attribute on the group object rather than a groups attribute on the account object. This effects the implementation of delta account aggregation. * NO_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for accounts. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for accounts. * NO_GROUP_PERMISSIONS_PROVISIONING: Indicates that the connector cannot provision direct or target permissions for groups. When DIRECT_PERMISSIONS and PROVISIONING features are present, it is assumed that the connector can also provision direct permissions. This feature disables that assumption and causes permission request to be converted to work items for groups. * NO_UNSTRUCTURED_TARGETS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * NO_DIRECT_PERMISSIONS_PROVISIONING: This string will be replaced by NO_GROUP_PERMISSIONS_PROVISIONING and NO_PERMISSIONS_PROVISIONING. * USES_UUID: Connectivity 2.0 flag used to indicate that the connector supports a compound naming structure. * PREFER_UUID: Used in SailPoint Identity Security Provisioning AND Aggregation to decide if it should prefer account.uuid to account.nativeIdentity when data is read in through aggregation OR pushed out through provisioning. * ARM_SECURITY_EXTRACT: Indicates the application supports Security extracts for ARM * ARM_UTILIZATION_EXTRACT: Indicates the application supports Utilization extracts for ARM * ARM_CHANGELOG_EXTRACT: Indicates the application supports Change-log extracts for ARM * APPLICATION_DISCOVERY: The source supports application discovery. * DELETE: The source supports deleting accounts. * AI_AGENT_AGGREGATION: The source can aggregate AI agents. * TICKETS_PROVISIONING: The source provisions through tickets. * MACHINE_IDENTITY_AGGREGATION: The source can aggregate machine identities.
 	Features []string `json:"features,omitempty"`
 	// Specifies the type of system being managed e.g. Active Directory, Workday, etc.. If you are creating a delimited file source, you must set the `provisionasCsv` query parameter to `true`. 
 	Type *string `json:"type,omitempty"`
@@ -75,6 +75,10 @@ type Source struct {
 	CredentialProviderEnabled *bool `json:"credentialProviderEnabled,omitempty"`
 	// Source category (e.g. null, CredentialProvider).
 	Category NullableString `json:"category,omitempty"`
+	AccountsFile NullableSourceAccountsFile `json:"accountsFile,omitempty"`
+	// The last entitlements files that were uploaded to the source for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded.
+	EntitlementFiles map[string]AggregationFile `json:"entitlementFiles,omitempty"`
+	Meta NullableSourceMeta `json:"meta,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -352,36 +356,46 @@ func (o *Source) UnsetAccountCorrelationRule() {
 	o.AccountCorrelationRule.Unset()
 }
 
-// GetManagerCorrelationMapping returns the ManagerCorrelationMapping field value if set, zero value otherwise.
+// GetManagerCorrelationMapping returns the ManagerCorrelationMapping field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Source) GetManagerCorrelationMapping() SourceManagerCorrelationMapping {
-	if o == nil || IsNil(o.ManagerCorrelationMapping) {
+	if o == nil || IsNil(o.ManagerCorrelationMapping.Get()) {
 		var ret SourceManagerCorrelationMapping
 		return ret
 	}
-	return *o.ManagerCorrelationMapping
+	return *o.ManagerCorrelationMapping.Get()
 }
 
 // GetManagerCorrelationMappingOk returns a tuple with the ManagerCorrelationMapping field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Source) GetManagerCorrelationMappingOk() (*SourceManagerCorrelationMapping, bool) {
-	if o == nil || IsNil(o.ManagerCorrelationMapping) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ManagerCorrelationMapping, true
+	return o.ManagerCorrelationMapping.Get(), o.ManagerCorrelationMapping.IsSet()
 }
 
 // HasManagerCorrelationMapping returns a boolean if a field has been set.
 func (o *Source) HasManagerCorrelationMapping() bool {
-	if o != nil && !IsNil(o.ManagerCorrelationMapping) {
+	if o != nil && o.ManagerCorrelationMapping.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetManagerCorrelationMapping gets a reference to the given SourceManagerCorrelationMapping and assigns it to the ManagerCorrelationMapping field.
+// SetManagerCorrelationMapping gets a reference to the given NullableSourceManagerCorrelationMapping and assigns it to the ManagerCorrelationMapping field.
 func (o *Source) SetManagerCorrelationMapping(v SourceManagerCorrelationMapping) {
-	o.ManagerCorrelationMapping = &v
+	o.ManagerCorrelationMapping.Set(&v)
+}
+// SetManagerCorrelationMappingNil sets the value for ManagerCorrelationMapping to be an explicit nil
+func (o *Source) SetManagerCorrelationMappingNil() {
+	o.ManagerCorrelationMapping.Set(nil)
+}
+
+// UnsetManagerCorrelationMapping ensures that no value is present for ManagerCorrelationMapping, not even an explicit nil
+func (o *Source) UnsetManagerCorrelationMapping() {
+	o.ManagerCorrelationMapping.Unset()
 }
 
 // GetManagerCorrelationRule returns the ManagerCorrelationRule field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1153,6 +1167,123 @@ func (o *Source) UnsetCategory() {
 	o.Category.Unset()
 }
 
+// GetAccountsFile returns the AccountsFile field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Source) GetAccountsFile() SourceAccountsFile {
+	if o == nil || IsNil(o.AccountsFile.Get()) {
+		var ret SourceAccountsFile
+		return ret
+	}
+	return *o.AccountsFile.Get()
+}
+
+// GetAccountsFileOk returns a tuple with the AccountsFile field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Source) GetAccountsFileOk() (*SourceAccountsFile, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccountsFile.Get(), o.AccountsFile.IsSet()
+}
+
+// HasAccountsFile returns a boolean if a field has been set.
+func (o *Source) HasAccountsFile() bool {
+	if o != nil && o.AccountsFile.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountsFile gets a reference to the given NullableSourceAccountsFile and assigns it to the AccountsFile field.
+func (o *Source) SetAccountsFile(v SourceAccountsFile) {
+	o.AccountsFile.Set(&v)
+}
+// SetAccountsFileNil sets the value for AccountsFile to be an explicit nil
+func (o *Source) SetAccountsFileNil() {
+	o.AccountsFile.Set(nil)
+}
+
+// UnsetAccountsFile ensures that no value is present for AccountsFile, not even an explicit nil
+func (o *Source) UnsetAccountsFile() {
+	o.AccountsFile.Unset()
+}
+
+// GetEntitlementFiles returns the EntitlementFiles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Source) GetEntitlementFiles() map[string]AggregationFile {
+	if o == nil {
+		var ret map[string]AggregationFile
+		return ret
+	}
+	return o.EntitlementFiles
+}
+
+// GetEntitlementFilesOk returns a tuple with the EntitlementFiles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Source) GetEntitlementFilesOk() (*map[string]AggregationFile, bool) {
+	if o == nil || IsNil(o.EntitlementFiles) {
+		return nil, false
+	}
+	return &o.EntitlementFiles, true
+}
+
+// HasEntitlementFiles returns a boolean if a field has been set.
+func (o *Source) HasEntitlementFiles() bool {
+	if o != nil && !IsNil(o.EntitlementFiles) {
+		return true
+	}
+
+	return false
+}
+
+// SetEntitlementFiles gets a reference to the given map[string]AggregationFile and assigns it to the EntitlementFiles field.
+func (o *Source) SetEntitlementFiles(v map[string]AggregationFile) {
+	o.EntitlementFiles = v
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Source) GetMeta() SourceMeta {
+	if o == nil || IsNil(o.Meta.Get()) {
+		var ret SourceMeta
+		return ret
+	}
+	return *o.Meta.Get()
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Source) GetMetaOk() (*SourceMeta, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Meta.Get(), o.Meta.IsSet()
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *Source) HasMeta() bool {
+	if o != nil && o.Meta.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMeta gets a reference to the given NullableSourceMeta and assigns it to the Meta field.
+func (o *Source) SetMeta(v SourceMeta) {
+	o.Meta.Set(&v)
+}
+// SetMetaNil sets the value for Meta to be an explicit nil
+func (o *Source) SetMetaNil() {
+	o.Meta.Set(nil)
+}
+
+// UnsetMeta ensures that no value is present for Meta, not even an explicit nil
+func (o *Source) UnsetMeta() {
+	o.Meta.Unset()
+}
+
 func (o Source) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -1180,8 +1311,8 @@ func (o Source) ToMap() (map[string]interface{}, error) {
 	if o.AccountCorrelationRule.IsSet() {
 		toSerialize["accountCorrelationRule"] = o.AccountCorrelationRule.Get()
 	}
-	if !IsNil(o.ManagerCorrelationMapping) {
-		toSerialize["managerCorrelationMapping"] = o.ManagerCorrelationMapping
+	if o.ManagerCorrelationMapping.IsSet() {
+		toSerialize["managerCorrelationMapping"] = o.ManagerCorrelationMapping.Get()
 	}
 	if o.ManagerCorrelationRule.IsSet() {
 		toSerialize["managerCorrelationRule"] = o.ManagerCorrelationRule.Get()
@@ -1249,6 +1380,15 @@ func (o Source) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Category.IsSet() {
 		toSerialize["category"] = o.Category.Get()
+	}
+	if o.AccountsFile.IsSet() {
+		toSerialize["accountsFile"] = o.AccountsFile.Get()
+	}
+	if o.EntitlementFiles != nil {
+		toSerialize["entitlementFiles"] = o.EntitlementFiles
+	}
+	if o.Meta.IsSet() {
+		toSerialize["meta"] = o.Meta.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -1326,6 +1466,9 @@ func (o *Source) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "modified")
 		delete(additionalProperties, "credentialProviderEnabled")
 		delete(additionalProperties, "category")
+		delete(additionalProperties, "accountsFile")
+		delete(additionalProperties, "entitlementFiles")
+		delete(additionalProperties, "meta")
 		o.AdditionalProperties = additionalProperties
 	}
 

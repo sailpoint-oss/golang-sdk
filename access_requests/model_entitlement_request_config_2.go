@@ -17,10 +17,18 @@ import (
 // checks if the EntitlementRequestConfig2 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EntitlementRequestConfig2{}
 
-// EntitlementRequestConfig2 struct for EntitlementRequestConfig2
+// EntitlementRequestConfig2 Tenant-wide defaults for entitlement access requests and revocation requests.
 type EntitlementRequestConfig2 struct {
-	AccessRequestConfig *EntitlementAccessRequestConfig `json:"accessRequestConfig,omitempty"`
-	RevocationRequestConfig *EntitlementRevocationRequestConfig `json:"revocationRequestConfig,omitempty"`
+	// If this is true, users can request entitlements.
+	AllowEntitlementRequest *bool `json:"allowEntitlementRequest,omitempty"`
+	// If this is true, the requester must add a comment when requesting an entitlement.
+	RequestCommentsRequired *bool `json:"requestCommentsRequired,omitempty"`
+	// If this is true, the reviewer must add a comment when denying an entitlement request.
+	DeniedCommentsRequired *bool `json:"deniedCommentsRequired,omitempty"`
+	// Comma-separated list of approval steps for entitlement grant requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+	GrantRequestApprovalSchemes NullableString `json:"grantRequestApprovalSchemes,omitempty"`
+	// Comma-separated list of approval steps for entitlement revocation requests, in order. Valid values are `sourceOwner`, `manager`, `entitlementOwner` and `workgroup:<governance group ID>`. An empty value means that no approval is required.
+	RevokeRequestApprovalSchemes NullableString `json:"revokeRequestApprovalSchemes,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,6 +40,12 @@ type _EntitlementRequestConfig2 EntitlementRequestConfig2
 // will change when the set of required properties is changed
 func NewEntitlementRequestConfig2() *EntitlementRequestConfig2 {
 	this := EntitlementRequestConfig2{}
+	var allowEntitlementRequest bool = false
+	this.AllowEntitlementRequest = &allowEntitlementRequest
+	var requestCommentsRequired bool = false
+	this.RequestCommentsRequired = &requestCommentsRequired
+	var deniedCommentsRequired bool = false
+	this.DeniedCommentsRequired = &deniedCommentsRequired
 	return &this
 }
 
@@ -40,71 +54,193 @@ func NewEntitlementRequestConfig2() *EntitlementRequestConfig2 {
 // but it doesn't guarantee that properties required by API are set
 func NewEntitlementRequestConfig2WithDefaults() *EntitlementRequestConfig2 {
 	this := EntitlementRequestConfig2{}
+	var allowEntitlementRequest bool = false
+	this.AllowEntitlementRequest = &allowEntitlementRequest
+	var requestCommentsRequired bool = false
+	this.RequestCommentsRequired = &requestCommentsRequired
+	var deniedCommentsRequired bool = false
+	this.DeniedCommentsRequired = &deniedCommentsRequired
 	return &this
 }
 
-// GetAccessRequestConfig returns the AccessRequestConfig field value if set, zero value otherwise.
-func (o *EntitlementRequestConfig2) GetAccessRequestConfig() EntitlementAccessRequestConfig {
-	if o == nil || IsNil(o.AccessRequestConfig) {
-		var ret EntitlementAccessRequestConfig
+// GetAllowEntitlementRequest returns the AllowEntitlementRequest field value if set, zero value otherwise.
+func (o *EntitlementRequestConfig2) GetAllowEntitlementRequest() bool {
+	if o == nil || IsNil(o.AllowEntitlementRequest) {
+		var ret bool
 		return ret
 	}
-	return *o.AccessRequestConfig
+	return *o.AllowEntitlementRequest
 }
 
-// GetAccessRequestConfigOk returns a tuple with the AccessRequestConfig field value if set, nil otherwise
+// GetAllowEntitlementRequestOk returns a tuple with the AllowEntitlementRequest field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EntitlementRequestConfig2) GetAccessRequestConfigOk() (*EntitlementAccessRequestConfig, bool) {
-	if o == nil || IsNil(o.AccessRequestConfig) {
+func (o *EntitlementRequestConfig2) GetAllowEntitlementRequestOk() (*bool, bool) {
+	if o == nil || IsNil(o.AllowEntitlementRequest) {
 		return nil, false
 	}
-	return o.AccessRequestConfig, true
+	return o.AllowEntitlementRequest, true
 }
 
-// HasAccessRequestConfig returns a boolean if a field has been set.
-func (o *EntitlementRequestConfig2) HasAccessRequestConfig() bool {
-	if o != nil && !IsNil(o.AccessRequestConfig) {
+// HasAllowEntitlementRequest returns a boolean if a field has been set.
+func (o *EntitlementRequestConfig2) HasAllowEntitlementRequest() bool {
+	if o != nil && !IsNil(o.AllowEntitlementRequest) {
 		return true
 	}
 
 	return false
 }
 
-// SetAccessRequestConfig gets a reference to the given EntitlementAccessRequestConfig and assigns it to the AccessRequestConfig field.
-func (o *EntitlementRequestConfig2) SetAccessRequestConfig(v EntitlementAccessRequestConfig) {
-	o.AccessRequestConfig = &v
+// SetAllowEntitlementRequest gets a reference to the given bool and assigns it to the AllowEntitlementRequest field.
+func (o *EntitlementRequestConfig2) SetAllowEntitlementRequest(v bool) {
+	o.AllowEntitlementRequest = &v
 }
 
-// GetRevocationRequestConfig returns the RevocationRequestConfig field value if set, zero value otherwise.
-func (o *EntitlementRequestConfig2) GetRevocationRequestConfig() EntitlementRevocationRequestConfig {
-	if o == nil || IsNil(o.RevocationRequestConfig) {
-		var ret EntitlementRevocationRequestConfig
+// GetRequestCommentsRequired returns the RequestCommentsRequired field value if set, zero value otherwise.
+func (o *EntitlementRequestConfig2) GetRequestCommentsRequired() bool {
+	if o == nil || IsNil(o.RequestCommentsRequired) {
+		var ret bool
 		return ret
 	}
-	return *o.RevocationRequestConfig
+	return *o.RequestCommentsRequired
 }
 
-// GetRevocationRequestConfigOk returns a tuple with the RevocationRequestConfig field value if set, nil otherwise
+// GetRequestCommentsRequiredOk returns a tuple with the RequestCommentsRequired field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EntitlementRequestConfig2) GetRevocationRequestConfigOk() (*EntitlementRevocationRequestConfig, bool) {
-	if o == nil || IsNil(o.RevocationRequestConfig) {
+func (o *EntitlementRequestConfig2) GetRequestCommentsRequiredOk() (*bool, bool) {
+	if o == nil || IsNil(o.RequestCommentsRequired) {
 		return nil, false
 	}
-	return o.RevocationRequestConfig, true
+	return o.RequestCommentsRequired, true
 }
 
-// HasRevocationRequestConfig returns a boolean if a field has been set.
-func (o *EntitlementRequestConfig2) HasRevocationRequestConfig() bool {
-	if o != nil && !IsNil(o.RevocationRequestConfig) {
+// HasRequestCommentsRequired returns a boolean if a field has been set.
+func (o *EntitlementRequestConfig2) HasRequestCommentsRequired() bool {
+	if o != nil && !IsNil(o.RequestCommentsRequired) {
 		return true
 	}
 
 	return false
 }
 
-// SetRevocationRequestConfig gets a reference to the given EntitlementRevocationRequestConfig and assigns it to the RevocationRequestConfig field.
-func (o *EntitlementRequestConfig2) SetRevocationRequestConfig(v EntitlementRevocationRequestConfig) {
-	o.RevocationRequestConfig = &v
+// SetRequestCommentsRequired gets a reference to the given bool and assigns it to the RequestCommentsRequired field.
+func (o *EntitlementRequestConfig2) SetRequestCommentsRequired(v bool) {
+	o.RequestCommentsRequired = &v
+}
+
+// GetDeniedCommentsRequired returns the DeniedCommentsRequired field value if set, zero value otherwise.
+func (o *EntitlementRequestConfig2) GetDeniedCommentsRequired() bool {
+	if o == nil || IsNil(o.DeniedCommentsRequired) {
+		var ret bool
+		return ret
+	}
+	return *o.DeniedCommentsRequired
+}
+
+// GetDeniedCommentsRequiredOk returns a tuple with the DeniedCommentsRequired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EntitlementRequestConfig2) GetDeniedCommentsRequiredOk() (*bool, bool) {
+	if o == nil || IsNil(o.DeniedCommentsRequired) {
+		return nil, false
+	}
+	return o.DeniedCommentsRequired, true
+}
+
+// HasDeniedCommentsRequired returns a boolean if a field has been set.
+func (o *EntitlementRequestConfig2) HasDeniedCommentsRequired() bool {
+	if o != nil && !IsNil(o.DeniedCommentsRequired) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeniedCommentsRequired gets a reference to the given bool and assigns it to the DeniedCommentsRequired field.
+func (o *EntitlementRequestConfig2) SetDeniedCommentsRequired(v bool) {
+	o.DeniedCommentsRequired = &v
+}
+
+// GetGrantRequestApprovalSchemes returns the GrantRequestApprovalSchemes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EntitlementRequestConfig2) GetGrantRequestApprovalSchemes() string {
+	if o == nil || IsNil(o.GrantRequestApprovalSchemes.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.GrantRequestApprovalSchemes.Get()
+}
+
+// GetGrantRequestApprovalSchemesOk returns a tuple with the GrantRequestApprovalSchemes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EntitlementRequestConfig2) GetGrantRequestApprovalSchemesOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.GrantRequestApprovalSchemes.Get(), o.GrantRequestApprovalSchemes.IsSet()
+}
+
+// HasGrantRequestApprovalSchemes returns a boolean if a field has been set.
+func (o *EntitlementRequestConfig2) HasGrantRequestApprovalSchemes() bool {
+	if o != nil && o.GrantRequestApprovalSchemes.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetGrantRequestApprovalSchemes gets a reference to the given NullableString and assigns it to the GrantRequestApprovalSchemes field.
+func (o *EntitlementRequestConfig2) SetGrantRequestApprovalSchemes(v string) {
+	o.GrantRequestApprovalSchemes.Set(&v)
+}
+// SetGrantRequestApprovalSchemesNil sets the value for GrantRequestApprovalSchemes to be an explicit nil
+func (o *EntitlementRequestConfig2) SetGrantRequestApprovalSchemesNil() {
+	o.GrantRequestApprovalSchemes.Set(nil)
+}
+
+// UnsetGrantRequestApprovalSchemes ensures that no value is present for GrantRequestApprovalSchemes, not even an explicit nil
+func (o *EntitlementRequestConfig2) UnsetGrantRequestApprovalSchemes() {
+	o.GrantRequestApprovalSchemes.Unset()
+}
+
+// GetRevokeRequestApprovalSchemes returns the RevokeRequestApprovalSchemes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EntitlementRequestConfig2) GetRevokeRequestApprovalSchemes() string {
+	if o == nil || IsNil(o.RevokeRequestApprovalSchemes.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.RevokeRequestApprovalSchemes.Get()
+}
+
+// GetRevokeRequestApprovalSchemesOk returns a tuple with the RevokeRequestApprovalSchemes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EntitlementRequestConfig2) GetRevokeRequestApprovalSchemesOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RevokeRequestApprovalSchemes.Get(), o.RevokeRequestApprovalSchemes.IsSet()
+}
+
+// HasRevokeRequestApprovalSchemes returns a boolean if a field has been set.
+func (o *EntitlementRequestConfig2) HasRevokeRequestApprovalSchemes() bool {
+	if o != nil && o.RevokeRequestApprovalSchemes.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRevokeRequestApprovalSchemes gets a reference to the given NullableString and assigns it to the RevokeRequestApprovalSchemes field.
+func (o *EntitlementRequestConfig2) SetRevokeRequestApprovalSchemes(v string) {
+	o.RevokeRequestApprovalSchemes.Set(&v)
+}
+// SetRevokeRequestApprovalSchemesNil sets the value for RevokeRequestApprovalSchemes to be an explicit nil
+func (o *EntitlementRequestConfig2) SetRevokeRequestApprovalSchemesNil() {
+	o.RevokeRequestApprovalSchemes.Set(nil)
+}
+
+// UnsetRevokeRequestApprovalSchemes ensures that no value is present for RevokeRequestApprovalSchemes, not even an explicit nil
+func (o *EntitlementRequestConfig2) UnsetRevokeRequestApprovalSchemes() {
+	o.RevokeRequestApprovalSchemes.Unset()
 }
 
 func (o EntitlementRequestConfig2) MarshalJSON() ([]byte, error) {
@@ -117,11 +253,20 @@ func (o EntitlementRequestConfig2) MarshalJSON() ([]byte, error) {
 
 func (o EntitlementRequestConfig2) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AccessRequestConfig) {
-		toSerialize["accessRequestConfig"] = o.AccessRequestConfig
+	if !IsNil(o.AllowEntitlementRequest) {
+		toSerialize["allowEntitlementRequest"] = o.AllowEntitlementRequest
 	}
-	if !IsNil(o.RevocationRequestConfig) {
-		toSerialize["revocationRequestConfig"] = o.RevocationRequestConfig
+	if !IsNil(o.RequestCommentsRequired) {
+		toSerialize["requestCommentsRequired"] = o.RequestCommentsRequired
+	}
+	if !IsNil(o.DeniedCommentsRequired) {
+		toSerialize["deniedCommentsRequired"] = o.DeniedCommentsRequired
+	}
+	if o.GrantRequestApprovalSchemes.IsSet() {
+		toSerialize["grantRequestApprovalSchemes"] = o.GrantRequestApprovalSchemes.Get()
+	}
+	if o.RevokeRequestApprovalSchemes.IsSet() {
+		toSerialize["revokeRequestApprovalSchemes"] = o.RevokeRequestApprovalSchemes.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -145,8 +290,11 @@ func (o *EntitlementRequestConfig2) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "accessRequestConfig")
-		delete(additionalProperties, "revocationRequestConfig")
+		delete(additionalProperties, "allowEntitlementRequest")
+		delete(additionalProperties, "requestCommentsRequired")
+		delete(additionalProperties, "deniedCommentsRequired")
+		delete(additionalProperties, "grantRequestApprovalSchemes")
+		delete(additionalProperties, "revokeRequestApprovalSchemes")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -1004,7 +1004,7 @@ func main() {
             "query" : {
               "query" : "name:a*",
               "timeZone" : "America/Chicago",
-              "fields" : "[\"firstName,lastName,email\"]",
+              "fields" : [ "firstName", "lastName", "email" ],
               "innerHit" : {
                 "query" : "source.name:\\\"Active Directory\\\"",
                 "type" : "access"

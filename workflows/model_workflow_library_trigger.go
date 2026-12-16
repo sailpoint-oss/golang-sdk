@@ -40,6 +40,14 @@ type WorkflowLibraryTrigger struct {
 	IsDynamicSchema *bool `json:"isDynamicSchema,omitempty"`
 	// Example trigger payload if applicable
 	InputExample map[string]interface{} `json:"inputExample,omitempty"`
+	// JSON schema of the trigger payload, if the trigger defines one.
+	InputSchema map[string]interface{} `json:"inputSchema,omitempty"`
+	// Example of the output that an `INTERNAL` trigger expects from the workflow, if applicable.
+	OutputExample map[string]interface{} `json:"outputExample,omitempty"`
+	// For `INTERNAL` triggers, maps each output field of the trigger to the action and the path in the action's output that it is taken from.
+	OutputTranslationRules *map[string]WorkflowLibraryTriggerOutputTranslationRulesValue `json:"outputTranslationRules,omitempty"`
+	// For `INTERNAL` triggers, the actions that the workflow must contain.
+	RequiredActions []WorkflowLibraryTriggerRequiredActionsInner `json:"requiredActions,omitempty"`
 	// One or more inputs that the trigger accepts
 	FormFields []WorkflowLibraryFormFields `json:"formFields,omitempty"`
 	// Modes that the trigger uses, however no filterMode means the trigger is not filtered
@@ -399,6 +407,134 @@ func (o *WorkflowLibraryTrigger) SetInputExample(v map[string]interface{}) {
 	o.InputExample = v
 }
 
+// GetInputSchema returns the InputSchema field value if set, zero value otherwise.
+func (o *WorkflowLibraryTrigger) GetInputSchema() map[string]interface{} {
+	if o == nil || IsNil(o.InputSchema) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.InputSchema
+}
+
+// GetInputSchemaOk returns a tuple with the InputSchema field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryTrigger) GetInputSchemaOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.InputSchema) {
+		return map[string]interface{}{}, false
+	}
+	return o.InputSchema, true
+}
+
+// HasInputSchema returns a boolean if a field has been set.
+func (o *WorkflowLibraryTrigger) HasInputSchema() bool {
+	if o != nil && !IsNil(o.InputSchema) {
+		return true
+	}
+
+	return false
+}
+
+// SetInputSchema gets a reference to the given map[string]interface{} and assigns it to the InputSchema field.
+func (o *WorkflowLibraryTrigger) SetInputSchema(v map[string]interface{}) {
+	o.InputSchema = v
+}
+
+// GetOutputExample returns the OutputExample field value if set, zero value otherwise.
+func (o *WorkflowLibraryTrigger) GetOutputExample() map[string]interface{} {
+	if o == nil || IsNil(o.OutputExample) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.OutputExample
+}
+
+// GetOutputExampleOk returns a tuple with the OutputExample field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryTrigger) GetOutputExampleOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.OutputExample) {
+		return map[string]interface{}{}, false
+	}
+	return o.OutputExample, true
+}
+
+// HasOutputExample returns a boolean if a field has been set.
+func (o *WorkflowLibraryTrigger) HasOutputExample() bool {
+	if o != nil && !IsNil(o.OutputExample) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutputExample gets a reference to the given map[string]interface{} and assigns it to the OutputExample field.
+func (o *WorkflowLibraryTrigger) SetOutputExample(v map[string]interface{}) {
+	o.OutputExample = v
+}
+
+// GetOutputTranslationRules returns the OutputTranslationRules field value if set, zero value otherwise.
+func (o *WorkflowLibraryTrigger) GetOutputTranslationRules() map[string]WorkflowLibraryTriggerOutputTranslationRulesValue {
+	if o == nil || IsNil(o.OutputTranslationRules) {
+		var ret map[string]WorkflowLibraryTriggerOutputTranslationRulesValue
+		return ret
+	}
+	return *o.OutputTranslationRules
+}
+
+// GetOutputTranslationRulesOk returns a tuple with the OutputTranslationRules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryTrigger) GetOutputTranslationRulesOk() (*map[string]WorkflowLibraryTriggerOutputTranslationRulesValue, bool) {
+	if o == nil || IsNil(o.OutputTranslationRules) {
+		return nil, false
+	}
+	return o.OutputTranslationRules, true
+}
+
+// HasOutputTranslationRules returns a boolean if a field has been set.
+func (o *WorkflowLibraryTrigger) HasOutputTranslationRules() bool {
+	if o != nil && !IsNil(o.OutputTranslationRules) {
+		return true
+	}
+
+	return false
+}
+
+// SetOutputTranslationRules gets a reference to the given map[string]WorkflowLibraryTriggerOutputTranslationRulesValue and assigns it to the OutputTranslationRules field.
+func (o *WorkflowLibraryTrigger) SetOutputTranslationRules(v map[string]WorkflowLibraryTriggerOutputTranslationRulesValue) {
+	o.OutputTranslationRules = &v
+}
+
+// GetRequiredActions returns the RequiredActions field value if set, zero value otherwise.
+func (o *WorkflowLibraryTrigger) GetRequiredActions() []WorkflowLibraryTriggerRequiredActionsInner {
+	if o == nil || IsNil(o.RequiredActions) {
+		var ret []WorkflowLibraryTriggerRequiredActionsInner
+		return ret
+	}
+	return o.RequiredActions
+}
+
+// GetRequiredActionsOk returns a tuple with the RequiredActions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryTrigger) GetRequiredActionsOk() ([]WorkflowLibraryTriggerRequiredActionsInner, bool) {
+	if o == nil || IsNil(o.RequiredActions) {
+		return nil, false
+	}
+	return o.RequiredActions, true
+}
+
+// HasRequiredActions returns a boolean if a field has been set.
+func (o *WorkflowLibraryTrigger) HasRequiredActions() bool {
+	if o != nil && !IsNil(o.RequiredActions) {
+		return true
+	}
+
+	return false
+}
+
+// SetRequiredActions gets a reference to the given []WorkflowLibraryTriggerRequiredActionsInner and assigns it to the RequiredActions field.
+func (o *WorkflowLibraryTrigger) SetRequiredActions(v []WorkflowLibraryTriggerRequiredActionsInner) {
+	o.RequiredActions = v
+}
+
 // GetFormFields returns the FormFields field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *WorkflowLibraryTrigger) GetFormFields() []WorkflowLibraryFormFields {
 	if o == nil {
@@ -504,6 +640,18 @@ func (o WorkflowLibraryTrigger) ToMap() (map[string]interface{}, error) {
 	if o.InputExample != nil {
 		toSerialize["inputExample"] = o.InputExample
 	}
+	if !IsNil(o.InputSchema) {
+		toSerialize["inputSchema"] = o.InputSchema
+	}
+	if !IsNil(o.OutputExample) {
+		toSerialize["outputExample"] = o.OutputExample
+	}
+	if !IsNil(o.OutputTranslationRules) {
+		toSerialize["outputTranslationRules"] = o.OutputTranslationRules
+	}
+	if !IsNil(o.RequiredActions) {
+		toSerialize["requiredActions"] = o.RequiredActions
+	}
 	if o.FormFields != nil {
 		toSerialize["formFields"] = o.FormFields
 	}
@@ -542,6 +690,10 @@ func (o *WorkflowLibraryTrigger) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "isDynamicSchema")
 		delete(additionalProperties, "inputExample")
+		delete(additionalProperties, "inputSchema")
+		delete(additionalProperties, "outputExample")
+		delete(additionalProperties, "outputTranslationRules")
+		delete(additionalProperties, "requiredActions")
 		delete(additionalProperties, "formFields")
 		delete(additionalProperties, "filterMode")
 		o.AdditionalProperties = additionalProperties

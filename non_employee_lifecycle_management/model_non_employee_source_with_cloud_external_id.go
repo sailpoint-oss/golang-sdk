@@ -33,11 +33,11 @@ type NonEmployeeSourceWithCloudExternalId struct {
 	// List of account managers
 	AccountManagers []NonEmployeeIdentityReferenceWithId `json:"accountManagers,omitempty"`
 	// When the request was last modified.
-	Modified *SailPointTime `json:"modified,omitempty"`
+	Modified NullableTime `json:"modified,omitempty"`
 	// When the request was created.
-	Created *SailPointTime `json:"created,omitempty"`
+	Created NullableTime `json:"created,omitempty"`
 	// Legacy ID used for sources from the V1 API. This attribute will be removed from a future version of the API and will not be considered a breaking change. No clients should rely on this ID always being present.
-	CloudExternalId *string `json:"cloudExternalId,omitempty"`
+	CloudExternalId NullableString `json:"cloudExternalId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -252,100 +252,130 @@ func (o *NonEmployeeSourceWithCloudExternalId) SetAccountManagers(v []NonEmploye
 	o.AccountManagers = v
 }
 
-// GetModified returns the Modified field value if set, zero value otherwise.
+// GetModified returns the Modified field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *NonEmployeeSourceWithCloudExternalId) GetModified() SailPointTime {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil || IsNil(o.Modified.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Modified
+	return *o.Modified.Get()
 }
 
 // GetModifiedOk returns a tuple with the Modified field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *NonEmployeeSourceWithCloudExternalId) GetModifiedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Modified, true
+	return o.Modified.Get(), o.Modified.IsSet()
 }
 
 // HasModified returns a boolean if a field has been set.
 func (o *NonEmployeeSourceWithCloudExternalId) HasModified() bool {
-	if o != nil && !IsNil(o.Modified) {
+	if o != nil && o.Modified.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetModified gets a reference to the given SailPointTime and assigns it to the Modified field.
+// SetModified gets a reference to the given NullableTime and assigns it to the Modified field.
 func (o *NonEmployeeSourceWithCloudExternalId) SetModified(v SailPointTime) {
-	o.Modified = &v
+	o.Modified.Set(&v)
+}
+// SetModifiedNil sets the value for Modified to be an explicit nil
+func (o *NonEmployeeSourceWithCloudExternalId) SetModifiedNil() {
+	o.Modified.Set(nil)
 }
 
-// GetCreated returns the Created field value if set, zero value otherwise.
+// UnsetModified ensures that no value is present for Modified, not even an explicit nil
+func (o *NonEmployeeSourceWithCloudExternalId) UnsetModified() {
+	o.Modified.Unset()
+}
+
+// GetCreated returns the Created field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *NonEmployeeSourceWithCloudExternalId) GetCreated() SailPointTime {
-	if o == nil || IsNil(o.Created) {
+	if o == nil || IsNil(o.Created.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Created
+	return *o.Created.Get()
 }
 
 // GetCreatedOk returns a tuple with the Created field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *NonEmployeeSourceWithCloudExternalId) GetCreatedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Created) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Created, true
+	return o.Created.Get(), o.Created.IsSet()
 }
 
 // HasCreated returns a boolean if a field has been set.
 func (o *NonEmployeeSourceWithCloudExternalId) HasCreated() bool {
-	if o != nil && !IsNil(o.Created) {
+	if o != nil && o.Created.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCreated gets a reference to the given SailPointTime and assigns it to the Created field.
+// SetCreated gets a reference to the given NullableTime and assigns it to the Created field.
 func (o *NonEmployeeSourceWithCloudExternalId) SetCreated(v SailPointTime) {
-	o.Created = &v
+	o.Created.Set(&v)
+}
+// SetCreatedNil sets the value for Created to be an explicit nil
+func (o *NonEmployeeSourceWithCloudExternalId) SetCreatedNil() {
+	o.Created.Set(nil)
 }
 
-// GetCloudExternalId returns the CloudExternalId field value if set, zero value otherwise.
+// UnsetCreated ensures that no value is present for Created, not even an explicit nil
+func (o *NonEmployeeSourceWithCloudExternalId) UnsetCreated() {
+	o.Created.Unset()
+}
+
+// GetCloudExternalId returns the CloudExternalId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *NonEmployeeSourceWithCloudExternalId) GetCloudExternalId() string {
-	if o == nil || IsNil(o.CloudExternalId) {
+	if o == nil || IsNil(o.CloudExternalId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.CloudExternalId
+	return *o.CloudExternalId.Get()
 }
 
 // GetCloudExternalIdOk returns a tuple with the CloudExternalId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *NonEmployeeSourceWithCloudExternalId) GetCloudExternalIdOk() (*string, bool) {
-	if o == nil || IsNil(o.CloudExternalId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CloudExternalId, true
+	return o.CloudExternalId.Get(), o.CloudExternalId.IsSet()
 }
 
 // HasCloudExternalId returns a boolean if a field has been set.
 func (o *NonEmployeeSourceWithCloudExternalId) HasCloudExternalId() bool {
-	if o != nil && !IsNil(o.CloudExternalId) {
+	if o != nil && o.CloudExternalId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCloudExternalId gets a reference to the given string and assigns it to the CloudExternalId field.
+// SetCloudExternalId gets a reference to the given NullableString and assigns it to the CloudExternalId field.
 func (o *NonEmployeeSourceWithCloudExternalId) SetCloudExternalId(v string) {
-	o.CloudExternalId = &v
+	o.CloudExternalId.Set(&v)
+}
+// SetCloudExternalIdNil sets the value for CloudExternalId to be an explicit nil
+func (o *NonEmployeeSourceWithCloudExternalId) SetCloudExternalIdNil() {
+	o.CloudExternalId.Set(nil)
+}
+
+// UnsetCloudExternalId ensures that no value is present for CloudExternalId, not even an explicit nil
+func (o *NonEmployeeSourceWithCloudExternalId) UnsetCloudExternalId() {
+	o.CloudExternalId.Unset()
 }
 
 func (o NonEmployeeSourceWithCloudExternalId) MarshalJSON() ([]byte, error) {
@@ -376,14 +406,14 @@ func (o NonEmployeeSourceWithCloudExternalId) ToMap() (map[string]interface{}, e
 	if !IsNil(o.AccountManagers) {
 		toSerialize["accountManagers"] = o.AccountManagers
 	}
-	if !IsNil(o.Modified) {
-		toSerialize["modified"] = o.Modified
+	if o.Modified.IsSet() {
+		toSerialize["modified"] = o.Modified.Get()
 	}
-	if !IsNil(o.Created) {
-		toSerialize["created"] = o.Created
+	if o.Created.IsSet() {
+		toSerialize["created"] = o.Created.Get()
 	}
-	if !IsNil(o.CloudExternalId) {
-		toSerialize["cloudExternalId"] = o.CloudExternalId
+	if o.CloudExternalId.IsSet() {
+		toSerialize["cloudExternalId"] = o.CloudExternalId.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

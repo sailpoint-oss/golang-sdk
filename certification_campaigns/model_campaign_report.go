@@ -27,7 +27,7 @@ type CampaignReport struct {
 	Id *string `json:"id,omitempty"`
 	// Human-readable name of the SOD policy violation report result.
 	Name *string `json:"name,omitempty"`
-	// Status of a SOD policy violation report.
+	// Status of the report. NOT_GENERATED means that the report has not been run yet for this campaign.
 	Status *string `json:"status,omitempty"`
 	ReportType ReportType `json:"reportType"`
 	// The most recent date and time this report was run

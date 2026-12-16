@@ -29,10 +29,12 @@ type Trigger struct {
 	Description *string `json:"description,omitempty"`
 	// The JSON schema of the payload that will be sent by the trigger to the subscribed service.
 	InputSchema string `json:"inputSchema"`
-	ExampleInput TriggerExampleInput `json:"exampleInput"`
+	// An example of the JSON payload that will be sent by the trigger to the subscribed service. The shape of the payload depends on the trigger; it matches the trigger's `inputSchema`. The per-trigger payloads are documented in the webhooks section of this API (for example, `accessrequestdynamicapprover.yaml`, `identitycreated.yaml`).
+	ExampleInput map[string]interface{} `json:"exampleInput"`
 	// The JSON schema of the response that will be sent by the subscribed service to the trigger in response to an event.  This only applies to a trigger type of `REQUEST_RESPONSE`.
 	OutputSchema NullableString `json:"outputSchema,omitempty"`
-	ExampleOutput NullableTriggerExampleOutput `json:"exampleOutput,omitempty"`
+	// An example of the JSON payload that will be sent by the subscribed service to the trigger in response to an event. This only applies to a trigger type of `REQUEST_RESPONSE`; it is null for `FIRE_AND_FORGET` triggers.
+	ExampleOutput map[string]interface{} `json:"exampleOutput,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -42,7 +44,7 @@ type _Trigger Trigger
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTrigger(id string, name string, type_ TriggerType, inputSchema string, exampleInput TriggerExampleInput) *Trigger {
+func NewTrigger(id string, name string, type_ TriggerType, inputSchema string, exampleInput map[string]interface{}) *Trigger {
 	this := Trigger{}
 	this.Id = id
 	this.Name = name
@@ -189,9 +191,9 @@ func (o *Trigger) SetInputSchema(v string) {
 }
 
 // GetExampleInput returns the ExampleInput field value
-func (o *Trigger) GetExampleInput() TriggerExampleInput {
+func (o *Trigger) GetExampleInput() map[string]interface{} {
 	if o == nil {
-		var ret TriggerExampleInput
+		var ret map[string]interface{}
 		return ret
 	}
 
@@ -200,15 +202,15 @@ func (o *Trigger) GetExampleInput() TriggerExampleInput {
 
 // GetExampleInputOk returns a tuple with the ExampleInput field value
 // and a boolean to check if the value has been set.
-func (o *Trigger) GetExampleInputOk() (*TriggerExampleInput, bool) {
+func (o *Trigger) GetExampleInputOk() (map[string]interface{}, bool) {
 	if o == nil {
-		return nil, false
+		return map[string]interface{}{}, false
 	}
-	return &o.ExampleInput, true
+	return o.ExampleInput, true
 }
 
 // SetExampleInput sets field value
-func (o *Trigger) SetExampleInput(v TriggerExampleInput) {
+func (o *Trigger) SetExampleInput(v map[string]interface{}) {
 	o.ExampleInput = v
 }
 
@@ -255,45 +257,36 @@ func (o *Trigger) UnsetOutputSchema() {
 }
 
 // GetExampleOutput returns the ExampleOutput field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Trigger) GetExampleOutput() TriggerExampleOutput {
-	if o == nil || IsNil(o.ExampleOutput.Get()) {
-		var ret TriggerExampleOutput
+func (o *Trigger) GetExampleOutput() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
 		return ret
 	}
-	return *o.ExampleOutput.Get()
+	return o.ExampleOutput
 }
 
 // GetExampleOutputOk returns a tuple with the ExampleOutput field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Trigger) GetExampleOutputOk() (*TriggerExampleOutput, bool) {
-	if o == nil {
-		return nil, false
+func (o *Trigger) GetExampleOutputOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.ExampleOutput) {
+		return map[string]interface{}{}, false
 	}
-	return o.ExampleOutput.Get(), o.ExampleOutput.IsSet()
+	return o.ExampleOutput, true
 }
 
 // HasExampleOutput returns a boolean if a field has been set.
 func (o *Trigger) HasExampleOutput() bool {
-	if o != nil && o.ExampleOutput.IsSet() {
+	if o != nil && !IsNil(o.ExampleOutput) {
 		return true
 	}
 
 	return false
 }
 
-// SetExampleOutput gets a reference to the given NullableTriggerExampleOutput and assigns it to the ExampleOutput field.
-func (o *Trigger) SetExampleOutput(v TriggerExampleOutput) {
-	o.ExampleOutput.Set(&v)
-}
-// SetExampleOutputNil sets the value for ExampleOutput to be an explicit nil
-func (o *Trigger) SetExampleOutputNil() {
-	o.ExampleOutput.Set(nil)
-}
-
-// UnsetExampleOutput ensures that no value is present for ExampleOutput, not even an explicit nil
-func (o *Trigger) UnsetExampleOutput() {
-	o.ExampleOutput.Unset()
+// SetExampleOutput gets a reference to the given map[string]interface{} and assigns it to the ExampleOutput field.
+func (o *Trigger) SetExampleOutput(v map[string]interface{}) {
+	o.ExampleOutput = v
 }
 
 func (o Trigger) MarshalJSON() ([]byte, error) {
@@ -317,8 +310,8 @@ func (o Trigger) ToMap() (map[string]interface{}, error) {
 	if o.OutputSchema.IsSet() {
 		toSerialize["outputSchema"] = o.OutputSchema.Get()
 	}
-	if o.ExampleOutput.IsSet() {
-		toSerialize["exampleOutput"] = o.ExampleOutput.Get()
+	if o.ExampleOutput != nil {
+		toSerialize["exampleOutput"] = o.ExampleOutput
 	}
 
 	for key, value := range o.AdditionalProperties {

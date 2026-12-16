@@ -21,11 +21,9 @@ var _ MappedNullable = &IdentityAttributePreview{}
 type IdentityAttributePreview struct {
 	// Name of the attribute that is being previewed.
 	Name *string `json:"name,omitempty"`
-	// Value that was derived during the preview.
-	Value *string `json:"value,omitempty"`
-	// The value of the attribute before the preview.
-	PreviousValue *string `json:"previousValue,omitempty"`
-	// List of error messages
+	Value NullableIdentityAttributePreviewValue `json:"value,omitempty"`
+	PreviousValue NullableIdentityAttributePreviewPreviousValue `json:"previousValue,omitempty"`
+	// A list of errors that may have been encountered. Null when there were no errors.
 	ErrorMessages []ErrorMessageDto `json:"errorMessages,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -81,73 +79,93 @@ func (o *IdentityAttributePreview) SetName(v string) {
 	o.Name = &v
 }
 
-// GetValue returns the Value field value if set, zero value otherwise.
-func (o *IdentityAttributePreview) GetValue() string {
-	if o == nil || IsNil(o.Value) {
-		var ret string
+// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityAttributePreview) GetValue() IdentityAttributePreviewValue {
+	if o == nil || IsNil(o.Value.Get()) {
+		var ret IdentityAttributePreviewValue
 		return ret
 	}
-	return *o.Value
+	return *o.Value.Get()
 }
 
 // GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IdentityAttributePreview) GetValueOk() (*string, bool) {
-	if o == nil || IsNil(o.Value) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityAttributePreview) GetValueOk() (*IdentityAttributePreviewValue, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Value, true
+	return o.Value.Get(), o.Value.IsSet()
 }
 
 // HasValue returns a boolean if a field has been set.
 func (o *IdentityAttributePreview) HasValue() bool {
-	if o != nil && !IsNil(o.Value) {
+	if o != nil && o.Value.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetValue gets a reference to the given string and assigns it to the Value field.
-func (o *IdentityAttributePreview) SetValue(v string) {
-	o.Value = &v
+// SetValue gets a reference to the given NullableIdentityAttributePreviewValue and assigns it to the Value field.
+func (o *IdentityAttributePreview) SetValue(v IdentityAttributePreviewValue) {
+	o.Value.Set(&v)
+}
+// SetValueNil sets the value for Value to be an explicit nil
+func (o *IdentityAttributePreview) SetValueNil() {
+	o.Value.Set(nil)
 }
 
-// GetPreviousValue returns the PreviousValue field value if set, zero value otherwise.
-func (o *IdentityAttributePreview) GetPreviousValue() string {
-	if o == nil || IsNil(o.PreviousValue) {
-		var ret string
+// UnsetValue ensures that no value is present for Value, not even an explicit nil
+func (o *IdentityAttributePreview) UnsetValue() {
+	o.Value.Unset()
+}
+
+// GetPreviousValue returns the PreviousValue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityAttributePreview) GetPreviousValue() IdentityAttributePreviewPreviousValue {
+	if o == nil || IsNil(o.PreviousValue.Get()) {
+		var ret IdentityAttributePreviewPreviousValue
 		return ret
 	}
-	return *o.PreviousValue
+	return *o.PreviousValue.Get()
 }
 
 // GetPreviousValueOk returns a tuple with the PreviousValue field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IdentityAttributePreview) GetPreviousValueOk() (*string, bool) {
-	if o == nil || IsNil(o.PreviousValue) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityAttributePreview) GetPreviousValueOk() (*IdentityAttributePreviewPreviousValue, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PreviousValue, true
+	return o.PreviousValue.Get(), o.PreviousValue.IsSet()
 }
 
 // HasPreviousValue returns a boolean if a field has been set.
 func (o *IdentityAttributePreview) HasPreviousValue() bool {
-	if o != nil && !IsNil(o.PreviousValue) {
+	if o != nil && o.PreviousValue.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPreviousValue gets a reference to the given string and assigns it to the PreviousValue field.
-func (o *IdentityAttributePreview) SetPreviousValue(v string) {
-	o.PreviousValue = &v
+// SetPreviousValue gets a reference to the given NullableIdentityAttributePreviewPreviousValue and assigns it to the PreviousValue field.
+func (o *IdentityAttributePreview) SetPreviousValue(v IdentityAttributePreviewPreviousValue) {
+	o.PreviousValue.Set(&v)
+}
+// SetPreviousValueNil sets the value for PreviousValue to be an explicit nil
+func (o *IdentityAttributePreview) SetPreviousValueNil() {
+	o.PreviousValue.Set(nil)
 }
 
-// GetErrorMessages returns the ErrorMessages field value if set, zero value otherwise.
+// UnsetPreviousValue ensures that no value is present for PreviousValue, not even an explicit nil
+func (o *IdentityAttributePreview) UnsetPreviousValue() {
+	o.PreviousValue.Unset()
+}
+
+// GetErrorMessages returns the ErrorMessages field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *IdentityAttributePreview) GetErrorMessages() []ErrorMessageDto {
-	if o == nil || IsNil(o.ErrorMessages) {
+	if o == nil {
 		var ret []ErrorMessageDto
 		return ret
 	}
@@ -156,6 +174,7 @@ func (o *IdentityAttributePreview) GetErrorMessages() []ErrorMessageDto {
 
 // GetErrorMessagesOk returns a tuple with the ErrorMessages field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *IdentityAttributePreview) GetErrorMessagesOk() ([]ErrorMessageDto, bool) {
 	if o == nil || IsNil(o.ErrorMessages) {
 		return nil, false
@@ -190,13 +209,13 @@ func (o IdentityAttributePreview) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Value) {
-		toSerialize["value"] = o.Value
+	if o.Value.IsSet() {
+		toSerialize["value"] = o.Value.Get()
 	}
-	if !IsNil(o.PreviousValue) {
-		toSerialize["previousValue"] = o.PreviousValue
+	if o.PreviousValue.IsSet() {
+		toSerialize["previousValue"] = o.PreviousValue.Get()
 	}
-	if !IsNil(o.ErrorMessages) {
+	if o.ErrorMessages != nil {
 		toSerialize["errorMessages"] = o.ErrorMessages
 	}
 

@@ -43,6 +43,7 @@ type Intelidentitymachineaggregate struct {
 	Capabilities Intelnhicapabilities `json:"capabilities"`
 	Risk NullableIntelnhirisk `json:"risk,omitempty"`
 	RiskSignals Intelnhirisksignals `json:"riskSignals"`
+	ChangeHistory Intelnhichangehistory `json:"changeHistory"`
 	// Native identifier on the source system.
 	NativeIdentity string `json:"nativeIdentity"`
 	// Dataset identifier from upstream machine-identity services when present.
@@ -70,13 +71,14 @@ type _Intelidentitymachineaggregate Intelidentitymachineaggregate
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIntelidentitymachineaggregate(id string, type_ string, accounts Intelmachineaccountsslice, capabilities Intelnhicapabilities, riskSignals Intelnhirisksignals, nativeIdentity string, owners Intelmachineidentityowners, attributes map[string]interface{}, derived Intelmachinederived) *Intelidentitymachineaggregate {
+func NewIntelidentitymachineaggregate(id string, type_ string, accounts Intelmachineaccountsslice, capabilities Intelnhicapabilities, riskSignals Intelnhirisksignals, changeHistory Intelnhichangehistory, nativeIdentity string, owners Intelmachineidentityowners, attributes map[string]interface{}, derived Intelmachinederived) *Intelidentitymachineaggregate {
 	this := Intelidentitymachineaggregate{}
 	this.Id = id
 	this.Type = type_
 	this.Accounts = accounts
 	this.Capabilities = capabilities
 	this.RiskSignals = riskSignals
+	this.ChangeHistory = changeHistory
 	this.NativeIdentity = nativeIdentity
 	var manuallyEdited bool = false
 	this.ManuallyEdited = &manuallyEdited
@@ -506,6 +508,30 @@ func (o *Intelidentitymachineaggregate) SetRiskSignals(v Intelnhirisksignals) {
 	o.RiskSignals = v
 }
 
+// GetChangeHistory returns the ChangeHistory field value
+func (o *Intelidentitymachineaggregate) GetChangeHistory() Intelnhichangehistory {
+	if o == nil {
+		var ret Intelnhichangehistory
+		return ret
+	}
+
+	return o.ChangeHistory
+}
+
+// GetChangeHistoryOk returns a tuple with the ChangeHistory field value
+// and a boolean to check if the value has been set.
+func (o *Intelidentitymachineaggregate) GetChangeHistoryOk() (*Intelnhichangehistory, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ChangeHistory, true
+}
+
+// SetChangeHistory sets field value
+func (o *Intelidentitymachineaggregate) SetChangeHistory(v Intelnhichangehistory) {
+	o.ChangeHistory = v
+}
+
 // GetNativeIdentity returns the NativeIdentity field value
 func (o *Intelidentitymachineaggregate) GetNativeIdentity() string {
 	if o == nil {
@@ -863,6 +889,7 @@ func (o Intelidentitymachineaggregate) ToMap() (map[string]interface{}, error) {
 		toSerialize["risk"] = o.Risk.Get()
 	}
 	toSerialize["riskSignals"] = o.RiskSignals
+	toSerialize["changeHistory"] = o.ChangeHistory
 	toSerialize["nativeIdentity"] = o.NativeIdentity
 	if o.DatasetId.IsSet() {
 		toSerialize["datasetId"] = o.DatasetId.Get()
@@ -903,6 +930,7 @@ func (o *Intelidentitymachineaggregate) UnmarshalJSON(data []byte) (err error) {
 		"accounts",
 		"capabilities",
 		"riskSignals",
+		"changeHistory",
 		"nativeIdentity",
 		"owners",
 		"attributes",
@@ -949,6 +977,7 @@ func (o *Intelidentitymachineaggregate) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "capabilities")
 		delete(additionalProperties, "risk")
 		delete(additionalProperties, "riskSignals")
+		delete(additionalProperties, "changeHistory")
 		delete(additionalProperties, "nativeIdentity")
 		delete(additionalProperties, "datasetId")
 		delete(additionalProperties, "source")

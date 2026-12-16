@@ -879,6 +879,14 @@ func main() {
           "type" : "OpenLDAP - Direct",
           "connectorClass" : "sailpoint.connector.LDAPConnector",
           "connectionType" : "file",
+          "accountsFile" : {
+            "bucket" : "bucket",
+            "expired" : false,
+            "name" : "employees.csv",
+            "expiry" : "2026-08-22T00:00Z",
+            "uploadTime" : "2025-12-11T15:54:48.272551Z",
+            "key" : "acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv"
+          },
           "features" : [ "PROVISIONING", "NO_PERMISSIONS_PROVISIONING", "GROUPS_HAVE_MEMBERS" ],
           "passwordPolicies" : [ {
             "type" : "PASSWORD_POLICY",
@@ -907,6 +915,16 @@ func main() {
             "id" : "2c91808568c529c60168cca6f90c2222",
             "type" : "GOVERNANCE_GROUP"
           },
+          "entitlementFiles" : {
+            "group" : {
+              "name" : "demo_source_entitlements.csv",
+              "key" : "gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv",
+              "uploadTime" : "2026-08-14T15:21:23.966313491Z",
+              "expiry" : "2026-08-22T00:00Z",
+              "expired" : true,
+              "bucket" : null
+            }
+          },
           "accountCorrelationRule" : {
             "name" : "Example Rule",
             "id" : "2c918085708c274401708c2a8a760001",
@@ -930,6 +948,21 @@ func main() {
           },
           "connector" : "active-directory",
           "healthy" : true,
+          "meta" : {
+            "skippedFields" : [ "managementWorkgroup" ],
+            "additionalFields" : [ "schemas", "connectorAttributes" ],
+            "warnings" : [ {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            }, {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            } ]
+          },
           "schemas" : [ {
             "type" : "CONNECTOR_SCHEMA",
             "id" : "2c9180835d191a86015d28455b4b232a",
@@ -1048,7 +1081,7 @@ func main() {
 
 ## delete-native-change-detection-config-v1
 Delete native change detection configuration
-Deletes the native change detection configuration for the source specified by the given ID.
+Deletes the native change detection configuration for the source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-native-change-detection-config-v-1)
 
@@ -1818,7 +1851,7 @@ func main() {
 
 ## get-account-delete-approval-config-v1
 Human Account Deletion Approval Config
-The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object.
+The endpoint retrieves the approval configuration for deleting human accounts from a specified source. It returns details such as whether approval is required, who the approvers are, and any additional approval settings. This helps administrators understand and manage the approval workflow for human account deletions in their organization. The response is provided as an AccountDeleteConfigDto object. The API does not check that the source exists: for an unknown source it returns the default configuration.
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-account-delete-approval-config-v-1)
@@ -2152,7 +2185,7 @@ func main() {
 
 ## get-native-change-detection-config-v1
 Native change detection configuration
-This API returns the existing native change detection configuration for a source specified by the given ID.
+This API returns the existing native change detection configuration for a source specified by the given ID. If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-native-change-detection-config-v-1)
 
@@ -3805,8 +3838,6 @@ func main() {
 Upload connector file to source
 This uploads a supplemental source connector file (like jdbc driver jars) to a source's S3 bucket. This also sends ETS and Audit events.
 
-**This endpoint has a tenant-level rate limit of 20 requests per 10 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/import-connector-file-v-1)
 
 ### Path Parameters
@@ -4180,6 +4211,7 @@ func main() {
 Get Password Policy for source
 This API can be used to get Password Policy in IdentityNow for the specified Source.
 Source must support PASSWORD feature.
+If the source does not exist, the API returns an empty list.
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/list-password-policy-holders-on-source-v-1)
@@ -4596,6 +4628,7 @@ func main() {
     id := `2c9180835d191a86015d28455b4a2329` // string | The source id # string | The source id
     correlationconfigJson := []byte(`{
           "attributeAssignments" : [ {
+            "sequence" : 1,
             "filterString" : "first_name == \"John\"",
             "ignoreCase" : false,
             "complex" : false,
@@ -4604,6 +4637,7 @@ func main() {
             "operation" : "EQ",
             "matchMode" : "ANYWHERE"
           }, {
+            "sequence" : 1,
             "filterString" : "first_name == \"John\"",
             "ignoreCase" : false,
             "complex" : false,
@@ -4691,6 +4725,7 @@ func main() {
           "selectedEntitlements" : [ "memberOf", "memberOfSharedMailbox" ],
           "operations" : [ "ACCOUNT_UPDATED", "ACCOUNT_DELETED" ],
           "selectedNonEntitlementAttributes" : [ "lastName", "phoneNumber", "objectType", "servicePrincipalName" ],
+          "caseSensitive" : true,
           "allNonEntitlementAttributes" : false,
           "allEntitlements" : false,
           "enabled" : true
@@ -5506,6 +5541,14 @@ func main() {
           "type" : "OpenLDAP - Direct",
           "connectorClass" : "sailpoint.connector.LDAPConnector",
           "connectionType" : "file",
+          "accountsFile" : {
+            "bucket" : "bucket",
+            "expired" : false,
+            "name" : "employees.csv",
+            "expiry" : "2026-08-22T00:00Z",
+            "uploadTime" : "2025-12-11T15:54:48.272551Z",
+            "key" : "acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv"
+          },
           "features" : [ "PROVISIONING", "NO_PERMISSIONS_PROVISIONING", "GROUPS_HAVE_MEMBERS" ],
           "passwordPolicies" : [ {
             "type" : "PASSWORD_POLICY",
@@ -5534,6 +5577,16 @@ func main() {
             "id" : "2c91808568c529c60168cca6f90c2222",
             "type" : "GOVERNANCE_GROUP"
           },
+          "entitlementFiles" : {
+            "group" : {
+              "name" : "demo_source_entitlements.csv",
+              "key" : "gov-entitlement//aggregations/stg03-useast1/acme/6d65b3050e434e2496d9c01b72c91de1-entitlement-feed.csv",
+              "uploadTime" : "2026-08-14T15:21:23.966313491Z",
+              "expiry" : "2026-08-22T00:00Z",
+              "expired" : true,
+              "bucket" : null
+            }
+          },
           "accountCorrelationRule" : {
             "name" : "Example Rule",
             "id" : "2c918085708c274401708c2a8a760001",
@@ -5557,6 +5610,21 @@ func main() {
           },
           "connector" : "active-directory",
           "healthy" : true,
+          "meta" : {
+            "skippedFields" : [ "managementWorkgroup" ],
+            "additionalFields" : [ "schemas", "connectorAttributes" ],
+            "warnings" : [ {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            }, {
+              "id" : "WORKGROUP_NOT_FOUND",
+              "type" : "GOVERNANCE_GROUP",
+              "message" : "The management workgroup was not found.",
+              "statusCode" : 404
+            } ]
+          },
           "schemas" : [ {
             "type" : "CONNECTOR_SCHEMA",
             "id" : "2c9180835d191a86015d28455b4b232a",
@@ -6137,6 +6205,7 @@ func main() {
 Update password policy
 This API can be used to set up or update Password Policy in IdentityNow for the specified Source.
 Source must support PASSWORD feature.
+If the source does not exist, the API returns 400 with detail code 400.1.404 (referenced object not found).
 
 
 [API Spec](https://developer.sailpoint.com/docs/api/update-password-policy-holders-v-1)

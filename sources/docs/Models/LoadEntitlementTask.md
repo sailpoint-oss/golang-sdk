@@ -17,10 +17,17 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | System-generated unique ID of the task this taskStatus represents | [optional] 
 **Type** | Pointer to **string** | Type of task this task represents | [optional] 
-**UniqueName** | Pointer to **string** | The name of the task | [optional] 
+**Name** | Pointer to **string** | The name of the task | [optional] 
 **Description** | Pointer to **string** | The description of the task | [optional] 
 **Launcher** | Pointer to **string** | The user who initiated the task | [optional] 
 **Created** | Pointer to **SailPointTime** | The creation date of the task | [optional] 
+**Launched** | Pointer to **NullableTime** | The date when the task was started. This is null when the task has not started. | [optional] 
+**Completed** | Pointer to **NullableTime** | The date when the task completed. This is null when the task has not completed. | [optional] 
+**ParentName** | Pointer to **NullableString** | Name of the parent task. This is null when the task has no parent. | [optional] 
+**Progress** | Pointer to **NullableString** | Current state of the task. This is null when no progress is reported. | [optional] 
+**CompletionStatus** | Pointer to **NullableString** | Completion status of the task (for example SUCCESS or ERROR). This is null when the task has not completed. | [optional] 
+**Messages** | Pointer to **[]map[string]interface{}** | Messages of the task, usually warnings or errors. | [optional] 
+**Attributes** | Pointer to **map[string]interface{}** | Extra attributes of the task. | [optional] 
 **Returns** | Pointer to [**[]LoadEntitlementTaskReturnsInner**](load-entitlement-task-returns-inner) | Return values from the task | [optional] 
 
 ## Methods
@@ -92,30 +99,30 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
-### GetUniqueName
+### GetName
 
-`func (o *LoadEntitlementTask) GetUniqueName() string`
+`func (o *LoadEntitlementTask) GetName() string`
 
-GetUniqueName returns the UniqueName field if non-nil, zero value otherwise.
+GetName returns the Name field if non-nil, zero value otherwise.
 
-### GetUniqueNameOk
+### GetNameOk
 
-`func (o *LoadEntitlementTask) GetUniqueNameOk() (*string, bool)`
+`func (o *LoadEntitlementTask) GetNameOk() (*string, bool)`
 
-GetUniqueNameOk returns a tuple with the UniqueName field if it's non-nil, zero value otherwise
+GetNameOk returns a tuple with the Name field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetUniqueName
+### SetName
 
-`func (o *LoadEntitlementTask) SetUniqueName(v string)`
+`func (o *LoadEntitlementTask) SetName(v string)`
 
-SetUniqueName sets UniqueName field to given value.
+SetName sets Name field to given value.
 
-### HasUniqueName
+### HasName
 
-`func (o *LoadEntitlementTask) HasUniqueName() bool`
+`func (o *LoadEntitlementTask) HasName() bool`
 
-HasUniqueName returns a boolean if a field has been set.
+HasName returns a boolean if a field has been set.
 
 ### GetDescription
 
@@ -192,6 +199,251 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### GetLaunched
+
+`func (o *LoadEntitlementTask) GetLaunched() SailPointTime`
+
+GetLaunched returns the Launched field if non-nil, zero value otherwise.
+
+### GetLaunchedOk
+
+`func (o *LoadEntitlementTask) GetLaunchedOk() (*SailPointTime, bool)`
+
+GetLaunchedOk returns a tuple with the Launched field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLaunched
+
+`func (o *LoadEntitlementTask) SetLaunched(v SailPointTime)`
+
+SetLaunched sets Launched field to given value.
+
+### HasLaunched
+
+`func (o *LoadEntitlementTask) HasLaunched() bool`
+
+HasLaunched returns a boolean if a field has been set.
+
+### SetLaunchedNil
+
+`func (o *LoadEntitlementTask) SetLaunchedNil(b bool)`
+
+ SetLaunchedNil sets the value for Launched to be an explicit nil
+
+### UnsetLaunched
+`func (o *LoadEntitlementTask) UnsetLaunched()`
+
+UnsetLaunched ensures that no value is present for Launched, not even an explicit nil
+### GetCompleted
+
+`func (o *LoadEntitlementTask) GetCompleted() SailPointTime`
+
+GetCompleted returns the Completed field if non-nil, zero value otherwise.
+
+### GetCompletedOk
+
+`func (o *LoadEntitlementTask) GetCompletedOk() (*SailPointTime, bool)`
+
+GetCompletedOk returns a tuple with the Completed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompleted
+
+`func (o *LoadEntitlementTask) SetCompleted(v SailPointTime)`
+
+SetCompleted sets Completed field to given value.
+
+### HasCompleted
+
+`func (o *LoadEntitlementTask) HasCompleted() bool`
+
+HasCompleted returns a boolean if a field has been set.
+
+### SetCompletedNil
+
+`func (o *LoadEntitlementTask) SetCompletedNil(b bool)`
+
+ SetCompletedNil sets the value for Completed to be an explicit nil
+
+### UnsetCompleted
+`func (o *LoadEntitlementTask) UnsetCompleted()`
+
+UnsetCompleted ensures that no value is present for Completed, not even an explicit nil
+### GetParentName
+
+`func (o *LoadEntitlementTask) GetParentName() string`
+
+GetParentName returns the ParentName field if non-nil, zero value otherwise.
+
+### GetParentNameOk
+
+`func (o *LoadEntitlementTask) GetParentNameOk() (*string, bool)`
+
+GetParentNameOk returns a tuple with the ParentName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetParentName
+
+`func (o *LoadEntitlementTask) SetParentName(v string)`
+
+SetParentName sets ParentName field to given value.
+
+### HasParentName
+
+`func (o *LoadEntitlementTask) HasParentName() bool`
+
+HasParentName returns a boolean if a field has been set.
+
+### SetParentNameNil
+
+`func (o *LoadEntitlementTask) SetParentNameNil(b bool)`
+
+ SetParentNameNil sets the value for ParentName to be an explicit nil
+
+### UnsetParentName
+`func (o *LoadEntitlementTask) UnsetParentName()`
+
+UnsetParentName ensures that no value is present for ParentName, not even an explicit nil
+### GetProgress
+
+`func (o *LoadEntitlementTask) GetProgress() string`
+
+GetProgress returns the Progress field if non-nil, zero value otherwise.
+
+### GetProgressOk
+
+`func (o *LoadEntitlementTask) GetProgressOk() (*string, bool)`
+
+GetProgressOk returns a tuple with the Progress field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProgress
+
+`func (o *LoadEntitlementTask) SetProgress(v string)`
+
+SetProgress sets Progress field to given value.
+
+### HasProgress
+
+`func (o *LoadEntitlementTask) HasProgress() bool`
+
+HasProgress returns a boolean if a field has been set.
+
+### SetProgressNil
+
+`func (o *LoadEntitlementTask) SetProgressNil(b bool)`
+
+ SetProgressNil sets the value for Progress to be an explicit nil
+
+### UnsetProgress
+`func (o *LoadEntitlementTask) UnsetProgress()`
+
+UnsetProgress ensures that no value is present for Progress, not even an explicit nil
+### GetCompletionStatus
+
+`func (o *LoadEntitlementTask) GetCompletionStatus() string`
+
+GetCompletionStatus returns the CompletionStatus field if non-nil, zero value otherwise.
+
+### GetCompletionStatusOk
+
+`func (o *LoadEntitlementTask) GetCompletionStatusOk() (*string, bool)`
+
+GetCompletionStatusOk returns a tuple with the CompletionStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCompletionStatus
+
+`func (o *LoadEntitlementTask) SetCompletionStatus(v string)`
+
+SetCompletionStatus sets CompletionStatus field to given value.
+
+### HasCompletionStatus
+
+`func (o *LoadEntitlementTask) HasCompletionStatus() bool`
+
+HasCompletionStatus returns a boolean if a field has been set.
+
+### SetCompletionStatusNil
+
+`func (o *LoadEntitlementTask) SetCompletionStatusNil(b bool)`
+
+ SetCompletionStatusNil sets the value for CompletionStatus to be an explicit nil
+
+### UnsetCompletionStatus
+`func (o *LoadEntitlementTask) UnsetCompletionStatus()`
+
+UnsetCompletionStatus ensures that no value is present for CompletionStatus, not even an explicit nil
+### GetMessages
+
+`func (o *LoadEntitlementTask) GetMessages() []map[string]interface{}`
+
+GetMessages returns the Messages field if non-nil, zero value otherwise.
+
+### GetMessagesOk
+
+`func (o *LoadEntitlementTask) GetMessagesOk() (*[]map[string]interface{}, bool)`
+
+GetMessagesOk returns a tuple with the Messages field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMessages
+
+`func (o *LoadEntitlementTask) SetMessages(v []map[string]interface{})`
+
+SetMessages sets Messages field to given value.
+
+### HasMessages
+
+`func (o *LoadEntitlementTask) HasMessages() bool`
+
+HasMessages returns a boolean if a field has been set.
+
+### SetMessagesNil
+
+`func (o *LoadEntitlementTask) SetMessagesNil(b bool)`
+
+ SetMessagesNil sets the value for Messages to be an explicit nil
+
+### UnsetMessages
+`func (o *LoadEntitlementTask) UnsetMessages()`
+
+UnsetMessages ensures that no value is present for Messages, not even an explicit nil
+### GetAttributes
+
+`func (o *LoadEntitlementTask) GetAttributes() map[string]interface{}`
+
+GetAttributes returns the Attributes field if non-nil, zero value otherwise.
+
+### GetAttributesOk
+
+`func (o *LoadEntitlementTask) GetAttributesOk() (*map[string]interface{}, bool)`
+
+GetAttributesOk returns a tuple with the Attributes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAttributes
+
+`func (o *LoadEntitlementTask) SetAttributes(v map[string]interface{})`
+
+SetAttributes sets Attributes field to given value.
+
+### HasAttributes
+
+`func (o *LoadEntitlementTask) HasAttributes() bool`
+
+HasAttributes returns a boolean if a field has been set.
+
+### SetAttributesNil
+
+`func (o *LoadEntitlementTask) SetAttributesNil(b bool)`
+
+ SetAttributesNil sets the value for Attributes to be an explicit nil
+
+### UnsetAttributes
+`func (o *LoadEntitlementTask) UnsetAttributes()`
+
+UnsetAttributes ensures that no value is present for Attributes, not even an explicit nil
 ### GetReturns
 
 `func (o *LoadEntitlementTask) GetReturns() []LoadEntitlementTaskReturnsInner`

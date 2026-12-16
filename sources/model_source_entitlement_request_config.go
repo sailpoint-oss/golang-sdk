@@ -20,7 +20,7 @@ var _ MappedNullable = &SourceEntitlementRequestConfig{}
 // SourceEntitlementRequestConfig Entitlement Request Configuration
 type SourceEntitlementRequestConfig struct {
 	AccessRequestConfig *SourceEntitlementAccessRequestConfig `json:"accessRequestConfig,omitempty"`
-	RevocationRequestConfig *SourceEntitlementRevocationRequestConfig `json:"revocationRequestConfig,omitempty"`
+	RevocationRequestConfig NullableSourceEntitlementRequestConfigRevocationRequestConfig `json:"revocationRequestConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -75,36 +75,46 @@ func (o *SourceEntitlementRequestConfig) SetAccessRequestConfig(v SourceEntitlem
 	o.AccessRequestConfig = &v
 }
 
-// GetRevocationRequestConfig returns the RevocationRequestConfig field value if set, zero value otherwise.
-func (o *SourceEntitlementRequestConfig) GetRevocationRequestConfig() SourceEntitlementRevocationRequestConfig {
-	if o == nil || IsNil(o.RevocationRequestConfig) {
-		var ret SourceEntitlementRevocationRequestConfig
+// GetRevocationRequestConfig returns the RevocationRequestConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SourceEntitlementRequestConfig) GetRevocationRequestConfig() SourceEntitlementRequestConfigRevocationRequestConfig {
+	if o == nil || IsNil(o.RevocationRequestConfig.Get()) {
+		var ret SourceEntitlementRequestConfigRevocationRequestConfig
 		return ret
 	}
-	return *o.RevocationRequestConfig
+	return *o.RevocationRequestConfig.Get()
 }
 
 // GetRevocationRequestConfigOk returns a tuple with the RevocationRequestConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SourceEntitlementRequestConfig) GetRevocationRequestConfigOk() (*SourceEntitlementRevocationRequestConfig, bool) {
-	if o == nil || IsNil(o.RevocationRequestConfig) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SourceEntitlementRequestConfig) GetRevocationRequestConfigOk() (*SourceEntitlementRequestConfigRevocationRequestConfig, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.RevocationRequestConfig, true
+	return o.RevocationRequestConfig.Get(), o.RevocationRequestConfig.IsSet()
 }
 
 // HasRevocationRequestConfig returns a boolean if a field has been set.
 func (o *SourceEntitlementRequestConfig) HasRevocationRequestConfig() bool {
-	if o != nil && !IsNil(o.RevocationRequestConfig) {
+	if o != nil && o.RevocationRequestConfig.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetRevocationRequestConfig gets a reference to the given SourceEntitlementRevocationRequestConfig and assigns it to the RevocationRequestConfig field.
-func (o *SourceEntitlementRequestConfig) SetRevocationRequestConfig(v SourceEntitlementRevocationRequestConfig) {
-	o.RevocationRequestConfig = &v
+// SetRevocationRequestConfig gets a reference to the given NullableSourceEntitlementRequestConfigRevocationRequestConfig and assigns it to the RevocationRequestConfig field.
+func (o *SourceEntitlementRequestConfig) SetRevocationRequestConfig(v SourceEntitlementRequestConfigRevocationRequestConfig) {
+	o.RevocationRequestConfig.Set(&v)
+}
+// SetRevocationRequestConfigNil sets the value for RevocationRequestConfig to be an explicit nil
+func (o *SourceEntitlementRequestConfig) SetRevocationRequestConfigNil() {
+	o.RevocationRequestConfig.Set(nil)
+}
+
+// UnsetRevocationRequestConfig ensures that no value is present for RevocationRequestConfig, not even an explicit nil
+func (o *SourceEntitlementRequestConfig) UnsetRevocationRequestConfig() {
+	o.RevocationRequestConfig.Unset()
 }
 
 func (o SourceEntitlementRequestConfig) MarshalJSON() ([]byte, error) {
@@ -120,8 +130,8 @@ func (o SourceEntitlementRequestConfig) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.AccessRequestConfig) {
 		toSerialize["accessRequestConfig"] = o.AccessRequestConfig
 	}
-	if !IsNil(o.RevocationRequestConfig) {
-		toSerialize["revocationRequestConfig"] = o.RevocationRequestConfig
+	if o.RevocationRequestConfig.IsSet() {
+		toSerialize["revocationRequestConfig"] = o.RevocationRequestConfig.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

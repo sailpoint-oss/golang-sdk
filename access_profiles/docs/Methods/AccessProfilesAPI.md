@@ -54,7 +54,7 @@ Method | HTTP request | Description
 [**delete-access-profile-v1**](#delete-access-profile-v1) | **Delete** `/access-profiles/v1/{id}` | Delete the specified access profile
 [**delete-access-profile-v2**](#delete-access-profile-v2) | **Delete** `/access-profiles/v2/{id}` | Delete the specified access profile
 [**delete-access-profiles-in-bulk-v1**](#delete-access-profiles-in-bulk-v1) | **Post** `/access-profiles/v1/bulk-delete` | Delete access profile(s)
-[**delete-access-profiles-in-bulk-v2**](#delete-access-profiles-in-bulk-v2) | **Post** `/access-profiles/v2/bulk-delete` | Delete access profile(s)
+[**delete-access-profiles-in-bulk-v2**](#delete-access-profiles-in-bulk-v2) | **Post** `/access-profiles/v2/access-profile-bulk-delete` | Delete access profile(s)
 [**delete-metadata-from-access-profile-by-key-and-value-v1**](#delete-metadata-from-access-profile-by-key-and-value-v1) | **Delete** `/access-profiles/v1/{id}/access-model-metadata/{attributeKey}/values/{attributeValue}` | Remove metadata from access profile
 [**get-access-profile-entitlements-v1**](#get-access-profile-entitlements-v1) | **Get** `/access-profiles/v1/{id}/entitlements` | List access profile&#39;s entitlements
 [**get-access-profile-entitlements-v2**](#get-access-profile-entitlements-v2) | **Get** `/access-profiles/v2/{id}/entitlements` | List access profile&#39;s entitlements
@@ -136,6 +136,7 @@ func main() {
             "id" : "2c91809773dee32014e13e122092014e",
             "type" : "ENTITLEMENT"
           } ],
+          "privilegeLevel" : "",
           "created" : "2021-03-01T22:32:58.104Z",
           "description" : "Collection of entitlements to read/write the employee database",
           "source" : {
@@ -339,9 +340,7 @@ func main() {
             "id" : "2c91809773dee32014e13e122092014e",
             "type" : "ENTITLEMENT"
           } ],
-          "privilegeLevel" : {
-            "effective" : "MEDIUM"
-          },
+          "privilegeLevel" : "",
           "created" : "2021-03-01T22:32:58.104Z",
           "description" : "Collection of entitlements to read/write the employee database",
           "source" : {

@@ -20,7 +20,7 @@ Name | Type | Description | Notes
 **ReauthorizationRequired** | Pointer to **NullableBool** | Indicates whether reauthorization is required for the request. | [optional] [default to false]
 **RequireEndDate** | Pointer to **bool** | Indicates whether the requester of the containing object must provide access end date. | [optional] [default to false]
 **MaxPermittedAccessDuration** | Pointer to [**NullableAccessDuration**](access-duration) |  | [optional] 
-**ApprovalSchemes** | Pointer to [**[]ApprovalSchemeForRole**](approval-scheme-for-role) | List describing the steps in approving the request | [optional] 
+**ApprovalSchemes** | Pointer to [**[]ApprovalSchemeForRole**](approval-scheme-for-role) | List describing the steps in approving the request. It can be null in responses from the v2 (Search Lite) APIs when there are no approval schemes. | [optional] 
 **DimensionSchema** | Pointer to [**DimensionSchema**](dimension-schema) |  | [optional] 
 **FormDefinitionId** | Pointer to **NullableString** | The ID of the form definition used for the access request. If specified, the form is presented to the requester during the access request process. | [optional] 
 
@@ -233,6 +233,16 @@ SetApprovalSchemes sets ApprovalSchemes field to given value.
 
 HasApprovalSchemes returns a boolean if a field has been set.
 
+### SetApprovalSchemesNil
+
+`func (o *RequestabilityForRole) SetApprovalSchemesNil(b bool)`
+
+ SetApprovalSchemesNil sets the value for ApprovalSchemes to be an explicit nil
+
+### UnsetApprovalSchemes
+`func (o *RequestabilityForRole) UnsetApprovalSchemes()`
+
+UnsetApprovalSchemes ensures that no value is present for ApprovalSchemes, not even an explicit nil
 ### GetDimensionSchema
 
 `func (o *RequestabilityForRole) GetDimensionSchema() DimensionSchema`

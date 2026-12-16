@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'TargetReference', 'V1TargetReference'
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to **CertificationItemType** |  | [optional] 
-**Id** | Pointer to **string** | Identifier of the target item. | [optional] 
+**Id** | Pointer to **NullableString** | Identifier of the target item. | [optional] 
 **Name** | Pointer to **string** | Human-readable display name of identity. This is read-only | [optional] 
 
 ## Methods
@@ -88,6 +88,16 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### SetIdNil
+
+`func (o *TargetReference) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *TargetReference) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetName
 
 `func (o *TargetReference) GetName() string`

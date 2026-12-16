@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | Description of the subtype. | [optional] 
 **Created** | Pointer to **SailPointTime** | Creation timestamp. | [optional] 
 **Modified** | Pointer to **SailPointTime** | Last modified timestamp. | [optional] 
-**Type** | Pointer to **string** | Type of the subtype. Either MACHINE OR null. | [optional] 
+**Type** | Pointer to **NullableString** | Type of the subtype. Either MACHINE OR null. | [optional] 
 **Source** | Pointer to [**SourceSubtypeWithSourceSource**](source-subtype-with-source-source) |  | [optional] 
 **SystemManaged** | Pointer to **bool** | Indicates if the subtype is managed by the system. | [optional] [default to false]
 
@@ -245,6 +245,16 @@ SetType sets Type field to given value.
 
 HasType returns a boolean if a field has been set.
 
+### SetTypeNil
+
+`func (o *SourceSubtypeWithSource) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *SourceSubtypeWithSource) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetSource
 
 `func (o *SourceSubtypeWithSource) GetSource() SourceSubtypeWithSourceSource`

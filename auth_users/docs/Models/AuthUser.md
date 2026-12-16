@@ -33,6 +33,8 @@ Name | Type | Description | Notes
 **CurrentLoginTimestamp** | Pointer to **int64** | Timestamp of the current login (long type value). | [optional] 
 **LastUnlockTimestamp** | Pointer to **NullableTime** | The date and time when the user was last unlocked. | [optional] 
 **Capabilities** | Pointer to **[]string** | Array of the auth user's capabilities. | [optional] 
+**CapabilityDetails** | Pointer to [**[]AuthUserCapabilityDetailsInner**](auth-user-capability-details-inner) | Details of the auth user's capabilities, sorted by capability ID. The API returns this list only when the request has the query parameter `detailLevel=full` and the feature is enabled for the tenant. Otherwise it is null. | [optional] 
+**Enabled** | Pointer to **bool** | Indicates whether the auth user is enabled. | [optional] [default to false]
 
 ## Methods
 
@@ -603,4 +605,64 @@ HasCapabilities returns a boolean if a field has been set.
 `func (o *AuthUser) UnsetCapabilities()`
 
 UnsetCapabilities ensures that no value is present for Capabilities, not even an explicit nil
+### GetCapabilityDetails
+
+`func (o *AuthUser) GetCapabilityDetails() []AuthUserCapabilityDetailsInner`
+
+GetCapabilityDetails returns the CapabilityDetails field if non-nil, zero value otherwise.
+
+### GetCapabilityDetailsOk
+
+`func (o *AuthUser) GetCapabilityDetailsOk() (*[]AuthUserCapabilityDetailsInner, bool)`
+
+GetCapabilityDetailsOk returns a tuple with the CapabilityDetails field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCapabilityDetails
+
+`func (o *AuthUser) SetCapabilityDetails(v []AuthUserCapabilityDetailsInner)`
+
+SetCapabilityDetails sets CapabilityDetails field to given value.
+
+### HasCapabilityDetails
+
+`func (o *AuthUser) HasCapabilityDetails() bool`
+
+HasCapabilityDetails returns a boolean if a field has been set.
+
+### SetCapabilityDetailsNil
+
+`func (o *AuthUser) SetCapabilityDetailsNil(b bool)`
+
+ SetCapabilityDetailsNil sets the value for CapabilityDetails to be an explicit nil
+
+### UnsetCapabilityDetails
+`func (o *AuthUser) UnsetCapabilityDetails()`
+
+UnsetCapabilityDetails ensures that no value is present for CapabilityDetails, not even an explicit nil
+### GetEnabled
+
+`func (o *AuthUser) GetEnabled() bool`
+
+GetEnabled returns the Enabled field if non-nil, zero value otherwise.
+
+### GetEnabledOk
+
+`func (o *AuthUser) GetEnabledOk() (*bool, bool)`
+
+GetEnabledOk returns a tuple with the Enabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEnabled
+
+`func (o *AuthUser) SetEnabled(v bool)`
+
+SetEnabled sets Enabled field to given value.
+
+### HasEnabled
+
+`func (o *AuthUser) HasEnabled() bool`
+
+HasEnabled returns a boolean if a field has been set.
+
 

@@ -17,14 +17,22 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApprovalId** | Pointer to **NullableString** | Unique identifier for the approval. May be null; use the `approvalIds` list on the item status to get the populated approval IDs. | [optional] 
 **Forwarded** | Pointer to **bool** | True if the request for this item was forwarded from one owner to another. | [optional] [default to false]
-**OriginalOwner** | Pointer to [**ApprovalStatusDtoOriginalOwner**](approval-status-dto-original-owner) |  | [optional] 
-**CurrentOwner** | Pointer to [**ApprovalStatusDtoCurrentOwner**](approval-status-dto-current-owner) |  | [optional] 
+**ForwardHistory** | Pointer to [**[]ApprovalForwardHistory**](approval-forward-history) | The history of approval forward action. | [optional] 
+**OriginalOwner** | Pointer to [**NullableIdentityReferenceWithEmail**](identity-reference-with-email) |  | [optional] 
+**CurrentOwner** | Pointer to [**NullableIdentityReferenceWithEmail**](identity-reference-with-email) |  | [optional] 
+**CurrentOwners** | Pointer to [**[]ApprovalOwnerGroupReference**](approval-owner-group-reference) | Current owners of the work item, when it is assigned to several owners or owner groups. | [optional] 
+**ReviewedBy** | Pointer to [**NullableIdentityReferenceWithEmail**](identity-reference-with-email) |  | [optional] 
+**ReviewedByIdentities** | Pointer to [**[]ApprovalDecisionReference**](approval-decision-reference) | Identities or groups that reviewed the item, with their decisions. | [optional] 
 **Modified** | Pointer to **NullableTime** | Time at which item was modified. | [optional] 
 **Status** | Pointer to **ManualWorkItemState** |  | [optional] 
 **Scheme** | Pointer to **ApprovalScheme** |  | [optional] 
 **ErrorMessages** | Pointer to [**[]ErrorMessageDto**](error-message-dto) | If the request failed, includes any error messages that were generated. | [optional] 
 **Comment** | Pointer to **NullableString** | Comment, if any, provided by the approver. | [optional] 
+**ApproverComments** | Pointer to [**[]ApprovalStatusDtoApproverCommentsInner**](approval-status-dto-approver-comments-inner) | Comments added by approvers on this approval step. | [optional] 
+**StartDate** | Pointer to **NullableTime** | The date the access is scheduled to be provisioned (sunrise date), if one was requested. | [optional] 
 **RemoveDate** | Pointer to **NullableTime** | The date the role or access profile or entitlement is no longer assigned to the specified identity. | [optional] 
+**TimeoutConfig** | Pointer to [**NullableApprovalStatusDtoTimeoutConfig**](approval-status-dto-timeout-config) |  | [optional] 
+**ApprovalCriteria** | Pointer to [**NullableApprovalStatusDtoApprovalCriteria**](approval-status-dto-approval-criteria) |  | [optional] 
 
 ## Methods
 
@@ -105,22 +113,57 @@ SetForwarded sets Forwarded field to given value.
 
 HasForwarded returns a boolean if a field has been set.
 
+### GetForwardHistory
+
+`func (o *ApprovalStatusDto) GetForwardHistory() []ApprovalForwardHistory`
+
+GetForwardHistory returns the ForwardHistory field if non-nil, zero value otherwise.
+
+### GetForwardHistoryOk
+
+`func (o *ApprovalStatusDto) GetForwardHistoryOk() (*[]ApprovalForwardHistory, bool)`
+
+GetForwardHistoryOk returns a tuple with the ForwardHistory field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetForwardHistory
+
+`func (o *ApprovalStatusDto) SetForwardHistory(v []ApprovalForwardHistory)`
+
+SetForwardHistory sets ForwardHistory field to given value.
+
+### HasForwardHistory
+
+`func (o *ApprovalStatusDto) HasForwardHistory() bool`
+
+HasForwardHistory returns a boolean if a field has been set.
+
+### SetForwardHistoryNil
+
+`func (o *ApprovalStatusDto) SetForwardHistoryNil(b bool)`
+
+ SetForwardHistoryNil sets the value for ForwardHistory to be an explicit nil
+
+### UnsetForwardHistory
+`func (o *ApprovalStatusDto) UnsetForwardHistory()`
+
+UnsetForwardHistory ensures that no value is present for ForwardHistory, not even an explicit nil
 ### GetOriginalOwner
 
-`func (o *ApprovalStatusDto) GetOriginalOwner() ApprovalStatusDtoOriginalOwner`
+`func (o *ApprovalStatusDto) GetOriginalOwner() IdentityReferenceWithEmail`
 
 GetOriginalOwner returns the OriginalOwner field if non-nil, zero value otherwise.
 
 ### GetOriginalOwnerOk
 
-`func (o *ApprovalStatusDto) GetOriginalOwnerOk() (*ApprovalStatusDtoOriginalOwner, bool)`
+`func (o *ApprovalStatusDto) GetOriginalOwnerOk() (*IdentityReferenceWithEmail, bool)`
 
 GetOriginalOwnerOk returns a tuple with the OriginalOwner field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOriginalOwner
 
-`func (o *ApprovalStatusDto) SetOriginalOwner(v ApprovalStatusDtoOriginalOwner)`
+`func (o *ApprovalStatusDto) SetOriginalOwner(v IdentityReferenceWithEmail)`
 
 SetOriginalOwner sets OriginalOwner field to given value.
 
@@ -130,22 +173,32 @@ SetOriginalOwner sets OriginalOwner field to given value.
 
 HasOriginalOwner returns a boolean if a field has been set.
 
+### SetOriginalOwnerNil
+
+`func (o *ApprovalStatusDto) SetOriginalOwnerNil(b bool)`
+
+ SetOriginalOwnerNil sets the value for OriginalOwner to be an explicit nil
+
+### UnsetOriginalOwner
+`func (o *ApprovalStatusDto) UnsetOriginalOwner()`
+
+UnsetOriginalOwner ensures that no value is present for OriginalOwner, not even an explicit nil
 ### GetCurrentOwner
 
-`func (o *ApprovalStatusDto) GetCurrentOwner() ApprovalStatusDtoCurrentOwner`
+`func (o *ApprovalStatusDto) GetCurrentOwner() IdentityReferenceWithEmail`
 
 GetCurrentOwner returns the CurrentOwner field if non-nil, zero value otherwise.
 
 ### GetCurrentOwnerOk
 
-`func (o *ApprovalStatusDto) GetCurrentOwnerOk() (*ApprovalStatusDtoCurrentOwner, bool)`
+`func (o *ApprovalStatusDto) GetCurrentOwnerOk() (*IdentityReferenceWithEmail, bool)`
 
 GetCurrentOwnerOk returns a tuple with the CurrentOwner field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetCurrentOwner
 
-`func (o *ApprovalStatusDto) SetCurrentOwner(v ApprovalStatusDtoCurrentOwner)`
+`func (o *ApprovalStatusDto) SetCurrentOwner(v IdentityReferenceWithEmail)`
 
 SetCurrentOwner sets CurrentOwner field to given value.
 
@@ -155,6 +208,121 @@ SetCurrentOwner sets CurrentOwner field to given value.
 
 HasCurrentOwner returns a boolean if a field has been set.
 
+### SetCurrentOwnerNil
+
+`func (o *ApprovalStatusDto) SetCurrentOwnerNil(b bool)`
+
+ SetCurrentOwnerNil sets the value for CurrentOwner to be an explicit nil
+
+### UnsetCurrentOwner
+`func (o *ApprovalStatusDto) UnsetCurrentOwner()`
+
+UnsetCurrentOwner ensures that no value is present for CurrentOwner, not even an explicit nil
+### GetCurrentOwners
+
+`func (o *ApprovalStatusDto) GetCurrentOwners() []ApprovalOwnerGroupReference`
+
+GetCurrentOwners returns the CurrentOwners field if non-nil, zero value otherwise.
+
+### GetCurrentOwnersOk
+
+`func (o *ApprovalStatusDto) GetCurrentOwnersOk() (*[]ApprovalOwnerGroupReference, bool)`
+
+GetCurrentOwnersOk returns a tuple with the CurrentOwners field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCurrentOwners
+
+`func (o *ApprovalStatusDto) SetCurrentOwners(v []ApprovalOwnerGroupReference)`
+
+SetCurrentOwners sets CurrentOwners field to given value.
+
+### HasCurrentOwners
+
+`func (o *ApprovalStatusDto) HasCurrentOwners() bool`
+
+HasCurrentOwners returns a boolean if a field has been set.
+
+### SetCurrentOwnersNil
+
+`func (o *ApprovalStatusDto) SetCurrentOwnersNil(b bool)`
+
+ SetCurrentOwnersNil sets the value for CurrentOwners to be an explicit nil
+
+### UnsetCurrentOwners
+`func (o *ApprovalStatusDto) UnsetCurrentOwners()`
+
+UnsetCurrentOwners ensures that no value is present for CurrentOwners, not even an explicit nil
+### GetReviewedBy
+
+`func (o *ApprovalStatusDto) GetReviewedBy() IdentityReferenceWithEmail`
+
+GetReviewedBy returns the ReviewedBy field if non-nil, zero value otherwise.
+
+### GetReviewedByOk
+
+`func (o *ApprovalStatusDto) GetReviewedByOk() (*IdentityReferenceWithEmail, bool)`
+
+GetReviewedByOk returns a tuple with the ReviewedBy field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReviewedBy
+
+`func (o *ApprovalStatusDto) SetReviewedBy(v IdentityReferenceWithEmail)`
+
+SetReviewedBy sets ReviewedBy field to given value.
+
+### HasReviewedBy
+
+`func (o *ApprovalStatusDto) HasReviewedBy() bool`
+
+HasReviewedBy returns a boolean if a field has been set.
+
+### SetReviewedByNil
+
+`func (o *ApprovalStatusDto) SetReviewedByNil(b bool)`
+
+ SetReviewedByNil sets the value for ReviewedBy to be an explicit nil
+
+### UnsetReviewedBy
+`func (o *ApprovalStatusDto) UnsetReviewedBy()`
+
+UnsetReviewedBy ensures that no value is present for ReviewedBy, not even an explicit nil
+### GetReviewedByIdentities
+
+`func (o *ApprovalStatusDto) GetReviewedByIdentities() []ApprovalDecisionReference`
+
+GetReviewedByIdentities returns the ReviewedByIdentities field if non-nil, zero value otherwise.
+
+### GetReviewedByIdentitiesOk
+
+`func (o *ApprovalStatusDto) GetReviewedByIdentitiesOk() (*[]ApprovalDecisionReference, bool)`
+
+GetReviewedByIdentitiesOk returns a tuple with the ReviewedByIdentities field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetReviewedByIdentities
+
+`func (o *ApprovalStatusDto) SetReviewedByIdentities(v []ApprovalDecisionReference)`
+
+SetReviewedByIdentities sets ReviewedByIdentities field to given value.
+
+### HasReviewedByIdentities
+
+`func (o *ApprovalStatusDto) HasReviewedByIdentities() bool`
+
+HasReviewedByIdentities returns a boolean if a field has been set.
+
+### SetReviewedByIdentitiesNil
+
+`func (o *ApprovalStatusDto) SetReviewedByIdentitiesNil(b bool)`
+
+ SetReviewedByIdentitiesNil sets the value for ReviewedByIdentities to be an explicit nil
+
+### UnsetReviewedByIdentities
+`func (o *ApprovalStatusDto) UnsetReviewedByIdentities()`
+
+UnsetReviewedByIdentities ensures that no value is present for ReviewedByIdentities, not even an explicit nil
 ### GetModified
 
 `func (o *ApprovalStatusDto) GetModified() SailPointTime`
@@ -310,6 +478,76 @@ HasComment returns a boolean if a field has been set.
 `func (o *ApprovalStatusDto) UnsetComment()`
 
 UnsetComment ensures that no value is present for Comment, not even an explicit nil
+### GetApproverComments
+
+`func (o *ApprovalStatusDto) GetApproverComments() []ApprovalStatusDtoApproverCommentsInner`
+
+GetApproverComments returns the ApproverComments field if non-nil, zero value otherwise.
+
+### GetApproverCommentsOk
+
+`func (o *ApprovalStatusDto) GetApproverCommentsOk() (*[]ApprovalStatusDtoApproverCommentsInner, bool)`
+
+GetApproverCommentsOk returns a tuple with the ApproverComments field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApproverComments
+
+`func (o *ApprovalStatusDto) SetApproverComments(v []ApprovalStatusDtoApproverCommentsInner)`
+
+SetApproverComments sets ApproverComments field to given value.
+
+### HasApproverComments
+
+`func (o *ApprovalStatusDto) HasApproverComments() bool`
+
+HasApproverComments returns a boolean if a field has been set.
+
+### SetApproverCommentsNil
+
+`func (o *ApprovalStatusDto) SetApproverCommentsNil(b bool)`
+
+ SetApproverCommentsNil sets the value for ApproverComments to be an explicit nil
+
+### UnsetApproverComments
+`func (o *ApprovalStatusDto) UnsetApproverComments()`
+
+UnsetApproverComments ensures that no value is present for ApproverComments, not even an explicit nil
+### GetStartDate
+
+`func (o *ApprovalStatusDto) GetStartDate() SailPointTime`
+
+GetStartDate returns the StartDate field if non-nil, zero value otherwise.
+
+### GetStartDateOk
+
+`func (o *ApprovalStatusDto) GetStartDateOk() (*SailPointTime, bool)`
+
+GetStartDateOk returns a tuple with the StartDate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetStartDate
+
+`func (o *ApprovalStatusDto) SetStartDate(v SailPointTime)`
+
+SetStartDate sets StartDate field to given value.
+
+### HasStartDate
+
+`func (o *ApprovalStatusDto) HasStartDate() bool`
+
+HasStartDate returns a boolean if a field has been set.
+
+### SetStartDateNil
+
+`func (o *ApprovalStatusDto) SetStartDateNil(b bool)`
+
+ SetStartDateNil sets the value for StartDate to be an explicit nil
+
+### UnsetStartDate
+`func (o *ApprovalStatusDto) UnsetStartDate()`
+
+UnsetStartDate ensures that no value is present for StartDate, not even an explicit nil
 ### GetRemoveDate
 
 `func (o *ApprovalStatusDto) GetRemoveDate() SailPointTime`
@@ -345,4 +583,74 @@ HasRemoveDate returns a boolean if a field has been set.
 `func (o *ApprovalStatusDto) UnsetRemoveDate()`
 
 UnsetRemoveDate ensures that no value is present for RemoveDate, not even an explicit nil
+### GetTimeoutConfig
+
+`func (o *ApprovalStatusDto) GetTimeoutConfig() ApprovalStatusDtoTimeoutConfig`
+
+GetTimeoutConfig returns the TimeoutConfig field if non-nil, zero value otherwise.
+
+### GetTimeoutConfigOk
+
+`func (o *ApprovalStatusDto) GetTimeoutConfigOk() (*ApprovalStatusDtoTimeoutConfig, bool)`
+
+GetTimeoutConfigOk returns a tuple with the TimeoutConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTimeoutConfig
+
+`func (o *ApprovalStatusDto) SetTimeoutConfig(v ApprovalStatusDtoTimeoutConfig)`
+
+SetTimeoutConfig sets TimeoutConfig field to given value.
+
+### HasTimeoutConfig
+
+`func (o *ApprovalStatusDto) HasTimeoutConfig() bool`
+
+HasTimeoutConfig returns a boolean if a field has been set.
+
+### SetTimeoutConfigNil
+
+`func (o *ApprovalStatusDto) SetTimeoutConfigNil(b bool)`
+
+ SetTimeoutConfigNil sets the value for TimeoutConfig to be an explicit nil
+
+### UnsetTimeoutConfig
+`func (o *ApprovalStatusDto) UnsetTimeoutConfig()`
+
+UnsetTimeoutConfig ensures that no value is present for TimeoutConfig, not even an explicit nil
+### GetApprovalCriteria
+
+`func (o *ApprovalStatusDto) GetApprovalCriteria() ApprovalStatusDtoApprovalCriteria`
+
+GetApprovalCriteria returns the ApprovalCriteria field if non-nil, zero value otherwise.
+
+### GetApprovalCriteriaOk
+
+`func (o *ApprovalStatusDto) GetApprovalCriteriaOk() (*ApprovalStatusDtoApprovalCriteria, bool)`
+
+GetApprovalCriteriaOk returns a tuple with the ApprovalCriteria field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetApprovalCriteria
+
+`func (o *ApprovalStatusDto) SetApprovalCriteria(v ApprovalStatusDtoApprovalCriteria)`
+
+SetApprovalCriteria sets ApprovalCriteria field to given value.
+
+### HasApprovalCriteria
+
+`func (o *ApprovalStatusDto) HasApprovalCriteria() bool`
+
+HasApprovalCriteria returns a boolean if a field has been set.
+
+### SetApprovalCriteriaNil
+
+`func (o *ApprovalStatusDto) SetApprovalCriteriaNil(b bool)`
+
+ SetApprovalCriteriaNil sets the value for ApprovalCriteria to be an explicit nil
+
+### UnsetApprovalCriteria
+`func (o *ApprovalStatusDto) UnsetApprovalCriteria()`
+
+UnsetApprovalCriteria ensures that no value is present for ApprovalCriteria, not even an explicit nil
 

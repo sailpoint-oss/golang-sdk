@@ -139,4 +139,14 @@ SetEscalationChain sets EscalationChain field to given value.
 
 HasEscalationChain returns a boolean if a field has been set.
 
+### SetEscalationChainNil
+
+`func (o *ApprovalConfigEscalationConfig) SetEscalationChainNil(b bool)`
+
+ SetEscalationChainNil sets the value for EscalationChain to be an explicit nil
+
+### UnsetEscalationChain
+`func (o *ApprovalConfigEscalationConfig) UnsetEscalationChain()`
+
+UnsetEscalationChain ensures that no value is present for EscalationChain, not even an explicit nil
 

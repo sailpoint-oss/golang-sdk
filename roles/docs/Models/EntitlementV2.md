@@ -17,11 +17,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The entitlement id | [optional] 
 **Name** | Pointer to **string** | The entitlement name | [optional] 
-**Attribute** | Pointer to **string** | The entitlement attribute name | [optional] 
+**Attribute** | Pointer to **NullableString** | The entitlement attribute name. It can be null for entitlements that have no attribute name. | [optional] 
 **Value** | Pointer to **string** | The value of the entitlement | [optional] 
 **SourceSchemaObjectType** | Pointer to **string** | The object type of the entitlement from the source schema | [optional] 
 **Description** | Pointer to **NullableString** | The description of the entitlement | [optional] 
-**PrivilegeLevel** | Pointer to [**EntitlementV2PrivilegeLevel**](entitlement-v2-privilege-level) |  | [optional] 
+**PrivilegeLevel** | Pointer to [**NullableEntitlementPrivilegeLevel**](entitlement-privilege-level) | Privilege level of the entitlement. It is null when no privilege level is set. | [optional] 
 **Tags** | Pointer to **[]string** | List of tags assigned to the entitlement | [optional] 
 **CloudGoverned** | Pointer to **bool** | True if the entitlement is cloud governed | [optional] [default to false]
 **Requestable** | Pointer to **bool** | True if the entitlement is able to be directly requested | [optional] [default to false]
@@ -129,6 +129,16 @@ SetAttribute sets Attribute field to given value.
 
 HasAttribute returns a boolean if a field has been set.
 
+### SetAttributeNil
+
+`func (o *EntitlementV2) SetAttributeNil(b bool)`
+
+ SetAttributeNil sets the value for Attribute to be an explicit nil
+
+### UnsetAttribute
+`func (o *EntitlementV2) UnsetAttribute()`
+
+UnsetAttribute ensures that no value is present for Attribute, not even an explicit nil
 ### GetValue
 
 `func (o *EntitlementV2) GetValue() string`
@@ -216,20 +226,20 @@ HasDescription returns a boolean if a field has been set.
 UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetPrivilegeLevel
 
-`func (o *EntitlementV2) GetPrivilegeLevel() EntitlementV2PrivilegeLevel`
+`func (o *EntitlementV2) GetPrivilegeLevel() EntitlementPrivilegeLevel`
 
 GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
 
 ### GetPrivilegeLevelOk
 
-`func (o *EntitlementV2) GetPrivilegeLevelOk() (*EntitlementV2PrivilegeLevel, bool)`
+`func (o *EntitlementV2) GetPrivilegeLevelOk() (*EntitlementPrivilegeLevel, bool)`
 
 GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivilegeLevel
 
-`func (o *EntitlementV2) SetPrivilegeLevel(v EntitlementV2PrivilegeLevel)`
+`func (o *EntitlementV2) SetPrivilegeLevel(v EntitlementPrivilegeLevel)`
 
 SetPrivilegeLevel sets PrivilegeLevel field to given value.
 
@@ -239,6 +249,16 @@ SetPrivilegeLevel sets PrivilegeLevel field to given value.
 
 HasPrivilegeLevel returns a boolean if a field has been set.
 
+### SetPrivilegeLevelNil
+
+`func (o *EntitlementV2) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *EntitlementV2) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
 ### GetTags
 
 `func (o *EntitlementV2) GetTags() []string`

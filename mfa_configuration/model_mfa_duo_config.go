@@ -25,12 +25,14 @@ type MfaDuoConfig struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// The server host name or IP address of the MFA provider.
 	Host NullableString `json:"host,omitempty"`
-	// The secret key for authenticating requests to the MFA provider.
+	// **Secret.** The secret key for authenticating requests to the MFA provider. Responses always mask this value: they show only its first and last character, for example `q******y`. In a PUT request, a masked value keeps the access key that is stored already. If the value is missing, the service generates one.
 	AccessKey NullableString `json:"accessKey,omitempty"`
 	// Optional. The name of the attribute for mapping IdentityNow identity to the MFA provider.
 	IdentityAttribute NullableString `json:"identityAttribute,omitempty"`
-	// A map with additional config properties for the given MFA method - duo-web.
-	ConfigProperties map[string]interface{} `json:"configProperties,omitempty"`
+	// **Secret.** The Duo secret key (skey) of the Duo Web SDK application. Required in a PUT request. Responses always mask this value: they show only its first and last character, for example `1******B`. In a PUT request, a masked value keeps the secret key that is stored already.
+	SecretKey NullableString `json:"secretKey,omitempty"`
+	// The Duo integration key (ikey) of the Duo Web SDK application. Required in a PUT request.
+	IntegrationKey NullableString `json:"integrationKey,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -257,37 +259,88 @@ func (o *MfaDuoConfig) UnsetIdentityAttribute() {
 	o.IdentityAttribute.Unset()
 }
 
-// GetConfigProperties returns the ConfigProperties field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MfaDuoConfig) GetConfigProperties() map[string]interface{} {
-	if o == nil {
-		var ret map[string]interface{}
+// GetSecretKey returns the SecretKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MfaDuoConfig) GetSecretKey() string {
+	if o == nil || IsNil(o.SecretKey.Get()) {
+		var ret string
 		return ret
 	}
-	return o.ConfigProperties
+	return *o.SecretKey.Get()
 }
 
-// GetConfigPropertiesOk returns a tuple with the ConfigProperties field value if set, nil otherwise
+// GetSecretKeyOk returns a tuple with the SecretKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MfaDuoConfig) GetConfigPropertiesOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.ConfigProperties) {
-		return map[string]interface{}{}, false
+func (o *MfaDuoConfig) GetSecretKeyOk() (*string, bool) {
+	if o == nil {
+		return nil, false
 	}
-	return o.ConfigProperties, true
+	return o.SecretKey.Get(), o.SecretKey.IsSet()
 }
 
-// HasConfigProperties returns a boolean if a field has been set.
-func (o *MfaDuoConfig) HasConfigProperties() bool {
-	if o != nil && !IsNil(o.ConfigProperties) {
+// HasSecretKey returns a boolean if a field has been set.
+func (o *MfaDuoConfig) HasSecretKey() bool {
+	if o != nil && o.SecretKey.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetConfigProperties gets a reference to the given map[string]interface{} and assigns it to the ConfigProperties field.
-func (o *MfaDuoConfig) SetConfigProperties(v map[string]interface{}) {
-	o.ConfigProperties = v
+// SetSecretKey gets a reference to the given NullableString and assigns it to the SecretKey field.
+func (o *MfaDuoConfig) SetSecretKey(v string) {
+	o.SecretKey.Set(&v)
+}
+// SetSecretKeyNil sets the value for SecretKey to be an explicit nil
+func (o *MfaDuoConfig) SetSecretKeyNil() {
+	o.SecretKey.Set(nil)
+}
+
+// UnsetSecretKey ensures that no value is present for SecretKey, not even an explicit nil
+func (o *MfaDuoConfig) UnsetSecretKey() {
+	o.SecretKey.Unset()
+}
+
+// GetIntegrationKey returns the IntegrationKey field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MfaDuoConfig) GetIntegrationKey() string {
+	if o == nil || IsNil(o.IntegrationKey.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IntegrationKey.Get()
+}
+
+// GetIntegrationKeyOk returns a tuple with the IntegrationKey field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MfaDuoConfig) GetIntegrationKeyOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IntegrationKey.Get(), o.IntegrationKey.IsSet()
+}
+
+// HasIntegrationKey returns a boolean if a field has been set.
+func (o *MfaDuoConfig) HasIntegrationKey() bool {
+	if o != nil && o.IntegrationKey.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIntegrationKey gets a reference to the given NullableString and assigns it to the IntegrationKey field.
+func (o *MfaDuoConfig) SetIntegrationKey(v string) {
+	o.IntegrationKey.Set(&v)
+}
+// SetIntegrationKeyNil sets the value for IntegrationKey to be an explicit nil
+func (o *MfaDuoConfig) SetIntegrationKeyNil() {
+	o.IntegrationKey.Set(nil)
+}
+
+// UnsetIntegrationKey ensures that no value is present for IntegrationKey, not even an explicit nil
+func (o *MfaDuoConfig) UnsetIntegrationKey() {
+	o.IntegrationKey.Unset()
 }
 
 func (o MfaDuoConfig) MarshalJSON() ([]byte, error) {
@@ -315,8 +368,11 @@ func (o MfaDuoConfig) ToMap() (map[string]interface{}, error) {
 	if o.IdentityAttribute.IsSet() {
 		toSerialize["identityAttribute"] = o.IdentityAttribute.Get()
 	}
-	if o.ConfigProperties != nil {
-		toSerialize["configProperties"] = o.ConfigProperties
+	if o.SecretKey.IsSet() {
+		toSerialize["secretKey"] = o.SecretKey.Get()
+	}
+	if o.IntegrationKey.IsSet() {
+		toSerialize["integrationKey"] = o.IntegrationKey.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -345,7 +401,8 @@ func (o *MfaDuoConfig) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "host")
 		delete(additionalProperties, "accessKey")
 		delete(additionalProperties, "identityAttribute")
-		delete(additionalProperties, "configProperties")
+		delete(additionalProperties, "secretKey")
+		delete(additionalProperties, "integrationKey")
 		o.AdditionalProperties = additionalProperties
 	}
 

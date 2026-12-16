@@ -97,6 +97,7 @@ Class | Method | HTTP request | Description
  - [GetIdentityOutlierSnapshotsV1401Response](docs/GetIdentityOutlierSnapshotsV1401Response.md)
  - [GetIdentityOutlierSnapshotsV1429Response](docs/GetIdentityOutlierSnapshotsV1429Response.md)
  - [LatestOutlierSummary](docs/LatestOutlierSummary.md)
+ - [ListOutliersContributingFeatureAccessItemsV1404Response](docs/ListOutliersContributingFeatureAccessItemsV1404Response.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)
  - [Outlier](docs/Outlier.md)
  - [OutlierContributingFeature](docs/OutlierContributingFeature.md)

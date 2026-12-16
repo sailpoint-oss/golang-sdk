@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **Operator** | Pointer to **string** | Operator for the expression | [optional] 
 **Attribute** | Pointer to **NullableString** | Name for the attribute | [optional] 
 **Value** | Pointer to [**NullableValue**](value) |  | [optional] 
+**Metadata** | Pointer to [**NullableExpressionMetadata**](expression-metadata) |  | [optional] 
 **Children** | Pointer to [**[]ExpressionChildrenInner**](expression-children-inner) | List of expressions | [optional] 
 
 ## Methods
@@ -134,6 +135,41 @@ HasValue returns a boolean if a field has been set.
 `func (o *Expression) UnsetValue()`
 
 UnsetValue ensures that no value is present for Value, not even an explicit nil
+### GetMetadata
+
+`func (o *Expression) GetMetadata() ExpressionMetadata`
+
+GetMetadata returns the Metadata field if non-nil, zero value otherwise.
+
+### GetMetadataOk
+
+`func (o *Expression) GetMetadataOk() (*ExpressionMetadata, bool)`
+
+GetMetadataOk returns a tuple with the Metadata field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMetadata
+
+`func (o *Expression) SetMetadata(v ExpressionMetadata)`
+
+SetMetadata sets Metadata field to given value.
+
+### HasMetadata
+
+`func (o *Expression) HasMetadata() bool`
+
+HasMetadata returns a boolean if a field has been set.
+
+### SetMetadataNil
+
+`func (o *Expression) SetMetadataNil(b bool)`
+
+ SetMetadataNil sets the value for Metadata to be an explicit nil
+
+### UnsetMetadata
+`func (o *Expression) UnsetMetadata()`
+
+UnsetMetadata ensures that no value is present for Metadata, not even an explicit nil
 ### GetChildren
 
 `func (o *Expression) GetChildren() []ExpressionChildrenInner`

@@ -24,6 +24,14 @@ type Intelnonhumanidentityownership struct {
 	Agents Intelnonhumanidentityownershipcategory `json:"agents"`
 	// Ownership for non-human identities with subtype Application.
 	Applications Intelnonhumanidentityownershipcategory `json:"applications"`
+	// Ownership for non-human identities with subtype MCP Server.
+	McpServers *Intelnonhumanidentityownershipcategory `json:"mcpServers,omitempty"`
+	// Ownership for non-human identities with subtype Credential.
+	Credentials *Intelnonhumanidentityownershipcategory `json:"credentials,omitempty"`
+	// Ownership for non-human identities with subtype Machine Account.
+	MachineAccounts *Intelnonhumanidentityownershipcategory `json:"machineAccounts,omitempty"`
+	// Ownership for non-human identities with subtype Endpoint.
+	Endpoints *Intelnonhumanidentityownershipcategory `json:"endpoints,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,6 +104,134 @@ func (o *Intelnonhumanidentityownership) SetApplications(v Intelnonhumanidentity
 	o.Applications = v
 }
 
+// GetMcpServers returns the McpServers field value if set, zero value otherwise.
+func (o *Intelnonhumanidentityownership) GetMcpServers() Intelnonhumanidentityownershipcategory {
+	if o == nil || IsNil(o.McpServers) {
+		var ret Intelnonhumanidentityownershipcategory
+		return ret
+	}
+	return *o.McpServers
+}
+
+// GetMcpServersOk returns a tuple with the McpServers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Intelnonhumanidentityownership) GetMcpServersOk() (*Intelnonhumanidentityownershipcategory, bool) {
+	if o == nil || IsNil(o.McpServers) {
+		return nil, false
+	}
+	return o.McpServers, true
+}
+
+// HasMcpServers returns a boolean if a field has been set.
+func (o *Intelnonhumanidentityownership) HasMcpServers() bool {
+	if o != nil && !IsNil(o.McpServers) {
+		return true
+	}
+
+	return false
+}
+
+// SetMcpServers gets a reference to the given Intelnonhumanidentityownershipcategory and assigns it to the McpServers field.
+func (o *Intelnonhumanidentityownership) SetMcpServers(v Intelnonhumanidentityownershipcategory) {
+	o.McpServers = &v
+}
+
+// GetCredentials returns the Credentials field value if set, zero value otherwise.
+func (o *Intelnonhumanidentityownership) GetCredentials() Intelnonhumanidentityownershipcategory {
+	if o == nil || IsNil(o.Credentials) {
+		var ret Intelnonhumanidentityownershipcategory
+		return ret
+	}
+	return *o.Credentials
+}
+
+// GetCredentialsOk returns a tuple with the Credentials field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Intelnonhumanidentityownership) GetCredentialsOk() (*Intelnonhumanidentityownershipcategory, bool) {
+	if o == nil || IsNil(o.Credentials) {
+		return nil, false
+	}
+	return o.Credentials, true
+}
+
+// HasCredentials returns a boolean if a field has been set.
+func (o *Intelnonhumanidentityownership) HasCredentials() bool {
+	if o != nil && !IsNil(o.Credentials) {
+		return true
+	}
+
+	return false
+}
+
+// SetCredentials gets a reference to the given Intelnonhumanidentityownershipcategory and assigns it to the Credentials field.
+func (o *Intelnonhumanidentityownership) SetCredentials(v Intelnonhumanidentityownershipcategory) {
+	o.Credentials = &v
+}
+
+// GetMachineAccounts returns the MachineAccounts field value if set, zero value otherwise.
+func (o *Intelnonhumanidentityownership) GetMachineAccounts() Intelnonhumanidentityownershipcategory {
+	if o == nil || IsNil(o.MachineAccounts) {
+		var ret Intelnonhumanidentityownershipcategory
+		return ret
+	}
+	return *o.MachineAccounts
+}
+
+// GetMachineAccountsOk returns a tuple with the MachineAccounts field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Intelnonhumanidentityownership) GetMachineAccountsOk() (*Intelnonhumanidentityownershipcategory, bool) {
+	if o == nil || IsNil(o.MachineAccounts) {
+		return nil, false
+	}
+	return o.MachineAccounts, true
+}
+
+// HasMachineAccounts returns a boolean if a field has been set.
+func (o *Intelnonhumanidentityownership) HasMachineAccounts() bool {
+	if o != nil && !IsNil(o.MachineAccounts) {
+		return true
+	}
+
+	return false
+}
+
+// SetMachineAccounts gets a reference to the given Intelnonhumanidentityownershipcategory and assigns it to the MachineAccounts field.
+func (o *Intelnonhumanidentityownership) SetMachineAccounts(v Intelnonhumanidentityownershipcategory) {
+	o.MachineAccounts = &v
+}
+
+// GetEndpoints returns the Endpoints field value if set, zero value otherwise.
+func (o *Intelnonhumanidentityownership) GetEndpoints() Intelnonhumanidentityownershipcategory {
+	if o == nil || IsNil(o.Endpoints) {
+		var ret Intelnonhumanidentityownershipcategory
+		return ret
+	}
+	return *o.Endpoints
+}
+
+// GetEndpointsOk returns a tuple with the Endpoints field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Intelnonhumanidentityownership) GetEndpointsOk() (*Intelnonhumanidentityownershipcategory, bool) {
+	if o == nil || IsNil(o.Endpoints) {
+		return nil, false
+	}
+	return o.Endpoints, true
+}
+
+// HasEndpoints returns a boolean if a field has been set.
+func (o *Intelnonhumanidentityownership) HasEndpoints() bool {
+	if o != nil && !IsNil(o.Endpoints) {
+		return true
+	}
+
+	return false
+}
+
+// SetEndpoints gets a reference to the given Intelnonhumanidentityownershipcategory and assigns it to the Endpoints field.
+func (o *Intelnonhumanidentityownership) SetEndpoints(v Intelnonhumanidentityownershipcategory) {
+	o.Endpoints = &v
+}
+
 func (o Intelnonhumanidentityownership) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -108,6 +244,18 @@ func (o Intelnonhumanidentityownership) ToMap() (map[string]interface{}, error) 
 	toSerialize := map[string]interface{}{}
 	toSerialize["agents"] = o.Agents
 	toSerialize["applications"] = o.Applications
+	if !IsNil(o.McpServers) {
+		toSerialize["mcpServers"] = o.McpServers
+	}
+	if !IsNil(o.Credentials) {
+		toSerialize["credentials"] = o.Credentials
+	}
+	if !IsNil(o.MachineAccounts) {
+		toSerialize["machineAccounts"] = o.MachineAccounts
+	}
+	if !IsNil(o.Endpoints) {
+		toSerialize["endpoints"] = o.Endpoints
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -154,6 +302,10 @@ func (o *Intelnonhumanidentityownership) UnmarshalJSON(data []byte) (err error) 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "agents")
 		delete(additionalProperties, "applications")
+		delete(additionalProperties, "mcpServers")
+		delete(additionalProperties, "credentials")
+		delete(additionalProperties, "machineAccounts")
+		delete(additionalProperties, "endpoints")
 		o.AdditionalProperties = additionalProperties
 	}
 

@@ -29,6 +29,8 @@ type RoleInsightsEntitlementChanges struct {
 	Attribute *string `json:"attribute,omitempty"`
 	// Attribute value for the entitlement
 	Value *string `json:"value,omitempty"`
+	// The privilege level of the entitlement.
+	PrivilegeLevel NullableString `json:"privilegeLevel,omitempty"`
 	// Source or the application for the entitlement
 	Source *string `json:"source,omitempty"`
 	Insight *RoleInsightsInsight `json:"insight,omitempty"`
@@ -224,6 +226,48 @@ func (o *RoleInsightsEntitlementChanges) SetValue(v string) {
 	o.Value = &v
 }
 
+// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RoleInsightsEntitlementChanges) GetPrivilegeLevel() string {
+	if o == nil || IsNil(o.PrivilegeLevel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.PrivilegeLevel.Get()
+}
+
+// GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RoleInsightsEntitlementChanges) GetPrivilegeLevelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.PrivilegeLevel.Get(), o.PrivilegeLevel.IsSet()
+}
+
+// HasPrivilegeLevel returns a boolean if a field has been set.
+func (o *RoleInsightsEntitlementChanges) HasPrivilegeLevel() bool {
+	if o != nil && o.PrivilegeLevel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrivilegeLevel gets a reference to the given NullableString and assigns it to the PrivilegeLevel field.
+func (o *RoleInsightsEntitlementChanges) SetPrivilegeLevel(v string) {
+	o.PrivilegeLevel.Set(&v)
+}
+// SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+func (o *RoleInsightsEntitlementChanges) SetPrivilegeLevelNil() {
+	o.PrivilegeLevel.Set(nil)
+}
+
+// UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+func (o *RoleInsightsEntitlementChanges) UnsetPrivilegeLevel() {
+	o.PrivilegeLevel.Unset()
+}
+
 // GetSource returns the Source field value if set, zero value otherwise.
 func (o *RoleInsightsEntitlementChanges) GetSource() string {
 	if o == nil || IsNil(o.Source) {
@@ -313,6 +357,9 @@ func (o RoleInsightsEntitlementChanges) ToMap() (map[string]interface{}, error) 
 	if !IsNil(o.Value) {
 		toSerialize["value"] = o.Value
 	}
+	if o.PrivilegeLevel.IsSet() {
+		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
+	}
 	if !IsNil(o.Source) {
 		toSerialize["source"] = o.Source
 	}
@@ -346,6 +393,7 @@ func (o *RoleInsightsEntitlementChanges) UnmarshalJSON(data []byte) (err error) 
 		delete(additionalProperties, "description")
 		delete(additionalProperties, "attribute")
 		delete(additionalProperties, "value")
+		delete(additionalProperties, "privilegeLevel")
 		delete(additionalProperties, "source")
 		delete(additionalProperties, "insight")
 		o.AdditionalProperties = additionalProperties

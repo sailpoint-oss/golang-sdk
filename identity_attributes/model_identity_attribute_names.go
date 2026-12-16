@@ -21,6 +21,8 @@ var _ MappedNullable = &IdentityAttributeNames{}
 type IdentityAttributeNames struct {
 	// List of identity attributes' technical names.
 	Ids []string `json:"ids,omitempty"`
+	// If true, the service checks that no identity attribute in the list is used in a correlation configuration before it deletes them.
+	EnsureNotUsedInCorrelation *bool `json:"ensureNotUsedInCorrelation,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,6 +34,8 @@ type _IdentityAttributeNames IdentityAttributeNames
 // will change when the set of required properties is changed
 func NewIdentityAttributeNames() *IdentityAttributeNames {
 	this := IdentityAttributeNames{}
+	var ensureNotUsedInCorrelation bool = false
+	this.EnsureNotUsedInCorrelation = &ensureNotUsedInCorrelation
 	return &this
 }
 
@@ -40,6 +44,8 @@ func NewIdentityAttributeNames() *IdentityAttributeNames {
 // but it doesn't guarantee that properties required by API are set
 func NewIdentityAttributeNamesWithDefaults() *IdentityAttributeNames {
 	this := IdentityAttributeNames{}
+	var ensureNotUsedInCorrelation bool = false
+	this.EnsureNotUsedInCorrelation = &ensureNotUsedInCorrelation
 	return &this
 }
 
@@ -75,6 +81,38 @@ func (o *IdentityAttributeNames) SetIds(v []string) {
 	o.Ids = v
 }
 
+// GetEnsureNotUsedInCorrelation returns the EnsureNotUsedInCorrelation field value if set, zero value otherwise.
+func (o *IdentityAttributeNames) GetEnsureNotUsedInCorrelation() bool {
+	if o == nil || IsNil(o.EnsureNotUsedInCorrelation) {
+		var ret bool
+		return ret
+	}
+	return *o.EnsureNotUsedInCorrelation
+}
+
+// GetEnsureNotUsedInCorrelationOk returns a tuple with the EnsureNotUsedInCorrelation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IdentityAttributeNames) GetEnsureNotUsedInCorrelationOk() (*bool, bool) {
+	if o == nil || IsNil(o.EnsureNotUsedInCorrelation) {
+		return nil, false
+	}
+	return o.EnsureNotUsedInCorrelation, true
+}
+
+// HasEnsureNotUsedInCorrelation returns a boolean if a field has been set.
+func (o *IdentityAttributeNames) HasEnsureNotUsedInCorrelation() bool {
+	if o != nil && !IsNil(o.EnsureNotUsedInCorrelation) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnsureNotUsedInCorrelation gets a reference to the given bool and assigns it to the EnsureNotUsedInCorrelation field.
+func (o *IdentityAttributeNames) SetEnsureNotUsedInCorrelation(v bool) {
+	o.EnsureNotUsedInCorrelation = &v
+}
+
 func (o IdentityAttributeNames) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -87,6 +125,9 @@ func (o IdentityAttributeNames) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Ids) {
 		toSerialize["ids"] = o.Ids
+	}
+	if !IsNil(o.EnsureNotUsedInCorrelation) {
+		toSerialize["ensureNotUsedInCorrelation"] = o.EnsureNotUsedInCorrelation
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -111,6 +152,7 @@ func (o *IdentityAttributeNames) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "ids")
+		delete(additionalProperties, "ensureNotUsedInCorrelation")
 		o.AdditionalProperties = additionalProperties
 	}
 

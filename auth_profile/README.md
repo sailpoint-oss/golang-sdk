@@ -88,6 +88,7 @@ Class | Method | HTTP request | Description
 
  - [ArrayInner](docs/ArrayInner.md)
  - [AuthProfile](docs/AuthProfile.md)
+ - [AuthProfileAuthConfigsInner](docs/AuthProfileAuthConfigsInner.md)
  - [AuthProfileSummary](docs/AuthProfileSummary.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)

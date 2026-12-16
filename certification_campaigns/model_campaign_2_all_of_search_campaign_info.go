@@ -24,6 +24,9 @@ type Campaign2AllOfSearchCampaignInfo struct {
 	Type string `json:"type"`
 	// Describes this search campaign. Intended for storing the query used, and possibly the number of identities selected/available.
 	Description *string `json:"description,omitempty"`
+	// The ID of the reviewer identity. Deprecated: use `reviewer` instead. Returned for campaigns and templates that were created with this legacy field, otherwise null.
+	// Deprecated
+	ReviewerId NullableString `json:"reviewerId,omitempty"`
 	Reviewer NullableCampaign2AllOfSearchCampaignInfoReviewer `json:"reviewer,omitempty"`
 	// The scope for the campaign. The campaign will cover identities returned by the query and identities that have access items returned by the query. One of `query` or `identityIds` must be set.
 	Query NullableString `json:"query,omitempty"`
@@ -108,6 +111,51 @@ func (o *Campaign2AllOfSearchCampaignInfo) HasDescription() bool {
 // SetDescription gets a reference to the given string and assigns it to the Description field.
 func (o *Campaign2AllOfSearchCampaignInfo) SetDescription(v string) {
 	o.Description = &v
+}
+
+// GetReviewerId returns the ReviewerId field value if set, zero value otherwise (both if not set or set to explicit null).
+// Deprecated
+func (o *Campaign2AllOfSearchCampaignInfo) GetReviewerId() string {
+	if o == nil || IsNil(o.ReviewerId.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.ReviewerId.Get()
+}
+
+// GetReviewerIdOk returns a tuple with the ReviewerId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+// Deprecated
+func (o *Campaign2AllOfSearchCampaignInfo) GetReviewerIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReviewerId.Get(), o.ReviewerId.IsSet()
+}
+
+// HasReviewerId returns a boolean if a field has been set.
+func (o *Campaign2AllOfSearchCampaignInfo) HasReviewerId() bool {
+	if o != nil && o.ReviewerId.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReviewerId gets a reference to the given NullableString and assigns it to the ReviewerId field.
+// Deprecated
+func (o *Campaign2AllOfSearchCampaignInfo) SetReviewerId(v string) {
+	o.ReviewerId.Set(&v)
+}
+// SetReviewerIdNil sets the value for ReviewerId to be an explicit nil
+func (o *Campaign2AllOfSearchCampaignInfo) SetReviewerIdNil() {
+	o.ReviewerId.Set(nil)
+}
+
+// UnsetReviewerId ensures that no value is present for ReviewerId, not even an explicit nil
+func (o *Campaign2AllOfSearchCampaignInfo) UnsetReviewerId() {
+	o.ReviewerId.Unset()
 }
 
 // GetReviewer returns the Reviewer field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -273,6 +321,9 @@ func (o Campaign2AllOfSearchCampaignInfo) ToMap() (map[string]interface{}, error
 	if !IsNil(o.Description) {
 		toSerialize["description"] = o.Description
 	}
+	if o.ReviewerId.IsSet() {
+		toSerialize["reviewerId"] = o.ReviewerId.Get()
+	}
 	if o.Reviewer.IsSet() {
 		toSerialize["reviewer"] = o.Reviewer.Get()
 	}
@@ -330,6 +381,7 @@ func (o *Campaign2AllOfSearchCampaignInfo) UnmarshalJSON(data []byte) (err error
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "type")
 		delete(additionalProperties, "description")
+		delete(additionalProperties, "reviewerId")
 		delete(additionalProperties, "reviewer")
 		delete(additionalProperties, "query")
 		delete(additionalProperties, "identityIds")

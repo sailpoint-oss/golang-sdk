@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | The type of the Schedule. | 
 **CronExpression** | **string** | The cron expression of the schedule. | 
+**Config** | Pointer to **NullableSchedule3Config** |  | [optional] 
 
 ## Methods
 
@@ -77,4 +78,39 @@ and a boolean to check if the value has been set.
 SetCronExpression sets CronExpression field to given value.
 
 
+### GetConfig
+
+`func (o *Schedule3) GetConfig() Schedule3Config`
+
+GetConfig returns the Config field if non-nil, zero value otherwise.
+
+### GetConfigOk
+
+`func (o *Schedule3) GetConfigOk() (*Schedule3Config, bool)`
+
+GetConfigOk returns a tuple with the Config field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConfig
+
+`func (o *Schedule3) SetConfig(v Schedule3Config)`
+
+SetConfig sets Config field to given value.
+
+### HasConfig
+
+`func (o *Schedule3) HasConfig() bool`
+
+HasConfig returns a boolean if a field has been set.
+
+### SetConfigNil
+
+`func (o *Schedule3) SetConfigNil(b bool)`
+
+ SetConfigNil sets the value for Config to be an explicit nil
+
+### UnsetConfig
+`func (o *Schedule3) UnsetConfig()`
+
+UnsetConfig ensures that no value is present for Config, not even an explicit nil
 

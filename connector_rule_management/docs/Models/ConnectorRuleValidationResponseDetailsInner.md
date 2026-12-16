@@ -17,13 +17,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Line** | **int32** | The line number where the issue occurred | 
 **Column** | **int32** | the column number where the issue occurred | 
-**Messsage** | Pointer to **string** | a description of the issue in the code | [optional] 
+**Message** | **string** | a description of the issue in the code | 
 
 ## Methods
 
 ### NewConnectorRuleValidationResponseDetailsInner
 
-`func NewConnectorRuleValidationResponseDetailsInner(line int32, column int32, ) *ConnectorRuleValidationResponseDetailsInner`
+`func NewConnectorRuleValidationResponseDetailsInner(line int32, column int32, message string, ) *ConnectorRuleValidationResponseDetailsInner`
 
 NewConnectorRuleValidationResponseDetailsInner instantiates a new ConnectorRuleValidationResponseDetailsInner object
 This constructor will assign default values to properties that have it defined,
@@ -78,29 +78,24 @@ and a boolean to check if the value has been set.
 SetColumn sets Column field to given value.
 
 
-### GetMesssage
+### GetMessage
 
-`func (o *ConnectorRuleValidationResponseDetailsInner) GetMesssage() string`
+`func (o *ConnectorRuleValidationResponseDetailsInner) GetMessage() string`
 
-GetMesssage returns the Messsage field if non-nil, zero value otherwise.
+GetMessage returns the Message field if non-nil, zero value otherwise.
 
-### GetMesssageOk
+### GetMessageOk
 
-`func (o *ConnectorRuleValidationResponseDetailsInner) GetMesssageOk() (*string, bool)`
+`func (o *ConnectorRuleValidationResponseDetailsInner) GetMessageOk() (*string, bool)`
 
-GetMesssageOk returns a tuple with the Messsage field if it's non-nil, zero value otherwise
+GetMessageOk returns a tuple with the Message field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetMesssage
+### SetMessage
 
-`func (o *ConnectorRuleValidationResponseDetailsInner) SetMesssage(v string)`
+`func (o *ConnectorRuleValidationResponseDetailsInner) SetMessage(v string)`
 
-SetMesssage sets Messsage field to given value.
+SetMessage sets Message field to given value.
 
-### HasMesssage
-
-`func (o *ConnectorRuleValidationResponseDetailsInner) HasMesssage() bool`
-
-HasMesssage returns a boolean if a field has been set.
 
 

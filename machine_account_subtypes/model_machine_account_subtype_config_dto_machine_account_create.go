@@ -23,15 +23,17 @@ type MachineAccountSubtypeConfigDtoMachineAccountCreate struct {
 	AccountCreateEnabled *bool `json:"accountCreateEnabled,omitempty"`
 	// Specifies if approval is required for machine account creation requests for this subtype.
 	ApprovalRequired *bool `json:"approvalRequired,omitempty"`
-	// Id of the form linked to subtype.
-	FormId *string `json:"formId,omitempty"`
-	// Id of the system created entitlement entitlement upon enabling account creation for this subtype.
-	EntitlementId *string `json:"entitlementId,omitempty"`
+	// Id of the form linked to subtype. Null when no form is linked.
+	FormId NullableString `json:"formId,omitempty"`
+	// Id of the system created entitlement upon enabling account creation for this subtype. Null until account creation is enabled.
+	EntitlementId NullableString `json:"entitlementId,omitempty"`
 	// This is required before enabling the account creation to true. Default value will be null.
-	PasswordSetting *string `json:"passwordSetting,omitempty"`
-	// Name of the account attribute from the source's schema or new custom attribute to use when password settings is enabled.
-	PasswordAttribute *string `json:"passwordAttribute,omitempty"`
+	PasswordSetting NullableString `json:"passwordSetting,omitempty"`
+	// Name of the account attribute from the source's schema or new custom attribute to use when password settings is enabled. Null when no password attribute is set.
+	PasswordAttribute NullableString `json:"passwordAttribute,omitempty"`
 	ApprovalConfig *MachineSubtypeApprovalConfig `json:"approvalConfig,omitempty"`
+	// Not used by this API and always null. Read and change the machine account create provisioning policy of the subtype with the subtype provisioning policy API (`/source-subtypes/v2/{id}/provisioning-policy`).
+	Policy map[string]interface{} `json:"policy,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -126,132 +128,172 @@ func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetApprovalRequired
 	o.ApprovalRequired = &v
 }
 
-// GetFormId returns the FormId field value if set, zero value otherwise.
+// GetFormId returns the FormId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetFormId() string {
-	if o == nil || IsNil(o.FormId) {
+	if o == nil || IsNil(o.FormId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.FormId
+	return *o.FormId.Get()
 }
 
 // GetFormIdOk returns a tuple with the FormId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetFormIdOk() (*string, bool) {
-	if o == nil || IsNil(o.FormId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.FormId, true
+	return o.FormId.Get(), o.FormId.IsSet()
 }
 
 // HasFormId returns a boolean if a field has been set.
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) HasFormId() bool {
-	if o != nil && !IsNil(o.FormId) {
+	if o != nil && o.FormId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetFormId gets a reference to the given string and assigns it to the FormId field.
+// SetFormId gets a reference to the given NullableString and assigns it to the FormId field.
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetFormId(v string) {
-	o.FormId = &v
+	o.FormId.Set(&v)
+}
+// SetFormIdNil sets the value for FormId to be an explicit nil
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetFormIdNil() {
+	o.FormId.Set(nil)
 }
 
-// GetEntitlementId returns the EntitlementId field value if set, zero value otherwise.
+// UnsetFormId ensures that no value is present for FormId, not even an explicit nil
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) UnsetFormId() {
+	o.FormId.Unset()
+}
+
+// GetEntitlementId returns the EntitlementId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetEntitlementId() string {
-	if o == nil || IsNil(o.EntitlementId) {
+	if o == nil || IsNil(o.EntitlementId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.EntitlementId
+	return *o.EntitlementId.Get()
 }
 
 // GetEntitlementIdOk returns a tuple with the EntitlementId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetEntitlementIdOk() (*string, bool) {
-	if o == nil || IsNil(o.EntitlementId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.EntitlementId, true
+	return o.EntitlementId.Get(), o.EntitlementId.IsSet()
 }
 
 // HasEntitlementId returns a boolean if a field has been set.
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) HasEntitlementId() bool {
-	if o != nil && !IsNil(o.EntitlementId) {
+	if o != nil && o.EntitlementId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEntitlementId gets a reference to the given string and assigns it to the EntitlementId field.
+// SetEntitlementId gets a reference to the given NullableString and assigns it to the EntitlementId field.
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetEntitlementId(v string) {
-	o.EntitlementId = &v
+	o.EntitlementId.Set(&v)
+}
+// SetEntitlementIdNil sets the value for EntitlementId to be an explicit nil
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetEntitlementIdNil() {
+	o.EntitlementId.Set(nil)
 }
 
-// GetPasswordSetting returns the PasswordSetting field value if set, zero value otherwise.
+// UnsetEntitlementId ensures that no value is present for EntitlementId, not even an explicit nil
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) UnsetEntitlementId() {
+	o.EntitlementId.Unset()
+}
+
+// GetPasswordSetting returns the PasswordSetting field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetPasswordSetting() string {
-	if o == nil || IsNil(o.PasswordSetting) {
+	if o == nil || IsNil(o.PasswordSetting.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.PasswordSetting
+	return *o.PasswordSetting.Get()
 }
 
 // GetPasswordSettingOk returns a tuple with the PasswordSetting field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetPasswordSettingOk() (*string, bool) {
-	if o == nil || IsNil(o.PasswordSetting) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PasswordSetting, true
+	return o.PasswordSetting.Get(), o.PasswordSetting.IsSet()
 }
 
 // HasPasswordSetting returns a boolean if a field has been set.
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) HasPasswordSetting() bool {
-	if o != nil && !IsNil(o.PasswordSetting) {
+	if o != nil && o.PasswordSetting.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPasswordSetting gets a reference to the given string and assigns it to the PasswordSetting field.
+// SetPasswordSetting gets a reference to the given NullableString and assigns it to the PasswordSetting field.
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetPasswordSetting(v string) {
-	o.PasswordSetting = &v
+	o.PasswordSetting.Set(&v)
+}
+// SetPasswordSettingNil sets the value for PasswordSetting to be an explicit nil
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetPasswordSettingNil() {
+	o.PasswordSetting.Set(nil)
 }
 
-// GetPasswordAttribute returns the PasswordAttribute field value if set, zero value otherwise.
+// UnsetPasswordSetting ensures that no value is present for PasswordSetting, not even an explicit nil
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) UnsetPasswordSetting() {
+	o.PasswordSetting.Unset()
+}
+
+// GetPasswordAttribute returns the PasswordAttribute field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetPasswordAttribute() string {
-	if o == nil || IsNil(o.PasswordAttribute) {
+	if o == nil || IsNil(o.PasswordAttribute.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.PasswordAttribute
+	return *o.PasswordAttribute.Get()
 }
 
 // GetPasswordAttributeOk returns a tuple with the PasswordAttribute field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetPasswordAttributeOk() (*string, bool) {
-	if o == nil || IsNil(o.PasswordAttribute) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PasswordAttribute, true
+	return o.PasswordAttribute.Get(), o.PasswordAttribute.IsSet()
 }
 
 // HasPasswordAttribute returns a boolean if a field has been set.
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) HasPasswordAttribute() bool {
-	if o != nil && !IsNil(o.PasswordAttribute) {
+	if o != nil && o.PasswordAttribute.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPasswordAttribute gets a reference to the given string and assigns it to the PasswordAttribute field.
+// SetPasswordAttribute gets a reference to the given NullableString and assigns it to the PasswordAttribute field.
 func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetPasswordAttribute(v string) {
-	o.PasswordAttribute = &v
+	o.PasswordAttribute.Set(&v)
+}
+// SetPasswordAttributeNil sets the value for PasswordAttribute to be an explicit nil
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetPasswordAttributeNil() {
+	o.PasswordAttribute.Set(nil)
+}
+
+// UnsetPasswordAttribute ensures that no value is present for PasswordAttribute, not even an explicit nil
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) UnsetPasswordAttribute() {
+	o.PasswordAttribute.Unset()
 }
 
 // GetApprovalConfig returns the ApprovalConfig field value if set, zero value otherwise.
@@ -286,6 +328,39 @@ func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetApprovalConfig(v
 	o.ApprovalConfig = &v
 }
 
+// GetPolicy returns the Policy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetPolicy() map[string]interface{} {
+	if o == nil {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Policy
+}
+
+// GetPolicyOk returns a tuple with the Policy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) GetPolicyOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Policy) {
+		return map[string]interface{}{}, false
+	}
+	return o.Policy, true
+}
+
+// HasPolicy returns a boolean if a field has been set.
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) HasPolicy() bool {
+	if o != nil && !IsNil(o.Policy) {
+		return true
+	}
+
+	return false
+}
+
+// SetPolicy gets a reference to the given map[string]interface{} and assigns it to the Policy field.
+func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) SetPolicy(v map[string]interface{}) {
+	o.Policy = v
+}
+
 func (o MachineAccountSubtypeConfigDtoMachineAccountCreate) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -302,20 +377,23 @@ func (o MachineAccountSubtypeConfigDtoMachineAccountCreate) ToMap() (map[string]
 	if !IsNil(o.ApprovalRequired) {
 		toSerialize["approvalRequired"] = o.ApprovalRequired
 	}
-	if !IsNil(o.FormId) {
-		toSerialize["formId"] = o.FormId
+	if o.FormId.IsSet() {
+		toSerialize["formId"] = o.FormId.Get()
 	}
-	if !IsNil(o.EntitlementId) {
-		toSerialize["entitlementId"] = o.EntitlementId
+	if o.EntitlementId.IsSet() {
+		toSerialize["entitlementId"] = o.EntitlementId.Get()
 	}
-	if !IsNil(o.PasswordSetting) {
-		toSerialize["passwordSetting"] = o.PasswordSetting
+	if o.PasswordSetting.IsSet() {
+		toSerialize["passwordSetting"] = o.PasswordSetting.Get()
 	}
-	if !IsNil(o.PasswordAttribute) {
-		toSerialize["passwordAttribute"] = o.PasswordAttribute
+	if o.PasswordAttribute.IsSet() {
+		toSerialize["passwordAttribute"] = o.PasswordAttribute.Get()
 	}
 	if !IsNil(o.ApprovalConfig) {
 		toSerialize["approvalConfig"] = o.ApprovalConfig
+	}
+	if o.Policy != nil {
+		toSerialize["policy"] = o.Policy
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -346,6 +424,7 @@ func (o *MachineAccountSubtypeConfigDtoMachineAccountCreate) UnmarshalJSON(data 
 		delete(additionalProperties, "passwordSetting")
 		delete(additionalProperties, "passwordAttribute")
 		delete(additionalProperties, "approvalConfig")
+		delete(additionalProperties, "policy")
 		o.AdditionalProperties = additionalProperties
 	}
 

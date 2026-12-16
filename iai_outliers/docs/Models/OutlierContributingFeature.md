@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | Contributing feature id | [optional] 
 **Name** | Pointer to **string** | The name of the feature | [optional] 
-**ValueType** | Pointer to [**OutlierValueType**](outlier-value-type) |  | [optional] 
+**ValueType** | Pointer to **OutlierValueType** |  | [optional] 
 **Value** | Pointer to **float32** | The feature value | [optional] 
 **Importance** | Pointer to **float32** | The importance of the feature. This can also be a negative value | [optional] 
 **DisplayName** | Pointer to **string** | The (translated if header is passed) displayName for the feature | [optional] 

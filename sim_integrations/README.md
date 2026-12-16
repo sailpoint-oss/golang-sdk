@@ -98,7 +98,6 @@ Class | Method | HTTP request | Description
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
  - [GetSIMIntegrationV1401Response](docs/GetSIMIntegrationV1401Response.md)
  - [GetSIMIntegrationV1429Response](docs/GetSIMIntegrationV1429Response.md)
- - [JsonPatch](docs/JsonPatch.md)
  - [JsonPatchOperation](docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](docs/JsonPatchOperationValue.md)
  - [LocaleOrigin](docs/LocaleOrigin.md)

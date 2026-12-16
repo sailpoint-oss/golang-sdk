@@ -27,7 +27,7 @@ Name | Type | Description | Notes
 **AppCenterEnabled** | Pointer to **bool** | True if the app is visible in the request center | [optional] [default to true]
 **AccessProfiles** | Pointer to **[]string** | List of IDs of access profiles | [optional] 
 **AccountSource** | Pointer to [**NullableSourceAppAccountSource**](source-app-account-source) |  | [optional] 
-**Owner** | Pointer to [**NullableBaseReferenceDto**](base-reference-dto) | The owner of source app | [optional] 
+**Owner** | Pointer to [**NullableBaseReferenceDto**](base-reference-dto) |  | [optional] 
 
 ## Methods
 

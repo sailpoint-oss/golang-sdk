@@ -38,15 +38,15 @@ type ManagedCluster struct {
 	Description *string `json:"description,omitempty"`
 	Redis *ManagedClusterRedis `json:"redis,omitempty"`
 	ClientType NullableManagedClientType `json:"clientType"`
-	// CCG version used by the ManagedCluster
-	CcgVersion string `json:"ccgVersion"`
+	// CCG version used by the ManagedCluster. Null for a new cluster that has no clients yet.
+	CcgVersion NullableString `json:"ccgVersion"`
 	// boolean flag indicating whether or not the cluster configuration is pinned
 	PinnedConfig *bool `json:"pinnedConfig,omitempty"`
 	LogConfiguration NullableClientLogConfiguration `json:"logConfiguration,omitempty"`
 	// Whether or not the cluster is operational or not
 	Operational *bool `json:"operational,omitempty"`
-	// Cluster status
-	Status *string `json:"status,omitempty"`
+	// Cluster status. Null for a new cluster that has no clients yet.
+	Status NullableString `json:"status,omitempty"`
 	// Public key certificate
 	PublicKeyCertificate NullableString `json:"publicKeyCertificate,omitempty"`
 	// Public key thumbprint
@@ -54,8 +54,8 @@ type ManagedCluster struct {
 	// Public key
 	PublicKey NullableString `json:"publicKey,omitempty"`
 	EncryptionConfiguration *ManagedClusterEncryptionConfig `json:"encryptionConfiguration,omitempty"`
-	// Key describing any immediate cluster alerts
-	AlertKey *string `json:"alertKey,omitempty"`
+	// Key describing any immediate cluster alerts. Null for a new cluster that has no clients yet.
+	AlertKey NullableString `json:"alertKey,omitempty"`
 	// List of clients in a cluster
 	ClientIds []string `json:"clientIds,omitempty"`
 	// Number of services bound to a cluster
@@ -86,7 +86,7 @@ type _ManagedCluster ManagedCluster
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedCluster(id string, clientType NullableManagedClientType, ccgVersion string) *ManagedCluster {
+func NewManagedCluster(id string, clientType NullableManagedClientType, ccgVersion NullableString) *ManagedCluster {
 	this := ManagedCluster{}
 	this.Id = id
 	var description string = "q"
@@ -461,27 +461,29 @@ func (o *ManagedCluster) SetClientType(v ManagedClientType) {
 }
 
 // GetCcgVersion returns the CcgVersion field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedCluster) GetCcgVersion() string {
-	if o == nil {
+	if o == nil || o.CcgVersion.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.CcgVersion
+	return *o.CcgVersion.Get()
 }
 
 // GetCcgVersionOk returns a tuple with the CcgVersion field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedCluster) GetCcgVersionOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CcgVersion, true
+	return o.CcgVersion.Get(), o.CcgVersion.IsSet()
 }
 
 // SetCcgVersion sets field value
 func (o *ManagedCluster) SetCcgVersion(v string) {
-	o.CcgVersion = v
+	o.CcgVersion.Set(&v)
 }
 
 // GetPinnedConfig returns the PinnedConfig field value if set, zero value otherwise.
@@ -590,36 +592,46 @@ func (o *ManagedCluster) SetOperational(v bool) {
 	o.Operational = &v
 }
 
-// GetStatus returns the Status field value if set, zero value otherwise.
+// GetStatus returns the Status field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManagedCluster) GetStatus() string {
-	if o == nil || IsNil(o.Status) {
+	if o == nil || IsNil(o.Status.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Status
+	return *o.Status.Get()
 }
 
 // GetStatusOk returns a tuple with the Status field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedCluster) GetStatusOk() (*string, bool) {
-	if o == nil || IsNil(o.Status) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Status, true
+	return o.Status.Get(), o.Status.IsSet()
 }
 
 // HasStatus returns a boolean if a field has been set.
 func (o *ManagedCluster) HasStatus() bool {
-	if o != nil && !IsNil(o.Status) {
+	if o != nil && o.Status.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetStatus gets a reference to the given string and assigns it to the Status field.
+// SetStatus gets a reference to the given NullableString and assigns it to the Status field.
 func (o *ManagedCluster) SetStatus(v string) {
-	o.Status = &v
+	o.Status.Set(&v)
+}
+// SetStatusNil sets the value for Status to be an explicit nil
+func (o *ManagedCluster) SetStatusNil() {
+	o.Status.Set(nil)
+}
+
+// UnsetStatus ensures that no value is present for Status, not even an explicit nil
+func (o *ManagedCluster) UnsetStatus() {
+	o.Status.Unset()
 }
 
 // GetPublicKeyCertificate returns the PublicKeyCertificate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -780,36 +792,46 @@ func (o *ManagedCluster) SetEncryptionConfiguration(v ManagedClusterEncryptionCo
 	o.EncryptionConfiguration = &v
 }
 
-// GetAlertKey returns the AlertKey field value if set, zero value otherwise.
+// GetAlertKey returns the AlertKey field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManagedCluster) GetAlertKey() string {
-	if o == nil || IsNil(o.AlertKey) {
+	if o == nil || IsNil(o.AlertKey.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.AlertKey
+	return *o.AlertKey.Get()
 }
 
 // GetAlertKeyOk returns a tuple with the AlertKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedCluster) GetAlertKeyOk() (*string, bool) {
-	if o == nil || IsNil(o.AlertKey) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AlertKey, true
+	return o.AlertKey.Get(), o.AlertKey.IsSet()
 }
 
 // HasAlertKey returns a boolean if a field has been set.
 func (o *ManagedCluster) HasAlertKey() bool {
-	if o != nil && !IsNil(o.AlertKey) {
+	if o != nil && o.AlertKey.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAlertKey gets a reference to the given string and assigns it to the AlertKey field.
+// SetAlertKey gets a reference to the given NullableString and assigns it to the AlertKey field.
 func (o *ManagedCluster) SetAlertKey(v string) {
-	o.AlertKey = &v
+	o.AlertKey.Set(&v)
+}
+// SetAlertKeyNil sets the value for AlertKey to be an explicit nil
+func (o *ManagedCluster) SetAlertKeyNil() {
+	o.AlertKey.Set(nil)
+}
+
+// UnsetAlertKey ensures that no value is present for AlertKey, not even an explicit nil
+func (o *ManagedCluster) UnsetAlertKey() {
+	o.AlertKey.Unset()
 }
 
 // GetClientIds returns the ClientIds field value if set, zero value otherwise.
@@ -1273,7 +1295,7 @@ func (o ManagedCluster) ToMap() (map[string]interface{}, error) {
 		toSerialize["redis"] = o.Redis
 	}
 	toSerialize["clientType"] = o.ClientType.Get()
-	toSerialize["ccgVersion"] = o.CcgVersion
+	toSerialize["ccgVersion"] = o.CcgVersion.Get()
 	if !IsNil(o.PinnedConfig) {
 		toSerialize["pinnedConfig"] = o.PinnedConfig
 	}
@@ -1283,8 +1305,8 @@ func (o ManagedCluster) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Operational) {
 		toSerialize["operational"] = o.Operational
 	}
-	if !IsNil(o.Status) {
-		toSerialize["status"] = o.Status
+	if o.Status.IsSet() {
+		toSerialize["status"] = o.Status.Get()
 	}
 	if o.PublicKeyCertificate.IsSet() {
 		toSerialize["publicKeyCertificate"] = o.PublicKeyCertificate.Get()
@@ -1298,8 +1320,8 @@ func (o ManagedCluster) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EncryptionConfiguration) {
 		toSerialize["encryptionConfiguration"] = o.EncryptionConfiguration
 	}
-	if !IsNil(o.AlertKey) {
-		toSerialize["alertKey"] = o.AlertKey
+	if o.AlertKey.IsSet() {
+		toSerialize["alertKey"] = o.AlertKey.Get()
 	}
 	if !IsNil(o.ClientIds) {
 		toSerialize["clientIds"] = o.ClientIds

@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | OAuth client ID for the trigger. This is a UUID generated upon creation. | [optional] 
 **Secret** | Pointer to **string** | OAuthClient secret. | [optional] 
+**IntegrationId** | Pointer to **NullableString** | Vendor integration ID of the OAuth client, or null for a personal client. | [optional] 
 **Url** | Pointer to **string** | URL for the external trigger to invoke | [optional] 
 
 ## Methods
@@ -88,6 +89,41 @@ SetSecret sets Secret field to given value.
 
 HasSecret returns a boolean if a field has been set.
 
+### GetIntegrationId
+
+`func (o *WorkflowOAuthClient) GetIntegrationId() string`
+
+GetIntegrationId returns the IntegrationId field if non-nil, zero value otherwise.
+
+### GetIntegrationIdOk
+
+`func (o *WorkflowOAuthClient) GetIntegrationIdOk() (*string, bool)`
+
+GetIntegrationIdOk returns a tuple with the IntegrationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIntegrationId
+
+`func (o *WorkflowOAuthClient) SetIntegrationId(v string)`
+
+SetIntegrationId sets IntegrationId field to given value.
+
+### HasIntegrationId
+
+`func (o *WorkflowOAuthClient) HasIntegrationId() bool`
+
+HasIntegrationId returns a boolean if a field has been set.
+
+### SetIntegrationIdNil
+
+`func (o *WorkflowOAuthClient) SetIntegrationIdNil(b bool)`
+
+ SetIntegrationIdNil sets the value for IntegrationId to be an explicit nil
+
+### UnsetIntegrationId
+`func (o *WorkflowOAuthClient) UnsetIntegrationId()`
+
+UnsetIntegrationId ensures that no value is present for IntegrationId, not even an explicit nil
 ### GetUrl
 
 `func (o *WorkflowOAuthClient) GetUrl() string`

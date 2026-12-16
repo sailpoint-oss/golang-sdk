@@ -102,7 +102,7 @@ Other parameters are passed through a pointer to a apiPatchTenantContextV1Reques
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **jsonPatchOperation** | [**JsonPatchOperation**](../models/json-patch-operation) |  | 
+ **jsonPatchOperation** | [**[]JsonPatchOperation**](../models/json-patch-operation) |  | 
 
 ### Return type
 
@@ -128,13 +128,9 @@ import (
 )
 
 func main() {
-    jsonpatchoperationJson := []byte(`{
-          "op" : "replace",
-          "path" : "/description",
-          "value" : "New description"
-        }`) // JsonPatchOperation | 
+    jsonpatchoperationJson := []byte(`[{"op":"add","path":"/Key/IAS","value":"Integrated Automation System"},{"op":"replace","path":"/Key/IAS","value":"International Accounting Standards"},{"op":"remove","path":"/Key/NDR"}]`) // []JsonPatchOperation | 
 
-    var jsonPatchOperation tenant_context.JsonPatchOperation
+    var jsonPatchOperation []tenant_context.JsonPatchOperation
     if err := json.Unmarshal(jsonpatchoperationJson, &jsonPatchOperation); err != nil {
       fmt.Println("Error:", err)
       return

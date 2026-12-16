@@ -1124,6 +1124,7 @@ components:
               - be9e116d-08e1-49fc-ab7f-fa585e96c9e4
               includedNames:
               - Test 2
+          nullable: true
           type: object
       title: Export Options
       type: object
@@ -1724,12 +1725,18 @@ components:
         editable: true
       properties:
         takeFromTargetRules:
+          description: Rules that take the value of a path from the target object
+            instead of the source object. Null when the object type has no such rules.
           items:
             $ref: '#/components/schemas/SpConfigRule'
+          nullable: true
           type: array
         defaultRules:
+          description: Rules that set a default value for a path in the object. Null
+            when the object type has no default rules.
           items:
             $ref: '#/components/schemas/SpConfigRule'
+          nullable: true
           type: array
         editable:
           default: false
@@ -1743,6 +1750,7 @@ components:
       example:
         exportable: true
         signatureRequired: false
+        internalImportAllowed: false
         legacyObject: false
         rules:
           defaultRules:
@@ -1793,6 +1801,12 @@ components:
             cannot be modified before import.
           example: false
           type: boolean
+        internalImportAllowed:
+          default: false
+          description: Indicates whether internal import is allowed for this object
+            type.
+          example: false
+          type: boolean
         alwaysResolveById:
           default: false
           description: Indicates whether this object type must be always be resolved
@@ -1821,11 +1835,16 @@ components:
       type: object
     exportSpConfigV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     exportSpConfigV1_429_response:
       example:

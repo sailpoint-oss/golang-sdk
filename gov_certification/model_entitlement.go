@@ -20,21 +20,21 @@ var _ MappedNullable = &Entitlement{}
 // Entitlement struct for Entitlement
 type Entitlement struct {
 	// The id for the entitlement
-	Id *string `json:"id,omitempty"`
+	Id NullableString `json:"id,omitempty"`
 	// The name of the entitlement
 	Name *string `json:"name,omitempty"`
 	// Information about the entitlement
-	Description *string `json:"description,omitempty"`
+	Description NullableString `json:"description,omitempty"`
 	// Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the entitlement is a privileged entitlement. Retained for backward compatibility.
 	// Deprecated
 	Privileged *bool `json:"privileged,omitempty"`
-	Owner *IdentityReference `json:"owner,omitempty"`
+	Owner NullableIdentityReference `json:"owner,omitempty"`
 	// The name of the attribute on the source
 	AttributeName *string `json:"attributeName,omitempty"`
 	// The value of the attribute on the source
 	AttributeValue *string `json:"attributeValue,omitempty"`
 	// The schema object type on the source used to represent the entitlement and its attributes
-	SourceSchemaObjectType *string `json:"sourceSchemaObjectType,omitempty"`
+	SourceSchemaObjectType NullableString `json:"sourceSchemaObjectType,omitempty"`
 	// The name of the source for which this entitlement belongs
 	SourceName *string `json:"sourceName,omitempty"`
 	// The type of the source for which the entitlement belongs
@@ -50,10 +50,10 @@ type Entitlement struct {
 	// True if the entitlement is cloud governed
 	CloudGoverned *bool `json:"cloudGoverned,omitempty"`
 	Account *AccountReference `json:"account,omitempty"`
-	DataAccess *DataAccess `json:"dataAccess,omitempty"`
+	DataAccess NullableDataAccess `json:"dataAccess,omitempty"`
 	// Will be true if the dataAccess property is populated.
 	ContainsDataAccess *bool `json:"containsDataAccess,omitempty"`
-	ActivityInsights *ActivityInsights `json:"activityInsights,omitempty"`
+	ActivityInsights NullableActivityInsights `json:"activityInsights,omitempty"`
 	// Whether the entitlement assignment is just-in-time or standing
 	ProvisioningType *string `json:"provisioningType,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -102,36 +102,46 @@ func NewEntitlementWithDefaults() *Entitlement {
 	return &this
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Entitlement) GetId() string {
-	if o == nil || IsNil(o.Id) {
+	if o == nil || IsNil(o.Id.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Id
+	return *o.Id.Get()
 }
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Entitlement) GetIdOk() (*string, bool) {
-	if o == nil || IsNil(o.Id) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return o.Id.Get(), o.Id.IsSet()
 }
 
 // HasId returns a boolean if a field has been set.
 func (o *Entitlement) HasId() bool {
-	if o != nil && !IsNil(o.Id) {
+	if o != nil && o.Id.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId gets a reference to the given NullableString and assigns it to the Id field.
 func (o *Entitlement) SetId(v string) {
-	o.Id = &v
+	o.Id.Set(&v)
+}
+// SetIdNil sets the value for Id to be an explicit nil
+func (o *Entitlement) SetIdNil() {
+	o.Id.Set(nil)
+}
+
+// UnsetId ensures that no value is present for Id, not even an explicit nil
+func (o *Entitlement) UnsetId() {
+	o.Id.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -166,36 +176,46 @@ func (o *Entitlement) SetName(v string) {
 	o.Name = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Entitlement) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Entitlement) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *Entitlement) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *Entitlement) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *Entitlement) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *Entitlement) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetPrivileged returns the Privileged field value if set, zero value otherwise.
@@ -233,36 +253,46 @@ func (o *Entitlement) SetPrivileged(v bool) {
 	o.Privileged = &v
 }
 
-// GetOwner returns the Owner field value if set, zero value otherwise.
+// GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Entitlement) GetOwner() IdentityReference {
-	if o == nil || IsNil(o.Owner) {
+	if o == nil || IsNil(o.Owner.Get()) {
 		var ret IdentityReference
 		return ret
 	}
-	return *o.Owner
+	return *o.Owner.Get()
 }
 
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Entitlement) GetOwnerOk() (*IdentityReference, bool) {
-	if o == nil || IsNil(o.Owner) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Owner, true
+	return o.Owner.Get(), o.Owner.IsSet()
 }
 
 // HasOwner returns a boolean if a field has been set.
 func (o *Entitlement) HasOwner() bool {
-	if o != nil && !IsNil(o.Owner) {
+	if o != nil && o.Owner.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOwner gets a reference to the given IdentityReference and assigns it to the Owner field.
+// SetOwner gets a reference to the given NullableIdentityReference and assigns it to the Owner field.
 func (o *Entitlement) SetOwner(v IdentityReference) {
-	o.Owner = &v
+	o.Owner.Set(&v)
+}
+// SetOwnerNil sets the value for Owner to be an explicit nil
+func (o *Entitlement) SetOwnerNil() {
+	o.Owner.Set(nil)
+}
+
+// UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+func (o *Entitlement) UnsetOwner() {
+	o.Owner.Unset()
 }
 
 // GetAttributeName returns the AttributeName field value if set, zero value otherwise.
@@ -329,36 +359,46 @@ func (o *Entitlement) SetAttributeValue(v string) {
 	o.AttributeValue = &v
 }
 
-// GetSourceSchemaObjectType returns the SourceSchemaObjectType field value if set, zero value otherwise.
+// GetSourceSchemaObjectType returns the SourceSchemaObjectType field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Entitlement) GetSourceSchemaObjectType() string {
-	if o == nil || IsNil(o.SourceSchemaObjectType) {
+	if o == nil || IsNil(o.SourceSchemaObjectType.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.SourceSchemaObjectType
+	return *o.SourceSchemaObjectType.Get()
 }
 
 // GetSourceSchemaObjectTypeOk returns a tuple with the SourceSchemaObjectType field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Entitlement) GetSourceSchemaObjectTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.SourceSchemaObjectType) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SourceSchemaObjectType, true
+	return o.SourceSchemaObjectType.Get(), o.SourceSchemaObjectType.IsSet()
 }
 
 // HasSourceSchemaObjectType returns a boolean if a field has been set.
 func (o *Entitlement) HasSourceSchemaObjectType() bool {
-	if o != nil && !IsNil(o.SourceSchemaObjectType) {
+	if o != nil && o.SourceSchemaObjectType.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSourceSchemaObjectType gets a reference to the given string and assigns it to the SourceSchemaObjectType field.
+// SetSourceSchemaObjectType gets a reference to the given NullableString and assigns it to the SourceSchemaObjectType field.
 func (o *Entitlement) SetSourceSchemaObjectType(v string) {
-	o.SourceSchemaObjectType = &v
+	o.SourceSchemaObjectType.Set(&v)
+}
+// SetSourceSchemaObjectTypeNil sets the value for SourceSchemaObjectType to be an explicit nil
+func (o *Entitlement) SetSourceSchemaObjectTypeNil() {
+	o.SourceSchemaObjectType.Set(nil)
+}
+
+// UnsetSourceSchemaObjectType ensures that no value is present for SourceSchemaObjectType, not even an explicit nil
+func (o *Entitlement) UnsetSourceSchemaObjectType() {
+	o.SourceSchemaObjectType.Unset()
 }
 
 // GetSourceName returns the SourceName field value if set, zero value otherwise.
@@ -617,36 +657,46 @@ func (o *Entitlement) SetAccount(v AccountReference) {
 	o.Account = &v
 }
 
-// GetDataAccess returns the DataAccess field value if set, zero value otherwise.
+// GetDataAccess returns the DataAccess field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Entitlement) GetDataAccess() DataAccess {
-	if o == nil || IsNil(o.DataAccess) {
+	if o == nil || IsNil(o.DataAccess.Get()) {
 		var ret DataAccess
 		return ret
 	}
-	return *o.DataAccess
+	return *o.DataAccess.Get()
 }
 
 // GetDataAccessOk returns a tuple with the DataAccess field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Entitlement) GetDataAccessOk() (*DataAccess, bool) {
-	if o == nil || IsNil(o.DataAccess) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DataAccess, true
+	return o.DataAccess.Get(), o.DataAccess.IsSet()
 }
 
 // HasDataAccess returns a boolean if a field has been set.
 func (o *Entitlement) HasDataAccess() bool {
-	if o != nil && !IsNil(o.DataAccess) {
+	if o != nil && o.DataAccess.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDataAccess gets a reference to the given DataAccess and assigns it to the DataAccess field.
+// SetDataAccess gets a reference to the given NullableDataAccess and assigns it to the DataAccess field.
 func (o *Entitlement) SetDataAccess(v DataAccess) {
-	o.DataAccess = &v
+	o.DataAccess.Set(&v)
+}
+// SetDataAccessNil sets the value for DataAccess to be an explicit nil
+func (o *Entitlement) SetDataAccessNil() {
+	o.DataAccess.Set(nil)
+}
+
+// UnsetDataAccess ensures that no value is present for DataAccess, not even an explicit nil
+func (o *Entitlement) UnsetDataAccess() {
+	o.DataAccess.Unset()
 }
 
 // GetContainsDataAccess returns the ContainsDataAccess field value if set, zero value otherwise.
@@ -681,36 +731,46 @@ func (o *Entitlement) SetContainsDataAccess(v bool) {
 	o.ContainsDataAccess = &v
 }
 
-// GetActivityInsights returns the ActivityInsights field value if set, zero value otherwise.
+// GetActivityInsights returns the ActivityInsights field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Entitlement) GetActivityInsights() ActivityInsights {
-	if o == nil || IsNil(o.ActivityInsights) {
+	if o == nil || IsNil(o.ActivityInsights.Get()) {
 		var ret ActivityInsights
 		return ret
 	}
-	return *o.ActivityInsights
+	return *o.ActivityInsights.Get()
 }
 
 // GetActivityInsightsOk returns a tuple with the ActivityInsights field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Entitlement) GetActivityInsightsOk() (*ActivityInsights, bool) {
-	if o == nil || IsNil(o.ActivityInsights) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ActivityInsights, true
+	return o.ActivityInsights.Get(), o.ActivityInsights.IsSet()
 }
 
 // HasActivityInsights returns a boolean if a field has been set.
 func (o *Entitlement) HasActivityInsights() bool {
-	if o != nil && !IsNil(o.ActivityInsights) {
+	if o != nil && o.ActivityInsights.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetActivityInsights gets a reference to the given ActivityInsights and assigns it to the ActivityInsights field.
+// SetActivityInsights gets a reference to the given NullableActivityInsights and assigns it to the ActivityInsights field.
 func (o *Entitlement) SetActivityInsights(v ActivityInsights) {
-	o.ActivityInsights = &v
+	o.ActivityInsights.Set(&v)
+}
+// SetActivityInsightsNil sets the value for ActivityInsights to be an explicit nil
+func (o *Entitlement) SetActivityInsightsNil() {
+	o.ActivityInsights.Set(nil)
+}
+
+// UnsetActivityInsights ensures that no value is present for ActivityInsights, not even an explicit nil
+func (o *Entitlement) UnsetActivityInsights() {
+	o.ActivityInsights.Unset()
 }
 
 // GetProvisioningType returns the ProvisioningType field value if set, zero value otherwise.
@@ -755,20 +815,20 @@ func (o Entitlement) MarshalJSON() ([]byte, error) {
 
 func (o Entitlement) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Id) {
-		toSerialize["id"] = o.Id
+	if o.Id.IsSet() {
+		toSerialize["id"] = o.Id.Get()
 	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
 	if !IsNil(o.Privileged) {
 		toSerialize["privileged"] = o.Privileged
 	}
-	if !IsNil(o.Owner) {
-		toSerialize["owner"] = o.Owner
+	if o.Owner.IsSet() {
+		toSerialize["owner"] = o.Owner.Get()
 	}
 	if !IsNil(o.AttributeName) {
 		toSerialize["attributeName"] = o.AttributeName
@@ -776,8 +836,8 @@ func (o Entitlement) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.AttributeValue) {
 		toSerialize["attributeValue"] = o.AttributeValue
 	}
-	if !IsNil(o.SourceSchemaObjectType) {
-		toSerialize["sourceSchemaObjectType"] = o.SourceSchemaObjectType
+	if o.SourceSchemaObjectType.IsSet() {
+		toSerialize["sourceSchemaObjectType"] = o.SourceSchemaObjectType.Get()
 	}
 	if !IsNil(o.SourceName) {
 		toSerialize["sourceName"] = o.SourceName
@@ -803,14 +863,14 @@ func (o Entitlement) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Account) {
 		toSerialize["account"] = o.Account
 	}
-	if !IsNil(o.DataAccess) {
-		toSerialize["dataAccess"] = o.DataAccess
+	if o.DataAccess.IsSet() {
+		toSerialize["dataAccess"] = o.DataAccess.Get()
 	}
 	if !IsNil(o.ContainsDataAccess) {
 		toSerialize["containsDataAccess"] = o.ContainsDataAccess
 	}
-	if !IsNil(o.ActivityInsights) {
-		toSerialize["activityInsights"] = o.ActivityInsights
+	if o.ActivityInsights.IsSet() {
+		toSerialize["activityInsights"] = o.ActivityInsights.Get()
 	}
 	if !IsNil(o.ProvisioningType) {
 		toSerialize["provisioningType"] = o.ProvisioningType

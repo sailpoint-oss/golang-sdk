@@ -17,12 +17,12 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | The id for the Role | [optional] 
 **Name** | Pointer to **string** | The name of the Role | [optional] 
-**Description** | Pointer to **string** | Information about the Role | [optional] 
+**Description** | Pointer to **NullableString** | Information about the Role. It is null when the Role has no description. | [optional] 
 **Privileged** | Pointer to **bool** | Deprecated. Replaced by effectivePrivilege (HIGH, MEDIUM, LOW, NONE). Indicates if the role contains any access profiles that are privileged. Retained for backward compatibility. | [optional] [default to false]
 **Owner** | Pointer to [**IdentityReference**](identity-reference) |  | [optional] 
 **Revocable** | Pointer to **bool** | Indicates whether the Role can be revoked or requested | [optional] [default to false]
 **AssignmentId** | Pointer to **string** | the ID of the role assignment | [optional] 
-**EndDate** | Pointer to **SailPointTime** | The date when a user's access expires. | [optional] 
+**EndDate** | Pointer to **NullableTime** | The date when a user's access expires. It is null when the access has no end date. | [optional] 
 **Entitlements** | Pointer to [**[]EntitlementReference**](entitlement-reference) | A list of entitlement references associated to this Role. | [optional] 
 **AccessProfiles** | Pointer to [**[]AccessProfileReference**](access-profile-reference) | A list of access profile references associated to this Role. | [optional] 
 
@@ -120,6 +120,16 @@ SetDescription sets Description field to given value.
 
 HasDescription returns a boolean if a field has been set.
 
+### SetDescriptionNil
+
+`func (o *Role) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *Role) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetPrivileged
 
 `func (o *Role) GetPrivileged() bool`
@@ -245,6 +255,16 @@ SetEndDate sets EndDate field to given value.
 
 HasEndDate returns a boolean if a field has been set.
 
+### SetEndDateNil
+
+`func (o *Role) SetEndDateNil(b bool)`
+
+ SetEndDateNil sets the value for EndDate to be an explicit nil
+
+### UnsetEndDate
+`func (o *Role) UnsetEndDate()`
+
+UnsetEndDate ensures that no value is present for EndDate, not even an explicit nil
 ### GetEntitlements
 
 `func (o *Role) GetEntitlements() []EntitlementReference`

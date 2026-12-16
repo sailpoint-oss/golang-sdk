@@ -16,6 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'ListAccountsV1401Response', 'V1ListAc
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Error** | Pointer to **interface{}** | A message describing the error | [optional] 
+**ErrorDescription** | Pointer to **string** | A longer description of the error, returned by some services. | [optional] 
 
 ## Methods
 
@@ -71,4 +72,29 @@ HasError returns a boolean if a field has been set.
 `func (o *ListAccountsV1401Response) UnsetError()`
 
 UnsetError ensures that no value is present for Error, not even an explicit nil
+### GetErrorDescription
+
+`func (o *ListAccountsV1401Response) GetErrorDescription() string`
+
+GetErrorDescription returns the ErrorDescription field if non-nil, zero value otherwise.
+
+### GetErrorDescriptionOk
+
+`func (o *ListAccountsV1401Response) GetErrorDescriptionOk() (*string, bool)`
+
+GetErrorDescriptionOk returns a tuple with the ErrorDescription field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetErrorDescription
+
+`func (o *ListAccountsV1401Response) SetErrorDescription(v string)`
+
+SetErrorDescription sets ErrorDescription field to given value.
+
+### HasErrorDescription
+
+`func (o *ListAccountsV1401Response) HasErrorDescription() bool`
+
+HasErrorDescription returns a boolean if a field has been set.
+
 

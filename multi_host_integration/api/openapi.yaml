@@ -674,8 +674,16 @@ paths:
         required: true
       responses:
         "200":
-          description: OK. Returned if the request was successfully accepted into
-            the system.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultiHostIntegrations'
+          description: "OK. Returned if the request was successfully accepted into\
+            \ the system. When the Multi-Host Integration has no sources, or when\
+            \ the update of the integration fails, the body is the updated Multi-Host\
+            \ Integration (on failure with status `OPERATION_FAILED`). When the integration\
+            \ has sources, the sources are updated asynchronously and the body is\
+            \ empty."
         "400":
           content:
             application/json:
@@ -889,9 +897,9 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: getMultiHostIntegrationsV1
       responses:
-        "200":
-          description: OK. Returned if the request was successfully accepted into
-            the system.
+        "204":
+          description: No content - indicates the request was successful but there
+            is no content to be returned in the response.
         "400":
           content:
             application/json:
@@ -1827,6 +1835,9 @@ components:
         type: boolean
       style: form
   responses:
+    "204":
+      description: No content - indicates the request was successful but there is
+        no content to be returned in the response.
     "400":
       content:
         application/json:
@@ -1905,6 +1916,7 @@ components:
       example:
         accountAttributeName: manager
         identityAttributeName: manager
+      nullable: true
       properties:
         accountAttributeName:
           description: Name of the attribute to use for manager correlation. The value
@@ -1994,6 +2006,99 @@ components:
         example: AUTHENTICATE
         type: string
       type: array
+    AggregationFile:
+      description: A file that was uploaded to a source for a delimited file aggregation.
+      example:
+        bucket: bucket
+        expired: false
+        name: employees.csv
+        expiry: 2026-08-22T00:00Z
+        uploadTime: 2025-12-11T15:54:48.272551Z
+        key: acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv
+      properties:
+        name:
+          description: Name of the uploaded file.
+          example: employees.csv
+          nullable: true
+          type: string
+        key:
+          description: Storage key of the uploaded file.
+          example: acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv
+          nullable: true
+          type: string
+        uploadTime:
+          description: Date-time when the file was uploaded.
+          example: 2025-12-11T15:54:48.272551Z
+          format: date-time
+          nullable: true
+          type: string
+        expiry:
+          description: "Date-time when the stored file expires. This is null when\
+            \ the file does not expire. The value can have no seconds, for example\
+            \ `2026-08-22T00:00Z`."
+          example: 2026-08-22T00:00Z
+          nullable: true
+          type: string
+        expired:
+          default: false
+          description: True if the stored file has expired.
+          example: false
+          type: boolean
+        bucket:
+          description: Storage bucket of the file. This is null when the default bucket
+            is used.
+          nullable: true
+          type: string
+          example: null
+      title: Aggregation File
+      type: object
+    SourceMeta:
+      description: Information about how a Multi-Host Integration (source) response
+        was built.
+      example:
+        skippedFields:
+        - managementWorkgroup
+        additionalFields:
+        - schemas
+        - connectorAttributes
+        warnings:
+        - id: WORKGROUP_NOT_FOUND
+          type: GOVERNANCE_GROUP
+          message: The management workgroup was not found.
+          statusCode: 404
+        - id: WORKGROUP_NOT_FOUND
+          type: GOVERNANCE_GROUP
+          message: The management workgroup was not found.
+          statusCode: 404
+      properties:
+        warnings:
+          description: "Warnings that tell that optional data was not available, for\
+            \ example that the workgroup name could not be read."
+          items:
+            $ref: '#/components/schemas/SourceMeta_warnings_inner'
+          nullable: true
+          type: array
+        skippedFields:
+          description: Names of the fields that were skipped because of errors or
+            warnings.
+          example:
+          - managementWorkgroup
+          items:
+            type: string
+          nullable: true
+          type: array
+        additionalFields:
+          description: Names of the fields that are available with the full detail
+            level but are left out of this (slim) response.
+          example:
+          - schemas
+          - connectorAttributes
+          items:
+            type: string
+          nullable: true
+          type: array
+      title: Source Meta
+      type: object
     MultiHostIntegrations:
       example:
         cluster:
@@ -2038,6 +2143,14 @@ components:
           name: My Management Workgroup
           id: 2c91808568c529c60168cca6f90c2222
           type: GOVERNANCE_GROUP
+        entitlementFiles:
+          key:
+            bucket: bucket
+            expired: false
+            name: employees.csv
+            expiry: 2026-08-22T00:00Z
+            uploadTime: 2025-12-11T15:54:48.272551Z
+            key: acme/flatFiles/2c91808475bde8030175e1f6c74d680d-account-feed.csv
         accountCorrelationRule:
           name: Example Rule
           id: 2c918085708c274401708c2a8a760001
@@ -2051,15 +2164,13 @@ components:
             authType: SQLAuthentication
           connectorFileUploadHistory:
             connectorFileNameUploadedDate: 2024-08-29T10:20:38.896479Z
-          maxAllowedSources: 30
+          maxAllowedSources: "250"
           lastSourceUploadCount: 50
-          showEntitlementSchema: true
-          showAccountSchema: true
+          showEntitlementSchema: "true"
+          showAccountSchema: "true"
           multihost_status: ready
         created: 2022-02-08T14:50:03.827Z
-        managerCorrelationMapping:
-          accountAttributeName: manager
-          identityAttributeName: manager
+        managerCorrelationMapping: ""
         credentialProviderEnabled: false
         accountCorrelationConfig:
           name: "Directory [source-62867] Account Correlation"
@@ -2067,6 +2178,21 @@ components:
           type: ACCOUNT_CORRELATION_CONFIG
         connector: multihost-microsoft-sql-server
         healthy: true
+        meta:
+          skippedFields:
+          - managementWorkgroup
+          additionalFields:
+          - schemas
+          - connectorAttributes
+          warnings:
+          - id: WORKGROUP_NOT_FOUND
+            type: GOVERNANCE_GROUP
+            message: The management workgroup was not found.
+            statusCode: 404
+          - id: WORKGROUP_NOT_FOUND
+            type: GOVERNANCE_GROUP
+            message: The management workgroup was not found.
+            statusCode: 404
         schemas:
         - type: CONNECTOR_SCHEMA
           id: 2c9180835d191a86015d28455b4b232a
@@ -2081,7 +2207,7 @@ components:
           name: Example Rule
           id: 2c918085708c274401708c2a8a760001
           type: RULE
-        status: SOURCE_STATE_HEALTHY
+        status: READY
         since: 2000-01-23T04:56:07.000+00:00
       properties:
         id:
@@ -2106,7 +2232,11 @@ components:
         accountCorrelationRule:
           $ref: '#/components/schemas/MultiHostIntegrations_accountCorrelationRule'
         managerCorrelationMapping:
-          $ref: '#/components/schemas/MultiHostIntegrations_managerCorrelationMapping'
+          allOf:
+          - $ref: '#/components/schemas/ManagerCorrelationMapping'
+          description: Filter object used during manager correlation to match incoming
+            manager values to an existing manager's account/identity. Null when no
+            manager correlation is configured.
         managerCorrelationRule:
           $ref: '#/components/schemas/MultiHostIntegrations_managerCorrelationRule'
         beforeProvisioningRule:
@@ -2249,11 +2379,28 @@ components:
           default: false
           description: "When this is true, it indicates that the source is healthy."
           example: true
+          nullable: true
           type: boolean
         status:
-          description: Status identifier that gives specific information about why
-            a source is or isn't healthy.
+          description: "Status of the Multi-Host Integration. The service sets the\
+            \ Multi-Host status (for example `READY`, `PROCESSING` or `DELETE_IN_PROGRESS`);\
+            \ the `SOURCE_STATE_*` values are source health status identifiers."
           enum:
+          - READY
+          - PROCESSING
+          - FILE_UPLOAD_IN_PROCESS
+          - SOURCE_CREATION_IN_PROCESS
+          - AGGREGATION_GROUPING_IN_PROCESS
+          - AGGREGATION_SCHEDULE_IN_PROCESS
+          - DELETE_IN_PROGRESS
+          - DELETE_FAILED
+          - ACCOUNT_CORRELATION_UPDATE_IN_PROCESS
+          - ACCOUNT_PROVISIONING_POLICY_UPDATE_IN_PROCESS
+          - ACCOUNT_SCHEMA_UPDATE_IN_PROCESS
+          - OPERATION_FAILED
+          - DELETE_SOURCES_IN_PROGRESS
+          - CLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS
+          - DECLASSIFY_MACHINE_ACCOUNT_IN_PROGRESS
           - SOURCE_STATE_ERROR_ACCOUNT_FILE_IMPORT
           - SOURCE_STATE_ERROR_CLUSTER
           - SOURCE_STATE_ERROR_SOURCE
@@ -2265,7 +2412,7 @@ components:
           - SOURCE_STATE_UNCHECKED_CLUSTER_NO_SOURCES
           - SOURCE_STATE_UNCHECKED_SOURCE
           - SOURCE_STATE_UNCHECKED_SOURCE_NO_ACCOUNTS
-          example: SOURCE_STATE_HEALTHY
+          example: READY
           type: string
         since:
           description: Timestamp that shows when a source health check was last performed.
@@ -2314,6 +2461,18 @@ components:
           type: string
         accountsFile:
           $ref: '#/components/schemas/MultiHostIntegrations_accountsFile'
+        entitlementFiles:
+          additionalProperties:
+            $ref: '#/components/schemas/AggregationFile'
+          description: "The last entitlements files that were uploaded for a delimited\
+            \ file aggregation, by entitlement type (schema object type). This is\
+            \ null when no entitlements file was uploaded."
+          nullable: true
+          readOnly: true
+          type: object
+          example: null
+        meta:
+          $ref: '#/components/schemas/MultiHostIntegrations_meta'
       required:
       - connector
       - description
@@ -2482,6 +2641,7 @@ components:
         name: aName
         scriptName: aScriptName
         type: aType
+        generic: false
       properties:
         name:
           description: This is the name of the type.
@@ -2495,6 +2655,13 @@ components:
           description: This is the scriptName attribute value for the type.
           example: aScriptName
           type: string
+        generic:
+          default: false
+          description: "True if the type is a generic connector (for example JDBC\
+            \ or AIX) that can be used as a Multi-Host Integration, false if it is\
+            \ a dedicated Multi-Host connector."
+          example: false
+          type: boolean
       required:
       - scriptName
       - type
@@ -2651,7 +2818,7 @@ components:
             id: 2c9180835d191a86015d28455b4b232b
             name: group
           items:
-            $ref: '#/components/schemas/MultiHostIntegrations_schemas_inner'
+            $ref: '#/components/schemas/MultiHostSources_schemas_inner'
           type: array
         passwordPolicies:
           description: List of references to the associated PasswordPolicy objects.
@@ -2970,11 +3137,16 @@ components:
         enableSchedule: false
     getMultiHostIntegrationsListV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getMultiHostIntegrationsListV1_429_response:
       example:
@@ -3078,6 +3250,33 @@ components:
           type: string
           example: null
       type: object
+    SourceMeta_warnings_inner:
+      example:
+        id: WORKGROUP_NOT_FOUND
+        type: GOVERNANCE_GROUP
+        message: The management workgroup was not found.
+        statusCode: 404
+      properties:
+        id:
+          description: Stable identifier of the warning.
+          example: WORKGROUP_NOT_FOUND
+          type: string
+        type:
+          description: Type of the data that the warning is about.
+          example: GOVERNANCE_GROUP
+          nullable: true
+          type: string
+        statusCode:
+          description: HTTP-style status code of the problem.
+          example: 404
+          format: int32
+          type: integer
+        message:
+          description: Message that explains the warning.
+          example: The management workgroup was not found.
+          nullable: true
+          type: string
+      type: object
     MultiHostIntegrations_owner:
       description: Reference to identity object who owns the source.
       example:
@@ -3174,16 +3373,6 @@ components:
           example: Example Rule
           type: string
       type: object
-    MultiHostIntegrations_managerCorrelationMapping:
-      allOf:
-      - $ref: '#/components/schemas/ManagerCorrelationMapping'
-      - description: |
-          Filter object used during manager correlation to match incoming manager values to an existing manager's
-          account/identity.
-        nullable: true
-      example:
-        accountAttributeName: manager
-        identityAttributeName: manager
     MultiHostIntegrations_managerCorrelationRule:
       description: Reference to the ManagerCorrelationRule. Only use this rule when
         a simple filter isn't sufficient.
@@ -3248,6 +3437,15 @@ components:
           description: Schema's human-readable display name.
           example: MySchema
           type: string
+        configuration:
+          additionalProperties: true
+          description: "Extra configuration of the schema, for example the group member\
+            \ attribute of a group schema. This is an empty object when the schema\
+            \ has no extra configuration."
+          example:
+            groupMemberAttribute: member
+          readOnly: true
+          type: object
       type: object
     MultiHostIntegrations_passwordPolicies_inner:
       properties:
@@ -3279,10 +3477,12 @@ components:
         password:
           description: Password.
           example: Password
+          nullable: true
           type: string
         connector_files:
           description: Connector file.
           example: mssql-jdbc-8.4.1.jre8.jar
+          nullable: true
           type: string
         authType:
           description: Authentication type.
@@ -3291,13 +3491,16 @@ components:
         user:
           description: Username.
           example: My Username
+          nullable: true
           type: string
       type: object
     MultiHostIntegrations_connectorAttributes:
-      additionalProperties:
-        type: string
-      description: Connector specific configuration. This configuration will differ
-        for Multi-Host Integration type.
+      additionalProperties: true
+      description: "Connector specific configuration. This configuration will differ\
+        \ for Multi-Host Integration type. On create, the service copies the attributes\
+        \ of the connector template into this map, so values can be strings, numbers,\
+        \ booleans, arrays, objects or null (for example `maxAllowedSources` is the\
+        \ string \"250\")."
       example:
         multiHostAttributes:
           password: Password
@@ -3306,17 +3509,17 @@ components:
           authType: SQLAuthentication
         connectorFileUploadHistory:
           connectorFileNameUploadedDate: 2024-08-29T10:20:38.896479Z
-        maxAllowedSources: 30
+        maxAllowedSources: "250"
         lastSourceUploadCount: 50
-        showEntitlementSchema: true
-        showAccountSchema: true
+        showEntitlementSchema: "true"
+        showAccountSchema: "true"
         multihost_status: ready
       properties:
         maxAllowedSources:
-          description: Maximum sources allowed count of a Multi-Host Integration
-          example: 250
-          format: int32
-          type: integer
+          description: "Maximum sources allowed count of a Multi-Host Integration,\
+            \ as a string from the connector template."
+          example: "250"
+          type: string
         lastSourceUploadCount:
           description: Last upload sources count of a Multi-Host Integration
           example: 40
@@ -3338,17 +3541,56 @@ components:
           example: ready
           type: string
         showAccountSchema:
-          default: true
-          description: Show account schema
-          example: true
-          type: boolean
+          default: "true"
+          description: Show account schema. The connector template sets this as the
+            string "true" or "false".
+          enum:
+          - "true"
+          - "false"
+          example: "true"
+          type: string
         showEntitlementSchema:
-          default: true
-          description: Show entitlement schema
-          example: true
-          type: boolean
+          default: "true"
+          description: Show entitlement schema. The connector template sets this as
+            the string "true" or "false".
+          enum:
+          - "true"
+          - "false"
+          example: "true"
+          type: string
         multiHostAttributes:
           $ref: '#/components/schemas/MultiHostIntegrations_connectorAttributes_multiHostAttributes'
+        multiValuedAttributes:
+          description: Names of the connector attributes that are multi-valued.
+          example:
+          - additionalConnProperties
+          items:
+            type: string
+          nullable: true
+          type: array
+        sourceListAttributes:
+          description: Names of the connector attributes that each source in the Multi-Host
+            Integration can set.
+          example:
+          - url
+          - authType
+          items:
+            type: string
+          nullable: true
+          type: array
+        deleteThresholdPercentage:
+          description: Percentage threshold from the connector template that specifies
+            when to skip the delete phase.
+          example: 10
+          format: int32
+          nullable: true
+          type: integer
+        beforeProvisioningRule:
+          description: Name of the before provisioning rule from the connector template.
+            Null when there is none.
+          nullable: true
+          type: string
+          example: null
       type: object
     MultiHostIntegrations_managementWorkgroup:
       description: Reference to management workgroup for the source.
@@ -3407,6 +3649,14 @@ components:
           example: false
           type: boolean
       type: object
+    MultiHostIntegrations_meta:
+      description: "Information about how the response was built: warnings for optional\
+        \ data that was not available, and fields that were skipped or left out. This\
+        \ is null when there is nothing to report."
+      nullable: true
+      oneOf:
+      - $ref: '#/components/schemas/SourceMeta'
+      readOnly: true
     MultiHostIntegrationsCreate_owner:
       description: Reference to identity object who owns the source.
       example:
@@ -3537,5 +3787,22 @@ components:
         name:
           description: Rule's human-readable display name.
           example: Example Rule
+          type: string
+      type: object
+    MultiHostSources_schemas_inner:
+      properties:
+        type:
+          description: Type of object being referenced.
+          enum:
+          - CONNECTOR_SCHEMA
+          example: CONNECTOR_SCHEMA
+          type: string
+        id:
+          description: Schema ID.
+          example: 2c91808568c529c60168cca6f90c1777
+          type: string
+        name:
+          description: Schema's human-readable display name.
+          example: MySchema
           type: string
       type: object

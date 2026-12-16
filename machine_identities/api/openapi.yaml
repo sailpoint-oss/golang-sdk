@@ -47,7 +47,7 @@ paths:
 
           **id**: *eq, in, sw*
 
-          **displayName**: *eq, in, sw*
+          **name**: *eq, in, sw*
 
           **cisIdentityId**: *eq, in, sw*
 
@@ -384,9 +384,8 @@ paths:
           type: string
         style: simple
       responses:
-        "204":
-          description: No content - indicates the request was successful but there
-            is no content to be returned in the response.
+        "200":
+          description: The machine identity was deleted. The response has no body.
         "400":
           content:
             application/json:
@@ -1549,8 +1548,9 @@ paths:
           minimum: 1
           type: integer
         style: form
-      - description: Return counts for this entity type only. Other values return
-          `400`.
+      - description: Return counts for this entity type only. `credential_secret`
+          is accepted only when Entro credential counts are enabled for the tenant.
+          Other values return `400`.
         example: machine_identity
         explode: true
         in: query
@@ -1562,7 +1562,7 @@ paths:
           - machine_account
           - capability
           - credential
-          - browser_profile
+          - credential_secret
           type: string
           x-sailpoint-lint-ignore:
             schema-enum-values-must-be-upper-snake-case: "These are the stored entity\
@@ -1703,7 +1703,7 @@ paths:
 
           **id**: *eq, in, sw*
 
-          **displayName**: *eq, in, sw*
+          **name**: *eq, in, sw*
 
           **nativeIdentity**: *eq, in, sw*
 
@@ -1964,7 +1964,7 @@ paths:
               $ref: '#/components/schemas/Machineidentityv2'
         required: true
       responses:
-        "201":
+        "200":
           content:
             application/json:
               schema:
@@ -2084,9 +2084,8 @@ paths:
           type: string
         style: simple
       responses:
-        "204":
-          description: No content - indicates the request was successful but there
-            is no content to be returned in the response.
+        "200":
+          description: The machine identity was deleted. The response has no body.
         "400":
           content:
             application/json:
@@ -3930,9 +3929,7 @@ paths:
           content:
             application/json:
               schema:
-                items:
-                  $ref: '#/components/schemas/CorrelationConfig'
-                type: array
+                $ref: '#/components/schemas/listOwnershipCorrelationConfigsV1_200_response'
           description: List of correlation configs.
         "400":
           content:
@@ -3996,6 +3993,9 @@ paths:
       summary: List ownership correlation configs
       tags:
       - Machine Identities
+      x-sailpoint-lint-ignore:
+        path-operation-check: "The response is a wrapper object ({configs}) that holds\
+          \ the list. Renaming the existing operationId would be a breaking SDK change."
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -4984,8 +4984,9 @@ components:
                 \ when omitted, the machine identity is not linked to a source."
           uuid:
             description: The UUID associated to the machine identity directly aggregated
-              from a source
+              from a source. Null for machine identities that were created manually.
             example: f5dd23fe-3414-42b7-bb1c-869400ad7a10
+            nullable: true
             type: string
             x-sailpoint-lint-ignore:
               schema-optional-properties-must-have-default: "No default uuid; when\
@@ -4995,6 +4996,78 @@ components:
         - subtype
         title: MachineIdentityDto
         type: object
+    SanctionedStatus:
+      description: |-
+        Sanctioned status for a Business Application or the derived effective status on a machine identity.
+        Values are case-sensitive.
+      enum:
+      - SANCTIONED
+      - UNSANCTIONED
+      - UNKNOWN
+      example: SANCTIONED
+      title: Sanctioned Status
+      type: string
+    CorrelationType:
+      description: |-
+        Whether the Business Application reference was manually assigned or automatically correlated.
+        On write (create/patch), omit or send `MANUAL` (default). `AUTOMATIC` is rejected with `400 Bad Request`.
+      enum:
+      - MANUAL
+      - AUTOMATIC
+      example: MANUAL
+      title: Correlation Type
+      type: string
+    BusinessApplicationRef:
+      description: |-
+        Reference to a Business Application associated with a machine identity.
+        Available when Business Applications is enabled for the tenant.
+        At most one Business Application reference is supported per machine identity on create and patch.
+      example:
+        name: Cursor
+        correlationType: MANUAL
+        id: 2ee5e239-e68c-4d69-93fb-6c7ce4576190
+        type: BUSINESS_APPLICATION
+        sanctionedStatus: SANCTIONED
+      properties:
+        type:
+          description: Reference type. Must be `BUSINESS_APPLICATION`.
+          enum:
+          - BUSINESS_APPLICATION
+          example: BUSINESS_APPLICATION
+          type: string
+        id:
+          description: Existing Business Application id in the tenant.
+          example: 2ee5e239-e68c-4d69-93fb-6c7ce4576190
+          format: uuid
+          type: string
+        name:
+          description: |-
+            Business Application display name.
+            Ignored on write; responses are enriched from the Business Application.
+          example: Cursor
+          nullable: true
+          type: string
+        sanctionedStatus:
+          allOf:
+          - $ref: '#/components/schemas/SanctionedStatus'
+          description: |-
+            Sanctioned status of the linked Business Application.
+            Ignored on write; responses are enriched from the Business Application.
+          example: SANCTIONED
+          readOnly: true
+        correlationType:
+          allOf:
+          - $ref: '#/components/schemas/CorrelationType'
+          description: |-
+            Correlation type for this reference.
+            On write: omit or `MANUAL` (default). `AUTOMATIC` is rejected (`400`).
+            On response: may be `MANUAL` or `AUTOMATIC`.
+          example: MANUAL
+      required:
+      - id
+      - type
+      title: Business Application Ref
+      type: object
     MachineIdentityResponse:
       allOf:
       - $ref: '#/components/schemas/MachineIdentity'
@@ -5013,18 +5086,58 @@ components:
             $ref: '#/components/schemas/Machine_Identity_Response_source'
           datasetId:
             description: The dataset id associated to the source in which the identity
-              was retrieved from
+              was retrieved from. Null for machine identities that were created manually.
             example: 8886e5e3-63d0-462f-a195-d98da885b8dc
+            nullable: true
             type: string
           userEntitlements:
             description: The user entitlements associated to the machine identity
             items:
               $ref: '#/components/schemas/Machine_Identity_Response_userEntitlements'
             type: array
+          existsOnSource:
+            description: Indicates whether the machine identity still exists on its
+              source. Manually created machine identities return `FALSE`.
+            enum:
+            - "TRUE"
+            - "FALSE"
+            - NOT_APPLICABLE
+            - null
+            example: "FALSE"
+            nullable: true
+            readOnly: true
+            type: string
+          businessApplicationRefs:
+            description: |-
+              Business Application references associated with this machine identity.
+              Available when Business Applications is enabled for the tenant; null when it is not enabled.
+              On create and patch, at most one reference is allowed and is persisted as a `MANUAL` correlation.
+            items:
+              $ref: '#/components/schemas/BusinessApplicationRef'
+            maxItems: 1
+            nullable: true
+            type: array
+          effectiveSanctionedStatus:
+            allOf:
+            - $ref: '#/components/schemas/SanctionedStatus'
+            description: |-
+              Derived sanctioned status from linked Business Applications; `UNKNOWN` when no refs are present.
+              Available when Business Applications is enabled for the tenant; null when it is not enabled.
+            example: UNKNOWN
+            nullable: true
+            readOnly: true
+          privilegeLevel:
+            description: Privilege level of the machine identity. Null when no privilege
+              level is known.
+            example: HIGH
+            nullable: true
+            readOnly: true
+            type: string
         title: Machine Identity Response
         type: object
       example:
         sourceId: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
+        privilegeLevel: HIGH
         created: 2015-05-28T14:07:17Z
         description: ""
         owners:
@@ -5042,7 +5155,14 @@ components:
         source: null
         uuid: f5dd23fe-3414-42b7-bb1c-869400ad7a10
         nativeIdentity: abc:123:dddd
+        effectiveSanctionedStatus: UNKNOWN
         subtype: Application
+        businessApplicationRefs:
+        - name: Cursor
+          correlationType: MANUAL
+          id: 2ee5e239-e68c-4d69-93fb-6c7ce4576190
+          type: BUSINESS_APPLICATION
+          sanctionedStatus: SANCTIONED
         userEntitlements:
         - sourceId: 5898b7c1-620c-49c6-cccc-cbf81eb4bddd
           displayName: Entitlement Name
@@ -5059,6 +5179,7 @@ components:
         id: id12345
         manuallyEdited: true
         manuallyCreated: true
+        existsOnSource: "FALSE"
     LocaleOrigin:
       description: "An indicator of how the locale was selected. *DEFAULT* means the\
         \ locale is the system default. *REQUEST* means the locale was selected from\
@@ -5920,13 +6041,15 @@ components:
         createdCount: 3
       properties:
         entityType:
-          description: Entity type the counts apply to.
+          description: Entity type the counts apply to. `credential_secret` metrics
+            come from Entro and are returned only when Entro credential counts are
+            enabled for the tenant.
           enum:
           - machine_identity
           - machine_account
           - capability
           - credential
-          - browser_profile
+          - credential_secret
           example: machine_identity
           type: string
           x-sailpoint-lint-ignore:
@@ -5945,16 +6068,20 @@ components:
           format: int64
           type: integer
         createdCount:
-          description: Number of entities of this type and subtype created on the
-            day.
+          description: "Number of entities of this type and subtype created on the\
+            \ day. Null when the source does not report creations, for example for\
+            \ `credential_secret`."
           example: 3
           format: int64
+          nullable: true
           type: integer
         createdCount30d:
-          description: Number of entities of this type and subtype created in the
-            30 days ending on the day.
+          description: "Number of entities of this type and subtype created in the\
+            \ 30 days ending on the day. Null when the source does not report creations,\
+            \ for example for `credential_secret`."
           example: 37
           format: int64
+          nullable: true
           type: integer
       title: Machine Identity Daily Count Metric
       type: object
@@ -6041,7 +6168,8 @@ components:
     MachineIdentityOwnersV2:
       description: Owner configuration for a machine identity. A single primary (human
         IDENTITY) owner plus additional owners that are either up to ten human (IDENTITY)
-        references or exactly one GOVERNANCE_GROUP reference - not both.
+        references or exactly one GOVERNANCE_GROUP reference - not both. Null when
+        no owners are assigned.
       example:
         secondary:
         - id: 2c9180858082150f0180893dbaf44202
@@ -6051,6 +6179,7 @@ components:
           name: William Wilson
           id: 2c91808568c529c60168cca6f90c1313
           type: IDENTITY
+      nullable: true
       properties:
         primary:
           $ref: '#/components/schemas/MachineIdentityOwnersV2_primary'
@@ -6069,7 +6198,9 @@ components:
       title: Machine Identity Owners V2
       type: object
     ResourceV2:
-      description: The source resource a machine identity is derived from.
+      description: "The source resource a machine identity is derived from. Null when\
+        \ the machine identity is not derived from a source resource, for example\
+        \ when it was created manually."
       example:
         features:
         - PROVISIONING
@@ -6077,6 +6208,7 @@ components:
         name: nightly-batch-role
         id: 8886e5e3-63d0-462f-a195-d98da885b8dc
         type: aws:iam-role
+      nullable: true
       properties:
         id:
           description: The source resource identifier.
@@ -6127,78 +6259,6 @@ components:
           $ref: '#/components/schemas/UserEntitlementV2_source'
       title: User Entitlement V2
       type: object
-    SanctionedStatus:
-      description: |-
-        Sanctioned status for a Business Application or the derived effective status on a machine identity.
-        Values are case-sensitive.
-      enum:
-      - SANCTIONED
-      - UNSANCTIONED
-      - UNKNOWN
-      example: SANCTIONED
-      title: Sanctioned Status
-      type: string
-    CorrelationType:
-      description: |-
-        Whether the Business Application reference was manually assigned or automatically correlated.
-        On write (create/patch), omit or send `MANUAL` (default). `AUTOMATIC` is rejected with `400 Bad Request`.
-      enum:
-      - MANUAL
-      - AUTOMATIC
-      example: MANUAL
-      title: Correlation Type
-      type: string
-    BusinessApplicationRef:
-      description: |-
-        Reference to a Business Application associated with a machine identity.
-        Available when Business Applications is enabled for the tenant.
-        At most one Business Application reference is supported per machine identity on create and patch.
-      example:
-        name: Cursor
-        correlationType: MANUAL
-        id: 2ee5e239-e68c-4d69-93fb-6c7ce4576190
-        type: BUSINESS_APPLICATION
-        sanctionedStatus: SANCTIONED
-      properties:
-        type:
-          description: Reference type. Must be `BUSINESS_APPLICATION`.
-          enum:
-          - BUSINESS_APPLICATION
-          example: BUSINESS_APPLICATION
-          type: string
-        id:
-          description: Existing Business Application id in the tenant.
-          example: 2ee5e239-e68c-4d69-93fb-6c7ce4576190
-          format: uuid
-          type: string
-        name:
-          description: |-
-            Business Application display name.
-            Ignored on write; responses are enriched from the Business Application.
-          example: Cursor
-          nullable: true
-          type: string
-        sanctionedStatus:
-          allOf:
-          - $ref: '#/components/schemas/SanctionedStatus'
-          description: |-
-            Sanctioned status of the linked Business Application.
-            Ignored on write; responses are enriched from the Business Application.
-          example: SANCTIONED
-          readOnly: true
-        correlationType:
-          allOf:
-          - $ref: '#/components/schemas/CorrelationType'
-          description: |-
-            Correlation type for this reference.
-            On write: omit or `MANUAL` (default). `AUTOMATIC` is rejected (`400`).
-            On response: may be `MANUAL` or `AUTOMATIC`.
-          example: MANUAL
-      required:
-      - id
-      - type
-      title: Business Application Ref
-      type: object
     Machineidentityv2:
       allOf:
       - $ref: '#/components/schemas/BaseCommonDto'
@@ -6216,9 +6276,12 @@ components:
             type: object
           connectorAttributes:
             additionalProperties: true
-            description: A map of attributes sourced from the connector during aggregation.
+            description: "A map of attributes sourced from the connector during aggregation.\
+              \ Null when connector attributes are not returned separately from `attributes`,\
+              \ or when the machine identity was created manually."
             example:
               objectguid: abc-123
+            nullable: true
             type: object
           manuallyEdited:
             default: false
@@ -6242,8 +6305,9 @@ components:
             type: string
           uuid:
             description: The UUID associated to the machine identity directly aggregated
-              from a source.
+              from a source. Null for machine identities that were created manually.
             example: f5dd23fe-3414-42b7-bb1c-869400ad7a10
+            nullable: true
             type: string
           nativeIdentity:
             description: The native identity associated to the machine identity directly
@@ -6252,17 +6316,27 @@ components:
             type: string
           datasetId:
             description: The dataset id associated to the source from which the identity
-              was retrieved.
+              was retrieved. Null for machine identities that were created manually.
             example: 8886e5e3-63d0-462f-a195-d98da885b8dc
+            nullable: true
             type: string
           environment:
-            description: The environment the machine identity belongs to.
+            description: The environment the machine identity belongs to. Null when
+              the environment is not known.
             example: PRODUCTION
+            nullable: true
             type: string
           existsOnSource:
             description: Indicates whether the machine identity still exists on the
-              source.
+              source. Manually created machine identities return `FALSE`.
+            enum:
+            - "TRUE"
+            - "FALSE"
+            - NOT_APPLICABLE
+            - null
             example: "TRUE"
+            nullable: true
+            readOnly: true
             type: string
           status:
             description: Operational status read from stored attributes.status; null
@@ -6338,12 +6412,66 @@ components:
             nullable: true
             readOnly: true
             type: integer
+          pendingLifecycleAction:
+            $ref: '#/components/schemas/Machine_Identity_V2_pendingLifecycleAction'
+          isPluginInstalled:
+            default: false
+            description: Indicates whether the agent plugin is installed. Null when
+              the value is not known. Read-only; written only by aggregation.
+            example: true
+            nullable: true
+            readOnly: true
+            type: boolean
+          kind:
+            description: The kind of endpoint agent. Set only for AI agents; null
+              for other subtypes and when the source does not report a known kind.
+            enum:
+            - installation
+            - process
+            - null
+            example: installation
+            nullable: true
+            readOnly: true
+            type: string
+          installedAt:
+            description: "Install time of an `installation` AI agent, in RFC 3339\
+              \ format, as reported by the source. Null for other agents and subtypes."
+            example: 2026-05-01T10:15:30Z
+            nullable: true
+            readOnly: true
+            type: string
+          startedAt:
+            description: "Start time of a `process` AI agent, in RFC 3339 format,\
+              \ as reported by the source. Null for other agents and subtypes."
+            example: 2026-05-01T10:15:30Z
+            nullable: true
+            readOnly: true
+            type: string
+          lastSeen:
+            description: "Last time the AI agent was seen on the endpoint, in UTC.\
+              \ Set only for AI agents; null when the source does not report it."
+            example: 2026-05-02T08:00:00Z
+            format: date-time
+            nullable: true
+            readOnly: true
+            type: string
+          privilegeLevel:
+            description: Privilege level of the machine identity. Null when no privilege
+              level is known.
+            example: HIGH
+            nullable: true
+            readOnly: true
+            type: string
         title: Machine Identity V2
         type: object
       example:
         sourceId: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
         entroId: 117923dfeaaf4a1ab09b6252ea369e44
+        isPluginInstalled: true
+        privilegeLevel: HIGH
+        installedAt: 2026-05-01T10:15:30Z
         description: Service account for nightly batch jobs
+        startedAt: 2026-05-01T10:15:30Z
         owners:
           secondary:
           - id: 2c9180858082150f0180893dbaf44202
@@ -6353,6 +6481,10 @@ components:
             name: William Wilson
             id: 2c91808568c529c60168cca6f90c1313
             type: IDENTITY
+        pendingLifecycleAction:
+          requestId: 8fc9a1e8-3f17-4a69-983f-bc9ca202f675
+          action: BLOCK
+          status: PROVISIONING
         source:
           name: William Wilson
           id: 2c91808568c529c60168cca6f90c1313
@@ -6397,9 +6529,11 @@ components:
         created: 2015-05-28T14:07:17Z
         connectorAttributes:
           objectguid: abc-123
+        kind: installation
         nativeIdentity: abc:123:dddd
         effectiveSanctionedStatus: SANCTIONED
         environment: PRODUCTION
+        lastSeen: 2026-05-02T08:00:00Z
         name: aName
         attributes:
           privilegeLevel: HIGH
@@ -6484,14 +6618,14 @@ components:
               name: Adam Kennedy
             nullable: true
           accessType:
-            description: The connection type of the source this account is from
+            description: The connection type of the source this account is from.
             example: direct
-            type: string
-          subtype:
-            description: The sub-type
             nullable: true
             type: string
-            example: null
+          owners:
+            $ref: '#/components/schemas/MachineAccount_allOf_owners'
+          subtype:
+            $ref: '#/components/schemas/MachineAccount_allOf_subtype'
           environment:
             description: Environment
             example: TEST
@@ -6578,6 +6712,39 @@ components:
             nullable: true
             readOnly: true
             type: string
+          resource:
+            $ref: '#/components/schemas/MachineAccount_allOf_resource'
+          datasetId:
+            description: ID of the dataset the machine account was aggregated from.
+              Null for accounts that were not aggregated from a dataset.
+            example: aws-iam-roles
+            nullable: true
+            type: string
+          type:
+            description: The classification of the machine account.
+            enum:
+            - MACHINE
+            - MACHINE_DATASET
+            - CANDIDATE
+            - CANDIDATE_BY_SOURCE
+            - DISCOVERED
+            - AGENT
+            example: MACHINE
+            nullable: true
+            type: string
+          accountType:
+            deprecated: true
+            description: "Deprecated. Use `type`, which always has the same value."
+            enum:
+            - MACHINE
+            - MACHINE_DATASET
+            - CANDIDATE
+            - CANDIDATE_BY_SOURCE
+            - DISCOVERED
+            - AGENT
+            example: MACHINE
+            nullable: true
+            type: string
         required:
         - classificationMethod
         - connectorAttributes
@@ -6590,10 +6757,20 @@ components:
         type: object
       example:
         description: Service account for Active Directory
+        owners:
+          secondary:
+          - id: 2c9180858082150f0180893dbaf44202
+            type: IDENTITY
+            name: Jane Doe
+          primary:
+            id: 2c918084660f45d6016617daa9210584
+            type: IDENTITY
+            name: Adam Kennedy
         source:
           id: 8d3e0094e99445de98eef6c75e25jc04
           type: SOURCE
           name: Active Directory
+        type: MACHINE
         uuid: "{b0dce506-d6d4-44d2-8a32-d9a5b21fb175}"
         enabled: false
         machineIdentity:
@@ -6605,16 +6782,28 @@ components:
           type: IDENTITY
           name: Adam Kennedy
         accessType: direct
-        subtype: subtype
+        subtype:
+          displayName: Service Account
+          id: 43bdd144-4b17-4fce-a744-17c7fd3e717b
+          technicalName: serviceAccount
         modified: 2015-05-28T14:07:17Z
+        datasetId: aws-iam-roles
         hasEntitlements: false
         id: id12345
         locked: false
+        resource:
+          features:
+          - PROVISIONING
+          - AUTHENTICATION
+          name: nightly-batch-role
+          id: 8886e5e3-63d0-462f-a195-d98da885b8dc
+          type: aws:iam-role
         created: 2015-05-28T14:07:17Z
         connectorAttributes:
           mail: machine-178@sailpoint.com
           givenName: Support
           displayName: SailPoint Support
+        accountType: MACHINE
         manuallyCorrelated: true
         nativeIdentity: "552775"
         environment: TEST
@@ -7332,11 +7521,16 @@ components:
       type: object
     listMachineIdentitiesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listMachineIdentitiesV1_429_response:
       example:
@@ -7345,6 +7539,120 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
+      type: object
+    listOwnershipCorrelationConfigsV1_200_response:
+      example:
+        configs:
+        - sourceId: 2c9180835d191a86015d28455b4a2329
+          resourceId: aws:iam-role
+          created: 2015-05-28T14:07:17Z
+          modified: 2015-05-28T14:07:17Z
+          attributes:
+            syncPrimaryToMachineAccounts: true
+          rules:
+          - ruleAction:
+              payload:
+                identityId: 2c9180858082150f0180893dbaf44201
+              type: IDENTITY
+            ruleType: IDENTITY
+            id: 9c1f0b6a-2f2e-4a2b-8b7c-1a2b3c4d5e6f
+            priority: 1
+            conditionExpressions:
+            - transform: toUpper
+              rightAttributeName: owner
+              id: 1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d
+              operatorType: EQUALS
+              leftAttributeName: manager
+              ordinal: 0
+            - transform: toUpper
+              rightAttributeName: owner
+              id: 1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d
+              operatorType: EQUALS
+              leftAttributeName: manager
+              ordinal: 0
+            defaultRule: false
+          - ruleAction:
+              payload:
+                identityId: 2c9180858082150f0180893dbaf44201
+              type: IDENTITY
+            ruleType: IDENTITY
+            id: 9c1f0b6a-2f2e-4a2b-8b7c-1a2b3c4d5e6f
+            priority: 1
+            conditionExpressions:
+            - transform: toUpper
+              rightAttributeName: owner
+              id: 1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d
+              operatorType: EQUALS
+              leftAttributeName: manager
+              ordinal: 0
+            - transform: toUpper
+              rightAttributeName: owner
+              id: 1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d
+              operatorType: EQUALS
+              leftAttributeName: manager
+              ordinal: 0
+            defaultRule: false
+          id: f5dd23fe-3414-42b7-bb1c-869400ad7a10
+          type: OWNER_PRIMARY
+        - sourceId: 2c9180835d191a86015d28455b4a2329
+          resourceId: aws:iam-role
+          created: 2015-05-28T14:07:17Z
+          modified: 2015-05-28T14:07:17Z
+          attributes:
+            syncPrimaryToMachineAccounts: true
+          rules:
+          - ruleAction:
+              payload:
+                identityId: 2c9180858082150f0180893dbaf44201
+              type: IDENTITY
+            ruleType: IDENTITY
+            id: 9c1f0b6a-2f2e-4a2b-8b7c-1a2b3c4d5e6f
+            priority: 1
+            conditionExpressions:
+            - transform: toUpper
+              rightAttributeName: owner
+              id: 1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d
+              operatorType: EQUALS
+              leftAttributeName: manager
+              ordinal: 0
+            - transform: toUpper
+              rightAttributeName: owner
+              id: 1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d
+              operatorType: EQUALS
+              leftAttributeName: manager
+              ordinal: 0
+            defaultRule: false
+          - ruleAction:
+              payload:
+                identityId: 2c9180858082150f0180893dbaf44201
+              type: IDENTITY
+            ruleType: IDENTITY
+            id: 9c1f0b6a-2f2e-4a2b-8b7c-1a2b3c4d5e6f
+            priority: 1
+            conditionExpressions:
+            - transform: toUpper
+              rightAttributeName: owner
+              id: 1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d
+              operatorType: EQUALS
+              leftAttributeName: manager
+              ordinal: 0
+            - transform: toUpper
+              rightAttributeName: owner
+              id: 1b2c3d4e-5f60-4a7b-8c9d-0e1f2a3b4c5d
+              operatorType: EQUALS
+              leftAttributeName: manager
+              ordinal: 0
+            defaultRule: false
+          id: f5dd23fe-3414-42b7-bb1c-869400ad7a10
+          type: OWNER_PRIMARY
+      properties:
+        configs:
+          description: The correlation configs of the source resource.
+          items:
+            $ref: '#/components/schemas/CorrelationConfig'
+          type: array
+      required:
+      - configs
       type: object
     MachineIdentityDto_attributes:
       description: A map of custom machine identity attributes
@@ -7541,24 +7849,58 @@ components:
       readOnly: true
     Machine_Identity_V2_risk:
       description: Risk data for the machine identity; null when no risk data has
-        landed yet.
+        landed yet. A machine identity that is not classified yet returns `severity`
+        `UNKNOWN` with a null `score`.
       example:
         severity: HIGH
         score: 72.5
+      nullable: true
       properties:
         score:
-          description: Normalised risk score 0.0-100.0.
+          description: Normalised risk score 0.0-100.0. Null when the machine identity
+            is not classified yet.
           example: 72.5
           format: double
+          nullable: true
           type: number
         severity:
-          description: Risk severity bucket.
+          description: Risk severity bucket. `UNKNOWN` when the machine identity is
+            not classified yet.
           enum:
           - CRITICAL
           - HIGH
           - MEDIUM
           - LOW
+          - UNKNOWN
+          - null
           example: HIGH
+          nullable: true
+          type: string
+      readOnly: true
+      type: object
+    Machine_Identity_V2_pendingLifecycleAction:
+      description: "The lifecycle action (for example, a block of an AI agent) that\
+        \ is in progress for the machine identity. All fields are null when no lifecycle\
+        \ action is in progress, or when the subtype does not support lifecycle actions."
+      example:
+        requestId: 8fc9a1e8-3f17-4a69-983f-bc9ca202f675
+        action: BLOCK
+        status: PROVISIONING
+      properties:
+        requestId:
+          description: ID of the lifecycle action request.
+          example: 8fc9a1e8-3f17-4a69-983f-bc9ca202f675
+          nullable: true
+          type: string
+        status:
+          description: Status of the lifecycle action request.
+          example: PROVISIONING
+          nullable: true
+          type: string
+        action:
+          description: The lifecycle action that is in progress.
+          example: BLOCK
+          nullable: true
           type: string
       readOnly: true
       type: object
@@ -7575,6 +7917,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -7594,6 +7937,62 @@ components:
           $ref: '#/components/schemas/array_inner'
         title: array
         type: array
+    MachineAccount_allOf_owners:
+      description: "The owners of the machine account: a primary owner plus secondary\
+        \ owners, which are either up to ten identities or one governance group."
+      example:
+        secondary:
+        - id: 2c9180858082150f0180893dbaf44202
+          type: IDENTITY
+          name: Jane Doe
+        primary:
+          id: 2c918084660f45d6016617daa9210584
+          type: IDENTITY
+          name: Adam Kennedy
+      nullable: true
+      properties:
+        primary:
+          allOf:
+          - $ref: '#/components/schemas/BaseReferenceDto'
+          description: The identity selected as the primary owner.
+          example:
+            id: 2c918084660f45d6016617daa9210584
+            type: IDENTITY
+            name: Adam Kennedy
+        secondary:
+          description: "The secondary owners. Entries are either up to ten identities\
+            \ (type `IDENTITY`) or one governance group (type `GOVERNANCE_GROUP`),\
+            \ not both."
+          example:
+          - id: 2c9180858082150f0180893dbaf44202
+            type: IDENTITY
+            name: Jane Doe
+          items:
+            $ref: '#/components/schemas/BaseReferenceDto'
+          maxItems: 10
+          type: array
+      type: object
+    MachineAccount_allOf_subtype:
+      description: The machine account subtype assigned to this machine account.
+      example:
+        displayName: Service Account
+        id: 43bdd144-4b17-4fce-a744-17c7fd3e717b
+        technicalName: serviceAccount
+      nullable: true
+      properties:
+        id:
+          description: ID of the subtype.
+          example: 43bdd144-4b17-4fce-a744-17c7fd3e717b
+          type: string
+        technicalName:
+          description: The technical name of the subtype.
+          example: serviceAccount
+          type: string
+        displayName:
+          description: The display name of the subtype.
+          example: Service Account
+          type: string
+      type: object
     MachineAccount_allOf_risk:
       description: Entro risk for this machine account. Present when Entro enrichment
         is enabled for the tenant. Null when no risk has been recorded. `score` stays
@@ -7633,6 +8032,41 @@ components:
           example: SOC2-CC6.1
           nullable: true
           type: string
+      type: object
+    MachineAccount_allOf_resource:
+      description: The source resource the machine account is derived from. Null when
+        the account has no source resource.
+      example:
+        features:
+        - PROVISIONING
+        - AUTHENTICATION
+        name: nightly-batch-role
+        id: 8886e5e3-63d0-462f-a195-d98da885b8dc
+        type: aws:iam-role
+      nullable: true
+      properties:
+        id:
+          description: The source resource identifier.
+          example: 8886e5e3-63d0-462f-a195-d98da885b8dc
+          type: string
+        type:
+          description: The type of the source resource.
+          example: aws:iam-role
+          type: string
+        name:
+          description: The display name of the source resource.
+          example: nightly-batch-role
+          nullable: true
+          type: string
+        features:
+          description: The features supported by the source resource.
+          example:
+          - PROVISIONING
+          - AUTHENTICATION
+          items:
+            type: string
+          nullable: true
+          type: array
       type: object
     Machine_Identity_Capability_source:
       allOf:

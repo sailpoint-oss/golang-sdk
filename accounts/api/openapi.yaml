@@ -176,7 +176,9 @@ paths:
       - description: |-
           Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
-          Sorting is supported for the following fields: **id, name, created, modified, sourceId, identityId, nativeIdentity, uuid, manuallyCorrelated, entitlements, origin, identity.name, identity.identityState, identity.correlated, source.displayableName, source.authoritative, source.connectionType**
+          Sorting is supported for the following fields: **id, name, created, modified, sourceId, identityId, nativeIdentity, manuallyCorrelated, hasEntitlements, entitlements, origin, identity.name, identity.identityState, identity.correlated, source.name, source.displayableName, source.authoritative, source.connectionType, sourceOwner.name**
+
+          With `detailLevel=SLIM`, sorting by **identity.name, identity.correlated, identity.identityState, source.displayableName, source.authoritative, source.connectionType, sourceOwner.name** is not supported.
         example: "id,name"
         explode: true
         in: query
@@ -1540,6 +1542,24 @@ paths:
                 $ref: '#/components/schemas/ErrorResponseDto'
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
         "429":
           content:
             application/json:
@@ -2626,7 +2646,10 @@ components:
             nullable: true
             type: object
           authoritative:
-            description: Indicates if this account is from an authoritative source
+            default: false
+            description: Indicates if this account is from an authoritative source.
+              Returned only with `detailLevel=FULL` (the default); `SLIM` responses
+              do not include it.
             example: false
             type: boolean
           description:
@@ -2647,12 +2670,18 @@ components:
             example: "552775"
             type: string
           systemAccount:
+            default: false
             description: "If true, this is a user account within IdentityNow.  If\
-              \ false, this is an account from a source system."
+              \ false, this is an account from a source system. Returned only with\
+              \ `detailLevel=FULL` (the default); `SLIM` responses do not include\
+              \ it."
             example: false
             type: boolean
           uncorrelated:
-            description: Indicates if this account is not correlated to an identity
+            default: false
+            description: Indicates if this account is not correlated to an identity.
+              Returned only with `detailLevel=FULL` (the default); `SLIM` responses
+              do not include it.
             example: false
             type: boolean
           uuid:
@@ -2690,9 +2719,17 @@ components:
             type: string
           ownerIdentity:
             $ref: '#/components/schemas/Account_allOf_ownerIdentity'
+          ownerGroup:
+            $ref: '#/components/schemas/Account_allOf_ownerGroup'
+          type:
+            deprecated: true
+            description: Legacy account type. It is kept for backward compatibility
+              and is usually `null`. Use `isMachine` to find machine accounts.
+            nullable: true
+            type: string
+            example: null
         required:
         - attributes
-        - authoritative
         - disabled
         - hasEntitlements
         - locked
@@ -2700,8 +2737,6 @@ components:
         - nativeIdentity
         - sourceId
         - sourceName
-        - systemAccount
-        - uncorrelated
         type: object
       example:
         sourceId: 2c9180835d2e5168015d32f890ca1581
@@ -2714,6 +2749,7 @@ components:
           name: Adam Kennedy
           id: 2c918084660f45d6016617daa9210584
           type: IDENTITY
+        type: type
         connectionType: direct
         uuid: "{b0dce506-d6d4-44d2-8a32-d9a5b21fb175}"
         ownerIdentity:
@@ -2733,6 +2769,10 @@ components:
         isMachine: true
         authoritative: false
         created: 2015-05-28T14:07:17Z
+        ownerGroup:
+          name: William Wilson
+          id: 2c91808568c529c60168cca6f90c1313
+          type: IDENTITY
         manuallyCorrelated: false
         identityState: ACTIVE
         nativeIdentity: "552775"
@@ -3634,11 +3674,16 @@ components:
       type: object
     listAccountsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listAccountsV1_429_response:
       example:
@@ -3656,10 +3701,10 @@ components:
         example:
           type: MACHINE
           method: DISCOVERY
-        nullable: true
       example:
         method: DISCOVERY
         type: MACHINE
+      nullable: true
     Account_allOf_identity:
       description: The identity this account is correlated to
       example:
@@ -3713,11 +3758,25 @@ components:
           id: 2c918084660f45d6016617daa9210584
           type: IDENTITY
           name: Adam Kennedy
-        nullable: true
       example:
         name: William Wilson
         id: 2c91808568c529c60168cca6f90c1313
         type: IDENTITY
+      nullable: true
+    Account_allOf_ownerGroup:
+      allOf:
+      - $ref: '#/components/schemas/BaseReferenceDto'
+      - description: "The governance group who owns this account, used only for machine\
+          \ accounts"
+        example:
+          id: 8d3e0094e99445de98eef6c75e25jc04
+          type: GOVERNANCE_GROUP
+          name: GovGroup AX17
+      example:
+        name: William Wilson
+        id: 2c91808568c529c60168cca6f90c1313
+        type: IDENTITY
+      nullable: true
     AccountAttributesCreate_attributes:
       additionalProperties: true
       description: The schema attribute values for the account

@@ -20,4 +20,8 @@ tags: ['SDK', 'Software Development Kit', 'NonEmployeeSchemaAttributeType', 'V1N
 
 * `IDENTITY` (value: `"IDENTITY"`)
 
+* `EMAIL` (value: `"EMAIL"`)
+
+* `PHONE` (value: `"PHONE"`)
+
 

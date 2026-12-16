@@ -20,11 +20,11 @@ Name | Type | Description | Notes
 **Description** | Pointer to **NullableString** | Free-text description of the Business Application. | [optional] 
 **Vendor** | Pointer to **NullableString** | Vendor or publisher of the Business Application. | [optional] 
 **Signatures** | Pointer to [**[]BusinessApplicationSignature**](business-application-signature) | Signatures used to automatically correlate machine identities to this Business Application. Modifying this field requires the custom Business Application feature to be enabled. | [optional] 
-**Owner** | Pointer to [**NullableBusinessApplicationOwner**](business-application-owner) |  | [optional] 
+**Owner** | Pointer to [**NullableBaseReferenceDto**](base-reference-dto) |  | [optional] 
 **AdditionalOwners** | Pointer to [**[]BusinessApplicationAdditionalOwnersInner**](business-application-additional-owners-inner) | Additional (secondary) owners of the Business Application. | [optional] 
 **SanctionedStatus** | Pointer to **SanctionedStatus** | Sanctioned status of the Business Application. Defaults to `UNKNOWN`. | [optional] 
 **Origin** | Pointer to **BusinessApplicationOrigin** |  | [optional] [readonly] 
-**Source** | Pointer to [**NullableBusinessApplicationSource**](business-application-source) |  | [optional] 
+**Source** | Pointer to [**NullableBaseReferenceDto**](base-reference-dto) |  | [optional] 
 **Created** | Pointer to **SailPointTime** | Time the Business Application was created. | [optional] [readonly] 
 **Modified** | Pointer to **SailPointTime** | Time the Business Application was last modified. | [optional] [readonly] 
 
@@ -189,20 +189,20 @@ HasSignatures returns a boolean if a field has been set.
 
 ### GetOwner
 
-`func (o *BusinessApplication) GetOwner() BusinessApplicationOwner`
+`func (o *BusinessApplication) GetOwner() BaseReferenceDto`
 
 GetOwner returns the Owner field if non-nil, zero value otherwise.
 
 ### GetOwnerOk
 
-`func (o *BusinessApplication) GetOwnerOk() (*BusinessApplicationOwner, bool)`
+`func (o *BusinessApplication) GetOwnerOk() (*BaseReferenceDto, bool)`
 
 GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOwner
 
-`func (o *BusinessApplication) SetOwner(v BusinessApplicationOwner)`
+`func (o *BusinessApplication) SetOwner(v BaseReferenceDto)`
 
 SetOwner sets Owner field to given value.
 
@@ -309,20 +309,20 @@ HasOrigin returns a boolean if a field has been set.
 
 ### GetSource
 
-`func (o *BusinessApplication) GetSource() BusinessApplicationSource`
+`func (o *BusinessApplication) GetSource() BaseReferenceDto`
 
 GetSource returns the Source field if non-nil, zero value otherwise.
 
 ### GetSourceOk
 
-`func (o *BusinessApplication) GetSourceOk() (*BusinessApplicationSource, bool)`
+`func (o *BusinessApplication) GetSourceOk() (*BaseReferenceDto, bool)`
 
 GetSourceOk returns a tuple with the Source field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSource
 
-`func (o *BusinessApplication) SetSource(v BusinessApplicationSource)`
+`func (o *BusinessApplication) SetSource(v BaseReferenceDto)`
 
 SetSource sets Source field to given value.
 

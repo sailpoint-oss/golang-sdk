@@ -85,6 +85,7 @@ Class | Method | HTTP request | Description
 *IntelligenceAPI* | [**GetIntelIdentityAccountsV1**](docs/IntelligenceAPI.md#getintelidentityaccountsv1) | **Get** /intelligence/v1/identities/{id}/accounts | List identity accounts
 *IntelligenceAPI* | [**GetIntelIdentityCapabilitiesV1**](docs/IntelligenceAPI.md#getintelidentitycapabilitiesv1) | **Get** /intelligence/v1/identities/{id}/capabilities | List NHI capabilities
 *IntelligenceAPI* | [**GetIntelIdentityCertificationHistoryV1**](docs/IntelligenceAPI.md#getintelidentitycertificationhistoryv1) | **Get** /intelligence/v1/identities/{id}/access-history/certifications | List identity certification history
+*IntelligenceAPI* | [**GetIntelIdentityChangeHistoryV1**](docs/IntelligenceAPI.md#getintelidentitychangehistoryv1) | **Get** /intelligence/v1/identities/{id}/change-history | List non-human identity audit events
 *IntelligenceAPI* | [**GetIntelIdentityNonHumanIdentityOwnershipV1**](docs/IntelligenceAPI.md#getintelidentitynonhumanidentityownershipv1) | **Get** /intelligence/v1/identities/{id}/non-human-identity-ownership/{category} | List owned NHI identities
 *IntelligenceAPI* | [**GetIntelIdentityRareAccessV1**](docs/IntelligenceAPI.md#getintelidentityrareaccessv1) | **Get** /intelligence/v1/identities/{id}/outliers/rare-access | List identity rare access
 *IntelligenceAPI* | [**GetIntelIdentityRiskSignalsV1**](docs/IntelligenceAPI.md#getintelidentityrisksignalsv1) | **Get** /intelligence/v1/identities/{id}/risk-signals | List non-human identity risk factors
@@ -131,6 +132,10 @@ Class | Method | HTTP request | Description
  - [Intelnhicapabilities](docs/Intelnhicapabilities.md)
  - [Intelnhicapabilitybucket](docs/Intelnhicapabilitybucket.md)
  - [Intelnhicapabilitywire](docs/Intelnhicapabilitywire.md)
+ - [Intelnhichangehistory](docs/Intelnhichangehistory.md)
+ - [Intelnhichangehistoryeventwire](docs/Intelnhichangehistoryeventwire.md)
+ - [IntelnhichangehistoryeventwireActor](docs/IntelnhichangehistoryeventwireActor.md)
+ - [IntelnhichangehistoryeventwireAttributes](docs/IntelnhichangehistoryeventwireAttributes.md)
  - [Intelnhirisk](docs/Intelnhirisk.md)
  - [Intelnhirisksignals](docs/Intelnhirisksignals.md)
  - [Intelnhirisksignalwire](docs/Intelnhirisksignalwire.md)

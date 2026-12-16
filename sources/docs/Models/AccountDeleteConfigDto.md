@@ -16,7 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'AccountDeleteConfigDto', 'V1AccountDe
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ApprovalRequired** | Pointer to **bool** | Specifies if an account deletion request requires approval. | [optional] [default to false]
-**ApprovalConfig** | Pointer to [**ApprovalConfig**](approval-config) |  | [optional] 
+**ApprovalConfig** | Pointer to [**NullableAccountDeleteConfigDtoApprovalConfig**](account-delete-config-dto-approval-config) |  | [optional] 
 
 ## Methods
 
@@ -64,20 +64,20 @@ HasApprovalRequired returns a boolean if a field has been set.
 
 ### GetApprovalConfig
 
-`func (o *AccountDeleteConfigDto) GetApprovalConfig() ApprovalConfig`
+`func (o *AccountDeleteConfigDto) GetApprovalConfig() AccountDeleteConfigDtoApprovalConfig`
 
 GetApprovalConfig returns the ApprovalConfig field if non-nil, zero value otherwise.
 
 ### GetApprovalConfigOk
 
-`func (o *AccountDeleteConfigDto) GetApprovalConfigOk() (*ApprovalConfig, bool)`
+`func (o *AccountDeleteConfigDto) GetApprovalConfigOk() (*AccountDeleteConfigDtoApprovalConfig, bool)`
 
 GetApprovalConfigOk returns a tuple with the ApprovalConfig field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetApprovalConfig
 
-`func (o *AccountDeleteConfigDto) SetApprovalConfig(v ApprovalConfig)`
+`func (o *AccountDeleteConfigDto) SetApprovalConfig(v AccountDeleteConfigDtoApprovalConfig)`
 
 SetApprovalConfig sets ApprovalConfig field to given value.
 
@@ -87,4 +87,14 @@ SetApprovalConfig sets ApprovalConfig field to given value.
 
 HasApprovalConfig returns a boolean if a field has been set.
 
+### SetApprovalConfigNil
+
+`func (o *AccountDeleteConfigDto) SetApprovalConfigNil(b bool)`
+
+ SetApprovalConfigNil sets the value for ApprovalConfig to be an explicit nil
+
+### UnsetApprovalConfig
+`func (o *AccountDeleteConfigDto) UnsetApprovalConfig()`
+
+UnsetApprovalConfig ensures that no value is present for ApprovalConfig, not even an explicit nil
 

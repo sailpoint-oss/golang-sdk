@@ -15,17 +15,17 @@ tags: ['SDK', 'Software Development Kit', 'ReviewableEntitlement', 'V1Reviewable
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Id** | Pointer to **string** | The id for the entitlement | [optional] 
+**Id** | Pointer to **NullableString** | The id for the entitlement | [optional] 
 **Name** | Pointer to **string** | The name of the entitlement | [optional] 
 **Description** | Pointer to **NullableString** | Information about the entitlement | [optional] 
 **Privileged** | Pointer to **bool** | Indicates if the entitlement is a privileged entitlement | [optional] [default to false]
 **Owner** | Pointer to [**NullableIdentityReferenceWithNameAndEmail**](identity-reference-with-name-and-email) |  | [optional] 
 **AttributeName** | Pointer to **string** | The name of the attribute on the source | [optional] 
 **AttributeValue** | Pointer to **string** | The value of the attribute on the source | [optional] 
-**SourceSchemaObjectType** | Pointer to **string** | The schema object type on the source used to represent the entitlement and its attributes | [optional] 
+**SourceSchemaObjectType** | Pointer to **NullableString** | The schema object type on the source used to represent the entitlement and its attributes | [optional] 
 **SourceName** | Pointer to **string** | The name of the source for which this entitlement belongs | [optional] 
-**SourceType** | Pointer to **string** | The type of the source for which the entitlement belongs | [optional] 
-**SourceId** | Pointer to **string** | The ID of the source for which the entitlement belongs | [optional] 
+**SourceType** | Pointer to **NullableString** | The type of the source for which the entitlement belongs | [optional] 
+**SourceId** | Pointer to **NullableString** | The ID of the source for which the entitlement belongs | [optional] 
 **HasPermissions** | Pointer to **bool** | Indicates if the entitlement has permissions | [optional] [default to false]
 **IsPermission** | Pointer to **bool** | Indicates if the entitlement is a representation of an account permission | [optional] [default to false]
 **Revocable** | Pointer to **bool** | Indicates whether the entitlement can be revoked | [optional] [default to false]
@@ -78,6 +78,16 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### SetIdNil
+
+`func (o *ReviewableEntitlement) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *ReviewableEntitlement) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetName
 
 `func (o *ReviewableEntitlement) GetName() string`
@@ -273,6 +283,16 @@ SetSourceSchemaObjectType sets SourceSchemaObjectType field to given value.
 
 HasSourceSchemaObjectType returns a boolean if a field has been set.
 
+### SetSourceSchemaObjectTypeNil
+
+`func (o *ReviewableEntitlement) SetSourceSchemaObjectTypeNil(b bool)`
+
+ SetSourceSchemaObjectTypeNil sets the value for SourceSchemaObjectType to be an explicit nil
+
+### UnsetSourceSchemaObjectType
+`func (o *ReviewableEntitlement) UnsetSourceSchemaObjectType()`
+
+UnsetSourceSchemaObjectType ensures that no value is present for SourceSchemaObjectType, not even an explicit nil
 ### GetSourceName
 
 `func (o *ReviewableEntitlement) GetSourceName() string`
@@ -323,6 +343,16 @@ SetSourceType sets SourceType field to given value.
 
 HasSourceType returns a boolean if a field has been set.
 
+### SetSourceTypeNil
+
+`func (o *ReviewableEntitlement) SetSourceTypeNil(b bool)`
+
+ SetSourceTypeNil sets the value for SourceType to be an explicit nil
+
+### UnsetSourceType
+`func (o *ReviewableEntitlement) UnsetSourceType()`
+
+UnsetSourceType ensures that no value is present for SourceType, not even an explicit nil
 ### GetSourceId
 
 `func (o *ReviewableEntitlement) GetSourceId() string`
@@ -348,6 +378,16 @@ SetSourceId sets SourceId field to given value.
 
 HasSourceId returns a boolean if a field has been set.
 
+### SetSourceIdNil
+
+`func (o *ReviewableEntitlement) SetSourceIdNil(b bool)`
+
+ SetSourceIdNil sets the value for SourceId to be an explicit nil
+
+### UnsetSourceId
+`func (o *ReviewableEntitlement) UnsetSourceId()`
+
+UnsetSourceId ensures that no value is present for SourceId, not even an explicit nil
 ### GetHasPermissions
 
 `func (o *ReviewableEntitlement) GetHasPermissions() bool`

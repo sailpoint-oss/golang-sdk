@@ -22,6 +22,8 @@ type Reassignment struct {
 	From *CertificationReference `json:"from,omitempty"`
 	// The comment entered when the Certification was reassigned
 	Comment *string `json:"comment,omitempty"`
+	// Reassignment trails that lead to self certification identity
+	ReassignmentTrailDTOs []ReassignmentTrailDTO `json:"reassignmentTrailDTOs,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -108,6 +110,38 @@ func (o *Reassignment) SetComment(v string) {
 	o.Comment = &v
 }
 
+// GetReassignmentTrailDTOs returns the ReassignmentTrailDTOs field value if set, zero value otherwise.
+func (o *Reassignment) GetReassignmentTrailDTOs() []ReassignmentTrailDTO {
+	if o == nil || IsNil(o.ReassignmentTrailDTOs) {
+		var ret []ReassignmentTrailDTO
+		return ret
+	}
+	return o.ReassignmentTrailDTOs
+}
+
+// GetReassignmentTrailDTOsOk returns a tuple with the ReassignmentTrailDTOs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Reassignment) GetReassignmentTrailDTOsOk() ([]ReassignmentTrailDTO, bool) {
+	if o == nil || IsNil(o.ReassignmentTrailDTOs) {
+		return nil, false
+	}
+	return o.ReassignmentTrailDTOs, true
+}
+
+// HasReassignmentTrailDTOs returns a boolean if a field has been set.
+func (o *Reassignment) HasReassignmentTrailDTOs() bool {
+	if o != nil && !IsNil(o.ReassignmentTrailDTOs) {
+		return true
+	}
+
+	return false
+}
+
+// SetReassignmentTrailDTOs gets a reference to the given []ReassignmentTrailDTO and assigns it to the ReassignmentTrailDTOs field.
+func (o *Reassignment) SetReassignmentTrailDTOs(v []ReassignmentTrailDTO) {
+	o.ReassignmentTrailDTOs = v
+}
+
 func (o Reassignment) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -123,6 +157,9 @@ func (o Reassignment) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Comment) {
 		toSerialize["comment"] = o.Comment
+	}
+	if !IsNil(o.ReassignmentTrailDTOs) {
+		toSerialize["reassignmentTrailDTOs"] = o.ReassignmentTrailDTOs
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -148,6 +185,7 @@ func (o *Reassignment) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "from")
 		delete(additionalProperties, "comment")
+		delete(additionalProperties, "reassignmentTrailDTOs")
 		o.AdditionalProperties = additionalProperties
 	}
 

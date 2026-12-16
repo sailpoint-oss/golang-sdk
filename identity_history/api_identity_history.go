@@ -120,7 +120,7 @@ func (a *IdentityHistoryAPIService) CompareIdentitySnapshotsAccessTypeV1Execute(
 
 	localVarPath := localBasePath + "/historical-identities/v1/{id}/compare/{access-type}"
 	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
-	localVarPath = strings.Replace(localVarPath, "{"+"accessType"+"}", url.PathEscape(parameterValueToString(r.accessType, "accessType")), -1)
+	localVarPath = strings.Replace(localVarPath, "{"+"access-type"+"}", url.PathEscape(parameterValueToString(r.accessType, "accessType")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -326,7 +326,7 @@ func (r ApiCompareIdentitySnapshotsV1Request) Count(count bool) ApiCompareIdenti
 	return r
 }
 
-func (r ApiCompareIdentitySnapshotsV1Request) Execute() ([]IdentityCompareResponse, *http.Response, error) {
+func (r ApiCompareIdentitySnapshotsV1Request) Execute() (*IdentityCompareResponse, *http.Response, error) {
 	return r.ApiService.CompareIdentitySnapshotsV1Execute(r)
 }
 
@@ -348,13 +348,13 @@ func (a *IdentityHistoryAPIService) CompareIdentitySnapshotsV1(ctx context.Conte
 }
 
 // Execute executes the request
-//  @return []IdentityCompareResponse
-func (a *IdentityHistoryAPIService) CompareIdentitySnapshotsV1Execute(r ApiCompareIdentitySnapshotsV1Request) ([]IdentityCompareResponse, *http.Response, error) {
+//  @return IdentityCompareResponse
+func (a *IdentityHistoryAPIService) CompareIdentitySnapshotsV1Execute(r ApiCompareIdentitySnapshotsV1Request) (*IdentityCompareResponse, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  []IdentityCompareResponse
+		localVarReturnValue  *IdentityCompareResponse
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IdentityHistoryAPIService.CompareIdentitySnapshotsV1")
@@ -547,7 +547,7 @@ func (r ApiGetHistoricalIdentityEventsV1Request) From(from string) ApiGetHistori
 	return r
 }
 
-// An optional list of event types to return.  If null or empty, all events are returned
+// An optional list of event types to return. If null or empty, all events are returned. Valid values: AccessItemAssociated, AccessItemRemoved, AccessRequested, AccessRequestCancelled, IdentityCertified, AttributesChanged, AccountStatusChanged, IdentityStatusChanged.
 func (r ApiGetHistoricalIdentityEventsV1Request) EventTypes(eventTypes []string) ApiGetHistoricalIdentityEventsV1Request {
 	r.eventTypes = &eventTypes
 	return r
@@ -920,6 +920,17 @@ func (a *IdentityHistoryAPIService) GetHistoricalIdentityV1Execute(r ApiGetHisto
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

@@ -134,6 +134,12 @@ paths:
       - Org Config
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 5 requests per 10 seconds for
+          each client ID.
     patch:
       description: "Patch the current organization's configuration, using http://jsonpatch.com/\
         \ syntax. This is commonly used to changing an organization's time zone."
@@ -241,6 +247,12 @@ paths:
       - Org Config
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 5 requests per 10 seconds for
+          each client ID.
   /org-config/v1/valid-time-zones:
     get:
       description: List the valid time zones that can be set in organization configurations.
@@ -376,6 +388,12 @@ paths:
       - Org Config
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 5 requests per 10 seconds for
+          each client ID.
 components:
   parameters:
     limit50:
@@ -573,23 +591,12 @@ components:
         * **Status check interval and status check limit:** queued provisioning requests.
       example:
         armAuth: epiYNTRYA2S7swisDWk1Zv4VMNgvqEjiBh5_ufuCWsma2m-5XADijqBg0ijXLby5nS6lxZNXabhGnAPGeDGc4V3jQKrhwV-UHypRLs8ZLgOjiQNus9NimS0uPdKomRW6TFWqXyfnYd-znNgbbVuwUy9GyD9ebDVJSntPastxSx7UcyGuWBqfNZYpuxKRWe_7TVY60qL55jUqyz8N4XUbbdcxdbZ0uik6ut-Bv90MKTbZexBW_PR4qcgIkaEs4kIenLyBxnGziYo7AO0tJ8bGHO8FJRkibCpAQIt7PISLo7Gg_Xf9j10dKq2YDgy4pPTvz3fE2ZHYnXCXvXFSA-vVag==
-        armCustomerId: DE38E75A-5FF6-4A65-5DC7-08D64426B09E
-        aiAgentDeleteRequestEnabled: false
-        orgName: acme-solar
+        safActivated: true
         iaiEnableCertificationRecommendations: true
-        timeZone: America/Toronto
-        armSapSystemIdMappings:
-        - sourceId: 2c91808c791a94e501792388b0d62659
-          systemId: "1556"
-        - sourceId: 2_2c91808c791a94e501792388b0d62659
-          systemId: "21556"
-        - sourceId: 3_2c91808c791a94e501792388b0d62659
-          systemId: "31556"
-        provisioningRetryThreshold: 60
+        entitlementStickinessDisabled: false
+        nonOrgAdminsCanManageIscEntitlements: false
         lcsChangeHonorsSourceEnableFeature: false
-        armDb: EU
-        provisioningStatusCheckInterval: 240
-        armSsoUrl: https://your-arm-sso-url
+        certificationRevokeRemovesDirectEntitlementAssignments: true
         sodReportConfigs:
         - included: false
           required: true
@@ -601,6 +608,43 @@ components:
           order: 2
         provisioningMaxRetries: 3
         provisioningMaxStatusChecks: 180
+        armCustomerId: DE38E75A-5FF6-4A65-5DC7-08D64426B09E
+        aiAgentDeleteRequestEnabled: false
+        orgName: acme-solar
+        timeZone: America/Toronto
+        machineAccountDiscoveryEnabled: true
+        armSapSystemIdMappings:
+        - sourceId: 2c91808c791a94e501792388b0d62659
+          systemId: "1556"
+        - sourceId: 2_2c91808c791a94e501792388b0d62659
+          systemId: "21556"
+        - sourceId: 3_2c91808c791a94e501792388b0d62659
+          systemId: "31556"
+        segmentationScopes:
+        - scopeType: ROLE
+          enabled: false
+        - scopeType: ACCESS_PROFILE
+          enabled: false
+        - scopeType: IDENTITY
+          enabled: false
+        - scopeType: ENTITLEMENT
+          enabled: false
+        naturalLanguageSearchEnabled: false
+        provisioningRetryThreshold: 60
+        iaiEnableAccessRequestRecommendations: true
+        segmentationEnabled: false
+        harborPilotEnabled: false
+        armDb: EU
+        provisioningStatusCheckInterval: 240
+        armSsoUrl: https://your-arm-sso-url
+        revokeRequestRemovesDirectEntitlementAssignments: false
+        requestableAccessDefaultFilterConfig:
+          filterBehavior: CHANGEABLE
+          defaultAccessTypes:
+          - ACCESS_PROFILE
+          - APPLICATION
+          - ENTITLEMENT
+          - ROLE
       properties:
         orgName:
           description: The name of the org.
@@ -660,6 +704,83 @@ components:
           default: true
           description: Flag to determine whether IAI Certification Recommendations
             are enabled for the current org
+          example: true
+          type: boolean
+        iaiEnableAccessRequestRecommendations:
+          default: false
+          description: Flag to determine whether IAI Access Request Recommendations
+            are enabled for the current org.
+          example: true
+          type: boolean
+        segmentationEnabled:
+          default: false
+          description: Flag to determine whether segmentation is enabled for the current
+            org.
+          example: false
+          type: boolean
+        segmentationScopes:
+          description: "The object types that segmentation can apply to, and whether\
+            \ segmentation is enabled for each type."
+          example:
+          - scopeType: ROLE
+            enabled: false
+          - scopeType: ACCESS_PROFILE
+            enabled: false
+          - scopeType: IDENTITY
+            enabled: false
+          - scopeType: ENTITLEMENT
+            enabled: false
+          items:
+            $ref: '#/components/schemas/OrgConfig_segmentationScopes_inner'
+          type: array
+        harborPilotEnabled:
+          default: false
+          description: Flag to determine whether Harbor Pilot is enabled for the current
+            org.
+          example: false
+          type: boolean
+        naturalLanguageSearchEnabled:
+          default: false
+          description: Flag to determine whether natural language search is enabled
+            for the current org.
+          example: false
+          type: boolean
+        entitlementStickinessDisabled:
+          default: false
+          description: Flag to determine whether entitlement stickiness is disabled
+            for the current org.
+          example: false
+          type: boolean
+        nonOrgAdminsCanManageIscEntitlements:
+          default: false
+          description: Flag to determine whether users who are not org admins can
+            manage Identity Security Cloud entitlements.
+          example: false
+          type: boolean
+        machineAccountDiscoveryEnabled:
+          default: false
+          description: Flag to determine whether machine account discovery is enabled
+            for the current org.
+          example: true
+          type: boolean
+        safActivated:
+          default: false
+          description: Flag to determine whether SAF is activated for the current
+            org.
+          example: true
+          type: boolean
+        requestableAccessDefaultFilterConfig:
+          $ref: '#/components/schemas/OrgConfig_requestableAccessDefaultFilterConfig'
+        revokeRequestRemovesDirectEntitlementAssignments:
+          default: false
+          description: Flag to determine whether a revoke access request also removes
+            direct entitlement assignments.
+          example: false
+          type: boolean
+        certificationRevokeRemovesDirectEntitlementAssignments:
+          default: false
+          description: Flag to determine whether a certification revocation also removes
+            direct entitlement assignments.
           example: true
           type: boolean
         aiAgentDeleteRequestEnabled:
@@ -817,11 +938,16 @@ components:
       type: object
     getOrgConfigV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getOrgConfigV1_429_response:
       example:
@@ -830,6 +956,48 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
+      type: object
+    OrgConfig_segmentationScopes_inner:
+      properties:
+        scopeType:
+          description: "The object type that the segmentation scope applies to, for\
+            \ example `ROLE`, `ACCESS_PROFILE`, `IDENTITY` or `ENTITLEMENT`."
+          example: ROLE
+          type: string
+        enabled:
+          default: false
+          description: Flag to determine whether segmentation is enabled for this
+            object type.
+          example: false
+          type: boolean
+      type: object
+    OrgConfig_requestableAccessDefaultFilterConfig:
+      description: The default filter for the requestable access list in the access
+        request user interface.
+      example:
+        filterBehavior: CHANGEABLE
+        defaultAccessTypes:
+        - ACCESS_PROFILE
+        - APPLICATION
+        - ENTITLEMENT
+        - ROLE
+      properties:
+        defaultAccessTypes:
+          description: "The access types that the requestable access list shows by\
+            \ default. Known values are `ACCESS_PROFILE`, `APPLICATION`, `ENTITLEMENT`\
+            \ and `ROLE`."
+          example:
+          - ACCESS_PROFILE
+          - APPLICATION
+          - ENTITLEMENT
+          - ROLE
+          items:
+            type: string
+          type: array
+        filterBehavior:
+          description: "Whether users can change the default filter, for example `CHANGEABLE`."
+          example: CHANGEABLE
+          type: string
       type: object
     array_inner:
       anyOf:
@@ -844,6 +1012,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

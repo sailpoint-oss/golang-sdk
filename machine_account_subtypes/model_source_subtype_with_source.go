@@ -35,7 +35,7 @@ type SourceSubtypeWithSource struct {
 	// Last modified timestamp.
 	Modified *SailPointTime `json:"modified,omitempty"`
 	// Type of the subtype. Either MACHINE OR null.
-	Type *string `json:"type,omitempty"`
+	Type NullableString `json:"type,omitempty"`
 	Source *SourceSubtypeWithSourceSource `json:"source,omitempty"`
 	// Indicates if the subtype is managed by the system.
 	SystemManaged *bool `json:"systemManaged,omitempty"`
@@ -289,36 +289,46 @@ func (o *SourceSubtypeWithSource) SetModified(v SailPointTime) {
 	o.Modified = &v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SourceSubtypeWithSource) GetType() string {
-	if o == nil || IsNil(o.Type) {
+	if o == nil || IsNil(o.Type.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Type
+	return *o.Type.Get()
 }
 
 // GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SourceSubtypeWithSource) GetTypeOk() (*string, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return o.Type.Get(), o.Type.IsSet()
 }
 
 // HasType returns a boolean if a field has been set.
 func (o *SourceSubtypeWithSource) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
+	if o != nil && o.Type.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetType gets a reference to the given string and assigns it to the Type field.
+// SetType gets a reference to the given NullableString and assigns it to the Type field.
 func (o *SourceSubtypeWithSource) SetType(v string) {
-	o.Type = &v
+	o.Type.Set(&v)
+}
+// SetTypeNil sets the value for Type to be an explicit nil
+func (o *SourceSubtypeWithSource) SetTypeNil() {
+	o.Type.Set(nil)
+}
+
+// UnsetType ensures that no value is present for Type, not even an explicit nil
+func (o *SourceSubtypeWithSource) UnsetType() {
+	o.Type.Unset()
 }
 
 // GetSource returns the Source field value if set, zero value otherwise.
@@ -416,8 +426,8 @@ func (o SourceSubtypeWithSource) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Modified) {
 		toSerialize["modified"] = o.Modified
 	}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
+	if o.Type.IsSet() {
+		toSerialize["type"] = o.Type.Get()
 	}
 	if !IsNil(o.Source) {
 		toSerialize["source"] = o.Source

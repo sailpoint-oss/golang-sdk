@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **EntitlementDecisions** | Pointer to [**DecisionStatistics**](decision-statistics) |  | [optional] 
 **AccessProfileDecisions** | Pointer to [**DecisionStatistics**](decision-statistics) |  | [optional] 
-**RoleDecisions** | Pointer to [**DecisionStatistics**](decision-statistics) |  | [optional] 
+**RoleDecisions** | Pointer to [**NullableDecisionStatistics**](decision-statistics) |  | [optional] 
 
 ## Methods
 
@@ -113,4 +113,14 @@ SetRoleDecisions sets RoleDecisions field to given value.
 
 HasRoleDecisions returns a boolean if a field has been set.
 
+### SetRoleDecisionsNil
+
+`func (o *DetailedDecisionSummary) SetRoleDecisionsNil(b bool)`
+
+ SetRoleDecisionsNil sets the value for RoleDecisions to be an explicit nil
+
+### UnsetRoleDecisions
+`func (o *DetailedDecisionSummary) UnsetRoleDecisions()`
+
+UnsetRoleDecisions ensures that no value is present for RoleDecisions, not even an explicit nil
 

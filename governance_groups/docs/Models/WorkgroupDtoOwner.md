@@ -19,7 +19,7 @@ Name | Type | Description | Notes
 **Id** | Pointer to **string** | Owner's identity ID. | [optional] 
 **Name** | Pointer to **string** | Owner's name. | [optional] 
 **DisplayName** | Pointer to **string** | The display name of the identity | [optional] [readonly] 
-**EmailAddress** | Pointer to **string** | The primary email address of the identity | [optional] [readonly] 
+**EmailAddress** | Pointer to **NullableString** | The primary email address of the identity. `null` when the identity has no email address. | [optional] [readonly] 
 
 ## Methods
 
@@ -165,4 +165,14 @@ SetEmailAddress sets EmailAddress field to given value.
 
 HasEmailAddress returns a boolean if a field has been set.
 
+### SetEmailAddressNil
+
+`func (o *WorkgroupDtoOwner) SetEmailAddressNil(b bool)`
+
+ SetEmailAddressNil sets the value for EmailAddress to be an explicit nil
+
+### UnsetEmailAddress
+`func (o *WorkgroupDtoOwner) UnsetEmailAddress()`
+
+UnsetEmailAddress ensures that no value is present for EmailAddress, not even an explicit nil
 

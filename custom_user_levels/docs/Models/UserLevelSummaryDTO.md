@@ -25,11 +25,12 @@ Name | Type | Description | Notes
 **TranslatedName** | Pointer to **NullableString** | The translated name of the UserLevel. | [optional] 
 **TranslatedGrant** | Pointer to **NullableString** | The translated grant message for the UserLevel. | [optional] 
 **TranslatedRemove** | Pointer to **NullableString** | The translated remove message for the UserLevel. | [optional] 
-**Owner** | Pointer to [**PublicIdentity**](public-identity) |  | [optional] 
+**Owner** | Pointer to [**NullableOwnerReference**](owner-reference) |  | [optional] 
 **Status** | Pointer to **string** | The status of the UserLevel. | [optional] 
 **Created** | Pointer to **SailPointTime** | The creation timestamp of the UserLevel. | [optional] 
 **Modified** | Pointer to **SailPointTime** | The last modification timestamp of the UserLevel. | [optional] 
-**AssociatedIdentitiesCount** | Pointer to **NullableInt32** | The count of associated identities for the UserLevel. | [optional] 
+**IdentityCount** | Pointer to **NullableInt32** | The number of identities that have the UserLevel. | [optional] 
+**TranslatedDescription** | Pointer to **NullableString** | The translated description of the UserLevel. | [optional] 
 
 ## Methods
 
@@ -352,20 +353,20 @@ HasTranslatedRemove returns a boolean if a field has been set.
 UnsetTranslatedRemove ensures that no value is present for TranslatedRemove, not even an explicit nil
 ### GetOwner
 
-`func (o *UserLevelSummaryDTO) GetOwner() PublicIdentity`
+`func (o *UserLevelSummaryDTO) GetOwner() OwnerReference`
 
 GetOwner returns the Owner field if non-nil, zero value otherwise.
 
 ### GetOwnerOk
 
-`func (o *UserLevelSummaryDTO) GetOwnerOk() (*PublicIdentity, bool)`
+`func (o *UserLevelSummaryDTO) GetOwnerOk() (*OwnerReference, bool)`
 
 GetOwnerOk returns a tuple with the Owner field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetOwner
 
-`func (o *UserLevelSummaryDTO) SetOwner(v PublicIdentity)`
+`func (o *UserLevelSummaryDTO) SetOwner(v OwnerReference)`
 
 SetOwner sets Owner field to given value.
 
@@ -375,6 +376,16 @@ SetOwner sets Owner field to given value.
 
 HasOwner returns a boolean if a field has been set.
 
+### SetOwnerNil
+
+`func (o *UserLevelSummaryDTO) SetOwnerNil(b bool)`
+
+ SetOwnerNil sets the value for Owner to be an explicit nil
+
+### UnsetOwner
+`func (o *UserLevelSummaryDTO) UnsetOwner()`
+
+UnsetOwner ensures that no value is present for Owner, not even an explicit nil
 ### GetStatus
 
 `func (o *UserLevelSummaryDTO) GetStatus() string`
@@ -450,39 +461,74 @@ SetModified sets Modified field to given value.
 
 HasModified returns a boolean if a field has been set.
 
-### GetAssociatedIdentitiesCount
+### GetIdentityCount
 
-`func (o *UserLevelSummaryDTO) GetAssociatedIdentitiesCount() int32`
+`func (o *UserLevelSummaryDTO) GetIdentityCount() int32`
 
-GetAssociatedIdentitiesCount returns the AssociatedIdentitiesCount field if non-nil, zero value otherwise.
+GetIdentityCount returns the IdentityCount field if non-nil, zero value otherwise.
 
-### GetAssociatedIdentitiesCountOk
+### GetIdentityCountOk
 
-`func (o *UserLevelSummaryDTO) GetAssociatedIdentitiesCountOk() (*int32, bool)`
+`func (o *UserLevelSummaryDTO) GetIdentityCountOk() (*int32, bool)`
 
-GetAssociatedIdentitiesCountOk returns a tuple with the AssociatedIdentitiesCount field if it's non-nil, zero value otherwise
+GetIdentityCountOk returns a tuple with the IdentityCount field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetAssociatedIdentitiesCount
+### SetIdentityCount
 
-`func (o *UserLevelSummaryDTO) SetAssociatedIdentitiesCount(v int32)`
+`func (o *UserLevelSummaryDTO) SetIdentityCount(v int32)`
 
-SetAssociatedIdentitiesCount sets AssociatedIdentitiesCount field to given value.
+SetIdentityCount sets IdentityCount field to given value.
 
-### HasAssociatedIdentitiesCount
+### HasIdentityCount
 
-`func (o *UserLevelSummaryDTO) HasAssociatedIdentitiesCount() bool`
+`func (o *UserLevelSummaryDTO) HasIdentityCount() bool`
 
-HasAssociatedIdentitiesCount returns a boolean if a field has been set.
+HasIdentityCount returns a boolean if a field has been set.
 
-### SetAssociatedIdentitiesCountNil
+### SetIdentityCountNil
 
-`func (o *UserLevelSummaryDTO) SetAssociatedIdentitiesCountNil(b bool)`
+`func (o *UserLevelSummaryDTO) SetIdentityCountNil(b bool)`
 
- SetAssociatedIdentitiesCountNil sets the value for AssociatedIdentitiesCount to be an explicit nil
+ SetIdentityCountNil sets the value for IdentityCount to be an explicit nil
 
-### UnsetAssociatedIdentitiesCount
-`func (o *UserLevelSummaryDTO) UnsetAssociatedIdentitiesCount()`
+### UnsetIdentityCount
+`func (o *UserLevelSummaryDTO) UnsetIdentityCount()`
 
-UnsetAssociatedIdentitiesCount ensures that no value is present for AssociatedIdentitiesCount, not even an explicit nil
+UnsetIdentityCount ensures that no value is present for IdentityCount, not even an explicit nil
+### GetTranslatedDescription
+
+`func (o *UserLevelSummaryDTO) GetTranslatedDescription() string`
+
+GetTranslatedDescription returns the TranslatedDescription field if non-nil, zero value otherwise.
+
+### GetTranslatedDescriptionOk
+
+`func (o *UserLevelSummaryDTO) GetTranslatedDescriptionOk() (*string, bool)`
+
+GetTranslatedDescriptionOk returns a tuple with the TranslatedDescription field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTranslatedDescription
+
+`func (o *UserLevelSummaryDTO) SetTranslatedDescription(v string)`
+
+SetTranslatedDescription sets TranslatedDescription field to given value.
+
+### HasTranslatedDescription
+
+`func (o *UserLevelSummaryDTO) HasTranslatedDescription() bool`
+
+HasTranslatedDescription returns a boolean if a field has been set.
+
+### SetTranslatedDescriptionNil
+
+`func (o *UserLevelSummaryDTO) SetTranslatedDescriptionNil(b bool)`
+
+ SetTranslatedDescriptionNil sets the value for TranslatedDescription to be an explicit nil
+
+### UnsetTranslatedDescription
+`func (o *UserLevelSummaryDTO) UnsetTranslatedDescription()`
+
+UnsetTranslatedDescription ensures that no value is present for TranslatedDescription, not even an explicit nil
 

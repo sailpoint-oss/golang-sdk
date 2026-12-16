@@ -117,7 +117,7 @@
             fmt.Fprintf(os.Stderr, "Error when calling `IdentityProfilesAPI.DeleteIdentityProfileV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `DeleteIdentityProfileV1`: TaskResultSimplified
+          // response from `DeleteIdentityProfileV1`: TaskResultReference
           fmt.Fprintf(os.Stdout, "Response from `IdentityProfilesAPI.DeleteIdentityProfileV1`: %v\n", resp)
         }
 - path: /identity-profiles/v1/bulk-delete
@@ -157,7 +157,7 @@
             fmt.Fprintf(os.Stderr, "Error when calling `IdentityProfilesAPI.DeleteIdentityProfilesV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `DeleteIdentityProfilesV1`: TaskResultSimplified
+          // response from `DeleteIdentityProfilesV1`: TaskResultReference
           fmt.Fprintf(os.Stdout, "Response from `IdentityProfilesAPI.DeleteIdentityProfilesV1`: %v\n", resp)
         }
 - path: /identity-profiles/v1/export
@@ -435,14 +435,12 @@
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
-          //resp, r, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
+          r, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
+          //r, err := apiClient.IdentityProfilesAPI.SyncIdentityProfileV1(context.Background(), identityProfileId).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `IdentityProfilesAPI.SyncIdentityProfileV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
           }
-          // response from `SyncIdentityProfileV1`: map[string]interface{}
-          fmt.Fprintf(os.Stdout, "Response from `IdentityProfilesAPI.SyncIdentityProfileV1`: %v\n", resp)
         }
 - path: /identity-profiles/v1/{identity-profile-id}
   method: Patch

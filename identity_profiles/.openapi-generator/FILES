@@ -13,6 +13,8 @@ docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
 docs/IdentityAttributeConfig.md
 docs/IdentityAttributePreview.md
+docs/IdentityAttributePreviewPreviousValue.md
+docs/IdentityAttributePreviewValue.md
 docs/IdentityAttributeTransform.md
 docs/IdentityExceptionReportReference.md
 docs/IdentityPreviewRequest.md
@@ -34,7 +36,7 @@ docs/LocaleOrigin.md
 docs/Methods/Index.md
 docs/ObjectImportResult.md
 docs/SpConfigMessage.md
-docs/TaskResultSimplified.md
+docs/TaskResultReference.md
 docs/TransformDefinition.md
 git_push.sh
 go.mod
@@ -45,6 +47,8 @@ model_error_message_dto.go
 model_error_response_dto.go
 model_identity_attribute_config.go
 model_identity_attribute_preview.go
+model_identity_attribute_preview_previous_value.go
+model_identity_attribute_preview_value.go
 model_identity_attribute_transform.go
 model_identity_exception_report_reference.go
 model_identity_preview_request.go
@@ -63,7 +67,7 @@ model_list_identity_profiles_v1_429_response.go
 model_locale_origin.go
 model_object_import_result.go
 model_sp_config_message.go
-model_task_result_simplified.go
+model_task_result_reference.go
 model_transform_definition.go
 response.go
 test/api_identity_profiles_test.go

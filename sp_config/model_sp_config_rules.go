@@ -19,7 +19,9 @@ var _ MappedNullable = &SpConfigRules{}
 
 // SpConfigRules Rules to be applied to the config object during the draft process.
 type SpConfigRules struct {
+	// Rules that take the value of a path from the target object instead of the source object. Null when the object type has no such rules.
 	TakeFromTargetRules []SpConfigRule `json:"takeFromTargetRules,omitempty"`
+	// Rules that set a default value for a path in the object. Null when the object type has no default rules.
 	DefaultRules []SpConfigRule `json:"defaultRules,omitempty"`
 	// Indicates whether the object can be edited.
 	Editable *bool `json:"editable,omitempty"`
@@ -49,9 +51,9 @@ func NewSpConfigRulesWithDefaults() *SpConfigRules {
 	return &this
 }
 
-// GetTakeFromTargetRules returns the TakeFromTargetRules field value if set, zero value otherwise.
+// GetTakeFromTargetRules returns the TakeFromTargetRules field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SpConfigRules) GetTakeFromTargetRules() []SpConfigRule {
-	if o == nil || IsNil(o.TakeFromTargetRules) {
+	if o == nil {
 		var ret []SpConfigRule
 		return ret
 	}
@@ -60,6 +62,7 @@ func (o *SpConfigRules) GetTakeFromTargetRules() []SpConfigRule {
 
 // GetTakeFromTargetRulesOk returns a tuple with the TakeFromTargetRules field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SpConfigRules) GetTakeFromTargetRulesOk() ([]SpConfigRule, bool) {
 	if o == nil || IsNil(o.TakeFromTargetRules) {
 		return nil, false
@@ -81,9 +84,9 @@ func (o *SpConfigRules) SetTakeFromTargetRules(v []SpConfigRule) {
 	o.TakeFromTargetRules = v
 }
 
-// GetDefaultRules returns the DefaultRules field value if set, zero value otherwise.
+// GetDefaultRules returns the DefaultRules field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SpConfigRules) GetDefaultRules() []SpConfigRule {
-	if o == nil || IsNil(o.DefaultRules) {
+	if o == nil {
 		var ret []SpConfigRule
 		return ret
 	}
@@ -92,6 +95,7 @@ func (o *SpConfigRules) GetDefaultRules() []SpConfigRule {
 
 // GetDefaultRulesOk returns a tuple with the DefaultRules field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SpConfigRules) GetDefaultRulesOk() ([]SpConfigRule, bool) {
 	if o == nil || IsNil(o.DefaultRules) {
 		return nil, false
@@ -155,10 +159,10 @@ func (o SpConfigRules) MarshalJSON() ([]byte, error) {
 
 func (o SpConfigRules) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.TakeFromTargetRules) {
+	if o.TakeFromTargetRules != nil {
 		toSerialize["takeFromTargetRules"] = o.TakeFromTargetRules
 	}
-	if !IsNil(o.DefaultRules) {
+	if o.DefaultRules != nil {
 		toSerialize["defaultRules"] = o.DefaultRules
 	}
 	if !IsNil(o.Editable) {

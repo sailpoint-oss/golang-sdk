@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **Membership** | Pointer to **MembershipType** |  | [optional] 
 **Enabled** | Pointer to **bool** | This boolean indicates whether the segment is currently active. Inactive segments have no effect. | [optional] [default to false]
 **Published** | Pointer to **bool** | This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified to until published | [optional] [default to false]
+**HasCounterpart** | Pointer to **NullableBool** | Indicates whether the segment also exists in the other state: for a published segment, whether an unpublished draft exists, and for an unpublished segment, whether a published copy exists. Can be `null`, for example in the response of a create request. | [optional] [default to false]
 
 ## Methods
 
@@ -321,4 +322,39 @@ SetPublished sets Published field to given value.
 
 HasPublished returns a boolean if a field has been set.
 
+### GetHasCounterpart
+
+`func (o *DataSegment) GetHasCounterpart() bool`
+
+GetHasCounterpart returns the HasCounterpart field if non-nil, zero value otherwise.
+
+### GetHasCounterpartOk
+
+`func (o *DataSegment) GetHasCounterpartOk() (*bool, bool)`
+
+GetHasCounterpartOk returns a tuple with the HasCounterpart field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHasCounterpart
+
+`func (o *DataSegment) SetHasCounterpart(v bool)`
+
+SetHasCounterpart sets HasCounterpart field to given value.
+
+### HasHasCounterpart
+
+`func (o *DataSegment) HasHasCounterpart() bool`
+
+HasHasCounterpart returns a boolean if a field has been set.
+
+### SetHasCounterpartNil
+
+`func (o *DataSegment) SetHasCounterpartNil(b bool)`
+
+ SetHasCounterpartNil sets the value for HasCounterpart to be an explicit nil
+
+### UnsetHasCounterpart
+`func (o *DataSegment) UnsetHasCounterpart()`
+
+UnsetHasCounterpart ensures that no value is present for HasCounterpart, not even an explicit nil
 

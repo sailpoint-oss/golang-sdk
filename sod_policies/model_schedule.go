@@ -22,8 +22,8 @@ var _ MappedNullable = &Schedule{}
 // Schedule The schedule information.
 type Schedule struct {
 	Type ScheduleType `json:"type"`
-	Months *ScheduleMonths `json:"months,omitempty"`
-	Days *ScheduleDays `json:"days,omitempty"`
+	Months NullableScheduleMonths `json:"months,omitempty"`
+	Days NullableScheduleDays `json:"days,omitempty"`
 	Hours ScheduleHours `json:"hours"`
 	// A date-time in ISO-8601 format
 	Expiration NullableTime `json:"expiration,omitempty"`
@@ -77,68 +77,88 @@ func (o *Schedule) SetType(v ScheduleType) {
 	o.Type = v
 }
 
-// GetMonths returns the Months field value if set, zero value otherwise.
+// GetMonths returns the Months field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Schedule) GetMonths() ScheduleMonths {
-	if o == nil || IsNil(o.Months) {
+	if o == nil || IsNil(o.Months.Get()) {
 		var ret ScheduleMonths
 		return ret
 	}
-	return *o.Months
+	return *o.Months.Get()
 }
 
 // GetMonthsOk returns a tuple with the Months field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Schedule) GetMonthsOk() (*ScheduleMonths, bool) {
-	if o == nil || IsNil(o.Months) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Months, true
+	return o.Months.Get(), o.Months.IsSet()
 }
 
 // HasMonths returns a boolean if a field has been set.
 func (o *Schedule) HasMonths() bool {
-	if o != nil && !IsNil(o.Months) {
+	if o != nil && o.Months.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMonths gets a reference to the given ScheduleMonths and assigns it to the Months field.
+// SetMonths gets a reference to the given NullableScheduleMonths and assigns it to the Months field.
 func (o *Schedule) SetMonths(v ScheduleMonths) {
-	o.Months = &v
+	o.Months.Set(&v)
+}
+// SetMonthsNil sets the value for Months to be an explicit nil
+func (o *Schedule) SetMonthsNil() {
+	o.Months.Set(nil)
 }
 
-// GetDays returns the Days field value if set, zero value otherwise.
+// UnsetMonths ensures that no value is present for Months, not even an explicit nil
+func (o *Schedule) UnsetMonths() {
+	o.Months.Unset()
+}
+
+// GetDays returns the Days field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Schedule) GetDays() ScheduleDays {
-	if o == nil || IsNil(o.Days) {
+	if o == nil || IsNil(o.Days.Get()) {
 		var ret ScheduleDays
 		return ret
 	}
-	return *o.Days
+	return *o.Days.Get()
 }
 
 // GetDaysOk returns a tuple with the Days field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Schedule) GetDaysOk() (*ScheduleDays, bool) {
-	if o == nil || IsNil(o.Days) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Days, true
+	return o.Days.Get(), o.Days.IsSet()
 }
 
 // HasDays returns a boolean if a field has been set.
 func (o *Schedule) HasDays() bool {
-	if o != nil && !IsNil(o.Days) {
+	if o != nil && o.Days.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDays gets a reference to the given ScheduleDays and assigns it to the Days field.
+// SetDays gets a reference to the given NullableScheduleDays and assigns it to the Days field.
 func (o *Schedule) SetDays(v ScheduleDays) {
-	o.Days = &v
+	o.Days.Set(&v)
+}
+// SetDaysNil sets the value for Days to be an explicit nil
+func (o *Schedule) SetDaysNil() {
+	o.Days.Set(nil)
+}
+
+// UnsetDays ensures that no value is present for Days, not even an explicit nil
+func (o *Schedule) UnsetDays() {
+	o.Days.Unset()
 }
 
 // GetHours returns the Hours field value
@@ -260,11 +280,11 @@ func (o Schedule) MarshalJSON() ([]byte, error) {
 func (o Schedule) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["type"] = o.Type
-	if !IsNil(o.Months) {
-		toSerialize["months"] = o.Months
+	if o.Months.IsSet() {
+		toSerialize["months"] = o.Months.Get()
 	}
-	if !IsNil(o.Days) {
-		toSerialize["days"] = o.Days
+	if o.Days.IsSet() {
+		toSerialize["days"] = o.Days.Get()
 	}
 	toSerialize["hours"] = o.Hours
 	if o.Expiration.IsSet() {

@@ -81,7 +81,7 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *IdentityAttributesAPI* | [**CreateIdentityAttributeV1**](docs/IdentityAttributesAPI.md#createidentityattributev1) | **Post** /identity-attributes/v1 | Create identity attribute
 *IdentityAttributesAPI* | [**DeleteIdentityAttributeV1**](docs/IdentityAttributesAPI.md#deleteidentityattributev1) | **Delete** /identity-attributes/v1/{name} | Delete identity attribute
-*IdentityAttributesAPI* | [**DeleteIdentityAttributesInBulkV1**](docs/IdentityAttributesAPI.md#deleteidentityattributesinbulkv1) | **Delete** /identity-attributes/v1/bulk-delete | Bulk delete identity attributes
+*IdentityAttributesAPI* | [**DeleteIdentityAttributesInBulkV1**](docs/IdentityAttributesAPI.md#deleteidentityattributesinbulkv1) | **Post** /identity-attributes/v1/bulk-delete | Bulk delete identity attributes
 *IdentityAttributesAPI* | [**GetIdentityAttributeV1**](docs/IdentityAttributesAPI.md#getidentityattributev1) | **Get** /identity-attributes/v1/{name} | Get identity attribute
 *IdentityAttributesAPI* | [**ListIdentityAttributesV1**](docs/IdentityAttributesAPI.md#listidentityattributesv1) | **Get** /identity-attributes/v1 | List identity attributes
 *IdentityAttributesAPI* | [**PutIdentityAttributeV1**](docs/IdentityAttributesAPI.md#putidentityattributev1) | **Put** /identity-attributes/v1/{name} | Update identity attribute
@@ -91,6 +91,7 @@ Class | Method | HTTP request | Description
 
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
+ - [GetIdentityAttributeV1404Response](docs/GetIdentityAttributeV1404Response.md)
  - [IdentityAttribute2](docs/IdentityAttribute2.md)
  - [IdentityAttributeNames](docs/IdentityAttributeNames.md)
  - [ListIdentityAttributesV1401Response](docs/ListIdentityAttributesV1401Response.md)

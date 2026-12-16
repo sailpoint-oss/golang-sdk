@@ -18,13 +18,13 @@ Name | Type | Description | Notes
 **Filters** | **string** | Filtering is supported for the following fields and operators:  **id** : *eq, in*  **name** : *eq, sw*  **created** : *gt, lt, ge, le*  **modified** : *gt, lt, ge, le*  **owner.id** : *eq, in*  **requestable** : *eq* | 
 **Operation** | **string** | The operation to be performed | 
 **ReplaceScope** | Pointer to **string** | The choice of update scope. | [optional] 
-**Values** | [**[]RoleMetadataBulkUpdateByFilterRequestValuesInner**](role-metadata-bulk-update-by-filter-request-values-inner) | The metadata to be updated, including attribute key and value. | 
+**Values** | [**[]RoleMetadataBulkUpdateByIdRequestValuesInner**](role-metadata-bulk-update-by-id-request-values-inner) | The metadata to be updated, including attribute key and value. | 
 
 ## Methods
 
 ### NewRoleMetadataBulkUpdateByFilterRequest
 
-`func NewRoleMetadataBulkUpdateByFilterRequest(filters string, operation string, values []RoleMetadataBulkUpdateByFilterRequestValuesInner, ) *RoleMetadataBulkUpdateByFilterRequest`
+`func NewRoleMetadataBulkUpdateByFilterRequest(filters string, operation string, values []RoleMetadataBulkUpdateByIdRequestValuesInner, ) *RoleMetadataBulkUpdateByFilterRequest`
 
 NewRoleMetadataBulkUpdateByFilterRequest instantiates a new RoleMetadataBulkUpdateByFilterRequest object
 This constructor will assign default values to properties that have it defined,
@@ -106,20 +106,20 @@ HasReplaceScope returns a boolean if a field has been set.
 
 ### GetValues
 
-`func (o *RoleMetadataBulkUpdateByFilterRequest) GetValues() []RoleMetadataBulkUpdateByFilterRequestValuesInner`
+`func (o *RoleMetadataBulkUpdateByFilterRequest) GetValues() []RoleMetadataBulkUpdateByIdRequestValuesInner`
 
 GetValues returns the Values field if non-nil, zero value otherwise.
 
 ### GetValuesOk
 
-`func (o *RoleMetadataBulkUpdateByFilterRequest) GetValuesOk() (*[]RoleMetadataBulkUpdateByFilterRequestValuesInner, bool)`
+`func (o *RoleMetadataBulkUpdateByFilterRequest) GetValuesOk() (*[]RoleMetadataBulkUpdateByIdRequestValuesInner, bool)`
 
 GetValuesOk returns a tuple with the Values field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetValues
 
-`func (o *RoleMetadataBulkUpdateByFilterRequest) SetValues(v []RoleMetadataBulkUpdateByFilterRequestValuesInner)`
+`func (o *RoleMetadataBulkUpdateByFilterRequest) SetValues(v []RoleMetadataBulkUpdateByIdRequestValuesInner)`
 
 SetValues sets Values field to given value.
 

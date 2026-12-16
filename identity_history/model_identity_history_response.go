@@ -25,8 +25,10 @@ type IdentityHistoryResponse struct {
 	DisplayName *string `json:"displayName,omitempty"`
 	// the date when the identity record was created
 	Snapshot *string `json:"snapshot,omitempty"`
-	// the date when the identity was deleted
-	DeletedDate *string `json:"deletedDate,omitempty"`
+	// the date when the identity was deleted. Null when the identity is not deleted.
+	DeletedDate NullableString `json:"deletedDate,omitempty"`
+	// The date of the latest event of the identity. Null when the identity has no events, or when this date is not enabled for the tenant.
+	LatestEventSnapshotDate NullableString `json:"latestEventSnapshotDate,omitempty"`
 	// A map containing the count of each access item
 	AccessItemCount *map[string]int32 `json:"accessItemCount,omitempty"`
 	// A map containing the identity attributes
@@ -149,36 +151,88 @@ func (o *IdentityHistoryResponse) SetSnapshot(v string) {
 	o.Snapshot = &v
 }
 
-// GetDeletedDate returns the DeletedDate field value if set, zero value otherwise.
+// GetDeletedDate returns the DeletedDate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *IdentityHistoryResponse) GetDeletedDate() string {
-	if o == nil || IsNil(o.DeletedDate) {
+	if o == nil || IsNil(o.DeletedDate.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.DeletedDate
+	return *o.DeletedDate.Get()
 }
 
 // GetDeletedDateOk returns a tuple with the DeletedDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *IdentityHistoryResponse) GetDeletedDateOk() (*string, bool) {
-	if o == nil || IsNil(o.DeletedDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.DeletedDate, true
+	return o.DeletedDate.Get(), o.DeletedDate.IsSet()
 }
 
 // HasDeletedDate returns a boolean if a field has been set.
 func (o *IdentityHistoryResponse) HasDeletedDate() bool {
-	if o != nil && !IsNil(o.DeletedDate) {
+	if o != nil && o.DeletedDate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDeletedDate gets a reference to the given string and assigns it to the DeletedDate field.
+// SetDeletedDate gets a reference to the given NullableString and assigns it to the DeletedDate field.
 func (o *IdentityHistoryResponse) SetDeletedDate(v string) {
-	o.DeletedDate = &v
+	o.DeletedDate.Set(&v)
+}
+// SetDeletedDateNil sets the value for DeletedDate to be an explicit nil
+func (o *IdentityHistoryResponse) SetDeletedDateNil() {
+	o.DeletedDate.Set(nil)
+}
+
+// UnsetDeletedDate ensures that no value is present for DeletedDate, not even an explicit nil
+func (o *IdentityHistoryResponse) UnsetDeletedDate() {
+	o.DeletedDate.Unset()
+}
+
+// GetLatestEventSnapshotDate returns the LatestEventSnapshotDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *IdentityHistoryResponse) GetLatestEventSnapshotDate() string {
+	if o == nil || IsNil(o.LatestEventSnapshotDate.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.LatestEventSnapshotDate.Get()
+}
+
+// GetLatestEventSnapshotDateOk returns a tuple with the LatestEventSnapshotDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *IdentityHistoryResponse) GetLatestEventSnapshotDateOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LatestEventSnapshotDate.Get(), o.LatestEventSnapshotDate.IsSet()
+}
+
+// HasLatestEventSnapshotDate returns a boolean if a field has been set.
+func (o *IdentityHistoryResponse) HasLatestEventSnapshotDate() bool {
+	if o != nil && o.LatestEventSnapshotDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLatestEventSnapshotDate gets a reference to the given NullableString and assigns it to the LatestEventSnapshotDate field.
+func (o *IdentityHistoryResponse) SetLatestEventSnapshotDate(v string) {
+	o.LatestEventSnapshotDate.Set(&v)
+}
+// SetLatestEventSnapshotDateNil sets the value for LatestEventSnapshotDate to be an explicit nil
+func (o *IdentityHistoryResponse) SetLatestEventSnapshotDateNil() {
+	o.LatestEventSnapshotDate.Set(nil)
+}
+
+// UnsetLatestEventSnapshotDate ensures that no value is present for LatestEventSnapshotDate, not even an explicit nil
+func (o *IdentityHistoryResponse) UnsetLatestEventSnapshotDate() {
+	o.LatestEventSnapshotDate.Unset()
 }
 
 // GetAccessItemCount returns the AccessItemCount field value if set, zero value otherwise.
@@ -264,8 +318,11 @@ func (o IdentityHistoryResponse) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Snapshot) {
 		toSerialize["snapshot"] = o.Snapshot
 	}
-	if !IsNil(o.DeletedDate) {
-		toSerialize["deletedDate"] = o.DeletedDate
+	if o.DeletedDate.IsSet() {
+		toSerialize["deletedDate"] = o.DeletedDate.Get()
+	}
+	if o.LatestEventSnapshotDate.IsSet() {
+		toSerialize["latestEventSnapshotDate"] = o.LatestEventSnapshotDate.Get()
 	}
 	if !IsNil(o.AccessItemCount) {
 		toSerialize["accessItemCount"] = o.AccessItemCount
@@ -299,6 +356,7 @@ func (o *IdentityHistoryResponse) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "displayName")
 		delete(additionalProperties, "snapshot")
 		delete(additionalProperties, "deletedDate")
+		delete(additionalProperties, "latestEventSnapshotDate")
 		delete(additionalProperties, "accessItemCount")
 		delete(additionalProperties, "attributes")
 		o.AdditionalProperties = additionalProperties

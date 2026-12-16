@@ -37,6 +37,8 @@ type CampaignTemplate struct {
 	// The time period during which the campaign should be completed, formatted as an ISO-8601 Duration. When this template generates a campaign, the campaign's deadline will be the current date plus this duration. For example, if generation occurred on 2020-01-01 and this field was \"P2W\" (two weeks), the resulting campaign's deadline would be 2020-01-15 (the current date plus 14 days).
 	DeadlineDuration NullableString `json:"deadlineDuration,omitempty"`
 	Campaign Campaign2 `json:"campaign"`
+	// Migration status of a legacy campaign template. Only returned for legacy templates that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only.
+	MigrationStatus *string `json:"migrationStatus,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -324,6 +326,38 @@ func (o *CampaignTemplate) SetCampaign(v Campaign2) {
 	o.Campaign = v
 }
 
+// GetMigrationStatus returns the MigrationStatus field value if set, zero value otherwise.
+func (o *CampaignTemplate) GetMigrationStatus() string {
+	if o == nil || IsNil(o.MigrationStatus) {
+		var ret string
+		return ret
+	}
+	return *o.MigrationStatus
+}
+
+// GetMigrationStatusOk returns a tuple with the MigrationStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CampaignTemplate) GetMigrationStatusOk() (*string, bool) {
+	if o == nil || IsNil(o.MigrationStatus) {
+		return nil, false
+	}
+	return o.MigrationStatus, true
+}
+
+// HasMigrationStatus returns a boolean if a field has been set.
+func (o *CampaignTemplate) HasMigrationStatus() bool {
+	if o != nil && !IsNil(o.MigrationStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetMigrationStatus gets a reference to the given string and assigns it to the MigrationStatus field.
+func (o *CampaignTemplate) SetMigrationStatus(v string) {
+	o.MigrationStatus = &v
+}
+
 func (o CampaignTemplate) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -351,6 +385,9 @@ func (o CampaignTemplate) ToMap() (map[string]interface{}, error) {
 		toSerialize["deadlineDuration"] = o.DeadlineDuration.Get()
 	}
 	toSerialize["campaign"] = o.Campaign
+	if !IsNil(o.MigrationStatus) {
+		toSerialize["migrationStatus"] = o.MigrationStatus
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -407,6 +444,7 @@ func (o *CampaignTemplate) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "ownerRef")
 		delete(additionalProperties, "deadlineDuration")
 		delete(additionalProperties, "campaign")
+		delete(additionalProperties, "migrationStatus")
 		o.AdditionalProperties = additionalProperties
 	}
 

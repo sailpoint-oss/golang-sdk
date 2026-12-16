@@ -23,9 +23,9 @@ type Criteria struct {
 	CriteriaType CriteriaType `json:"criteriaType"`
 	Operation Operation `json:"operation"`
 	// The specified key from the Type of criteria.
-	CriteriaProperty *string `json:"criteriaProperty,omitempty"`
+	CriteriaProperty NullableString `json:"criteriaProperty,omitempty"`
 	// The value for the specified key from the Type of Criteria. Used for scalar operations. Must be absent when operation is IN.
-	CriteriaValue *string `json:"criteriaValue,omitempty"`
+	CriteriaValue NullableString `json:"criteriaValue,omitempty"`
 	// List of values for the IN operation. Required when operation is IN; must be absent for all other operations.
 	CriteriaValues []string `json:"criteriaValues,omitempty"`
 	// List of child criteria. Applicable only for COMPOSITE criteriaType
@@ -102,68 +102,88 @@ func (o *Criteria) SetOperation(v Operation) {
 	o.Operation = v
 }
 
-// GetCriteriaProperty returns the CriteriaProperty field value if set, zero value otherwise.
+// GetCriteriaProperty returns the CriteriaProperty field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Criteria) GetCriteriaProperty() string {
-	if o == nil || IsNil(o.CriteriaProperty) {
+	if o == nil || IsNil(o.CriteriaProperty.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.CriteriaProperty
+	return *o.CriteriaProperty.Get()
 }
 
 // GetCriteriaPropertyOk returns a tuple with the CriteriaProperty field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Criteria) GetCriteriaPropertyOk() (*string, bool) {
-	if o == nil || IsNil(o.CriteriaProperty) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CriteriaProperty, true
+	return o.CriteriaProperty.Get(), o.CriteriaProperty.IsSet()
 }
 
 // HasCriteriaProperty returns a boolean if a field has been set.
 func (o *Criteria) HasCriteriaProperty() bool {
-	if o != nil && !IsNil(o.CriteriaProperty) {
+	if o != nil && o.CriteriaProperty.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCriteriaProperty gets a reference to the given string and assigns it to the CriteriaProperty field.
+// SetCriteriaProperty gets a reference to the given NullableString and assigns it to the CriteriaProperty field.
 func (o *Criteria) SetCriteriaProperty(v string) {
-	o.CriteriaProperty = &v
+	o.CriteriaProperty.Set(&v)
+}
+// SetCriteriaPropertyNil sets the value for CriteriaProperty to be an explicit nil
+func (o *Criteria) SetCriteriaPropertyNil() {
+	o.CriteriaProperty.Set(nil)
 }
 
-// GetCriteriaValue returns the CriteriaValue field value if set, zero value otherwise.
+// UnsetCriteriaProperty ensures that no value is present for CriteriaProperty, not even an explicit nil
+func (o *Criteria) UnsetCriteriaProperty() {
+	o.CriteriaProperty.Unset()
+}
+
+// GetCriteriaValue returns the CriteriaValue field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Criteria) GetCriteriaValue() string {
-	if o == nil || IsNil(o.CriteriaValue) {
+	if o == nil || IsNil(o.CriteriaValue.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.CriteriaValue
+	return *o.CriteriaValue.Get()
 }
 
 // GetCriteriaValueOk returns a tuple with the CriteriaValue field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *Criteria) GetCriteriaValueOk() (*string, bool) {
-	if o == nil || IsNil(o.CriteriaValue) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CriteriaValue, true
+	return o.CriteriaValue.Get(), o.CriteriaValue.IsSet()
 }
 
 // HasCriteriaValue returns a boolean if a field has been set.
 func (o *Criteria) HasCriteriaValue() bool {
-	if o != nil && !IsNil(o.CriteriaValue) {
+	if o != nil && o.CriteriaValue.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCriteriaValue gets a reference to the given string and assigns it to the CriteriaValue field.
+// SetCriteriaValue gets a reference to the given NullableString and assigns it to the CriteriaValue field.
 func (o *Criteria) SetCriteriaValue(v string) {
-	o.CriteriaValue = &v
+	o.CriteriaValue.Set(&v)
+}
+// SetCriteriaValueNil sets the value for CriteriaValue to be an explicit nil
+func (o *Criteria) SetCriteriaValueNil() {
+	o.CriteriaValue.Set(nil)
+}
+
+// UnsetCriteriaValue ensures that no value is present for CriteriaValue, not even an explicit nil
+func (o *Criteria) UnsetCriteriaValue() {
+	o.CriteriaValue.Unset()
 }
 
 // GetCriteriaValues returns the CriteriaValues field value if set, zero value otherwise.
@@ -242,11 +262,11 @@ func (o Criteria) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["criteriaType"] = o.CriteriaType
 	toSerialize["operation"] = o.Operation
-	if !IsNil(o.CriteriaProperty) {
-		toSerialize["criteriaProperty"] = o.CriteriaProperty
+	if o.CriteriaProperty.IsSet() {
+		toSerialize["criteriaProperty"] = o.CriteriaProperty.Get()
 	}
-	if !IsNil(o.CriteriaValue) {
-		toSerialize["criteriaValue"] = o.CriteriaValue
+	if o.CriteriaValue.IsSet() {
+		toSerialize["criteriaValue"] = o.CriteriaValue.Get()
 	}
 	if !IsNil(o.CriteriaValues) {
 		toSerialize["criteriaValues"] = o.CriteriaValues

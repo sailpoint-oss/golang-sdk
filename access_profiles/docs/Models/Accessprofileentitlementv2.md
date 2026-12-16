@@ -35,7 +35,8 @@ Name | Type | Description | Notes
 **Segments** | Pointer to **[]string** | List of IDs of segments, if any, to which this Entitlement is assigned. | [optional] 
 **DirectPermissions** | Pointer to [**[]PermissionDTO**](permission-dto) |  | [optional] 
 **Tags** | Pointer to **[]string** | List of tags assigned to the entitlement | [optional] 
-**PrivilegeLevel** | Pointer to [**AccessProfileEntitlementPrivilegeLevel**](access-profile-entitlement-privilege-level) |  | [optional] 
+**PrivilegeLevel** | Pointer to [**NullableEntitlementPrivilegeLevel**](entitlement-privilege-level) | Privilege level of the entitlement. Read-only. It is null when no privilege level is set. | [optional] [readonly] 
+**Jit** | Pointer to **bool** | Indicates whether the entitlement is granted just in time (JIT). Omitted when this information is not available. | [optional] [default to false]
 
 ## Methods
 
@@ -618,20 +619,20 @@ HasTags returns a boolean if a field has been set.
 UnsetTags ensures that no value is present for Tags, not even an explicit nil
 ### GetPrivilegeLevel
 
-`func (o *Accessprofileentitlementv2) GetPrivilegeLevel() AccessProfileEntitlementPrivilegeLevel`
+`func (o *Accessprofileentitlementv2) GetPrivilegeLevel() EntitlementPrivilegeLevel`
 
 GetPrivilegeLevel returns the PrivilegeLevel field if non-nil, zero value otherwise.
 
 ### GetPrivilegeLevelOk
 
-`func (o *Accessprofileentitlementv2) GetPrivilegeLevelOk() (*AccessProfileEntitlementPrivilegeLevel, bool)`
+`func (o *Accessprofileentitlementv2) GetPrivilegeLevelOk() (*EntitlementPrivilegeLevel, bool)`
 
 GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetPrivilegeLevel
 
-`func (o *Accessprofileentitlementv2) SetPrivilegeLevel(v AccessProfileEntitlementPrivilegeLevel)`
+`func (o *Accessprofileentitlementv2) SetPrivilegeLevel(v EntitlementPrivilegeLevel)`
 
 SetPrivilegeLevel sets PrivilegeLevel field to given value.
 
@@ -640,5 +641,40 @@ SetPrivilegeLevel sets PrivilegeLevel field to given value.
 `func (o *Accessprofileentitlementv2) HasPrivilegeLevel() bool`
 
 HasPrivilegeLevel returns a boolean if a field has been set.
+
+### SetPrivilegeLevelNil
+
+`func (o *Accessprofileentitlementv2) SetPrivilegeLevelNil(b bool)`
+
+ SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+
+### UnsetPrivilegeLevel
+`func (o *Accessprofileentitlementv2) UnsetPrivilegeLevel()`
+
+UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+### GetJit
+
+`func (o *Accessprofileentitlementv2) GetJit() bool`
+
+GetJit returns the Jit field if non-nil, zero value otherwise.
+
+### GetJitOk
+
+`func (o *Accessprofileentitlementv2) GetJitOk() (*bool, bool)`
+
+GetJitOk returns a tuple with the Jit field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetJit
+
+`func (o *Accessprofileentitlementv2) SetJit(v bool)`
+
+SetJit sets Jit field to given value.
+
+### HasJit
+
+`func (o *Accessprofileentitlementv2) HasJit() bool`
+
+HasJit returns a boolean if a field has been set.
 
 

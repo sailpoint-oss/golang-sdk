@@ -24,8 +24,8 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create-stream-v1**](#create-stream-v1) | **Post** `/ssf/v1/streams` | Create stream
 [**delete-stream-v1**](#delete-stream-v1) | **Delete** `/ssf/v1/streams` | Delete stream
-[**get-jwks-data-v1**](#get-jwks-data-v1) | **Get** `/ssf/v1/jwks` | Get JWKS
-[**get-ssf-configuration-v1**](#get-ssf-configuration-v1) | **Get** `/.well-known/v1/ssf-configuration` | Get SSF configuration
+[**get-jwks-data-v1**](#get-jwks-data-v1) | **Get** `/ssf/jwks` | Get JWKS
+[**get-ssf-configuration-v1**](#get-ssf-configuration-v1) | **Get** `/.well-known/ssf-configuration` | Get SSF configuration
 [**get-stream-status-v1**](#get-stream-status-v1) | **Get** `/ssf/v1/streams/status` | Get stream status
 [**get-stream-v1**](#get-stream-v1) | **Get** `/ssf/v1/streams` | Get stream(s)
 [**send-stream-verification-v1**](#send-stream-verification-v1) | **Post** `/ssf/v1/streams/verify` | Verify stream
@@ -180,7 +180,7 @@ func main() {
 
 ## get-jwks-data-v1
 Get JWKS
-Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests.
+Returns the transmitter's JSON Web Key Set (JWKS) for verifying signed delivery requests. This is the `jwks_uri` of the SSF configuration. It needs no authentication.
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-jwks-data-v-1)
 
@@ -237,7 +237,7 @@ func main() {
 
 ## get-ssf-configuration-v1
 Get SSF configuration
-Returns the SSF transmitter discovery metadata (well-known configuration).
+Returns the SSF transmitter discovery metadata (well-known configuration). It needs no authentication. The path has no version, as the SSF specification defines it.
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-ssf-configuration-v-1)
 

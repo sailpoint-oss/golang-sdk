@@ -287,6 +287,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: |
         Use this API to create a certification campaign with the information provided in the request body.
@@ -312,6 +318,25 @@ paths:
               $ref: '#/components/schemas/Campaign_2'
         required: true
       responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Manager:
+                  $ref: '#/components/examples/fullcampaignmanager'
+                Search:
+                  $ref: '#/components/examples/fullcampaignsearch'
+                Source Owner:
+                  $ref: '#/components/examples/fullcampaignsourceowner'
+                Role Composition:
+                  $ref: '#/components/examples/fullcampaignrolecomposition'
+                Machine Account Owner:
+                  $ref: '#/components/examples/fullcampaignmachineaccount'
+              schema:
+                $ref: '#/components/schemas/Campaign_2'
+          description: The campaign was created and its representation is returned
+            by the API. This status is returned when the campaign is created by the
+            new certification service (the default for supported campaign types).
         "202":
           content:
             application/json:
@@ -330,7 +355,9 @@ paths:
                 $ref: '#/components/schemas/Campaign_2'
           description: "This response indicates that the requested campaign has been\
             \ successfully accepted into the system, and its representation is returned\
-            \ by the API."
+            \ by the API. This status is returned when the campaign is created by\
+            \ the legacy campaign service (for example, when the campaign uses a legacy\
+            \ campaign filter)."
         "400":
           content:
             application/json:
@@ -397,6 +424,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaigns/v1/{id}:
     get:
       description: |
@@ -526,6 +559,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     patch:
       description: |
         Use this API to update individual fields on a certification campaign, using the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard.
@@ -671,6 +710,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaigns/v1/{id}/reassign:
     post:
       description: "This API reassigns the specified certifications from one identity\
@@ -791,6 +836,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaigns/v1/{id}/activate:
     post:
       description: |
@@ -916,6 +967,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaigns/v1/{id}/complete:
     post:
       description: |
@@ -1040,6 +1097,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaigns/v1/delete:
     post:
       description: |
@@ -1054,12 +1117,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The campaigns are being deleted. The response has
+            no body.
         "400":
           content:
             application/json:
@@ -1143,6 +1202,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaigns/v1/{id}/run-remediation-scan:
     post:
       description: |
@@ -1251,6 +1316,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaigns/v1/{id}/reports:
     get:
       description: |
@@ -1361,6 +1432,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaigns/v1/{id}/reports/{taskResultId}/download-url/{reportFormat}:
     get:
       description: |
@@ -1448,23 +1525,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: The campaign or the report was not found. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -1501,6 +1563,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     x-sailpoint-lint-ignore:
       path-resource-names-must-be-plural: This path matches the live campaign report
         download API.
@@ -1530,12 +1598,8 @@ paths:
         style: simple
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The report is being generated. The response has no
+            body.
         "400":
           content:
             application/json:
@@ -1620,6 +1684,12 @@ paths:
       - ORG_ADMIN
       - CERT_ADMIN
       - REPORT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     x-sailpoint-lint-ignore:
       path-resource-names-must-be-plural: This path matches the live campaign run-report
         API.
@@ -1702,6 +1772,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     put:
       description: "Use this API to overwrite the configuration for campaign reports.\
         \ \n"
@@ -1785,6 +1861,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaign-templates/v1:
     get:
       description: "Use this API to get a list of all campaign templates. Scope can\
@@ -2107,6 +2189,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: |
         Use this API to create a certification campaign template based on campaign.
@@ -2207,6 +2295,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaign-templates/v1/{id}:
     delete:
       description: |
@@ -2310,6 +2404,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     get:
       description: |
         Use this API to fetch a certification campaign template by ID.
@@ -2425,6 +2525,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     patch:
       description: |
         Use this API to update individual fields on a certification campaign template, using the [JSON Patch](https://tools.ietf.org/html/rfc6902) standard.
@@ -2563,6 +2669,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaign-templates/v1/{id}/schedule:
     delete:
       description: |
@@ -2666,6 +2778,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     get:
       description: |
         Use this API to get the schedule for a certification campaign template. The API returns a 404 if there is no schedule set.
@@ -2773,6 +2891,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     put:
       description: |
         Use this API to set the schedule for a certification campaign template. If a schedule already exists, the API overwrites it with the new one.
@@ -2948,6 +3072,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /campaign-templates/v1/{id}/generate:
     post:
       description: |
@@ -3050,6 +3180,12 @@ paths:
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - CERT_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
 components:
   examples:
     slimcampaigns:
@@ -4253,6 +4389,7 @@ components:
           id: 0fbe863c063c4c88a35fd7f17e8a3df5
           type: CAMPAIGN_FILTER
         searchCampaignInfo:
+          reviewerId: 2c91808568c529c60168cca6f90c1313
           identityIds:
           - 0fbe863c063c4c88a35fd7f17e8a3df5
           query: Search Campaign query description
@@ -4595,7 +4732,8 @@ components:
       - $ref: '#/components/schemas/SodReportResultDto'
       - properties:
           status:
-            description: Status of a SOD policy violation report.
+            description: Status of the report. NOT_GENERATED means that the report
+              has not been run yet for this campaign.
             enum:
             - SUCCESS
             - WARNING
@@ -4603,6 +4741,7 @@ components:
             - TERMINATED
             - TEMP_ERROR
             - PENDING
+            - NOT_GENERATED
             example: PENDING
             type: string
         type: object
@@ -4737,6 +4876,7 @@ components:
             id: 0fbe863c063c4c88a35fd7f17e8a3df5
             type: CAMPAIGN_FILTER
           searchCampaignInfo:
+            reviewerId: 2c91808568c529c60168cca6f90c1313
             identityIds:
             - 0fbe863c063c4c88a35fd7f17e8a3df5
             query: Search Campaign query description
@@ -4790,6 +4930,7 @@ components:
           deadline: 2020-03-15T10:00:01.456Z
           status: ACTIVE
           correlatedStatus: CORRELATED
+        migrationStatus: TO_BE_MIGRATED
         id: 2c9079b270a266a60170a277bb960008
       properties:
         id:
@@ -4839,6 +4980,18 @@ components:
           type: string
         campaign:
           $ref: '#/components/schemas/Campaign_2'
+        migrationStatus:
+          description: "Migration status of a legacy campaign template. Only returned\
+            \ for legacy templates that have not been migrated to the new certification\
+            \ service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED.\
+            \ Read-only."
+          enum:
+          - MIGRATION_FAILED
+          - MIGRATED
+          - TO_BE_MIGRATED
+          example: TO_BE_MIGRATED
+          readOnly: true
+          type: string
       required:
       - campaign
       - created
@@ -4980,11 +5133,16 @@ components:
       - $ref: '#/components/schemas/SlimCampaign'
     getActiveCampaignsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getActiveCampaignsV1_429_response:
       example:
@@ -5067,6 +5225,7 @@ components:
     Campaign_2_allOf_searchCampaignInfo:
       description: Must be set only if the campaign type is SEARCH.
       example:
+        reviewerId: 2c91808568c529c60168cca6f90c1313
         identityIds:
         - 0fbe863c063c4c88a35fd7f17e8a3df5
         query: Search Campaign query description
@@ -5110,6 +5269,14 @@ components:
           description: "Describes this search campaign. Intended for storing the query\
             \ used, and possibly the number of identities selected/available."
           example: Search Campaign description
+          type: string
+        reviewerId:
+          deprecated: true
+          description: "The ID of the reviewer identity. Deprecated: use `reviewer`\
+            \ instead. Returned for campaigns and templates that were created with\
+            \ this legacy field, otherwise null."
+          example: 2c91808568c529c60168cca6f90c1313
+          nullable: true
           type: string
         reviewer:
           $ref: '#/components/schemas/Campaign_2_allOf_searchCampaignInfo_reviewer'
@@ -5304,6 +5471,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

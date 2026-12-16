@@ -21,7 +21,7 @@ var _ MappedNullable = &AccountDeleteConfigDto{}
 type AccountDeleteConfigDto struct {
 	// Specifies if an account deletion request requires approval.
 	ApprovalRequired *bool `json:"approvalRequired,omitempty"`
-	ApprovalConfig *ApprovalConfig `json:"approvalConfig,omitempty"`
+	ApprovalConfig NullableAccountDeleteConfigDtoApprovalConfig `json:"approvalConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -80,36 +80,46 @@ func (o *AccountDeleteConfigDto) SetApprovalRequired(v bool) {
 	o.ApprovalRequired = &v
 }
 
-// GetApprovalConfig returns the ApprovalConfig field value if set, zero value otherwise.
-func (o *AccountDeleteConfigDto) GetApprovalConfig() ApprovalConfig {
-	if o == nil || IsNil(o.ApprovalConfig) {
-		var ret ApprovalConfig
+// GetApprovalConfig returns the ApprovalConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AccountDeleteConfigDto) GetApprovalConfig() AccountDeleteConfigDtoApprovalConfig {
+	if o == nil || IsNil(o.ApprovalConfig.Get()) {
+		var ret AccountDeleteConfigDtoApprovalConfig
 		return ret
 	}
-	return *o.ApprovalConfig
+	return *o.ApprovalConfig.Get()
 }
 
 // GetApprovalConfigOk returns a tuple with the ApprovalConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AccountDeleteConfigDto) GetApprovalConfigOk() (*ApprovalConfig, bool) {
-	if o == nil || IsNil(o.ApprovalConfig) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AccountDeleteConfigDto) GetApprovalConfigOk() (*AccountDeleteConfigDtoApprovalConfig, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ApprovalConfig, true
+	return o.ApprovalConfig.Get(), o.ApprovalConfig.IsSet()
 }
 
 // HasApprovalConfig returns a boolean if a field has been set.
 func (o *AccountDeleteConfigDto) HasApprovalConfig() bool {
-	if o != nil && !IsNil(o.ApprovalConfig) {
+	if o != nil && o.ApprovalConfig.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetApprovalConfig gets a reference to the given ApprovalConfig and assigns it to the ApprovalConfig field.
-func (o *AccountDeleteConfigDto) SetApprovalConfig(v ApprovalConfig) {
-	o.ApprovalConfig = &v
+// SetApprovalConfig gets a reference to the given NullableAccountDeleteConfigDtoApprovalConfig and assigns it to the ApprovalConfig field.
+func (o *AccountDeleteConfigDto) SetApprovalConfig(v AccountDeleteConfigDtoApprovalConfig) {
+	o.ApprovalConfig.Set(&v)
+}
+// SetApprovalConfigNil sets the value for ApprovalConfig to be an explicit nil
+func (o *AccountDeleteConfigDto) SetApprovalConfigNil() {
+	o.ApprovalConfig.Set(nil)
+}
+
+// UnsetApprovalConfig ensures that no value is present for ApprovalConfig, not even an explicit nil
+func (o *AccountDeleteConfigDto) UnsetApprovalConfig() {
+	o.ApprovalConfig.Unset()
 }
 
 func (o AccountDeleteConfigDto) MarshalJSON() ([]byte, error) {
@@ -125,8 +135,8 @@ func (o AccountDeleteConfigDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ApprovalRequired) {
 		toSerialize["approvalRequired"] = o.ApprovalRequired
 	}
-	if !IsNil(o.ApprovalConfig) {
-		toSerialize["approvalConfig"] = o.ApprovalConfig
+	if o.ApprovalConfig.IsSet() {
+		toSerialize["approvalConfig"] = o.ApprovalConfig.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {

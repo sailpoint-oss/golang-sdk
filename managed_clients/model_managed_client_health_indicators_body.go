@@ -23,11 +23,11 @@ type ManagedClientHealthIndicatorsBody struct {
 	// Health indicator alert key
 	AlertKey NullableString `json:"alertKey,omitempty"`
 	// Unique identifier for the health report
-	Id string `json:"id"`
+	Id NullableString `json:"id"`
 	// Cluster ID the health report belongs to
-	ClusterId string `json:"clusterId"`
+	ClusterId NullableString `json:"clusterId"`
 	// API user ID sending the health data
-	ApiUser string `json:"apiUser"`
+	ApiUser NullableString `json:"apiUser"`
 	// ETag value for CCG version control
 	CcgEtag NullableString `json:"ccg_etag,omitempty"`
 	// PIN value for CCG validation
@@ -35,15 +35,15 @@ type ManagedClientHealthIndicatorsBody struct {
 	// ETag for cookbook version
 	CookbookEtag NullableString `json:"cookbook_etag,omitempty"`
 	// Hostname of the Managed Client
-	Hostname string `json:"hostname"`
+	Hostname NullableString `json:"hostname"`
 	// Internal IP address of the Managed Client
-	InternalIp *string `json:"internal_ip,omitempty"`
+	InternalIp NullableString `json:"internal_ip,omitempty"`
 	// Epoch timestamp (in millis) when last seen
-	LastSeen *string `json:"lastSeen,omitempty"`
+	LastSeen NullableString `json:"lastSeen,omitempty"`
 	// Seconds since last seen
-	SinceSeen *string `json:"sinceSeen,omitempty"`
+	SinceSeen NullableString `json:"sinceSeen,omitempty"`
 	// Milliseconds since last seen
-	SinceSeenMillis *string `json:"sinceSeenMillis,omitempty"`
+	SinceSeenMillis NullableString `json:"sinceSeenMillis,omitempty"`
 	// Indicates if this is a local development instance
 	LocalDev *bool `json:"localDev,omitempty"`
 	// Stacktrace associated with any error, if available
@@ -55,24 +55,24 @@ type ManagedClientHealthIndicatorsBody struct {
 	// Optional UUID from the client
 	Uuid NullableString `json:"uuid,omitempty"`
 	// Product type (e.g., idn)
-	Product string `json:"product"`
+	Product NullableString `json:"product"`
 	// VA version installed on the client
 	VaVersion NullableString `json:"va_version,omitempty"`
 	// Version of the platform on which VA is running
-	PlatformVersion string `json:"platform_version"`
+	PlatformVersion NullableString `json:"platform_version"`
 	// Operating system version
-	OsVersion string `json:"os_version"`
+	OsVersion NullableString `json:"os_version"`
 	// Operating system type
-	OsType string `json:"os_type"`
+	OsType NullableString `json:"os_type"`
 	// Virtualization platform used
-	Hypervisor string `json:"hypervisor"`
-	// Consolidated health indicator status
-	ConsolidatedHealthIndicatorsStatus string `json:"consolidatedHealthIndicatorsStatus"`
+	Hypervisor NullableString `json:"hypervisor"`
+	// Consolidated health indicator status. Null when the client has reported no health indicators.
+	ConsolidatedHealthIndicatorsStatus NullableString `json:"consolidatedHealthIndicatorsStatus"`
 	// The last CCG version for which notification was sent
-	LastNotifiedCcgVersion *string `json:"lastNotifiedCcgVersion,omitempty"`
-	// Information about deployed processes
-	DeployedProcesses NullableString `json:"deployed_processes,omitempty"`
-	HealthIndicators ManagedClientHealthIndicatorsBodyHealthIndicators `json:"health_indicators"`
+	LastNotifiedCcgVersion NullableString `json:"lastNotifiedCcgVersion,omitempty"`
+	// Information about deployed processes. Null when the client has reported none.
+	DeployedProcesses []DeployedProcess `json:"deployedProcesses,omitempty"`
+	HealthIndicators NullableManagedClientHealthIndicatorsBodyHealthIndicators `json:"health_indicators"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -82,7 +82,7 @@ type _ManagedClientHealthIndicatorsBody ManagedClientHealthIndicatorsBody
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewManagedClientHealthIndicatorsBody(id string, clusterId string, apiUser string, hostname string, status string, product string, platformVersion string, osVersion string, osType string, hypervisor string, consolidatedHealthIndicatorsStatus string, healthIndicators ManagedClientHealthIndicatorsBodyHealthIndicators) *ManagedClientHealthIndicatorsBody {
+func NewManagedClientHealthIndicatorsBody(id NullableString, clusterId NullableString, apiUser NullableString, hostname NullableString, status string, product NullableString, platformVersion NullableString, osVersion NullableString, osType NullableString, hypervisor NullableString, consolidatedHealthIndicatorsStatus NullableString, healthIndicators NullableManagedClientHealthIndicatorsBodyHealthIndicators) *ManagedClientHealthIndicatorsBody {
 	this := ManagedClientHealthIndicatorsBody{}
 	this.Id = id
 	this.ClusterId = clusterId
@@ -154,75 +154,81 @@ func (o *ManagedClientHealthIndicatorsBody) UnsetAlertKey() {
 }
 
 // GetId returns the Id field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetId() string {
-	if o == nil {
+	if o == nil || o.Id.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Id
+	return *o.Id.Get()
 }
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Id, true
+	return o.Id.Get(), o.Id.IsSet()
 }
 
 // SetId sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetId(v string) {
-	o.Id = v
+	o.Id.Set(&v)
 }
 
 // GetClusterId returns the ClusterId field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetClusterId() string {
-	if o == nil {
+	if o == nil || o.ClusterId.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ClusterId
+	return *o.ClusterId.Get()
 }
 
 // GetClusterIdOk returns a tuple with the ClusterId field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetClusterIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ClusterId, true
+	return o.ClusterId.Get(), o.ClusterId.IsSet()
 }
 
 // SetClusterId sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetClusterId(v string) {
-	o.ClusterId = v
+	o.ClusterId.Set(&v)
 }
 
 // GetApiUser returns the ApiUser field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetApiUser() string {
-	if o == nil {
+	if o == nil || o.ApiUser.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ApiUser
+	return *o.ApiUser.Get()
 }
 
 // GetApiUserOk returns a tuple with the ApiUser field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetApiUserOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ApiUser, true
+	return o.ApiUser.Get(), o.ApiUser.IsSet()
 }
 
 // SetApiUser sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetApiUser(v string) {
-	o.ApiUser = v
+	o.ApiUser.Set(&v)
 }
 
 // GetCcgEtag returns the CcgEtag field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -352,155 +358,197 @@ func (o *ManagedClientHealthIndicatorsBody) UnsetCookbookEtag() {
 }
 
 // GetHostname returns the Hostname field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetHostname() string {
-	if o == nil {
+	if o == nil || o.Hostname.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Hostname
+	return *o.Hostname.Get()
 }
 
 // GetHostnameOk returns a tuple with the Hostname field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetHostnameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Hostname, true
+	return o.Hostname.Get(), o.Hostname.IsSet()
 }
 
 // SetHostname sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetHostname(v string) {
-	o.Hostname = v
+	o.Hostname.Set(&v)
 }
 
-// GetInternalIp returns the InternalIp field value if set, zero value otherwise.
+// GetInternalIp returns the InternalIp field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManagedClientHealthIndicatorsBody) GetInternalIp() string {
-	if o == nil || IsNil(o.InternalIp) {
+	if o == nil || IsNil(o.InternalIp.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.InternalIp
+	return *o.InternalIp.Get()
 }
 
 // GetInternalIpOk returns a tuple with the InternalIp field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetInternalIpOk() (*string, bool) {
-	if o == nil || IsNil(o.InternalIp) {
+	if o == nil {
 		return nil, false
 	}
-	return o.InternalIp, true
+	return o.InternalIp.Get(), o.InternalIp.IsSet()
 }
 
 // HasInternalIp returns a boolean if a field has been set.
 func (o *ManagedClientHealthIndicatorsBody) HasInternalIp() bool {
-	if o != nil && !IsNil(o.InternalIp) {
+	if o != nil && o.InternalIp.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetInternalIp gets a reference to the given string and assigns it to the InternalIp field.
+// SetInternalIp gets a reference to the given NullableString and assigns it to the InternalIp field.
 func (o *ManagedClientHealthIndicatorsBody) SetInternalIp(v string) {
-	o.InternalIp = &v
+	o.InternalIp.Set(&v)
+}
+// SetInternalIpNil sets the value for InternalIp to be an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) SetInternalIpNil() {
+	o.InternalIp.Set(nil)
 }
 
-// GetLastSeen returns the LastSeen field value if set, zero value otherwise.
+// UnsetInternalIp ensures that no value is present for InternalIp, not even an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) UnsetInternalIp() {
+	o.InternalIp.Unset()
+}
+
+// GetLastSeen returns the LastSeen field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManagedClientHealthIndicatorsBody) GetLastSeen() string {
-	if o == nil || IsNil(o.LastSeen) {
+	if o == nil || IsNil(o.LastSeen.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.LastSeen
+	return *o.LastSeen.Get()
 }
 
 // GetLastSeenOk returns a tuple with the LastSeen field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetLastSeenOk() (*string, bool) {
-	if o == nil || IsNil(o.LastSeen) {
+	if o == nil {
 		return nil, false
 	}
-	return o.LastSeen, true
+	return o.LastSeen.Get(), o.LastSeen.IsSet()
 }
 
 // HasLastSeen returns a boolean if a field has been set.
 func (o *ManagedClientHealthIndicatorsBody) HasLastSeen() bool {
-	if o != nil && !IsNil(o.LastSeen) {
+	if o != nil && o.LastSeen.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetLastSeen gets a reference to the given string and assigns it to the LastSeen field.
+// SetLastSeen gets a reference to the given NullableString and assigns it to the LastSeen field.
 func (o *ManagedClientHealthIndicatorsBody) SetLastSeen(v string) {
-	o.LastSeen = &v
+	o.LastSeen.Set(&v)
+}
+// SetLastSeenNil sets the value for LastSeen to be an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) SetLastSeenNil() {
+	o.LastSeen.Set(nil)
 }
 
-// GetSinceSeen returns the SinceSeen field value if set, zero value otherwise.
+// UnsetLastSeen ensures that no value is present for LastSeen, not even an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) UnsetLastSeen() {
+	o.LastSeen.Unset()
+}
+
+// GetSinceSeen returns the SinceSeen field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManagedClientHealthIndicatorsBody) GetSinceSeen() string {
-	if o == nil || IsNil(o.SinceSeen) {
+	if o == nil || IsNil(o.SinceSeen.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.SinceSeen
+	return *o.SinceSeen.Get()
 }
 
 // GetSinceSeenOk returns a tuple with the SinceSeen field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetSinceSeenOk() (*string, bool) {
-	if o == nil || IsNil(o.SinceSeen) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SinceSeen, true
+	return o.SinceSeen.Get(), o.SinceSeen.IsSet()
 }
 
 // HasSinceSeen returns a boolean if a field has been set.
 func (o *ManagedClientHealthIndicatorsBody) HasSinceSeen() bool {
-	if o != nil && !IsNil(o.SinceSeen) {
+	if o != nil && o.SinceSeen.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSinceSeen gets a reference to the given string and assigns it to the SinceSeen field.
+// SetSinceSeen gets a reference to the given NullableString and assigns it to the SinceSeen field.
 func (o *ManagedClientHealthIndicatorsBody) SetSinceSeen(v string) {
-	o.SinceSeen = &v
+	o.SinceSeen.Set(&v)
+}
+// SetSinceSeenNil sets the value for SinceSeen to be an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) SetSinceSeenNil() {
+	o.SinceSeen.Set(nil)
 }
 
-// GetSinceSeenMillis returns the SinceSeenMillis field value if set, zero value otherwise.
+// UnsetSinceSeen ensures that no value is present for SinceSeen, not even an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) UnsetSinceSeen() {
+	o.SinceSeen.Unset()
+}
+
+// GetSinceSeenMillis returns the SinceSeenMillis field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManagedClientHealthIndicatorsBody) GetSinceSeenMillis() string {
-	if o == nil || IsNil(o.SinceSeenMillis) {
+	if o == nil || IsNil(o.SinceSeenMillis.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.SinceSeenMillis
+	return *o.SinceSeenMillis.Get()
 }
 
 // GetSinceSeenMillisOk returns a tuple with the SinceSeenMillis field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetSinceSeenMillisOk() (*string, bool) {
-	if o == nil || IsNil(o.SinceSeenMillis) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SinceSeenMillis, true
+	return o.SinceSeenMillis.Get(), o.SinceSeenMillis.IsSet()
 }
 
 // HasSinceSeenMillis returns a boolean if a field has been set.
 func (o *ManagedClientHealthIndicatorsBody) HasSinceSeenMillis() bool {
-	if o != nil && !IsNil(o.SinceSeenMillis) {
+	if o != nil && o.SinceSeenMillis.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSinceSeenMillis gets a reference to the given string and assigns it to the SinceSeenMillis field.
+// SetSinceSeenMillis gets a reference to the given NullableString and assigns it to the SinceSeenMillis field.
 func (o *ManagedClientHealthIndicatorsBody) SetSinceSeenMillis(v string) {
-	o.SinceSeenMillis = &v
+	o.SinceSeenMillis.Set(&v)
+}
+// SetSinceSeenMillisNil sets the value for SinceSeenMillis to be an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) SetSinceSeenMillisNil() {
+	o.SinceSeenMillis.Set(nil)
+}
+
+// UnsetSinceSeenMillis ensures that no value is present for SinceSeenMillis, not even an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) UnsetSinceSeenMillis() {
+	o.SinceSeenMillis.Unset()
 }
 
 // GetLocalDev returns the LocalDev field value if set, zero value otherwise.
@@ -686,27 +734,29 @@ func (o *ManagedClientHealthIndicatorsBody) UnsetUuid() {
 }
 
 // GetProduct returns the Product field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetProduct() string {
-	if o == nil {
+	if o == nil || o.Product.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Product
+	return *o.Product.Get()
 }
 
 // GetProductOk returns a tuple with the Product field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetProductOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Product, true
+	return o.Product.Get(), o.Product.IsSet()
 }
 
 // SetProduct sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetProduct(v string) {
-	o.Product = v
+	o.Product.Set(&v)
 }
 
 // GetVaVersion returns the VaVersion field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -752,221 +802,234 @@ func (o *ManagedClientHealthIndicatorsBody) UnsetVaVersion() {
 }
 
 // GetPlatformVersion returns the PlatformVersion field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetPlatformVersion() string {
-	if o == nil {
+	if o == nil || o.PlatformVersion.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.PlatformVersion
+	return *o.PlatformVersion.Get()
 }
 
 // GetPlatformVersionOk returns a tuple with the PlatformVersion field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetPlatformVersionOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.PlatformVersion, true
+	return o.PlatformVersion.Get(), o.PlatformVersion.IsSet()
 }
 
 // SetPlatformVersion sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetPlatformVersion(v string) {
-	o.PlatformVersion = v
+	o.PlatformVersion.Set(&v)
 }
 
 // GetOsVersion returns the OsVersion field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetOsVersion() string {
-	if o == nil {
+	if o == nil || o.OsVersion.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.OsVersion
+	return *o.OsVersion.Get()
 }
 
 // GetOsVersionOk returns a tuple with the OsVersion field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetOsVersionOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.OsVersion, true
+	return o.OsVersion.Get(), o.OsVersion.IsSet()
 }
 
 // SetOsVersion sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetOsVersion(v string) {
-	o.OsVersion = v
+	o.OsVersion.Set(&v)
 }
 
 // GetOsType returns the OsType field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetOsType() string {
-	if o == nil {
+	if o == nil || o.OsType.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.OsType
+	return *o.OsType.Get()
 }
 
 // GetOsTypeOk returns a tuple with the OsType field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetOsTypeOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.OsType, true
+	return o.OsType.Get(), o.OsType.IsSet()
 }
 
 // SetOsType sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetOsType(v string) {
-	o.OsType = v
+	o.OsType.Set(&v)
 }
 
 // GetHypervisor returns the Hypervisor field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetHypervisor() string {
-	if o == nil {
+	if o == nil || o.Hypervisor.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.Hypervisor
+	return *o.Hypervisor.Get()
 }
 
 // GetHypervisorOk returns a tuple with the Hypervisor field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetHypervisorOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Hypervisor, true
+	return o.Hypervisor.Get(), o.Hypervisor.IsSet()
 }
 
 // SetHypervisor sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetHypervisor(v string) {
-	o.Hypervisor = v
+	o.Hypervisor.Set(&v)
 }
 
 // GetConsolidatedHealthIndicatorsStatus returns the ConsolidatedHealthIndicatorsStatus field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetConsolidatedHealthIndicatorsStatus() string {
-	if o == nil {
+	if o == nil || o.ConsolidatedHealthIndicatorsStatus.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ConsolidatedHealthIndicatorsStatus
+	return *o.ConsolidatedHealthIndicatorsStatus.Get()
 }
 
 // GetConsolidatedHealthIndicatorsStatusOk returns a tuple with the ConsolidatedHealthIndicatorsStatus field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetConsolidatedHealthIndicatorsStatusOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ConsolidatedHealthIndicatorsStatus, true
+	return o.ConsolidatedHealthIndicatorsStatus.Get(), o.ConsolidatedHealthIndicatorsStatus.IsSet()
 }
 
 // SetConsolidatedHealthIndicatorsStatus sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetConsolidatedHealthIndicatorsStatus(v string) {
-	o.ConsolidatedHealthIndicatorsStatus = v
+	o.ConsolidatedHealthIndicatorsStatus.Set(&v)
 }
 
-// GetLastNotifiedCcgVersion returns the LastNotifiedCcgVersion field value if set, zero value otherwise.
+// GetLastNotifiedCcgVersion returns the LastNotifiedCcgVersion field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ManagedClientHealthIndicatorsBody) GetLastNotifiedCcgVersion() string {
-	if o == nil || IsNil(o.LastNotifiedCcgVersion) {
+	if o == nil || IsNil(o.LastNotifiedCcgVersion.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.LastNotifiedCcgVersion
+	return *o.LastNotifiedCcgVersion.Get()
 }
 
 // GetLastNotifiedCcgVersionOk returns a tuple with the LastNotifiedCcgVersion field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetLastNotifiedCcgVersionOk() (*string, bool) {
-	if o == nil || IsNil(o.LastNotifiedCcgVersion) {
+	if o == nil {
 		return nil, false
 	}
-	return o.LastNotifiedCcgVersion, true
+	return o.LastNotifiedCcgVersion.Get(), o.LastNotifiedCcgVersion.IsSet()
 }
 
 // HasLastNotifiedCcgVersion returns a boolean if a field has been set.
 func (o *ManagedClientHealthIndicatorsBody) HasLastNotifiedCcgVersion() bool {
-	if o != nil && !IsNil(o.LastNotifiedCcgVersion) {
+	if o != nil && o.LastNotifiedCcgVersion.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetLastNotifiedCcgVersion gets a reference to the given string and assigns it to the LastNotifiedCcgVersion field.
+// SetLastNotifiedCcgVersion gets a reference to the given NullableString and assigns it to the LastNotifiedCcgVersion field.
 func (o *ManagedClientHealthIndicatorsBody) SetLastNotifiedCcgVersion(v string) {
-	o.LastNotifiedCcgVersion = &v
+	o.LastNotifiedCcgVersion.Set(&v)
+}
+// SetLastNotifiedCcgVersionNil sets the value for LastNotifiedCcgVersion to be an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) SetLastNotifiedCcgVersionNil() {
+	o.LastNotifiedCcgVersion.Set(nil)
+}
+
+// UnsetLastNotifiedCcgVersion ensures that no value is present for LastNotifiedCcgVersion, not even an explicit nil
+func (o *ManagedClientHealthIndicatorsBody) UnsetLastNotifiedCcgVersion() {
+	o.LastNotifiedCcgVersion.Unset()
 }
 
 // GetDeployedProcesses returns the DeployedProcesses field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ManagedClientHealthIndicatorsBody) GetDeployedProcesses() string {
-	if o == nil || IsNil(o.DeployedProcesses.Get()) {
-		var ret string
+func (o *ManagedClientHealthIndicatorsBody) GetDeployedProcesses() []DeployedProcess {
+	if o == nil {
+		var ret []DeployedProcess
 		return ret
 	}
-	return *o.DeployedProcesses.Get()
+	return o.DeployedProcesses
 }
 
 // GetDeployedProcessesOk returns a tuple with the DeployedProcesses field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ManagedClientHealthIndicatorsBody) GetDeployedProcessesOk() (*string, bool) {
-	if o == nil {
+func (o *ManagedClientHealthIndicatorsBody) GetDeployedProcessesOk() ([]DeployedProcess, bool) {
+	if o == nil || IsNil(o.DeployedProcesses) {
 		return nil, false
 	}
-	return o.DeployedProcesses.Get(), o.DeployedProcesses.IsSet()
+	return o.DeployedProcesses, true
 }
 
 // HasDeployedProcesses returns a boolean if a field has been set.
 func (o *ManagedClientHealthIndicatorsBody) HasDeployedProcesses() bool {
-	if o != nil && o.DeployedProcesses.IsSet() {
+	if o != nil && !IsNil(o.DeployedProcesses) {
 		return true
 	}
 
 	return false
 }
 
-// SetDeployedProcesses gets a reference to the given NullableString and assigns it to the DeployedProcesses field.
-func (o *ManagedClientHealthIndicatorsBody) SetDeployedProcesses(v string) {
-	o.DeployedProcesses.Set(&v)
-}
-// SetDeployedProcessesNil sets the value for DeployedProcesses to be an explicit nil
-func (o *ManagedClientHealthIndicatorsBody) SetDeployedProcessesNil() {
-	o.DeployedProcesses.Set(nil)
-}
-
-// UnsetDeployedProcesses ensures that no value is present for DeployedProcesses, not even an explicit nil
-func (o *ManagedClientHealthIndicatorsBody) UnsetDeployedProcesses() {
-	o.DeployedProcesses.Unset()
+// SetDeployedProcesses gets a reference to the given []DeployedProcess and assigns it to the DeployedProcesses field.
+func (o *ManagedClientHealthIndicatorsBody) SetDeployedProcesses(v []DeployedProcess) {
+	o.DeployedProcesses = v
 }
 
 // GetHealthIndicators returns the HealthIndicators field value
+// If the value is explicit nil, the zero value for ManagedClientHealthIndicatorsBodyHealthIndicators will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetHealthIndicators() ManagedClientHealthIndicatorsBodyHealthIndicators {
-	if o == nil {
+	if o == nil || o.HealthIndicators.Get() == nil {
 		var ret ManagedClientHealthIndicatorsBodyHealthIndicators
 		return ret
 	}
 
-	return o.HealthIndicators
+	return *o.HealthIndicators.Get()
 }
 
 // GetHealthIndicatorsOk returns a tuple with the HealthIndicators field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ManagedClientHealthIndicatorsBody) GetHealthIndicatorsOk() (*ManagedClientHealthIndicatorsBodyHealthIndicators, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.HealthIndicators, true
+	return o.HealthIndicators.Get(), o.HealthIndicators.IsSet()
 }
 
 // SetHealthIndicators sets field value
 func (o *ManagedClientHealthIndicatorsBody) SetHealthIndicators(v ManagedClientHealthIndicatorsBodyHealthIndicators) {
-	o.HealthIndicators = v
+	o.HealthIndicators.Set(&v)
 }
 
 func (o ManagedClientHealthIndicatorsBody) MarshalJSON() ([]byte, error) {
@@ -982,9 +1045,9 @@ func (o ManagedClientHealthIndicatorsBody) ToMap() (map[string]interface{}, erro
 	if o.AlertKey.IsSet() {
 		toSerialize["alertKey"] = o.AlertKey.Get()
 	}
-	toSerialize["id"] = o.Id
-	toSerialize["clusterId"] = o.ClusterId
-	toSerialize["apiUser"] = o.ApiUser
+	toSerialize["id"] = o.Id.Get()
+	toSerialize["clusterId"] = o.ClusterId.Get()
+	toSerialize["apiUser"] = o.ApiUser.Get()
 	if o.CcgEtag.IsSet() {
 		toSerialize["ccg_etag"] = o.CcgEtag.Get()
 	}
@@ -994,18 +1057,18 @@ func (o ManagedClientHealthIndicatorsBody) ToMap() (map[string]interface{}, erro
 	if o.CookbookEtag.IsSet() {
 		toSerialize["cookbook_etag"] = o.CookbookEtag.Get()
 	}
-	toSerialize["hostname"] = o.Hostname
-	if !IsNil(o.InternalIp) {
-		toSerialize["internal_ip"] = o.InternalIp
+	toSerialize["hostname"] = o.Hostname.Get()
+	if o.InternalIp.IsSet() {
+		toSerialize["internal_ip"] = o.InternalIp.Get()
 	}
-	if !IsNil(o.LastSeen) {
-		toSerialize["lastSeen"] = o.LastSeen
+	if o.LastSeen.IsSet() {
+		toSerialize["lastSeen"] = o.LastSeen.Get()
 	}
-	if !IsNil(o.SinceSeen) {
-		toSerialize["sinceSeen"] = o.SinceSeen
+	if o.SinceSeen.IsSet() {
+		toSerialize["sinceSeen"] = o.SinceSeen.Get()
 	}
-	if !IsNil(o.SinceSeenMillis) {
-		toSerialize["sinceSeenMillis"] = o.SinceSeenMillis
+	if o.SinceSeenMillis.IsSet() {
+		toSerialize["sinceSeenMillis"] = o.SinceSeenMillis.Get()
 	}
 	if !IsNil(o.LocalDev) {
 		toSerialize["localDev"] = o.LocalDev
@@ -1020,22 +1083,22 @@ func (o ManagedClientHealthIndicatorsBody) ToMap() (map[string]interface{}, erro
 	if o.Uuid.IsSet() {
 		toSerialize["uuid"] = o.Uuid.Get()
 	}
-	toSerialize["product"] = o.Product
+	toSerialize["product"] = o.Product.Get()
 	if o.VaVersion.IsSet() {
 		toSerialize["va_version"] = o.VaVersion.Get()
 	}
-	toSerialize["platform_version"] = o.PlatformVersion
-	toSerialize["os_version"] = o.OsVersion
-	toSerialize["os_type"] = o.OsType
-	toSerialize["hypervisor"] = o.Hypervisor
-	toSerialize["consolidatedHealthIndicatorsStatus"] = o.ConsolidatedHealthIndicatorsStatus
-	if !IsNil(o.LastNotifiedCcgVersion) {
-		toSerialize["lastNotifiedCcgVersion"] = o.LastNotifiedCcgVersion
+	toSerialize["platform_version"] = o.PlatformVersion.Get()
+	toSerialize["os_version"] = o.OsVersion.Get()
+	toSerialize["os_type"] = o.OsType.Get()
+	toSerialize["hypervisor"] = o.Hypervisor.Get()
+	toSerialize["consolidatedHealthIndicatorsStatus"] = o.ConsolidatedHealthIndicatorsStatus.Get()
+	if o.LastNotifiedCcgVersion.IsSet() {
+		toSerialize["lastNotifiedCcgVersion"] = o.LastNotifiedCcgVersion.Get()
 	}
-	if o.DeployedProcesses.IsSet() {
-		toSerialize["deployed_processes"] = o.DeployedProcesses.Get()
+	if o.DeployedProcesses != nil {
+		toSerialize["deployedProcesses"] = o.DeployedProcesses
 	}
-	toSerialize["health_indicators"] = o.HealthIndicators
+	toSerialize["health_indicators"] = o.HealthIndicators.Get()
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -1115,7 +1178,7 @@ func (o *ManagedClientHealthIndicatorsBody) UnmarshalJSON(data []byte) (err erro
 		delete(additionalProperties, "hypervisor")
 		delete(additionalProperties, "consolidatedHealthIndicatorsStatus")
 		delete(additionalProperties, "lastNotifiedCcgVersion")
-		delete(additionalProperties, "deployed_processes")
+		delete(additionalProperties, "deployedProcesses")
 		delete(additionalProperties, "health_indicators")
 		o.AdditionalProperties = additionalProperties
 	}

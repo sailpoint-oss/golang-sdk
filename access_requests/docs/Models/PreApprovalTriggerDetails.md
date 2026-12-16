@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **Comment** | Pointer to **string** | Comment left for the pre-approval decision | [optional] 
 **Reviewer** | Pointer to **string** | The reviewer of the pre-approval decision | [optional] 
 **Decision** | Pointer to **string** | The decision of the pre-approval trigger | [optional] 
+**Date** | Pointer to **NullableTime** | When the pre-approval decision was made. | [optional] 
 
 ## Methods
 
@@ -113,4 +114,39 @@ SetDecision sets Decision field to given value.
 
 HasDecision returns a boolean if a field has been set.
 
+### GetDate
+
+`func (o *PreApprovalTriggerDetails) GetDate() SailPointTime`
+
+GetDate returns the Date field if non-nil, zero value otherwise.
+
+### GetDateOk
+
+`func (o *PreApprovalTriggerDetails) GetDateOk() (*SailPointTime, bool)`
+
+GetDateOk returns a tuple with the Date field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDate
+
+`func (o *PreApprovalTriggerDetails) SetDate(v SailPointTime)`
+
+SetDate sets Date field to given value.
+
+### HasDate
+
+`func (o *PreApprovalTriggerDetails) HasDate() bool`
+
+HasDate returns a boolean if a field has been set.
+
+### SetDateNil
+
+`func (o *PreApprovalTriggerDetails) SetDateNil(b bool)`
+
+ SetDateNil sets the value for Date to be an explicit nil
+
+### UnsetDate
+`func (o *PreApprovalTriggerDetails) UnsetDate()`
+
+UnsetDate ensures that no value is present for Date, not even an explicit nil
 

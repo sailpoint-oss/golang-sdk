@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **string** | This is the name of the type. | [optional] 
 **Type** | **string** | This is the type value for the type. | 
 **ScriptName** | **string** | This is the scriptName attribute value for the type. | 
+**Generic** | Pointer to **bool** | True if the type is a generic connector (for example JDBC or AIX) that can be used as a Multi-Host Integration, false if it is a dedicated Multi-Host connector. | [optional] [default to false]
 
 ## Methods
 
@@ -102,5 +103,30 @@ and a boolean to check if the value has been set.
 
 SetScriptName sets ScriptName field to given value.
 
+
+### GetGeneric
+
+`func (o *MultiHostIntegrationTemplateType) GetGeneric() bool`
+
+GetGeneric returns the Generic field if non-nil, zero value otherwise.
+
+### GetGenericOk
+
+`func (o *MultiHostIntegrationTemplateType) GetGenericOk() (*bool, bool)`
+
+GetGenericOk returns a tuple with the Generic field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGeneric
+
+`func (o *MultiHostIntegrationTemplateType) SetGeneric(v bool)`
+
+SetGeneric sets Generic field to given value.
+
+### HasGeneric
+
+`func (o *MultiHostIntegrationTemplateType) HasGeneric() bool`
+
+HasGeneric returns a boolean if a field has been set.
 
 

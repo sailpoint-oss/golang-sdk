@@ -120,6 +120,7 @@ Class | Method | HTTP request | Description
  - [GetHistoricalIdentityEventsV1200ResponseInner](docs/GetHistoricalIdentityEventsV1200ResponseInner.md)
  - [IdentityCertified](docs/IdentityCertified.md)
  - [IdentityCompareResponse](docs/IdentityCompareResponse.md)
+ - [IdentityCompareResponseAccessItemsDiffValue](docs/IdentityCompareResponseAccessItemsDiffValue.md)
  - [IdentityHistoryResponse](docs/IdentityHistoryResponse.md)
  - [IdentityListItem](docs/IdentityListItem.md)
  - [IdentitySnapshotSummaryResponse](docs/IdentitySnapshotSummaryResponse.md)

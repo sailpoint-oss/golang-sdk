@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | **string** | The type of object being referenced | 
 **Id** | **string** | The ID of the referenced object | 
+**Name** | Pointer to **NullableString** | The name of the identity. The API adds it to responses; it is ignored in requests. It is null when the API cannot find the identity, for example in the response to a create request. | [optional] [readonly] 
 
 ## Methods
 
@@ -77,4 +78,39 @@ and a boolean to check if the value has been set.
 SetId sets Id field to given value.
 
 
+### GetName
+
+`func (o *SearchScheduleRecipientsInner) GetName() string`
+
+GetName returns the Name field if non-nil, zero value otherwise.
+
+### GetNameOk
+
+`func (o *SearchScheduleRecipientsInner) GetNameOk() (*string, bool)`
+
+GetNameOk returns a tuple with the Name field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetName
+
+`func (o *SearchScheduleRecipientsInner) SetName(v string)`
+
+SetName sets Name field to given value.
+
+### HasName
+
+`func (o *SearchScheduleRecipientsInner) HasName() bool`
+
+HasName returns a boolean if a field has been set.
+
+### SetNameNil
+
+`func (o *SearchScheduleRecipientsInner) SetNameNil(b bool)`
+
+ SetNameNil sets the value for Name to be an explicit nil
+
+### UnsetName
+`func (o *SearchScheduleRecipientsInner) UnsetName()`
+
+UnsetName ensures that no value is present for Name, not even an explicit nil
 

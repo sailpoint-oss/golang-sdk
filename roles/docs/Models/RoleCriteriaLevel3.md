@@ -18,6 +18,8 @@ Name | Type | Description | Notes
 **Operation** | Pointer to **RoleCriteriaOperation** |  | [optional] 
 **Key** | Pointer to [**NullableRoleCriteriaKey**](role-criteria-key) |  | [optional] 
 **StringValue** | Pointer to **NullableString** | String value to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. If this criteria is a leaf node, that is, if the operation is one of EQUALS, NOT_EQUALS, CONTAINS, DOES_NOT_CONTAIN, STARTS_WITH, or ENDS_WITH, this field is required. Otherwise, specifying it is an error. | [optional] 
+**Values** | Pointer to **[]string** | List of values to test the Identity attribute, Account attribute, or Entitlement specified in the key w/r/t the specified operation. Use either this field or stringValue for a leaf node, not both. More than one value is allowed only with the EQUALS operation, and the criteria then matches any of the values. It is null when stringValue is used and for AND and OR nodes. | [optional] 
+**Children** | Pointer to **[]map[string]interface{}** | Always null. Criteria at the third level must be leaf nodes, because a maximum of three levels of criteria is supported. | [optional] 
 
 ## Methods
 
@@ -133,4 +135,74 @@ HasStringValue returns a boolean if a field has been set.
 `func (o *RoleCriteriaLevel3) UnsetStringValue()`
 
 UnsetStringValue ensures that no value is present for StringValue, not even an explicit nil
+### GetValues
+
+`func (o *RoleCriteriaLevel3) GetValues() []string`
+
+GetValues returns the Values field if non-nil, zero value otherwise.
+
+### GetValuesOk
+
+`func (o *RoleCriteriaLevel3) GetValuesOk() (*[]string, bool)`
+
+GetValuesOk returns a tuple with the Values field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetValues
+
+`func (o *RoleCriteriaLevel3) SetValues(v []string)`
+
+SetValues sets Values field to given value.
+
+### HasValues
+
+`func (o *RoleCriteriaLevel3) HasValues() bool`
+
+HasValues returns a boolean if a field has been set.
+
+### SetValuesNil
+
+`func (o *RoleCriteriaLevel3) SetValuesNil(b bool)`
+
+ SetValuesNil sets the value for Values to be an explicit nil
+
+### UnsetValues
+`func (o *RoleCriteriaLevel3) UnsetValues()`
+
+UnsetValues ensures that no value is present for Values, not even an explicit nil
+### GetChildren
+
+`func (o *RoleCriteriaLevel3) GetChildren() []map[string]interface{}`
+
+GetChildren returns the Children field if non-nil, zero value otherwise.
+
+### GetChildrenOk
+
+`func (o *RoleCriteriaLevel3) GetChildrenOk() (*[]map[string]interface{}, bool)`
+
+GetChildrenOk returns a tuple with the Children field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetChildren
+
+`func (o *RoleCriteriaLevel3) SetChildren(v []map[string]interface{})`
+
+SetChildren sets Children field to given value.
+
+### HasChildren
+
+`func (o *RoleCriteriaLevel3) HasChildren() bool`
+
+HasChildren returns a boolean if a field has been set.
+
+### SetChildrenNil
+
+`func (o *RoleCriteriaLevel3) SetChildrenNil(b bool)`
+
+ SetChildrenNil sets the value for Children to be an explicit nil
+
+### UnsetChildren
+`func (o *RoleCriteriaLevel3) UnsetChildren()`
+
+UnsetChildren ensures that no value is present for Children, not even an explicit nil
 

@@ -8,7 +8,6 @@ api_service_desk_integration.go
 client.go
 configuration.go
 docs/ArrayInner.md
-docs/BaseCommonDto.md
 docs/BeforeProvisioningRuleDto.md
 docs/ErrorMessageDto.md
 docs/ErrorResponseDto.md
@@ -33,7 +32,6 @@ git_push.sh
 go.mod
 go.sum
 model_array_inner.go
-model_base_common_dto.go
 model_before_provisioning_rule_dto.go
 model_error_message_dto.go
 model_error_response_dto.go

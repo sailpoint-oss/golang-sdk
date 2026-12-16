@@ -22,7 +22,7 @@ Name | Type | Description | Notes
 **Cluster** | Pointer to [**NullableMultiHostIntegrationsCluster**](multi-host-integrations-cluster) |  | [optional] 
 **AccountCorrelationConfig** | Pointer to [**NullableMultiHostIntegrationsAccountCorrelationConfig**](multi-host-integrations-account-correlation-config) |  | [optional] 
 **AccountCorrelationRule** | Pointer to [**NullableMultiHostIntegrationsAccountCorrelationRule**](multi-host-integrations-account-correlation-rule) |  | [optional] 
-**ManagerCorrelationMapping** | Pointer to [**MultiHostIntegrationsManagerCorrelationMapping**](multi-host-integrations-manager-correlation-mapping) |  | [optional] 
+**ManagerCorrelationMapping** | Pointer to [**NullableManagerCorrelationMapping**](manager-correlation-mapping) | Filter object used during manager correlation to match incoming manager values to an existing manager's account/identity. Null when no manager correlation is configured. | [optional] 
 **ManagerCorrelationRule** | Pointer to [**NullableMultiHostIntegrationsManagerCorrelationRule**](multi-host-integrations-manager-correlation-rule) |  | [optional] 
 **BeforeProvisioningRule** | Pointer to [**NullableMultiHostIntegrationsBeforeProvisioningRule**](multi-host-integrations-before-provisioning-rule) |  | [optional] 
 **Schemas** | Pointer to [**[]MultiHostIntegrationsSchemasInner**](multi-host-integrations-schemas-inner) | List of references to schema objects. | [optional] 
@@ -35,8 +35,8 @@ Name | Type | Description | Notes
 **DeleteThreshold** | Pointer to **int32** | Number from 0 to 100 that specifies when to skip the delete phase. | [optional] 
 **Authoritative** | Pointer to **bool** | When this is true, it indicates that the source is referenced by an identity profile. | [optional] [default to false]
 **ManagementWorkgroup** | Pointer to [**NullableMultiHostIntegrationsManagementWorkgroup**](multi-host-integrations-management-workgroup) |  | [optional] 
-**Healthy** | Pointer to **bool** | When this is true, it indicates that the source is healthy. | [optional] [default to false]
-**Status** | Pointer to **string** | Status identifier that gives specific information about why a source is or isn't healthy. | [optional] 
+**Healthy** | Pointer to **NullableBool** | When this is true, it indicates that the source is healthy. | [optional] [default to false]
+**Status** | Pointer to **string** | Status of the Multi-Host Integration. The service sets the Multi-Host status (for example `READY`, `PROCESSING` or `DELETE_IN_PROGRESS`); the `SOURCE_STATE_*` values are source health status identifiers. | [optional] 
 **Since** | Pointer to **SailPointTime** | Timestamp that shows when a source health check was last performed. | [optional] 
 **ConnectorId** | Pointer to **string** | Connector ID | [optional] 
 **ConnectorName** | Pointer to **string** | Name of the connector that was chosen during source creation. | [optional] 
@@ -47,6 +47,8 @@ Name | Type | Description | Notes
 **CredentialProviderEnabled** | Pointer to **bool** | If this is true, it enables a credential provider for the source. If credentialProvider is turned on,  then the source can use credential provider(s) to fetch credentials. | [optional] [default to false]
 **Category** | Pointer to **NullableString** | Source category (e.g. null, CredentialProvider). | [optional] 
 **AccountsFile** | Pointer to [**NullableMultiHostIntegrationsAccountsFile**](multi-host-integrations-accounts-file) |  | [optional] 
+**EntitlementFiles** | Pointer to [**map[string]AggregationFile**](aggregation-file) | The last entitlements files that were uploaded for a delimited file aggregation, by entitlement type (schema object type). This is null when no entitlements file was uploaded. | [optional] [readonly] 
+**Meta** | Pointer to [**NullableMultiHostIntegrationsMeta**](multi-host-integrations-meta) |  | [optional] 
 
 ## Methods
 
@@ -254,20 +256,20 @@ HasAccountCorrelationRule returns a boolean if a field has been set.
 UnsetAccountCorrelationRule ensures that no value is present for AccountCorrelationRule, not even an explicit nil
 ### GetManagerCorrelationMapping
 
-`func (o *MultiHostIntegrations) GetManagerCorrelationMapping() MultiHostIntegrationsManagerCorrelationMapping`
+`func (o *MultiHostIntegrations) GetManagerCorrelationMapping() ManagerCorrelationMapping`
 
 GetManagerCorrelationMapping returns the ManagerCorrelationMapping field if non-nil, zero value otherwise.
 
 ### GetManagerCorrelationMappingOk
 
-`func (o *MultiHostIntegrations) GetManagerCorrelationMappingOk() (*MultiHostIntegrationsManagerCorrelationMapping, bool)`
+`func (o *MultiHostIntegrations) GetManagerCorrelationMappingOk() (*ManagerCorrelationMapping, bool)`
 
 GetManagerCorrelationMappingOk returns a tuple with the ManagerCorrelationMapping field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetManagerCorrelationMapping
 
-`func (o *MultiHostIntegrations) SetManagerCorrelationMapping(v MultiHostIntegrationsManagerCorrelationMapping)`
+`func (o *MultiHostIntegrations) SetManagerCorrelationMapping(v ManagerCorrelationMapping)`
 
 SetManagerCorrelationMapping sets ManagerCorrelationMapping field to given value.
 
@@ -277,6 +279,16 @@ SetManagerCorrelationMapping sets ManagerCorrelationMapping field to given value
 
 HasManagerCorrelationMapping returns a boolean if a field has been set.
 
+### SetManagerCorrelationMappingNil
+
+`func (o *MultiHostIntegrations) SetManagerCorrelationMappingNil(b bool)`
+
+ SetManagerCorrelationMappingNil sets the value for ManagerCorrelationMapping to be an explicit nil
+
+### UnsetManagerCorrelationMapping
+`func (o *MultiHostIntegrations) UnsetManagerCorrelationMapping()`
+
+UnsetManagerCorrelationMapping ensures that no value is present for ManagerCorrelationMapping, not even an explicit nil
 ### GetManagerCorrelationRule
 
 `func (o *MultiHostIntegrations) GetManagerCorrelationRule() MultiHostIntegrationsManagerCorrelationRule`
@@ -637,6 +649,16 @@ SetHealthy sets Healthy field to given value.
 
 HasHealthy returns a boolean if a field has been set.
 
+### SetHealthyNil
+
+`func (o *MultiHostIntegrations) SetHealthyNil(b bool)`
+
+ SetHealthyNil sets the value for Healthy to be an explicit nil
+
+### UnsetHealthy
+`func (o *MultiHostIntegrations) UnsetHealthy()`
+
+UnsetHealthy ensures that no value is present for Healthy, not even an explicit nil
 ### GetStatus
 
 `func (o *MultiHostIntegrations) GetStatus() string`
@@ -932,4 +954,74 @@ HasAccountsFile returns a boolean if a field has been set.
 `func (o *MultiHostIntegrations) UnsetAccountsFile()`
 
 UnsetAccountsFile ensures that no value is present for AccountsFile, not even an explicit nil
+### GetEntitlementFiles
+
+`func (o *MultiHostIntegrations) GetEntitlementFiles() map[string]AggregationFile`
+
+GetEntitlementFiles returns the EntitlementFiles field if non-nil, zero value otherwise.
+
+### GetEntitlementFilesOk
+
+`func (o *MultiHostIntegrations) GetEntitlementFilesOk() (*map[string]AggregationFile, bool)`
+
+GetEntitlementFilesOk returns a tuple with the EntitlementFiles field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetEntitlementFiles
+
+`func (o *MultiHostIntegrations) SetEntitlementFiles(v map[string]AggregationFile)`
+
+SetEntitlementFiles sets EntitlementFiles field to given value.
+
+### HasEntitlementFiles
+
+`func (o *MultiHostIntegrations) HasEntitlementFiles() bool`
+
+HasEntitlementFiles returns a boolean if a field has been set.
+
+### SetEntitlementFilesNil
+
+`func (o *MultiHostIntegrations) SetEntitlementFilesNil(b bool)`
+
+ SetEntitlementFilesNil sets the value for EntitlementFiles to be an explicit nil
+
+### UnsetEntitlementFiles
+`func (o *MultiHostIntegrations) UnsetEntitlementFiles()`
+
+UnsetEntitlementFiles ensures that no value is present for EntitlementFiles, not even an explicit nil
+### GetMeta
+
+`func (o *MultiHostIntegrations) GetMeta() MultiHostIntegrationsMeta`
+
+GetMeta returns the Meta field if non-nil, zero value otherwise.
+
+### GetMetaOk
+
+`func (o *MultiHostIntegrations) GetMetaOk() (*MultiHostIntegrationsMeta, bool)`
+
+GetMetaOk returns a tuple with the Meta field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMeta
+
+`func (o *MultiHostIntegrations) SetMeta(v MultiHostIntegrationsMeta)`
+
+SetMeta sets Meta field to given value.
+
+### HasMeta
+
+`func (o *MultiHostIntegrations) HasMeta() bool`
+
+HasMeta returns a boolean if a field has been set.
+
+### SetMetaNil
+
+`func (o *MultiHostIntegrations) SetMetaNil(b bool)`
+
+ SetMetaNil sets the value for Meta to be an explicit nil
+
+### UnsetMeta
+`func (o *MultiHostIntegrations) UnsetMeta()`
+
+UnsetMeta ensures that no value is present for Meta, not even an explicit nil
 

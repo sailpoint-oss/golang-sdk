@@ -25,6 +25,8 @@ type SpConfigObject struct {
 	ReferenceExtractors []string `json:"referenceExtractors,omitempty"`
 	// Indicates whether this type of object will be JWS signed and cannot be modified before import.
 	SignatureRequired *bool `json:"signatureRequired,omitempty"`
+	// Indicates whether internal import is allowed for this object type.
+	InternalImportAllowed *bool `json:"internalImportAllowed,omitempty"`
 	// Indicates whether this object type must be always be resolved by ID.
 	AlwaysResolveById *bool `json:"alwaysResolveById,omitempty"`
 	// Indicates whether this is a legacy object.
@@ -47,6 +49,8 @@ func NewSpConfigObject() *SpConfigObject {
 	this := SpConfigObject{}
 	var signatureRequired bool = false
 	this.SignatureRequired = &signatureRequired
+	var internalImportAllowed bool = false
+	this.InternalImportAllowed = &internalImportAllowed
 	var alwaysResolveById bool = false
 	this.AlwaysResolveById = &alwaysResolveById
 	var legacyObject bool = false
@@ -65,6 +69,8 @@ func NewSpConfigObjectWithDefaults() *SpConfigObject {
 	this := SpConfigObject{}
 	var signatureRequired bool = false
 	this.SignatureRequired = &signatureRequired
+	var internalImportAllowed bool = false
+	this.InternalImportAllowed = &internalImportAllowed
 	var alwaysResolveById bool = false
 	this.AlwaysResolveById = &alwaysResolveById
 	var legacyObject bool = false
@@ -171,6 +177,38 @@ func (o *SpConfigObject) HasSignatureRequired() bool {
 // SetSignatureRequired gets a reference to the given bool and assigns it to the SignatureRequired field.
 func (o *SpConfigObject) SetSignatureRequired(v bool) {
 	o.SignatureRequired = &v
+}
+
+// GetInternalImportAllowed returns the InternalImportAllowed field value if set, zero value otherwise.
+func (o *SpConfigObject) GetInternalImportAllowed() bool {
+	if o == nil || IsNil(o.InternalImportAllowed) {
+		var ret bool
+		return ret
+	}
+	return *o.InternalImportAllowed
+}
+
+// GetInternalImportAllowedOk returns a tuple with the InternalImportAllowed field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SpConfigObject) GetInternalImportAllowedOk() (*bool, bool) {
+	if o == nil || IsNil(o.InternalImportAllowed) {
+		return nil, false
+	}
+	return o.InternalImportAllowed, true
+}
+
+// HasInternalImportAllowed returns a boolean if a field has been set.
+func (o *SpConfigObject) HasInternalImportAllowed() bool {
+	if o != nil && !IsNil(o.InternalImportAllowed) {
+		return true
+	}
+
+	return false
+}
+
+// SetInternalImportAllowed gets a reference to the given bool and assigns it to the InternalImportAllowed field.
+func (o *SpConfigObject) SetInternalImportAllowed(v bool) {
+	o.InternalImportAllowed = &v
 }
 
 // GetAlwaysResolveById returns the AlwaysResolveById field value if set, zero value otherwise.
@@ -352,6 +390,9 @@ func (o SpConfigObject) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.SignatureRequired) {
 		toSerialize["signatureRequired"] = o.SignatureRequired
 	}
+	if !IsNil(o.InternalImportAllowed) {
+		toSerialize["internalImportAllowed"] = o.InternalImportAllowed
+	}
 	if !IsNil(o.AlwaysResolveById) {
 		toSerialize["alwaysResolveById"] = o.AlwaysResolveById
 	}
@@ -392,6 +433,7 @@ func (o *SpConfigObject) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "objectType")
 		delete(additionalProperties, "referenceExtractors")
 		delete(additionalProperties, "signatureRequired")
+		delete(additionalProperties, "internalImportAllowed")
 		delete(additionalProperties, "alwaysResolveById")
 		delete(additionalProperties, "legacyObject")
 		delete(additionalProperties, "onePerTenant")

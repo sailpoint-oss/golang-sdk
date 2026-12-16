@@ -24,8 +24,15 @@ type ApprovalStatusDto struct {
 	ApprovalId NullableString `json:"approvalId,omitempty"`
 	// True if the request for this item was forwarded from one owner to another.
 	Forwarded *bool `json:"forwarded,omitempty"`
-	OriginalOwner *ApprovalStatusDtoOriginalOwner `json:"originalOwner,omitempty"`
-	CurrentOwner *ApprovalStatusDtoCurrentOwner `json:"currentOwner,omitempty"`
+	// The history of approval forward action.
+	ForwardHistory []ApprovalForwardHistory `json:"forwardHistory,omitempty"`
+	OriginalOwner NullableIdentityReferenceWithEmail `json:"originalOwner,omitempty"`
+	CurrentOwner NullableIdentityReferenceWithEmail `json:"currentOwner,omitempty"`
+	// Current owners of the work item, when it is assigned to several owners or owner groups.
+	CurrentOwners []ApprovalOwnerGroupReference `json:"currentOwners,omitempty"`
+	ReviewedBy NullableIdentityReferenceWithEmail `json:"reviewedBy,omitempty"`
+	// Identities or groups that reviewed the item, with their decisions.
+	ReviewedByIdentities []ApprovalDecisionReference `json:"reviewedByIdentities,omitempty"`
 	// Time at which item was modified.
 	Modified NullableTime `json:"modified,omitempty"`
 	Status *ManualWorkItemState `json:"status,omitempty"`
@@ -34,8 +41,14 @@ type ApprovalStatusDto struct {
 	ErrorMessages []ErrorMessageDto `json:"errorMessages,omitempty"`
 	// Comment, if any, provided by the approver.
 	Comment NullableString `json:"comment,omitempty"`
+	// Comments added by approvers on this approval step.
+	ApproverComments []ApprovalStatusDtoApproverCommentsInner `json:"approverComments,omitempty"`
+	// The date the access is scheduled to be provisioned (sunrise date), if one was requested.
+	StartDate NullableTime `json:"startDate,omitempty"`
 	// The date the role or access profile or entitlement is no longer assigned to the specified identity.
 	RemoveDate NullableTime `json:"removeDate,omitempty"`
+	TimeoutConfig NullableApprovalStatusDtoTimeoutConfig `json:"timeoutConfig,omitempty"`
+	ApprovalCriteria NullableApprovalStatusDtoApprovalCriteria `json:"approvalCriteria,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -136,68 +149,229 @@ func (o *ApprovalStatusDto) SetForwarded(v bool) {
 	o.Forwarded = &v
 }
 
-// GetOriginalOwner returns the OriginalOwner field value if set, zero value otherwise.
-func (o *ApprovalStatusDto) GetOriginalOwner() ApprovalStatusDtoOriginalOwner {
-	if o == nil || IsNil(o.OriginalOwner) {
-		var ret ApprovalStatusDtoOriginalOwner
+// GetForwardHistory returns the ForwardHistory field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetForwardHistory() []ApprovalForwardHistory {
+	if o == nil {
+		var ret []ApprovalForwardHistory
 		return ret
 	}
-	return *o.OriginalOwner
+	return o.ForwardHistory
+}
+
+// GetForwardHistoryOk returns a tuple with the ForwardHistory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetForwardHistoryOk() ([]ApprovalForwardHistory, bool) {
+	if o == nil || IsNil(o.ForwardHistory) {
+		return nil, false
+	}
+	return o.ForwardHistory, true
+}
+
+// HasForwardHistory returns a boolean if a field has been set.
+func (o *ApprovalStatusDto) HasForwardHistory() bool {
+	if o != nil && !IsNil(o.ForwardHistory) {
+		return true
+	}
+
+	return false
+}
+
+// SetForwardHistory gets a reference to the given []ApprovalForwardHistory and assigns it to the ForwardHistory field.
+func (o *ApprovalStatusDto) SetForwardHistory(v []ApprovalForwardHistory) {
+	o.ForwardHistory = v
+}
+
+// GetOriginalOwner returns the OriginalOwner field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetOriginalOwner() IdentityReferenceWithEmail {
+	if o == nil || IsNil(o.OriginalOwner.Get()) {
+		var ret IdentityReferenceWithEmail
+		return ret
+	}
+	return *o.OriginalOwner.Get()
 }
 
 // GetOriginalOwnerOk returns a tuple with the OriginalOwner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApprovalStatusDto) GetOriginalOwnerOk() (*ApprovalStatusDtoOriginalOwner, bool) {
-	if o == nil || IsNil(o.OriginalOwner) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetOriginalOwnerOk() (*IdentityReferenceWithEmail, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.OriginalOwner, true
+	return o.OriginalOwner.Get(), o.OriginalOwner.IsSet()
 }
 
 // HasOriginalOwner returns a boolean if a field has been set.
 func (o *ApprovalStatusDto) HasOriginalOwner() bool {
-	if o != nil && !IsNil(o.OriginalOwner) {
+	if o != nil && o.OriginalOwner.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOriginalOwner gets a reference to the given ApprovalStatusDtoOriginalOwner and assigns it to the OriginalOwner field.
-func (o *ApprovalStatusDto) SetOriginalOwner(v ApprovalStatusDtoOriginalOwner) {
-	o.OriginalOwner = &v
+// SetOriginalOwner gets a reference to the given NullableIdentityReferenceWithEmail and assigns it to the OriginalOwner field.
+func (o *ApprovalStatusDto) SetOriginalOwner(v IdentityReferenceWithEmail) {
+	o.OriginalOwner.Set(&v)
+}
+// SetOriginalOwnerNil sets the value for OriginalOwner to be an explicit nil
+func (o *ApprovalStatusDto) SetOriginalOwnerNil() {
+	o.OriginalOwner.Set(nil)
 }
 
-// GetCurrentOwner returns the CurrentOwner field value if set, zero value otherwise.
-func (o *ApprovalStatusDto) GetCurrentOwner() ApprovalStatusDtoCurrentOwner {
-	if o == nil || IsNil(o.CurrentOwner) {
-		var ret ApprovalStatusDtoCurrentOwner
+// UnsetOriginalOwner ensures that no value is present for OriginalOwner, not even an explicit nil
+func (o *ApprovalStatusDto) UnsetOriginalOwner() {
+	o.OriginalOwner.Unset()
+}
+
+// GetCurrentOwner returns the CurrentOwner field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetCurrentOwner() IdentityReferenceWithEmail {
+	if o == nil || IsNil(o.CurrentOwner.Get()) {
+		var ret IdentityReferenceWithEmail
 		return ret
 	}
-	return *o.CurrentOwner
+	return *o.CurrentOwner.Get()
 }
 
 // GetCurrentOwnerOk returns a tuple with the CurrentOwner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApprovalStatusDto) GetCurrentOwnerOk() (*ApprovalStatusDtoCurrentOwner, bool) {
-	if o == nil || IsNil(o.CurrentOwner) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetCurrentOwnerOk() (*IdentityReferenceWithEmail, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CurrentOwner, true
+	return o.CurrentOwner.Get(), o.CurrentOwner.IsSet()
 }
 
 // HasCurrentOwner returns a boolean if a field has been set.
 func (o *ApprovalStatusDto) HasCurrentOwner() bool {
-	if o != nil && !IsNil(o.CurrentOwner) {
+	if o != nil && o.CurrentOwner.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetCurrentOwner gets a reference to the given ApprovalStatusDtoCurrentOwner and assigns it to the CurrentOwner field.
-func (o *ApprovalStatusDto) SetCurrentOwner(v ApprovalStatusDtoCurrentOwner) {
-	o.CurrentOwner = &v
+// SetCurrentOwner gets a reference to the given NullableIdentityReferenceWithEmail and assigns it to the CurrentOwner field.
+func (o *ApprovalStatusDto) SetCurrentOwner(v IdentityReferenceWithEmail) {
+	o.CurrentOwner.Set(&v)
+}
+// SetCurrentOwnerNil sets the value for CurrentOwner to be an explicit nil
+func (o *ApprovalStatusDto) SetCurrentOwnerNil() {
+	o.CurrentOwner.Set(nil)
+}
+
+// UnsetCurrentOwner ensures that no value is present for CurrentOwner, not even an explicit nil
+func (o *ApprovalStatusDto) UnsetCurrentOwner() {
+	o.CurrentOwner.Unset()
+}
+
+// GetCurrentOwners returns the CurrentOwners field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetCurrentOwners() []ApprovalOwnerGroupReference {
+	if o == nil {
+		var ret []ApprovalOwnerGroupReference
+		return ret
+	}
+	return o.CurrentOwners
+}
+
+// GetCurrentOwnersOk returns a tuple with the CurrentOwners field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetCurrentOwnersOk() ([]ApprovalOwnerGroupReference, bool) {
+	if o == nil || IsNil(o.CurrentOwners) {
+		return nil, false
+	}
+	return o.CurrentOwners, true
+}
+
+// HasCurrentOwners returns a boolean if a field has been set.
+func (o *ApprovalStatusDto) HasCurrentOwners() bool {
+	if o != nil && !IsNil(o.CurrentOwners) {
+		return true
+	}
+
+	return false
+}
+
+// SetCurrentOwners gets a reference to the given []ApprovalOwnerGroupReference and assigns it to the CurrentOwners field.
+func (o *ApprovalStatusDto) SetCurrentOwners(v []ApprovalOwnerGroupReference) {
+	o.CurrentOwners = v
+}
+
+// GetReviewedBy returns the ReviewedBy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetReviewedBy() IdentityReferenceWithEmail {
+	if o == nil || IsNil(o.ReviewedBy.Get()) {
+		var ret IdentityReferenceWithEmail
+		return ret
+	}
+	return *o.ReviewedBy.Get()
+}
+
+// GetReviewedByOk returns a tuple with the ReviewedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetReviewedByOk() (*IdentityReferenceWithEmail, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ReviewedBy.Get(), o.ReviewedBy.IsSet()
+}
+
+// HasReviewedBy returns a boolean if a field has been set.
+func (o *ApprovalStatusDto) HasReviewedBy() bool {
+	if o != nil && o.ReviewedBy.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetReviewedBy gets a reference to the given NullableIdentityReferenceWithEmail and assigns it to the ReviewedBy field.
+func (o *ApprovalStatusDto) SetReviewedBy(v IdentityReferenceWithEmail) {
+	o.ReviewedBy.Set(&v)
+}
+// SetReviewedByNil sets the value for ReviewedBy to be an explicit nil
+func (o *ApprovalStatusDto) SetReviewedByNil() {
+	o.ReviewedBy.Set(nil)
+}
+
+// UnsetReviewedBy ensures that no value is present for ReviewedBy, not even an explicit nil
+func (o *ApprovalStatusDto) UnsetReviewedBy() {
+	o.ReviewedBy.Unset()
+}
+
+// GetReviewedByIdentities returns the ReviewedByIdentities field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetReviewedByIdentities() []ApprovalDecisionReference {
+	if o == nil {
+		var ret []ApprovalDecisionReference
+		return ret
+	}
+	return o.ReviewedByIdentities
+}
+
+// GetReviewedByIdentitiesOk returns a tuple with the ReviewedByIdentities field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetReviewedByIdentitiesOk() ([]ApprovalDecisionReference, bool) {
+	if o == nil || IsNil(o.ReviewedByIdentities) {
+		return nil, false
+	}
+	return o.ReviewedByIdentities, true
+}
+
+// HasReviewedByIdentities returns a boolean if a field has been set.
+func (o *ApprovalStatusDto) HasReviewedByIdentities() bool {
+	if o != nil && !IsNil(o.ReviewedByIdentities) {
+		return true
+	}
+
+	return false
+}
+
+// SetReviewedByIdentities gets a reference to the given []ApprovalDecisionReference and assigns it to the ReviewedByIdentities field.
+func (o *ApprovalStatusDto) SetReviewedByIdentities(v []ApprovalDecisionReference) {
+	o.ReviewedByIdentities = v
 }
 
 // GetModified returns the Modified field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -381,6 +555,81 @@ func (o *ApprovalStatusDto) UnsetComment() {
 	o.Comment.Unset()
 }
 
+// GetApproverComments returns the ApproverComments field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetApproverComments() []ApprovalStatusDtoApproverCommentsInner {
+	if o == nil {
+		var ret []ApprovalStatusDtoApproverCommentsInner
+		return ret
+	}
+	return o.ApproverComments
+}
+
+// GetApproverCommentsOk returns a tuple with the ApproverComments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetApproverCommentsOk() ([]ApprovalStatusDtoApproverCommentsInner, bool) {
+	if o == nil || IsNil(o.ApproverComments) {
+		return nil, false
+	}
+	return o.ApproverComments, true
+}
+
+// HasApproverComments returns a boolean if a field has been set.
+func (o *ApprovalStatusDto) HasApproverComments() bool {
+	if o != nil && !IsNil(o.ApproverComments) {
+		return true
+	}
+
+	return false
+}
+
+// SetApproverComments gets a reference to the given []ApprovalStatusDtoApproverCommentsInner and assigns it to the ApproverComments field.
+func (o *ApprovalStatusDto) SetApproverComments(v []ApprovalStatusDtoApproverCommentsInner) {
+	o.ApproverComments = v
+}
+
+// GetStartDate returns the StartDate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetStartDate() SailPointTime {
+	if o == nil || IsNil(o.StartDate.Get()) {
+		var ret SailPointTime
+		return ret
+	}
+	return *o.StartDate.Get()
+}
+
+// GetStartDateOk returns a tuple with the StartDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetStartDateOk() (*SailPointTime, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.StartDate.Get(), o.StartDate.IsSet()
+}
+
+// HasStartDate returns a boolean if a field has been set.
+func (o *ApprovalStatusDto) HasStartDate() bool {
+	if o != nil && o.StartDate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetStartDate gets a reference to the given NullableTime and assigns it to the StartDate field.
+func (o *ApprovalStatusDto) SetStartDate(v SailPointTime) {
+	o.StartDate.Set(&v)
+}
+// SetStartDateNil sets the value for StartDate to be an explicit nil
+func (o *ApprovalStatusDto) SetStartDateNil() {
+	o.StartDate.Set(nil)
+}
+
+// UnsetStartDate ensures that no value is present for StartDate, not even an explicit nil
+func (o *ApprovalStatusDto) UnsetStartDate() {
+	o.StartDate.Unset()
+}
+
 // GetRemoveDate returns the RemoveDate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ApprovalStatusDto) GetRemoveDate() SailPointTime {
 	if o == nil || IsNil(o.RemoveDate.Get()) {
@@ -423,6 +672,90 @@ func (o *ApprovalStatusDto) UnsetRemoveDate() {
 	o.RemoveDate.Unset()
 }
 
+// GetTimeoutConfig returns the TimeoutConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetTimeoutConfig() ApprovalStatusDtoTimeoutConfig {
+	if o == nil || IsNil(o.TimeoutConfig.Get()) {
+		var ret ApprovalStatusDtoTimeoutConfig
+		return ret
+	}
+	return *o.TimeoutConfig.Get()
+}
+
+// GetTimeoutConfigOk returns a tuple with the TimeoutConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetTimeoutConfigOk() (*ApprovalStatusDtoTimeoutConfig, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.TimeoutConfig.Get(), o.TimeoutConfig.IsSet()
+}
+
+// HasTimeoutConfig returns a boolean if a field has been set.
+func (o *ApprovalStatusDto) HasTimeoutConfig() bool {
+	if o != nil && o.TimeoutConfig.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeoutConfig gets a reference to the given NullableApprovalStatusDtoTimeoutConfig and assigns it to the TimeoutConfig field.
+func (o *ApprovalStatusDto) SetTimeoutConfig(v ApprovalStatusDtoTimeoutConfig) {
+	o.TimeoutConfig.Set(&v)
+}
+// SetTimeoutConfigNil sets the value for TimeoutConfig to be an explicit nil
+func (o *ApprovalStatusDto) SetTimeoutConfigNil() {
+	o.TimeoutConfig.Set(nil)
+}
+
+// UnsetTimeoutConfig ensures that no value is present for TimeoutConfig, not even an explicit nil
+func (o *ApprovalStatusDto) UnsetTimeoutConfig() {
+	o.TimeoutConfig.Unset()
+}
+
+// GetApprovalCriteria returns the ApprovalCriteria field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ApprovalStatusDto) GetApprovalCriteria() ApprovalStatusDtoApprovalCriteria {
+	if o == nil || IsNil(o.ApprovalCriteria.Get()) {
+		var ret ApprovalStatusDtoApprovalCriteria
+		return ret
+	}
+	return *o.ApprovalCriteria.Get()
+}
+
+// GetApprovalCriteriaOk returns a tuple with the ApprovalCriteria field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ApprovalStatusDto) GetApprovalCriteriaOk() (*ApprovalStatusDtoApprovalCriteria, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ApprovalCriteria.Get(), o.ApprovalCriteria.IsSet()
+}
+
+// HasApprovalCriteria returns a boolean if a field has been set.
+func (o *ApprovalStatusDto) HasApprovalCriteria() bool {
+	if o != nil && o.ApprovalCriteria.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetApprovalCriteria gets a reference to the given NullableApprovalStatusDtoApprovalCriteria and assigns it to the ApprovalCriteria field.
+func (o *ApprovalStatusDto) SetApprovalCriteria(v ApprovalStatusDtoApprovalCriteria) {
+	o.ApprovalCriteria.Set(&v)
+}
+// SetApprovalCriteriaNil sets the value for ApprovalCriteria to be an explicit nil
+func (o *ApprovalStatusDto) SetApprovalCriteriaNil() {
+	o.ApprovalCriteria.Set(nil)
+}
+
+// UnsetApprovalCriteria ensures that no value is present for ApprovalCriteria, not even an explicit nil
+func (o *ApprovalStatusDto) UnsetApprovalCriteria() {
+	o.ApprovalCriteria.Unset()
+}
+
 func (o ApprovalStatusDto) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -439,11 +772,23 @@ func (o ApprovalStatusDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Forwarded) {
 		toSerialize["forwarded"] = o.Forwarded
 	}
-	if !IsNil(o.OriginalOwner) {
-		toSerialize["originalOwner"] = o.OriginalOwner
+	if o.ForwardHistory != nil {
+		toSerialize["forwardHistory"] = o.ForwardHistory
 	}
-	if !IsNil(o.CurrentOwner) {
-		toSerialize["currentOwner"] = o.CurrentOwner
+	if o.OriginalOwner.IsSet() {
+		toSerialize["originalOwner"] = o.OriginalOwner.Get()
+	}
+	if o.CurrentOwner.IsSet() {
+		toSerialize["currentOwner"] = o.CurrentOwner.Get()
+	}
+	if o.CurrentOwners != nil {
+		toSerialize["currentOwners"] = o.CurrentOwners
+	}
+	if o.ReviewedBy.IsSet() {
+		toSerialize["reviewedBy"] = o.ReviewedBy.Get()
+	}
+	if o.ReviewedByIdentities != nil {
+		toSerialize["reviewedByIdentities"] = o.ReviewedByIdentities
 	}
 	if o.Modified.IsSet() {
 		toSerialize["modified"] = o.Modified.Get()
@@ -460,8 +805,20 @@ func (o ApprovalStatusDto) ToMap() (map[string]interface{}, error) {
 	if o.Comment.IsSet() {
 		toSerialize["comment"] = o.Comment.Get()
 	}
+	if o.ApproverComments != nil {
+		toSerialize["approverComments"] = o.ApproverComments
+	}
+	if o.StartDate.IsSet() {
+		toSerialize["startDate"] = o.StartDate.Get()
+	}
 	if o.RemoveDate.IsSet() {
 		toSerialize["removeDate"] = o.RemoveDate.Get()
+	}
+	if o.TimeoutConfig.IsSet() {
+		toSerialize["timeoutConfig"] = o.TimeoutConfig.Get()
+	}
+	if o.ApprovalCriteria.IsSet() {
+		toSerialize["approvalCriteria"] = o.ApprovalCriteria.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -487,14 +844,22 @@ func (o *ApprovalStatusDto) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "approvalId")
 		delete(additionalProperties, "forwarded")
+		delete(additionalProperties, "forwardHistory")
 		delete(additionalProperties, "originalOwner")
 		delete(additionalProperties, "currentOwner")
+		delete(additionalProperties, "currentOwners")
+		delete(additionalProperties, "reviewedBy")
+		delete(additionalProperties, "reviewedByIdentities")
 		delete(additionalProperties, "modified")
 		delete(additionalProperties, "status")
 		delete(additionalProperties, "scheme")
 		delete(additionalProperties, "errorMessages")
 		delete(additionalProperties, "comment")
+		delete(additionalProperties, "approverComments")
+		delete(additionalProperties, "startDate")
 		delete(additionalProperties, "removeDate")
+		delete(additionalProperties, "timeoutConfig")
+		delete(additionalProperties, "approvalCriteria")
 		o.AdditionalProperties = additionalProperties
 	}
 

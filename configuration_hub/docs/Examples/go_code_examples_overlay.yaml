@@ -743,21 +743,11 @@
 
         func main() {
           id := `0f11f2a4-7c94-4bf3-a2bd-742580fe3bde` // string | The ID of the scheduled action. # string | The ID of the scheduled action.
-           jsonpatchJson := []byte(`{
-          "operations" : [ {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          }, {
-            "op" : "replace",
-            "path" : "/description",
-            "value" : "New description"
-          } ]
-        }`) // JsonPatch | The JSON Patch document containing the changes to apply to the scheduled action.
+          jsonpatchoperationJson := []byte(`[{"op":"replace","path":"/content/name","value":"Updated Backup Name"},{"op":"replace","path":"/cronString","value":"0 0 9 * * ?"}]`) // []JsonPatchOperation | The JSON Patch document containing the changes to apply to the scheduled action.
 
           
-          var jsonPatch configuration_hub.JsonPatch
-          if err := json.Unmarshal(jsonpatchJson, &jsonPatch); err != nil {
+          var jsonPatchOperation []configuration_hub.JsonPatchOperation
+          if err := json.Unmarshal(jsonpatchoperationJson, &jsonPatchOperation); err != nil {
             fmt.Println("Error:", err)
             return
           }
@@ -766,8 +756,8 @@
 
           configuration := sailpoint.NewDefaultConfiguration()
           apiClient := sailpoint.NewAPIClient(configuration)
-          resp, r, err := apiClient.ConfigurationHubAPI.UpdateScheduledActionV1(context.Background(), id).JsonPatch(jsonPatch).Execute()
-          //resp, r, err := apiClient.ConfigurationHubAPI.UpdateScheduledActionV1(context.Background(), id).JsonPatch(jsonPatch).Execute()
+          resp, r, err := apiClient.ConfigurationHubAPI.UpdateScheduledActionV1(context.Background(), id).JsonPatchOperation(jsonPatchOperation).Execute()
+          //resp, r, err := apiClient.ConfigurationHubAPI.UpdateScheduledActionV1(context.Background(), id).JsonPatchOperation(jsonPatchOperation).Execute()
           if err != nil {
             fmt.Fprintf(os.Stderr, "Error when calling `ConfigurationHubAPI.UpdateScheduledActionV1``: %v\n", err)
             fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)

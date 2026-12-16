@@ -19,7 +19,8 @@ var _ MappedNullable = &RoleMembershipSelector{}
 
 // RoleMembershipSelector When present, specifies that the Role is to be granted to Identities which either satisfy specific criteria or which are members of a given list of Identities.
 type RoleMembershipSelector struct {
-	Type *RoleMembershipSelectorType `json:"type,omitempty"`
+	// Type of the Role's membership selector. It can be null in responses from the v2 (Search Lite) APIs when the role has no membership selector.
+	Type NullableRoleMembershipSelectorType `json:"type,omitempty"`
 	Criteria NullableRoleCriteriaLevel1 `json:"criteria,omitempty"`
 	// Defines role membership as being exclusive to the specified Identities, when type is IDENTITY_LIST.
 	Identities []RoleMembershipIdentity `json:"identities,omitempty"`
@@ -45,36 +46,46 @@ func NewRoleMembershipSelectorWithDefaults() *RoleMembershipSelector {
 	return &this
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *RoleMembershipSelector) GetType() RoleMembershipSelectorType {
-	if o == nil || IsNil(o.Type) {
+	if o == nil || IsNil(o.Type.Get()) {
 		var ret RoleMembershipSelectorType
 		return ret
 	}
-	return *o.Type
+	return *o.Type.Get()
 }
 
 // GetTypeOk returns a tuple with the Type field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *RoleMembershipSelector) GetTypeOk() (*RoleMembershipSelectorType, bool) {
-	if o == nil || IsNil(o.Type) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return o.Type.Get(), o.Type.IsSet()
 }
 
 // HasType returns a boolean if a field has been set.
 func (o *RoleMembershipSelector) HasType() bool {
-	if o != nil && !IsNil(o.Type) {
+	if o != nil && o.Type.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetType gets a reference to the given RoleMembershipSelectorType and assigns it to the Type field.
+// SetType gets a reference to the given NullableRoleMembershipSelectorType and assigns it to the Type field.
 func (o *RoleMembershipSelector) SetType(v RoleMembershipSelectorType) {
-	o.Type = &v
+	o.Type.Set(&v)
+}
+// SetTypeNil sets the value for Type to be an explicit nil
+func (o *RoleMembershipSelector) SetTypeNil() {
+	o.Type.Set(nil)
+}
+
+// UnsetType ensures that no value is present for Type, not even an explicit nil
+func (o *RoleMembershipSelector) UnsetType() {
+	o.Type.Unset()
 }
 
 // GetCriteria returns the Criteria field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -162,8 +173,8 @@ func (o RoleMembershipSelector) MarshalJSON() ([]byte, error) {
 
 func (o RoleMembershipSelector) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Type) {
-		toSerialize["type"] = o.Type
+	if o.Type.IsSet() {
+		toSerialize["type"] = o.Type.Get()
 	}
 	if o.Criteria.IsSet() {
 		toSerialize["criteria"] = o.Criteria.Get()

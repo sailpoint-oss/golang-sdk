@@ -21,6 +21,7 @@ var _ MappedNullable = &GetLaunchersV1200Response{}
 type GetLaunchersV1200Response struct {
 	// Pagination marker
 	Next *string `json:"next,omitempty"`
+	// The launchers. `null` when no launcher matches.
 	Items []Launcher `json:"items,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -76,9 +77,9 @@ func (o *GetLaunchersV1200Response) SetNext(v string) {
 	o.Next = &v
 }
 
-// GetItems returns the Items field value if set, zero value otherwise.
+// GetItems returns the Items field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GetLaunchersV1200Response) GetItems() []Launcher {
-	if o == nil || IsNil(o.Items) {
+	if o == nil {
 		var ret []Launcher
 		return ret
 	}
@@ -87,6 +88,7 @@ func (o *GetLaunchersV1200Response) GetItems() []Launcher {
 
 // GetItemsOk returns a tuple with the Items field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *GetLaunchersV1200Response) GetItemsOk() ([]Launcher, bool) {
 	if o == nil || IsNil(o.Items) {
 		return nil, false
@@ -121,7 +123,7 @@ func (o GetLaunchersV1200Response) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Next) {
 		toSerialize["next"] = o.Next
 	}
-	if !IsNil(o.Items) {
+	if o.Items != nil {
 		toSerialize["items"] = o.Items
 	}
 

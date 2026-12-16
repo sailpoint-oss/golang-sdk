@@ -16,11 +16,11 @@ tags: ['SDK', 'Software Development Kit', 'CreateOAuthClientResponse', 'V1Create
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | ID of the OAuth client | 
-**Secret** | **string** | Secret of the OAuth client (This field is only returned on the intial create call.) | 
-**BusinessName** | **string** | The name of the business the API Client should belong to | 
-**HomepageUrl** | **string** | The homepage URL associated with the owner of the API Client | 
+**Secret** | **string** | **Secret.** Secret of the OAuth client. This field is only returned on the initial create call. Store it in a safe place. | 
+**BusinessName** | **NullableString** | The name of the business the API Client should belong to | 
+**HomepageUrl** | **NullableString** | The homepage URL associated with the owner of the API Client | 
 **Name** | **string** | A human-readable name for the API Client | 
-**Description** | **string** | A description of the API Client | 
+**Description** | **NullableString** | A description of the API Client | 
 **AccessTokenValiditySeconds** | **int32** | The number of seconds an access token generated for this API Client is valid for | 
 **RefreshTokenValiditySeconds** | **int32** | The number of seconds a refresh token generated for this API Client is valid for | 
 **RedirectUris** | **[]string** | A list of the approved redirect URIs used with the authorization_code flow | 
@@ -33,13 +33,18 @@ Name | Type | Description | Notes
 **ClaimsSupported** | **bool** | An indicator of whether the API Client supports the serialization of SAML claims when used with the authorization_code flow | 
 **Created** | **SailPointTime** | The date and time, down to the millisecond, when the API Client was created | 
 **Modified** | **SailPointTime** | The date and time, down to the millisecond, when the API Client was last updated | 
+**LastUsed** | Pointer to **NullableTime** | The date and time, down to the millisecond, when this API Client was last used to generate an access token. This timestamp does not get updated on every API Client usage, but only once a day. This property can be useful for identifying which API Clients are no longer actively used and can be removed. | [optional] 
+**Metadata** | Pointer to **map[string]interface{}** | Additional metadata of the API Client, as key-value pairs. Null when the API Client has no metadata. | [optional] 
+**ConsentRequired** | Pointer to **bool** | An indicator of whether users must give consent before the API Client can act for them in the authorization_code flow | [optional] [default to false]
+**ConsentNotification** | Pointer to **interface{}** | Consent notification settings of the API Client. The API returns null when no consent notification is configured. | [optional] 
+**IntegrationId** | Pointer to **NullableString** | ID of the vendor integration that the API Client belongs to. Null when the API Client does not belong to a vendor integration. | [optional] 
 **Scope** | **[]string** | Scopes of the API Client. | 
 
 ## Methods
 
 ### NewCreateOAuthClientResponse
 
-`func NewCreateOAuthClientResponse(id string, secret string, businessName string, homepageUrl string, name string, description string, accessTokenValiditySeconds int32, refreshTokenValiditySeconds int32, redirectUris []string, grantTypes []GrantType, accessType AccessType, type_ ClientType, internal bool, enabled bool, strongAuthSupported bool, claimsSupported bool, created SailPointTime, modified SailPointTime, scope []string, ) *CreateOAuthClientResponse`
+`func NewCreateOAuthClientResponse(id string, secret string, businessName NullableString, homepageUrl NullableString, name string, description NullableString, accessTokenValiditySeconds int32, refreshTokenValiditySeconds int32, redirectUris []string, grantTypes []GrantType, accessType AccessType, type_ ClientType, internal bool, enabled bool, strongAuthSupported bool, claimsSupported bool, created SailPointTime, modified SailPointTime, scope []string, ) *CreateOAuthClientResponse`
 
 NewCreateOAuthClientResponse instantiates a new CreateOAuthClientResponse object
 This constructor will assign default values to properties that have it defined,
@@ -114,6 +119,16 @@ and a boolean to check if the value has been set.
 SetBusinessName sets BusinessName field to given value.
 
 
+### SetBusinessNameNil
+
+`func (o *CreateOAuthClientResponse) SetBusinessNameNil(b bool)`
+
+ SetBusinessNameNil sets the value for BusinessName to be an explicit nil
+
+### UnsetBusinessName
+`func (o *CreateOAuthClientResponse) UnsetBusinessName()`
+
+UnsetBusinessName ensures that no value is present for BusinessName, not even an explicit nil
 ### GetHomepageUrl
 
 `func (o *CreateOAuthClientResponse) GetHomepageUrl() string`
@@ -134,6 +149,16 @@ and a boolean to check if the value has been set.
 SetHomepageUrl sets HomepageUrl field to given value.
 
 
+### SetHomepageUrlNil
+
+`func (o *CreateOAuthClientResponse) SetHomepageUrlNil(b bool)`
+
+ SetHomepageUrlNil sets the value for HomepageUrl to be an explicit nil
+
+### UnsetHomepageUrl
+`func (o *CreateOAuthClientResponse) UnsetHomepageUrl()`
+
+UnsetHomepageUrl ensures that no value is present for HomepageUrl, not even an explicit nil
 ### GetName
 
 `func (o *CreateOAuthClientResponse) GetName() string`
@@ -174,6 +199,16 @@ and a boolean to check if the value has been set.
 SetDescription sets Description field to given value.
 
 
+### SetDescriptionNil
+
+`func (o *CreateOAuthClientResponse) SetDescriptionNil(b bool)`
+
+ SetDescriptionNil sets the value for Description to be an explicit nil
+
+### UnsetDescription
+`func (o *CreateOAuthClientResponse) UnsetDescription()`
+
+UnsetDescription ensures that no value is present for Description, not even an explicit nil
 ### GetAccessTokenValiditySeconds
 
 `func (o *CreateOAuthClientResponse) GetAccessTokenValiditySeconds() int32`
@@ -234,6 +269,16 @@ and a boolean to check if the value has been set.
 SetRedirectUris sets RedirectUris field to given value.
 
 
+### SetRedirectUrisNil
+
+`func (o *CreateOAuthClientResponse) SetRedirectUrisNil(b bool)`
+
+ SetRedirectUrisNil sets the value for RedirectUris to be an explicit nil
+
+### UnsetRedirectUris
+`func (o *CreateOAuthClientResponse) UnsetRedirectUris()`
+
+UnsetRedirectUris ensures that no value is present for RedirectUris, not even an explicit nil
 ### GetGrantTypes
 
 `func (o *CreateOAuthClientResponse) GetGrantTypes() []GrantType`
@@ -414,6 +459,171 @@ and a boolean to check if the value has been set.
 SetModified sets Modified field to given value.
 
 
+### GetLastUsed
+
+`func (o *CreateOAuthClientResponse) GetLastUsed() SailPointTime`
+
+GetLastUsed returns the LastUsed field if non-nil, zero value otherwise.
+
+### GetLastUsedOk
+
+`func (o *CreateOAuthClientResponse) GetLastUsedOk() (*SailPointTime, bool)`
+
+GetLastUsedOk returns a tuple with the LastUsed field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLastUsed
+
+`func (o *CreateOAuthClientResponse) SetLastUsed(v SailPointTime)`
+
+SetLastUsed sets LastUsed field to given value.
+
+### HasLastUsed
+
+`func (o *CreateOAuthClientResponse) HasLastUsed() bool`
+
+HasLastUsed returns a boolean if a field has been set.
+
+### SetLastUsedNil
+
+`func (o *CreateOAuthClientResponse) SetLastUsedNil(b bool)`
+
+ SetLastUsedNil sets the value for LastUsed to be an explicit nil
+
+### UnsetLastUsed
+`func (o *CreateOAuthClientResponse) UnsetLastUsed()`
+
+UnsetLastUsed ensures that no value is present for LastUsed, not even an explicit nil
+### GetMetadata
+
+`func (o *CreateOAuthClientResponse) GetMetadata() map[string]interface{}`
+
+GetMetadata returns the Metadata field if non-nil, zero value otherwise.
+
+### GetMetadataOk
+
+`func (o *CreateOAuthClientResponse) GetMetadataOk() (*map[string]interface{}, bool)`
+
+GetMetadataOk returns a tuple with the Metadata field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMetadata
+
+`func (o *CreateOAuthClientResponse) SetMetadata(v map[string]interface{})`
+
+SetMetadata sets Metadata field to given value.
+
+### HasMetadata
+
+`func (o *CreateOAuthClientResponse) HasMetadata() bool`
+
+HasMetadata returns a boolean if a field has been set.
+
+### SetMetadataNil
+
+`func (o *CreateOAuthClientResponse) SetMetadataNil(b bool)`
+
+ SetMetadataNil sets the value for Metadata to be an explicit nil
+
+### UnsetMetadata
+`func (o *CreateOAuthClientResponse) UnsetMetadata()`
+
+UnsetMetadata ensures that no value is present for Metadata, not even an explicit nil
+### GetConsentRequired
+
+`func (o *CreateOAuthClientResponse) GetConsentRequired() bool`
+
+GetConsentRequired returns the ConsentRequired field if non-nil, zero value otherwise.
+
+### GetConsentRequiredOk
+
+`func (o *CreateOAuthClientResponse) GetConsentRequiredOk() (*bool, bool)`
+
+GetConsentRequiredOk returns a tuple with the ConsentRequired field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConsentRequired
+
+`func (o *CreateOAuthClientResponse) SetConsentRequired(v bool)`
+
+SetConsentRequired sets ConsentRequired field to given value.
+
+### HasConsentRequired
+
+`func (o *CreateOAuthClientResponse) HasConsentRequired() bool`
+
+HasConsentRequired returns a boolean if a field has been set.
+
+### GetConsentNotification
+
+`func (o *CreateOAuthClientResponse) GetConsentNotification() interface{}`
+
+GetConsentNotification returns the ConsentNotification field if non-nil, zero value otherwise.
+
+### GetConsentNotificationOk
+
+`func (o *CreateOAuthClientResponse) GetConsentNotificationOk() (*interface{}, bool)`
+
+GetConsentNotificationOk returns a tuple with the ConsentNotification field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConsentNotification
+
+`func (o *CreateOAuthClientResponse) SetConsentNotification(v interface{})`
+
+SetConsentNotification sets ConsentNotification field to given value.
+
+### HasConsentNotification
+
+`func (o *CreateOAuthClientResponse) HasConsentNotification() bool`
+
+HasConsentNotification returns a boolean if a field has been set.
+
+### SetConsentNotificationNil
+
+`func (o *CreateOAuthClientResponse) SetConsentNotificationNil(b bool)`
+
+ SetConsentNotificationNil sets the value for ConsentNotification to be an explicit nil
+
+### UnsetConsentNotification
+`func (o *CreateOAuthClientResponse) UnsetConsentNotification()`
+
+UnsetConsentNotification ensures that no value is present for ConsentNotification, not even an explicit nil
+### GetIntegrationId
+
+`func (o *CreateOAuthClientResponse) GetIntegrationId() string`
+
+GetIntegrationId returns the IntegrationId field if non-nil, zero value otherwise.
+
+### GetIntegrationIdOk
+
+`func (o *CreateOAuthClientResponse) GetIntegrationIdOk() (*string, bool)`
+
+GetIntegrationIdOk returns a tuple with the IntegrationId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIntegrationId
+
+`func (o *CreateOAuthClientResponse) SetIntegrationId(v string)`
+
+SetIntegrationId sets IntegrationId field to given value.
+
+### HasIntegrationId
+
+`func (o *CreateOAuthClientResponse) HasIntegrationId() bool`
+
+HasIntegrationId returns a boolean if a field has been set.
+
+### SetIntegrationIdNil
+
+`func (o *CreateOAuthClientResponse) SetIntegrationIdNil(b bool)`
+
+ SetIntegrationIdNil sets the value for IntegrationId to be an explicit nil
+
+### UnsetIntegrationId
+`func (o *CreateOAuthClientResponse) UnsetIntegrationId()`
+
+UnsetIntegrationId ensures that no value is present for IntegrationId, not even an explicit nil
 ### GetScope
 
 `func (o *CreateOAuthClientResponse) GetScope() []string`

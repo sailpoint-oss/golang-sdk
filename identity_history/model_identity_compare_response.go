@@ -19,8 +19,8 @@ var _ MappedNullable = &IdentityCompareResponse{}
 
 // IdentityCompareResponse struct for IdentityCompareResponse
 type IdentityCompareResponse struct {
-	// Arbitrary key-value pairs. They will never be processed by the IdentityNow system but will be returned on completion of the violation check.
-	AccessItemDiff map[string]map[string]interface{} `json:"accessItemDiff,omitempty"`
+	// A map with the number of added and removed access items between the two snapshots, for each access item type (for example app, role, accessProfile, entitlement, account).
+	AccessItemsDiff *map[string]IdentityCompareResponseAccessItemsDiffValue `json:"accessItemsDiff,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -43,36 +43,36 @@ func NewIdentityCompareResponseWithDefaults() *IdentityCompareResponse {
 	return &this
 }
 
-// GetAccessItemDiff returns the AccessItemDiff field value if set, zero value otherwise.
-func (o *IdentityCompareResponse) GetAccessItemDiff() map[string]map[string]interface{} {
-	if o == nil || IsNil(o.AccessItemDiff) {
-		var ret map[string]map[string]interface{}
+// GetAccessItemsDiff returns the AccessItemsDiff field value if set, zero value otherwise.
+func (o *IdentityCompareResponse) GetAccessItemsDiff() map[string]IdentityCompareResponseAccessItemsDiffValue {
+	if o == nil || IsNil(o.AccessItemsDiff) {
+		var ret map[string]IdentityCompareResponseAccessItemsDiffValue
 		return ret
 	}
-	return o.AccessItemDiff
+	return *o.AccessItemsDiff
 }
 
-// GetAccessItemDiffOk returns a tuple with the AccessItemDiff field value if set, nil otherwise
+// GetAccessItemsDiffOk returns a tuple with the AccessItemsDiff field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IdentityCompareResponse) GetAccessItemDiffOk() (map[string]map[string]interface{}, bool) {
-	if o == nil || IsNil(o.AccessItemDiff) {
-		return map[string]map[string]interface{}{}, false
+func (o *IdentityCompareResponse) GetAccessItemsDiffOk() (*map[string]IdentityCompareResponseAccessItemsDiffValue, bool) {
+	if o == nil || IsNil(o.AccessItemsDiff) {
+		return nil, false
 	}
-	return o.AccessItemDiff, true
+	return o.AccessItemsDiff, true
 }
 
-// HasAccessItemDiff returns a boolean if a field has been set.
-func (o *IdentityCompareResponse) HasAccessItemDiff() bool {
-	if o != nil && !IsNil(o.AccessItemDiff) {
+// HasAccessItemsDiff returns a boolean if a field has been set.
+func (o *IdentityCompareResponse) HasAccessItemsDiff() bool {
+	if o != nil && !IsNil(o.AccessItemsDiff) {
 		return true
 	}
 
 	return false
 }
 
-// SetAccessItemDiff gets a reference to the given map[string]map[string]interface{} and assigns it to the AccessItemDiff field.
-func (o *IdentityCompareResponse) SetAccessItemDiff(v map[string]map[string]interface{}) {
-	o.AccessItemDiff = v
+// SetAccessItemsDiff gets a reference to the given map[string]IdentityCompareResponseAccessItemsDiffValue and assigns it to the AccessItemsDiff field.
+func (o *IdentityCompareResponse) SetAccessItemsDiff(v map[string]IdentityCompareResponseAccessItemsDiffValue) {
+	o.AccessItemsDiff = &v
 }
 
 func (o IdentityCompareResponse) MarshalJSON() ([]byte, error) {
@@ -85,8 +85,8 @@ func (o IdentityCompareResponse) MarshalJSON() ([]byte, error) {
 
 func (o IdentityCompareResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.AccessItemDiff) {
-		toSerialize["accessItemDiff"] = o.AccessItemDiff
+	if !IsNil(o.AccessItemsDiff) {
+		toSerialize["accessItemsDiff"] = o.AccessItemsDiff
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -110,7 +110,7 @@ func (o *IdentityCompareResponse) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "accessItemDiff")
+		delete(additionalProperties, "accessItemsDiff")
 		o.AdditionalProperties = additionalProperties
 	}
 

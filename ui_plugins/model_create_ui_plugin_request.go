@@ -20,8 +20,8 @@ var _ MappedNullable = &CreateUIPluginRequest{}
 
 // CreateUIPluginRequest struct for CreateUIPluginRequest
 type CreateUIPluginRequest struct {
-	// Human-readable deterministic alias unique per tenant. Letters, numbers, dashes only; no leading/trailing/consecutive dashes. Normalized to lowercase on write.
-	Alias string `json:"alias" validate:"regexp=^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$"`
+	// Human-readable deterministic alias unique per tenant. Lowercase letters, numbers and dashes only; no leading/trailing/consecutive dashes. The service rejects uppercase letters with 400.
+	Alias string `json:"alias" validate:"regexp=^[a-z0-9]+(?:-[a-z0-9]+)*$"`
 	// Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`.
 	Name map[string]string `json:"name"`
 	// Localized string keyed by locale code. At least one non-empty locale entry is required on create/update. Conventionally includes `en`.

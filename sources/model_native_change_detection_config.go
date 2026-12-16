@@ -23,6 +23,8 @@ type NativeChangeDetectionConfig struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// Operation types for which Native Change Detection is enabled for a source.
 	Operations []string `json:"operations,omitempty"`
+	// A flag indicating that attribute values are compared case-sensitively when Native Change Detection looks for changes.
+	CaseSensitive *bool `json:"caseSensitive,omitempty"`
 	// A flag indicating that all entitlements participate in Native Change Detection.
 	AllEntitlements *bool `json:"allEntitlements,omitempty"`
 	// A flag indicating that all non-entitlement account attributes participate in Native Change Detection.
@@ -44,6 +46,8 @@ func NewNativeChangeDetectionConfig() *NativeChangeDetectionConfig {
 	this := NativeChangeDetectionConfig{}
 	var enabled bool = false
 	this.Enabled = &enabled
+	var caseSensitive bool = true
+	this.CaseSensitive = &caseSensitive
 	var allEntitlements bool = false
 	this.AllEntitlements = &allEntitlements
 	var allNonEntitlementAttributes bool = false
@@ -58,6 +62,8 @@ func NewNativeChangeDetectionConfigWithDefaults() *NativeChangeDetectionConfig {
 	this := NativeChangeDetectionConfig{}
 	var enabled bool = false
 	this.Enabled = &enabled
+	var caseSensitive bool = true
+	this.CaseSensitive = &caseSensitive
 	var allEntitlements bool = false
 	this.AllEntitlements = &allEntitlements
 	var allNonEntitlementAttributes bool = false
@@ -127,6 +133,38 @@ func (o *NativeChangeDetectionConfig) HasOperations() bool {
 // SetOperations gets a reference to the given []string and assigns it to the Operations field.
 func (o *NativeChangeDetectionConfig) SetOperations(v []string) {
 	o.Operations = v
+}
+
+// GetCaseSensitive returns the CaseSensitive field value if set, zero value otherwise.
+func (o *NativeChangeDetectionConfig) GetCaseSensitive() bool {
+	if o == nil || IsNil(o.CaseSensitive) {
+		var ret bool
+		return ret
+	}
+	return *o.CaseSensitive
+}
+
+// GetCaseSensitiveOk returns a tuple with the CaseSensitive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *NativeChangeDetectionConfig) GetCaseSensitiveOk() (*bool, bool) {
+	if o == nil || IsNil(o.CaseSensitive) {
+		return nil, false
+	}
+	return o.CaseSensitive, true
+}
+
+// HasCaseSensitive returns a boolean if a field has been set.
+func (o *NativeChangeDetectionConfig) HasCaseSensitive() bool {
+	if o != nil && !IsNil(o.CaseSensitive) {
+		return true
+	}
+
+	return false
+}
+
+// SetCaseSensitive gets a reference to the given bool and assigns it to the CaseSensitive field.
+func (o *NativeChangeDetectionConfig) SetCaseSensitive(v bool) {
+	o.CaseSensitive = &v
 }
 
 // GetAllEntitlements returns the AllEntitlements field value if set, zero value otherwise.
@@ -273,6 +311,9 @@ func (o NativeChangeDetectionConfig) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Operations) {
 		toSerialize["operations"] = o.Operations
 	}
+	if !IsNil(o.CaseSensitive) {
+		toSerialize["caseSensitive"] = o.CaseSensitive
+	}
 	if !IsNil(o.AllEntitlements) {
 		toSerialize["allEntitlements"] = o.AllEntitlements
 	}
@@ -309,6 +350,7 @@ func (o *NativeChangeDetectionConfig) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "operations")
+		delete(additionalProperties, "caseSensitive")
 		delete(additionalProperties, "allEntitlements")
 		delete(additionalProperties, "allNonEntitlementAttributes")
 		delete(additionalProperties, "selectedEntitlements")

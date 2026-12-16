@@ -40,17 +40,17 @@ type PassThroughEntitlement struct {
 	// Indicates if the entitlement is cloud governed
 	CloudGoverned *bool `json:"cloudGoverned,omitempty"`
 	// Information about the entitlement
-	Description *string `json:"description,omitempty"`
+	Description NullableString `json:"description,omitempty"`
 	// Indicates if the entitlement is requestable
 	Requestable *bool `json:"requestable,omitempty"`
 	// A map of free-form key-value pairs from the source system
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
 	Source *SourceReferenceDTO `json:"source,omitempty"`
-	Owner *OwnerReferenceDTO `json:"owner,omitempty"`
+	Owner NullableOwnerReferenceDTO `json:"owner,omitempty"`
 	DirectPermissions []PermissionDTO `json:"directPermissions,omitempty"`
 	// List of IDs of segments, if any, to which this Entitlement is assigned.
 	Segments []string `json:"segments,omitempty"`
-	ManuallyUpdatedFields *ManuallyUpdatedFieldsDTO `json:"manuallyUpdatedFields,omitempty"`
+	ManuallyUpdatedFields NullableManuallyUpdatedFieldsDTO `json:"manuallyUpdatedFields,omitempty"`
 	// True if the entitlement has DAS data
 	ContainsDataAccess *bool `json:"containsDataAccess,omitempty"`
 	DataAccess *DataAccess2 `json:"dataAccess,omitempty"`
@@ -383,36 +383,46 @@ func (o *PassThroughEntitlement) SetCloudGoverned(v bool) {
 	o.CloudGoverned = &v
 }
 
-// GetDescription returns the Description field value if set, zero value otherwise.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PassThroughEntitlement) GetDescription() string {
-	if o == nil || IsNil(o.Description) {
+	if o == nil || IsNil(o.Description.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Description
+	return *o.Description.Get()
 }
 
 // GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PassThroughEntitlement) GetDescriptionOk() (*string, bool) {
-	if o == nil || IsNil(o.Description) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Description, true
+	return o.Description.Get(), o.Description.IsSet()
 }
 
 // HasDescription returns a boolean if a field has been set.
 func (o *PassThroughEntitlement) HasDescription() bool {
-	if o != nil && !IsNil(o.Description) {
+	if o != nil && o.Description.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDescription gets a reference to the given string and assigns it to the Description field.
+// SetDescription gets a reference to the given NullableString and assigns it to the Description field.
 func (o *PassThroughEntitlement) SetDescription(v string) {
-	o.Description = &v
+	o.Description.Set(&v)
+}
+// SetDescriptionNil sets the value for Description to be an explicit nil
+func (o *PassThroughEntitlement) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil
+func (o *PassThroughEntitlement) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetRequestable returns the Requestable field value if set, zero value otherwise.
@@ -511,36 +521,46 @@ func (o *PassThroughEntitlement) SetSource(v SourceReferenceDTO) {
 	o.Source = &v
 }
 
-// GetOwner returns the Owner field value if set, zero value otherwise.
+// GetOwner returns the Owner field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PassThroughEntitlement) GetOwner() OwnerReferenceDTO {
-	if o == nil || IsNil(o.Owner) {
+	if o == nil || IsNil(o.Owner.Get()) {
 		var ret OwnerReferenceDTO
 		return ret
 	}
-	return *o.Owner
+	return *o.Owner.Get()
 }
 
 // GetOwnerOk returns a tuple with the Owner field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PassThroughEntitlement) GetOwnerOk() (*OwnerReferenceDTO, bool) {
-	if o == nil || IsNil(o.Owner) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Owner, true
+	return o.Owner.Get(), o.Owner.IsSet()
 }
 
 // HasOwner returns a boolean if a field has been set.
 func (o *PassThroughEntitlement) HasOwner() bool {
-	if o != nil && !IsNil(o.Owner) {
+	if o != nil && o.Owner.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetOwner gets a reference to the given OwnerReferenceDTO and assigns it to the Owner field.
+// SetOwner gets a reference to the given NullableOwnerReferenceDTO and assigns it to the Owner field.
 func (o *PassThroughEntitlement) SetOwner(v OwnerReferenceDTO) {
-	o.Owner = &v
+	o.Owner.Set(&v)
+}
+// SetOwnerNil sets the value for Owner to be an explicit nil
+func (o *PassThroughEntitlement) SetOwnerNil() {
+	o.Owner.Set(nil)
+}
+
+// UnsetOwner ensures that no value is present for Owner, not even an explicit nil
+func (o *PassThroughEntitlement) UnsetOwner() {
+	o.Owner.Unset()
 }
 
 // GetDirectPermissions returns the DirectPermissions field value if set, zero value otherwise.
@@ -607,36 +627,46 @@ func (o *PassThroughEntitlement) SetSegments(v []string) {
 	o.Segments = v
 }
 
-// GetManuallyUpdatedFields returns the ManuallyUpdatedFields field value if set, zero value otherwise.
+// GetManuallyUpdatedFields returns the ManuallyUpdatedFields field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PassThroughEntitlement) GetManuallyUpdatedFields() ManuallyUpdatedFieldsDTO {
-	if o == nil || IsNil(o.ManuallyUpdatedFields) {
+	if o == nil || IsNil(o.ManuallyUpdatedFields.Get()) {
 		var ret ManuallyUpdatedFieldsDTO
 		return ret
 	}
-	return *o.ManuallyUpdatedFields
+	return *o.ManuallyUpdatedFields.Get()
 }
 
 // GetManuallyUpdatedFieldsOk returns a tuple with the ManuallyUpdatedFields field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PassThroughEntitlement) GetManuallyUpdatedFieldsOk() (*ManuallyUpdatedFieldsDTO, bool) {
-	if o == nil || IsNil(o.ManuallyUpdatedFields) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ManuallyUpdatedFields, true
+	return o.ManuallyUpdatedFields.Get(), o.ManuallyUpdatedFields.IsSet()
 }
 
 // HasManuallyUpdatedFields returns a boolean if a field has been set.
 func (o *PassThroughEntitlement) HasManuallyUpdatedFields() bool {
-	if o != nil && !IsNil(o.ManuallyUpdatedFields) {
+	if o != nil && o.ManuallyUpdatedFields.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetManuallyUpdatedFields gets a reference to the given ManuallyUpdatedFieldsDTO and assigns it to the ManuallyUpdatedFields field.
+// SetManuallyUpdatedFields gets a reference to the given NullableManuallyUpdatedFieldsDTO and assigns it to the ManuallyUpdatedFields field.
 func (o *PassThroughEntitlement) SetManuallyUpdatedFields(v ManuallyUpdatedFieldsDTO) {
-	o.ManuallyUpdatedFields = &v
+	o.ManuallyUpdatedFields.Set(&v)
+}
+// SetManuallyUpdatedFieldsNil sets the value for ManuallyUpdatedFields to be an explicit nil
+func (o *PassThroughEntitlement) SetManuallyUpdatedFieldsNil() {
+	o.ManuallyUpdatedFields.Set(nil)
+}
+
+// UnsetManuallyUpdatedFields ensures that no value is present for ManuallyUpdatedFields, not even an explicit nil
+func (o *PassThroughEntitlement) UnsetManuallyUpdatedFields() {
+	o.ManuallyUpdatedFields.Unset()
 }
 
 // GetContainsDataAccess returns the ContainsDataAccess field value if set, zero value otherwise.
@@ -740,8 +770,8 @@ func (o PassThroughEntitlement) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CloudGoverned) {
 		toSerialize["cloudGoverned"] = o.CloudGoverned
 	}
-	if !IsNil(o.Description) {
-		toSerialize["description"] = o.Description
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
 	}
 	if !IsNil(o.Requestable) {
 		toSerialize["requestable"] = o.Requestable
@@ -752,8 +782,8 @@ func (o PassThroughEntitlement) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Source) {
 		toSerialize["source"] = o.Source
 	}
-	if !IsNil(o.Owner) {
-		toSerialize["owner"] = o.Owner
+	if o.Owner.IsSet() {
+		toSerialize["owner"] = o.Owner.Get()
 	}
 	if !IsNil(o.DirectPermissions) {
 		toSerialize["directPermissions"] = o.DirectPermissions
@@ -761,8 +791,8 @@ func (o PassThroughEntitlement) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Segments) {
 		toSerialize["segments"] = o.Segments
 	}
-	if !IsNil(o.ManuallyUpdatedFields) {
-		toSerialize["manuallyUpdatedFields"] = o.ManuallyUpdatedFields
+	if o.ManuallyUpdatedFields.IsSet() {
+		toSerialize["manuallyUpdatedFields"] = o.ManuallyUpdatedFields.Get()
 	}
 	if !IsNil(o.ContainsDataAccess) {
 		toSerialize["containsDataAccess"] = o.ContainsDataAccess

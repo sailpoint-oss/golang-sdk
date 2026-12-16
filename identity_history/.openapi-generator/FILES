@@ -33,6 +33,7 @@ docs/ErrorResponseDto.md
 docs/GetHistoricalIdentityEventsV1200ResponseInner.md
 docs/IdentityCertified.md
 docs/IdentityCompareResponse.md
+docs/IdentityCompareResponseAccessItemsDiffValue.md
 docs/IdentityHistoryAPI.md
 docs/IdentityHistoryAPIdeveloperSite_code_examples.yaml
 docs/IdentityHistoryResponse.md
@@ -74,6 +75,7 @@ model_error_response_dto.go
 model_get_historical_identity_events_v1_200_response_inner.go
 model_identity_certified.go
 model_identity_compare_response.go
+model_identity_compare_response_access_items_diff_value.go
 model_identity_history_response.go
 model_identity_list_item.go
 model_identity_snapshot_summary_response.go

@@ -24,6 +24,7 @@ Name | Type | Description | Notes
 **ResponseDeadline** | Pointer to **string** | Deadline for completing REQUEST_RESPONSE trigger invocation, represented in ISO-8601 duration format. | [optional] [default to "PT1H"]
 **HttpConfig** | Pointer to [**HttpConfig**](http-config) |  | [optional] 
 **EventBridgeConfig** | Pointer to [**EventBridgeConfig**](event-bridge-config) |  | [optional] 
+**WorkflowConfig** | Pointer to [**SubscriptionWorkflowConfig**](subscription-workflow-config) |  | [optional] 
 **Enabled** | **bool** | Whether subscription should receive real-time trigger invocations or not. Test trigger invocations are always enabled regardless of this option. | [default to true]
 **Filter** | Pointer to **string** | JSONPath filter to conditionally invoke trigger when expression evaluates to true. | [optional] 
 
@@ -245,6 +246,31 @@ SetEventBridgeConfig sets EventBridgeConfig field to given value.
 `func (o *Subscription) HasEventBridgeConfig() bool`
 
 HasEventBridgeConfig returns a boolean if a field has been set.
+
+### GetWorkflowConfig
+
+`func (o *Subscription) GetWorkflowConfig() SubscriptionWorkflowConfig`
+
+GetWorkflowConfig returns the WorkflowConfig field if non-nil, zero value otherwise.
+
+### GetWorkflowConfigOk
+
+`func (o *Subscription) GetWorkflowConfigOk() (*SubscriptionWorkflowConfig, bool)`
+
+GetWorkflowConfigOk returns a tuple with the WorkflowConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkflowConfig
+
+`func (o *Subscription) SetWorkflowConfig(v SubscriptionWorkflowConfig)`
+
+SetWorkflowConfig sets WorkflowConfig field to given value.
+
+### HasWorkflowConfig
+
+`func (o *Subscription) HasWorkflowConfig() bool`
+
+HasWorkflowConfig returns a boolean if a field has been set.
 
 ### GetEnabled
 

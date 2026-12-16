@@ -19,6 +19,7 @@ Name | Type | Description | Notes
 **Density** | Pointer to **int32** | The density of a potential role. | [optional] 
 **Description** | Pointer to **NullableString** | The description of a potential role. | [optional] 
 **EntitlementCount** | Pointer to **int32** | The number of entitlements in a potential role. | [optional] 
+**ExcludePopularity** | Pointer to **NullableInt32** | The minimum entitlement popularity (in percent) used for this potential role. Entitlements below this popularity are excluded. | [optional] 
 **ExcludedEntitlements** | Pointer to **[]string** | The list of entitlement ids to be excluded. | [optional] 
 **Freshness** | Pointer to **int32** | The freshness of a potential role. | [optional] 
 **IdentityCount** | Pointer to **int32** | The number of identities in a potential role. | [optional] 
@@ -26,6 +27,7 @@ Name | Type | Description | Notes
 **IdentityIds** | Pointer to **[]string** | The list of ids in a potential role. | [optional] 
 **IdentityGroupStatus** | Pointer to **NullableString** | The status for this identity group which can be OBTAINED or COMPRESSED | [optional] 
 **Name** | Pointer to **string** | Name of the potential role. | [optional] 
+**NestedLouvainLayer** | Pointer to **NullableInt32** | The layer of the nested Louvain community detection that produced this potential role. | [optional] 
 **PotentialRoleRef** | Pointer to [**NullableRoleMiningPotentialRolePotentialRoleRef**](role-mining-potential-role-potential-role-ref) |  | [optional] 
 **ProvisionState** | Pointer to [**RoleMiningPotentialRoleProvisionState**](role-mining-potential-role-provision-state) |  | [optional] 
 **Quality** | Pointer to **int32** | The quality of a potential role. | [optional] 
@@ -166,6 +168,41 @@ SetEntitlementCount sets EntitlementCount field to given value.
 
 HasEntitlementCount returns a boolean if a field has been set.
 
+### GetExcludePopularity
+
+`func (o *RoleMiningPotentialRole) GetExcludePopularity() int32`
+
+GetExcludePopularity returns the ExcludePopularity field if non-nil, zero value otherwise.
+
+### GetExcludePopularityOk
+
+`func (o *RoleMiningPotentialRole) GetExcludePopularityOk() (*int32, bool)`
+
+GetExcludePopularityOk returns a tuple with the ExcludePopularity field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExcludePopularity
+
+`func (o *RoleMiningPotentialRole) SetExcludePopularity(v int32)`
+
+SetExcludePopularity sets ExcludePopularity field to given value.
+
+### HasExcludePopularity
+
+`func (o *RoleMiningPotentialRole) HasExcludePopularity() bool`
+
+HasExcludePopularity returns a boolean if a field has been set.
+
+### SetExcludePopularityNil
+
+`func (o *RoleMiningPotentialRole) SetExcludePopularityNil(b bool)`
+
+ SetExcludePopularityNil sets the value for ExcludePopularity to be an explicit nil
+
+### UnsetExcludePopularity
+`func (o *RoleMiningPotentialRole) UnsetExcludePopularity()`
+
+UnsetExcludePopularity ensures that no value is present for ExcludePopularity, not even an explicit nil
 ### GetExcludedEntitlements
 
 `func (o *RoleMiningPotentialRole) GetExcludedEntitlements() []string`
@@ -371,6 +408,41 @@ SetName sets Name field to given value.
 
 HasName returns a boolean if a field has been set.
 
+### GetNestedLouvainLayer
+
+`func (o *RoleMiningPotentialRole) GetNestedLouvainLayer() int32`
+
+GetNestedLouvainLayer returns the NestedLouvainLayer field if non-nil, zero value otherwise.
+
+### GetNestedLouvainLayerOk
+
+`func (o *RoleMiningPotentialRole) GetNestedLouvainLayerOk() (*int32, bool)`
+
+GetNestedLouvainLayerOk returns a tuple with the NestedLouvainLayer field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetNestedLouvainLayer
+
+`func (o *RoleMiningPotentialRole) SetNestedLouvainLayer(v int32)`
+
+SetNestedLouvainLayer sets NestedLouvainLayer field to given value.
+
+### HasNestedLouvainLayer
+
+`func (o *RoleMiningPotentialRole) HasNestedLouvainLayer() bool`
+
+HasNestedLouvainLayer returns a boolean if a field has been set.
+
+### SetNestedLouvainLayerNil
+
+`func (o *RoleMiningPotentialRole) SetNestedLouvainLayerNil(b bool)`
+
+ SetNestedLouvainLayerNil sets the value for NestedLouvainLayer to be an explicit nil
+
+### UnsetNestedLouvainLayer
+`func (o *RoleMiningPotentialRole) UnsetNestedLouvainLayer()`
+
+UnsetNestedLouvainLayer ensures that no value is present for NestedLouvainLayer, not even an explicit nil
 ### GetPotentialRoleRef
 
 `func (o *RoleMiningPotentialRole) GetPotentialRoleRef() RoleMiningPotentialRolePotentialRoleRef`

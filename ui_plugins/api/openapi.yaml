@@ -211,6 +211,12 @@ paths:
           and puts the total count in the X-Total-Count header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: |-
         Registers a new tenant-scoped plugin installation.
@@ -218,7 +224,7 @@ paths:
         Enforces:
         - Max **20** plugin instances per tenant
         - Slot registry rules (`slotId` must exist; per-slot `maxPlugins`; no duplicate slotIds)
-        - Alias uniqueness within the tenant (normalized lowercase)
+        - Alias format (lowercase letters, numbers, dashes; uppercase is rejected with 400) and uniqueness within the tenant
         - CSP / Permissions-Policy / iframe-allow / iframe-sandbox allowlists
         - Product license `idn:ui-plugins-author` (404 if missing)
         - Caller tenant id is present (400 `User context is invalid` otherwise).
@@ -256,14 +262,12 @@ paths:
                 requiredCapabilities: []
                 restrictToUsers: []
               contentSecurityPolicies:
-                default-src:
-                - '''self'''
+                style-src:
+                - '''unsafe-inline'''
               permissionPolicy:
                 camera:
                 - '''self'''
-              iframeAllow:
-                camera:
-                - '''self'''
+              iframeAllow: {}
               iframeSandbox:
               - allow-modals
               - allow-popups
@@ -370,6 +374,12 @@ paths:
           resource in the response body and does not set a Location header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /ui-plugins/v1/validate-alias:
     get:
       description: |-
@@ -500,6 +510,12 @@ paths:
           is already in use.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /ui-plugins/v1/resolve-alias:
     get:
       description: |-
@@ -629,6 +645,12 @@ paths:
           matches more than one plugin instance.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /ui-plugins/v1/{pluginInstanceId}:
     delete:
       description: |-
@@ -746,6 +768,12 @@ paths:
       - UI Plugins
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     get:
       description: |-
         Returns a plugin instance by ID for the caller's tenant.
@@ -865,6 +893,12 @@ paths:
       - UI Plugins
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     patch:
       description: |-
         Patch any subset of mutable fields. When `slots` is provided, replaces the entire slots list and re-validates registry / maxPlugins rules. When `apiScopes` is provided, replaces the entire scopes list. When `iframeSandbox` is provided, replaces the entire sandbox grant list; unlike CSP / Permissions-Policy changes, it does not rotate the active asset bundle. `state` may be set to `ENABLED` or `DISABLED` (DISABLED omits the instance from active-slots delivery).
@@ -996,6 +1030,12 @@ paths:
       - UI Plugins
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /ui-plugins/v1/{pluginInstanceId}/link:
     delete:
       description: |-
@@ -1113,6 +1153,12 @@ paths:
       - UI Plugins
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: |-
         Registers the caller's identity against a local HTTPS origin `https://localhost:{port}` in the instance's `devOverrides` map. Used by the `sail ui-plugins link` CLI flow.
@@ -1243,6 +1289,12 @@ paths:
           resource in the response body and does not set a Location header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
   /ui-plugins/v1/{pluginInstanceId}/asset-bundles:
     get:
       description: |-
@@ -1420,6 +1472,12 @@ paths:
           and puts the total count in the X-Total-Count header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
     post:
       description: |-
         Accepts `multipart/form-data` with one or more parts named **`file`**. The bundle-relative path for each object is taken from the part's multipart **filename** (`originalname`). Paths are normalized (no `..`, no absolute paths) and stored under `{pluginInstanceId}/{assetBundleId}/...` in S3. Folder structure is preserved, not flattened.
@@ -1433,8 +1491,6 @@ paths:
 
 
         Creates a new immutable bundle record; previous active bundles are tombstoned via `cleanupAfter`. Emits the `UI_PLUGIN_ASSET_BUNDLE_CREATED` audit event.
-
-        **This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
       operationId: createUiPluginAssetBundleV1
       parameters:
       - description: UUID of the plugin instance
@@ -1562,6 +1618,12 @@ paths:
           resource in the response body and does not set a Location header.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 5
+        intervalSeconds: 1200
+        type: tenant
+        description: This endpoint has a tenant-level rate limit of 5 requests per
+          20 minutes.
   /ui-plugin-slots/v1:
     get:
       description: |-
@@ -1705,6 +1767,12 @@ paths:
           as a top-level array.
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1000
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 1000 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     limit:
@@ -1851,8 +1919,8 @@ components:
         \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
         \ are accepted (see UMS validators)."
       example:
-        default-src:
-        - '''self'''
+        style-src:
+        - '''unsafe-inline'''
       title: Directive Policy Map
       type: object
     IframeSandboxGrants:
@@ -1945,8 +2013,8 @@ components:
       example:
         activeAssetBundleId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         iframeAllow:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
         created: 2024-08-16T14:16:58.389Z
         description:
           en: Example text
@@ -1972,12 +2040,12 @@ components:
         alias: my-custom-plugin
         modified: 2024-08-16T14:16:58.389Z
         permissionPolicy:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
         state: ENABLED
         contentSecurityPolicies:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
       properties:
         pluginInstanceId:
           description: Unique identifier of the plugin instance
@@ -2025,8 +2093,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         permissionPolicy:
@@ -2038,8 +2106,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         iframeAllow:
@@ -2051,8 +2119,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         iframeSandbox:
@@ -2208,8 +2276,8 @@ components:
           requiredCapabilities:
           - ORG_ADMIN
         iframeAllow:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
         name:
           en: Example text
           fr: Texte d'exemple
@@ -2218,20 +2286,20 @@ components:
           en: Example text
           fr: Texte d'exemple
         permissionPolicy:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
         contentSecurityPolicies:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
       properties:
         alias:
-          description: "Human-readable deterministic alias unique per tenant. Letters,\
-            \ numbers, dashes only; no leading/trailing/consecutive dashes. Normalized\
-            \ to lowercase on write."
+          description: "Human-readable deterministic alias unique per tenant. Lowercase\
+            \ letters, numbers and dashes only; no leading/trailing/consecutive dashes.\
+            \ The service rejects uppercase letters with 400."
           example: my-custom-plugin
           maxLength: 63
           minLength: 3
-          pattern: "^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$"
+          pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           type: string
         name:
           additionalProperties:
@@ -2280,8 +2348,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         permissionPolicy:
@@ -2293,8 +2361,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         iframeAllow:
@@ -2306,8 +2374,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         iframeSandbox:
@@ -2372,8 +2440,8 @@ components:
           Permissions-Policy: "accelerometer=(), camera=(), geolocation=(), microphone=()"
         activeAssetBundleId: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         iframeAllow:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
         created: 2024-08-16T14:16:58.389Z
         description:
           en: Example text
@@ -2399,12 +2467,12 @@ components:
         alias: my-custom-plugin
         modified: 2024-08-16T14:16:58.389Z
         permissionPolicy:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
         state: ENABLED
         contentSecurityPolicies:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
       title: Create UI Plugin Response
     UpdateUIPluginRequest:
       description: All fields optional; only supplied fields are updated.
@@ -2439,8 +2507,8 @@ components:
           requiredCapabilities:
           - ORG_ADMIN
         iframeAllow:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
         name:
           en: Example text
           fr: Texte d'exemple
@@ -2449,12 +2517,12 @@ components:
           en: Example text
           fr: Texte d'exemple
         permissionPolicy:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
         state: ENABLED
         contentSecurityPolicies:
-          default-src:
-          - '''self'''
+          style-src:
+          - '''unsafe-inline'''
       properties:
         alias:
           description: "Replacement alias, unique per tenant and normalized to lowercase"
@@ -2507,8 +2575,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         permissionPolicy:
@@ -2520,8 +2588,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         iframeAllow:
@@ -2533,8 +2601,8 @@ components:
             \ and iframe-allow on create/update. Only platform allowlisted directives/keywords\
             \ are accepted (see UMS validators)."
           example:
-            default-src:
-            - '''self'''
+            style-src:
+            - '''unsafe-inline'''
           title: Directive Policy Map
           type: object
         iframeSandbox:
@@ -2748,11 +2816,16 @@ components:
       type: object
     listUiPluginsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listUiPluginsV1_429_response:
       example:

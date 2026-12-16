@@ -16,10 +16,11 @@ tags: ['SDK', 'Software Development Kit', 'CampaignFilterDetails', 'V1CampaignFi
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | **string** | The unique ID of the campaign filter | 
-**Name** | **string** | Campaign filter name. | 
+**Name** | Pointer to **string** | Campaign filter name. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a name. | [optional] 
 **Description** | Pointer to **string** | Campaign filter description. | [optional] 
 **Owner** | **NullableString** | Owner of the filter. This field automatically populates at creation time with the current user. | 
-**Mode** | **string** | Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria. | 
+**Mode** | Pointer to **string** | Mode/type of filter, either the INCLUSION or EXCLUSION type. The INCLUSION type includes the data in generated campaigns  as per specified in the criteria, whereas the EXCLUSION type excludes the data in generated campaigns as per specified in criteria. Required when you create or update a filter. Legacy filters that have not been migrated yet (see `migrationStatus`) can be returned without a mode. | [optional] 
+**MigrationStatus** | Pointer to **string** | Migration status of a legacy campaign filter. Only returned for legacy filters that have not been migrated to the new certification service yet. Possible values are MIGRATION_FAILED, MIGRATED and TO_BE_MIGRATED. Read-only. | [optional] [readonly] 
 **CriteriaList** | Pointer to [**[]CampaignFilterDetailsCriteriaListInner**](campaign-filter-details-criteria-list-inner) | List of criteria. | [optional] 
 **IsSystemFilter** | **bool** | If true, the filter is created by the system. If false, the filter is created by a user. | [default to false]
 
@@ -27,7 +28,7 @@ Name | Type | Description | Notes
 
 ### NewCampaignFilterDetails
 
-`func NewCampaignFilterDetails(id string, name string, owner NullableString, mode string, isSystemFilter bool, ) *CampaignFilterDetails`
+`func NewCampaignFilterDetails(id string, owner NullableString, isSystemFilter bool, ) *CampaignFilterDetails`
 
 NewCampaignFilterDetails instantiates a new CampaignFilterDetails object
 This constructor will assign default values to properties that have it defined,
@@ -81,6 +82,11 @@ and a boolean to check if the value has been set.
 
 SetName sets Name field to given value.
 
+### HasName
+
+`func (o *CampaignFilterDetails) HasName() bool`
+
+HasName returns a boolean if a field has been set.
 
 ### GetDescription
 
@@ -156,6 +162,36 @@ and a boolean to check if the value has been set.
 
 SetMode sets Mode field to given value.
 
+### HasMode
+
+`func (o *CampaignFilterDetails) HasMode() bool`
+
+HasMode returns a boolean if a field has been set.
+
+### GetMigrationStatus
+
+`func (o *CampaignFilterDetails) GetMigrationStatus() string`
+
+GetMigrationStatus returns the MigrationStatus field if non-nil, zero value otherwise.
+
+### GetMigrationStatusOk
+
+`func (o *CampaignFilterDetails) GetMigrationStatusOk() (*string, bool)`
+
+GetMigrationStatusOk returns a tuple with the MigrationStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMigrationStatus
+
+`func (o *CampaignFilterDetails) SetMigrationStatus(v string)`
+
+SetMigrationStatus sets MigrationStatus field to given value.
+
+### HasMigrationStatus
+
+`func (o *CampaignFilterDetails) HasMigrationStatus() bool`
+
+HasMigrationStatus returns a boolean if a field has been set.
 
 ### GetCriteriaList
 

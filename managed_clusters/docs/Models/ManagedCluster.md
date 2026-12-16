@@ -26,16 +26,16 @@ Name | Type | Description | Notes
 **Description** | Pointer to **string** | ManagedCluster description | [optional] [default to "q"]
 **Redis** | Pointer to [**ManagedClusterRedis**](managed-cluster-redis) |  | [optional] 
 **ClientType** | **NullableManagedClientType** |  | 
-**CcgVersion** | **string** | CCG version used by the ManagedCluster | 
+**CcgVersion** | **NullableString** | CCG version used by the ManagedCluster. Null for a new cluster that has no clients yet. | 
 **PinnedConfig** | Pointer to **bool** | boolean flag indicating whether or not the cluster configuration is pinned | [optional] [default to false]
 **LogConfiguration** | Pointer to [**NullableClientLogConfiguration**](client-log-configuration) |  | [optional] 
 **Operational** | Pointer to **bool** | Whether or not the cluster is operational or not | [optional] [default to false]
-**Status** | Pointer to **string** | Cluster status | [optional] 
+**Status** | Pointer to **NullableString** | Cluster status. Null for a new cluster that has no clients yet. | [optional] 
 **PublicKeyCertificate** | Pointer to **NullableString** | Public key certificate | [optional] 
 **PublicKeyThumbprint** | Pointer to **NullableString** | Public key thumbprint | [optional] 
 **PublicKey** | Pointer to **NullableString** | Public key | [optional] 
 **EncryptionConfiguration** | Pointer to [**ManagedClusterEncryptionConfig**](managed-cluster-encryption-config) |  | [optional] 
-**AlertKey** | Pointer to **string** | Key describing any immediate cluster alerts | [optional] 
+**AlertKey** | Pointer to **NullableString** | Key describing any immediate cluster alerts. Null for a new cluster that has no clients yet. | [optional] 
 **ClientIds** | Pointer to **[]string** | List of clients in a cluster | [optional] 
 **ServiceCount** | Pointer to **int32** | Number of services bound to a cluster | [optional] [default to 0]
 **CcId** | Pointer to **string** | CC ID only used in calling CC, will be removed without notice when Migration to CEGS is finished | [optional] [default to "0"]
@@ -52,7 +52,7 @@ Name | Type | Description | Notes
 
 ### NewManagedCluster
 
-`func NewManagedCluster(id string, clientType NullableManagedClientType, ccgVersion string, ) *ManagedCluster`
+`func NewManagedCluster(id string, clientType NullableManagedClientType, ccgVersion NullableString, ) *ManagedCluster`
 
 NewManagedCluster instantiates a new ManagedCluster object
 This constructor will assign default values to properties that have it defined,
@@ -362,6 +362,16 @@ and a boolean to check if the value has been set.
 SetCcgVersion sets CcgVersion field to given value.
 
 
+### SetCcgVersionNil
+
+`func (o *ManagedCluster) SetCcgVersionNil(b bool)`
+
+ SetCcgVersionNil sets the value for CcgVersion to be an explicit nil
+
+### UnsetCcgVersion
+`func (o *ManagedCluster) UnsetCcgVersion()`
+
+UnsetCcgVersion ensures that no value is present for CcgVersion, not even an explicit nil
 ### GetPinnedConfig
 
 `func (o *ManagedCluster) GetPinnedConfig() bool`
@@ -472,6 +482,16 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
+### SetStatusNil
+
+`func (o *ManagedCluster) SetStatusNil(b bool)`
+
+ SetStatusNil sets the value for Status to be an explicit nil
+
+### UnsetStatus
+`func (o *ManagedCluster) UnsetStatus()`
+
+UnsetStatus ensures that no value is present for Status, not even an explicit nil
 ### GetPublicKeyCertificate
 
 `func (o *ManagedCluster) GetPublicKeyCertificate() string`
@@ -627,6 +647,16 @@ SetAlertKey sets AlertKey field to given value.
 
 HasAlertKey returns a boolean if a field has been set.
 
+### SetAlertKeyNil
+
+`func (o *ManagedCluster) SetAlertKeyNil(b bool)`
+
+ SetAlertKeyNil sets the value for AlertKey to be an explicit nil
+
+### UnsetAlertKey
+`func (o *ManagedCluster) UnsetAlertKey()`
+
+UnsetAlertKey ensures that no value is present for AlertKey, not even an explicit nil
 ### GetClientIds
 
 `func (o *ManagedCluster) GetClientIds() []string`

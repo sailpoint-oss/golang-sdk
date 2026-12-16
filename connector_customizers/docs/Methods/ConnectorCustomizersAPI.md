@@ -99,8 +99,6 @@ func main() {
 Creates a connector customizer version
 Creates a new version for the customizer.
 
-**This endpoint has a tenant-level rate limit of 5 requests per 20 minutes.**
-
 [API Spec](https://developer.sailpoint.com/docs/api/create-connector-customizer-version-v-1)
 
 ### Path Parameters
@@ -119,6 +117,7 @@ Other parameters are passed through a pointer to a apiCreateConnectorCustomizerV
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **body** | ***os.File** | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. | 
 
 ### Return type
 
@@ -126,7 +125,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/zip
 - **Accept**: application/json
 
 ### Example
@@ -138,20 +137,26 @@ import (
 	"context"
 	"fmt"
 	"os"
-  
-    
+  "encoding/json"
+    connector_customizers "github.com/sailpoint-oss/golang-sdk/v3/connector_customizers"
 	sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
 )
 
 func main() {
     id := `b07dc46a-1498-4de8-bfbb-259a68e70c8a` // string | The id of the connector customizer. # string | The id of the connector customizer.
+    body := BINARY_DATA_HERE // *os.File | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime. # *os.File | A ZIP file with the connector customizer code. The service forwards the request body as it is to the connector runtime.
 
+    var body connector_customizers.Body
+    if err := json.Unmarshal(bodyJson, &body); err != nil {
+      fmt.Println("Error:", err)
+      return
+    }
     
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.ConnectorCustomizersAPI.CreateConnectorCustomizerVersionV1(context.Background(), id).Execute()
-	  //resp, r, err := apiClient.ConnectorCustomizersAPI.CreateConnectorCustomizerVersionV1(context.Background(), id).Execute()
+    resp, r, err := apiClient.ConnectorCustomizersAPI.CreateConnectorCustomizerVersionV1(context.Background(), id).Body(body).Execute()
+	  //resp, r, err := apiClient.ConnectorCustomizersAPI.CreateConnectorCustomizerVersionV1(context.Background(), id).Body(body).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `ConnectorCustomizersAPI.CreateConnectorCustomizerVersionV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)

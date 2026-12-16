@@ -15,11 +15,11 @@ tags: ['SDK', 'Software Development Kit', 'ReportResults', 'V1ReportResults']
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ReportType** | Pointer to **string** | Use this property to define what report should be processed in the RDE service. | [optional] 
-**TaskDefName** | Pointer to **string** | Name of the task definition which is started to process requesting report. Usually the same as report name | [optional] 
-**Id** | Pointer to **string** | Unique task definition identifier. | [optional] 
-**Created** | Pointer to **SailPointTime** | Report processing start date | [optional] 
-**Status** | Pointer to **string** | Report current state or result status. | [optional] 
+**ReportType** | Pointer to **NullableString** | Use this property to define what report should be processed in the RDE service. | [optional] 
+**TaskDefName** | Pointer to **NullableString** | Name of the task definition which is started to process requesting report. Usually the same as report name | [optional] 
+**Id** | Pointer to **NullableString** | Unique task definition identifier. | [optional] 
+**Created** | Pointer to **NullableTime** | Report processing start date | [optional] 
+**Status** | Pointer to **NullableString** | Report current state or result status. | [optional] 
 **Duration** | Pointer to **int64** | Report processing time in ms. | [optional] 
 **Rows** | Pointer to **int64** | Report size in rows. | [optional] 
 **AvailableFormats** | Pointer to **[]string** | Output report file formats. This are formats for calling get endpoint as a query parameter 'fileFormat'.  In case report won't have this argument there will be ['CSV', 'PDF'] as default. | [optional] 
@@ -68,6 +68,16 @@ SetReportType sets ReportType field to given value.
 
 HasReportType returns a boolean if a field has been set.
 
+### SetReportTypeNil
+
+`func (o *ReportResults) SetReportTypeNil(b bool)`
+
+ SetReportTypeNil sets the value for ReportType to be an explicit nil
+
+### UnsetReportType
+`func (o *ReportResults) UnsetReportType()`
+
+UnsetReportType ensures that no value is present for ReportType, not even an explicit nil
 ### GetTaskDefName
 
 `func (o *ReportResults) GetTaskDefName() string`
@@ -93,6 +103,16 @@ SetTaskDefName sets TaskDefName field to given value.
 
 HasTaskDefName returns a boolean if a field has been set.
 
+### SetTaskDefNameNil
+
+`func (o *ReportResults) SetTaskDefNameNil(b bool)`
+
+ SetTaskDefNameNil sets the value for TaskDefName to be an explicit nil
+
+### UnsetTaskDefName
+`func (o *ReportResults) UnsetTaskDefName()`
+
+UnsetTaskDefName ensures that no value is present for TaskDefName, not even an explicit nil
 ### GetId
 
 `func (o *ReportResults) GetId() string`
@@ -118,6 +138,16 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### SetIdNil
+
+`func (o *ReportResults) SetIdNil(b bool)`
+
+ SetIdNil sets the value for Id to be an explicit nil
+
+### UnsetId
+`func (o *ReportResults) UnsetId()`
+
+UnsetId ensures that no value is present for Id, not even an explicit nil
 ### GetCreated
 
 `func (o *ReportResults) GetCreated() SailPointTime`
@@ -143,6 +173,16 @@ SetCreated sets Created field to given value.
 
 HasCreated returns a boolean if a field has been set.
 
+### SetCreatedNil
+
+`func (o *ReportResults) SetCreatedNil(b bool)`
+
+ SetCreatedNil sets the value for Created to be an explicit nil
+
+### UnsetCreated
+`func (o *ReportResults) UnsetCreated()`
+
+UnsetCreated ensures that no value is present for Created, not even an explicit nil
 ### GetStatus
 
 `func (o *ReportResults) GetStatus() string`
@@ -168,6 +208,16 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
+### SetStatusNil
+
+`func (o *ReportResults) SetStatusNil(b bool)`
+
+ SetStatusNil sets the value for Status to be an explicit nil
+
+### UnsetStatus
+`func (o *ReportResults) UnsetStatus()`
+
+UnsetStatus ensures that no value is present for Status, not even an explicit nil
 ### GetDuration
 
 `func (o *ReportResults) GetDuration() int64`
@@ -243,4 +293,14 @@ SetAvailableFormats sets AvailableFormats field to given value.
 
 HasAvailableFormats returns a boolean if a field has been set.
 
+### SetAvailableFormatsNil
+
+`func (o *ReportResults) SetAvailableFormatsNil(b bool)`
+
+ SetAvailableFormatsNil sets the value for AvailableFormats to be an explicit nil
+
+### UnsetAvailableFormats
+`func (o *ReportResults) UnsetAvailableFormats()`
+
+UnsetAvailableFormats ensures that no value is present for AvailableFormats, not even an explicit nil
 

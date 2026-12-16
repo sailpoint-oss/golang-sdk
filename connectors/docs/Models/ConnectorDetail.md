@@ -32,6 +32,14 @@ Name | Type | Description | Notes
 **TranslationProperties** | Pointer to **map[string]interface{}** | A map containing translation attributes by loacale key | [optional] 
 **ConnectorMetadata** | Pointer to **map[string]interface{}** | A map containing metadata pertinent to the UI to be used | [optional] 
 **Status** | Pointer to **string** | The connector status | [optional] 
+**Licenses** | Pointer to **[]map[string]string** | License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`). | [optional] 
+**PrivilegeCriteria** | Pointer to [**[]ConnectorDetailPrivilegeCriteriaInner**](connector-detail-privilege-criteria-inner) | Recommended criteria that mark entitlements or roles of this connector as privileged. Null when the connector defines none. | [optional] 
+**MachineClassificationCriteria** | Pointer to **map[string]interface{}** | Criteria (a tree of filter operations) used to classify accounts of this connector as machine accounts. Null when the connector defines none. | [optional] 
+**FeatureDependentSchemaAttributes** | Pointer to **NullableString** | A JSON document, as a string, that lists schema attributes that are added when a connector feature is turned on. Null when the connector defines none. | [optional] 
+**AccountCorrelationConfig** | Pointer to **NullableString** | The default account correlation configuration of the connector, as a JSON string. Null when the connector defines none. | [optional] 
+**ExpressSetupConfig** | Pointer to **map[string]interface{}** | The configuration of the express source setup form of the connector. Null when the connector has no express setup. | [optional] 
+**Datasets** | Pointer to [**[]ConnectorDetailDatasetsInner**](connector-detail-datasets-inner) | The datasets from the sp-connect connector specification, when present. Always null for connectors that are not sp-connect connectors. | [optional] 
+**Resources** | Pointer to **[]map[string]interface{}** | The resources from the sp-connect connector specification, when present. Null for most connectors. | [optional] 
 
 ## Methods
 
@@ -507,4 +515,284 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
+### GetLicenses
+
+`func (o *ConnectorDetail) GetLicenses() []map[string]string`
+
+GetLicenses returns the Licenses field if non-nil, zero value otherwise.
+
+### GetLicensesOk
+
+`func (o *ConnectorDetail) GetLicensesOk() (*[]map[string]string, bool)`
+
+GetLicensesOk returns a tuple with the Licenses field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetLicenses
+
+`func (o *ConnectorDetail) SetLicenses(v []map[string]string)`
+
+SetLicenses sets Licenses field to given value.
+
+### HasLicenses
+
+`func (o *ConnectorDetail) HasLicenses() bool`
+
+HasLicenses returns a boolean if a field has been set.
+
+### SetLicensesNil
+
+`func (o *ConnectorDetail) SetLicensesNil(b bool)`
+
+ SetLicensesNil sets the value for Licenses to be an explicit nil
+
+### UnsetLicenses
+`func (o *ConnectorDetail) UnsetLicenses()`
+
+UnsetLicenses ensures that no value is present for Licenses, not even an explicit nil
+### GetPrivilegeCriteria
+
+`func (o *ConnectorDetail) GetPrivilegeCriteria() []ConnectorDetailPrivilegeCriteriaInner`
+
+GetPrivilegeCriteria returns the PrivilegeCriteria field if non-nil, zero value otherwise.
+
+### GetPrivilegeCriteriaOk
+
+`func (o *ConnectorDetail) GetPrivilegeCriteriaOk() (*[]ConnectorDetailPrivilegeCriteriaInner, bool)`
+
+GetPrivilegeCriteriaOk returns a tuple with the PrivilegeCriteria field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPrivilegeCriteria
+
+`func (o *ConnectorDetail) SetPrivilegeCriteria(v []ConnectorDetailPrivilegeCriteriaInner)`
+
+SetPrivilegeCriteria sets PrivilegeCriteria field to given value.
+
+### HasPrivilegeCriteria
+
+`func (o *ConnectorDetail) HasPrivilegeCriteria() bool`
+
+HasPrivilegeCriteria returns a boolean if a field has been set.
+
+### SetPrivilegeCriteriaNil
+
+`func (o *ConnectorDetail) SetPrivilegeCriteriaNil(b bool)`
+
+ SetPrivilegeCriteriaNil sets the value for PrivilegeCriteria to be an explicit nil
+
+### UnsetPrivilegeCriteria
+`func (o *ConnectorDetail) UnsetPrivilegeCriteria()`
+
+UnsetPrivilegeCriteria ensures that no value is present for PrivilegeCriteria, not even an explicit nil
+### GetMachineClassificationCriteria
+
+`func (o *ConnectorDetail) GetMachineClassificationCriteria() map[string]interface{}`
+
+GetMachineClassificationCriteria returns the MachineClassificationCriteria field if non-nil, zero value otherwise.
+
+### GetMachineClassificationCriteriaOk
+
+`func (o *ConnectorDetail) GetMachineClassificationCriteriaOk() (*map[string]interface{}, bool)`
+
+GetMachineClassificationCriteriaOk returns a tuple with the MachineClassificationCriteria field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMachineClassificationCriteria
+
+`func (o *ConnectorDetail) SetMachineClassificationCriteria(v map[string]interface{})`
+
+SetMachineClassificationCriteria sets MachineClassificationCriteria field to given value.
+
+### HasMachineClassificationCriteria
+
+`func (o *ConnectorDetail) HasMachineClassificationCriteria() bool`
+
+HasMachineClassificationCriteria returns a boolean if a field has been set.
+
+### SetMachineClassificationCriteriaNil
+
+`func (o *ConnectorDetail) SetMachineClassificationCriteriaNil(b bool)`
+
+ SetMachineClassificationCriteriaNil sets the value for MachineClassificationCriteria to be an explicit nil
+
+### UnsetMachineClassificationCriteria
+`func (o *ConnectorDetail) UnsetMachineClassificationCriteria()`
+
+UnsetMachineClassificationCriteria ensures that no value is present for MachineClassificationCriteria, not even an explicit nil
+### GetFeatureDependentSchemaAttributes
+
+`func (o *ConnectorDetail) GetFeatureDependentSchemaAttributes() string`
+
+GetFeatureDependentSchemaAttributes returns the FeatureDependentSchemaAttributes field if non-nil, zero value otherwise.
+
+### GetFeatureDependentSchemaAttributesOk
+
+`func (o *ConnectorDetail) GetFeatureDependentSchemaAttributesOk() (*string, bool)`
+
+GetFeatureDependentSchemaAttributesOk returns a tuple with the FeatureDependentSchemaAttributes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFeatureDependentSchemaAttributes
+
+`func (o *ConnectorDetail) SetFeatureDependentSchemaAttributes(v string)`
+
+SetFeatureDependentSchemaAttributes sets FeatureDependentSchemaAttributes field to given value.
+
+### HasFeatureDependentSchemaAttributes
+
+`func (o *ConnectorDetail) HasFeatureDependentSchemaAttributes() bool`
+
+HasFeatureDependentSchemaAttributes returns a boolean if a field has been set.
+
+### SetFeatureDependentSchemaAttributesNil
+
+`func (o *ConnectorDetail) SetFeatureDependentSchemaAttributesNil(b bool)`
+
+ SetFeatureDependentSchemaAttributesNil sets the value for FeatureDependentSchemaAttributes to be an explicit nil
+
+### UnsetFeatureDependentSchemaAttributes
+`func (o *ConnectorDetail) UnsetFeatureDependentSchemaAttributes()`
+
+UnsetFeatureDependentSchemaAttributes ensures that no value is present for FeatureDependentSchemaAttributes, not even an explicit nil
+### GetAccountCorrelationConfig
+
+`func (o *ConnectorDetail) GetAccountCorrelationConfig() string`
+
+GetAccountCorrelationConfig returns the AccountCorrelationConfig field if non-nil, zero value otherwise.
+
+### GetAccountCorrelationConfigOk
+
+`func (o *ConnectorDetail) GetAccountCorrelationConfigOk() (*string, bool)`
+
+GetAccountCorrelationConfigOk returns a tuple with the AccountCorrelationConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountCorrelationConfig
+
+`func (o *ConnectorDetail) SetAccountCorrelationConfig(v string)`
+
+SetAccountCorrelationConfig sets AccountCorrelationConfig field to given value.
+
+### HasAccountCorrelationConfig
+
+`func (o *ConnectorDetail) HasAccountCorrelationConfig() bool`
+
+HasAccountCorrelationConfig returns a boolean if a field has been set.
+
+### SetAccountCorrelationConfigNil
+
+`func (o *ConnectorDetail) SetAccountCorrelationConfigNil(b bool)`
+
+ SetAccountCorrelationConfigNil sets the value for AccountCorrelationConfig to be an explicit nil
+
+### UnsetAccountCorrelationConfig
+`func (o *ConnectorDetail) UnsetAccountCorrelationConfig()`
+
+UnsetAccountCorrelationConfig ensures that no value is present for AccountCorrelationConfig, not even an explicit nil
+### GetExpressSetupConfig
+
+`func (o *ConnectorDetail) GetExpressSetupConfig() map[string]interface{}`
+
+GetExpressSetupConfig returns the ExpressSetupConfig field if non-nil, zero value otherwise.
+
+### GetExpressSetupConfigOk
+
+`func (o *ConnectorDetail) GetExpressSetupConfigOk() (*map[string]interface{}, bool)`
+
+GetExpressSetupConfigOk returns a tuple with the ExpressSetupConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExpressSetupConfig
+
+`func (o *ConnectorDetail) SetExpressSetupConfig(v map[string]interface{})`
+
+SetExpressSetupConfig sets ExpressSetupConfig field to given value.
+
+### HasExpressSetupConfig
+
+`func (o *ConnectorDetail) HasExpressSetupConfig() bool`
+
+HasExpressSetupConfig returns a boolean if a field has been set.
+
+### SetExpressSetupConfigNil
+
+`func (o *ConnectorDetail) SetExpressSetupConfigNil(b bool)`
+
+ SetExpressSetupConfigNil sets the value for ExpressSetupConfig to be an explicit nil
+
+### UnsetExpressSetupConfig
+`func (o *ConnectorDetail) UnsetExpressSetupConfig()`
+
+UnsetExpressSetupConfig ensures that no value is present for ExpressSetupConfig, not even an explicit nil
+### GetDatasets
+
+`func (o *ConnectorDetail) GetDatasets() []ConnectorDetailDatasetsInner`
+
+GetDatasets returns the Datasets field if non-nil, zero value otherwise.
+
+### GetDatasetsOk
+
+`func (o *ConnectorDetail) GetDatasetsOk() (*[]ConnectorDetailDatasetsInner, bool)`
+
+GetDatasetsOk returns a tuple with the Datasets field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDatasets
+
+`func (o *ConnectorDetail) SetDatasets(v []ConnectorDetailDatasetsInner)`
+
+SetDatasets sets Datasets field to given value.
+
+### HasDatasets
+
+`func (o *ConnectorDetail) HasDatasets() bool`
+
+HasDatasets returns a boolean if a field has been set.
+
+### SetDatasetsNil
+
+`func (o *ConnectorDetail) SetDatasetsNil(b bool)`
+
+ SetDatasetsNil sets the value for Datasets to be an explicit nil
+
+### UnsetDatasets
+`func (o *ConnectorDetail) UnsetDatasets()`
+
+UnsetDatasets ensures that no value is present for Datasets, not even an explicit nil
+### GetResources
+
+`func (o *ConnectorDetail) GetResources() []map[string]interface{}`
+
+GetResources returns the Resources field if non-nil, zero value otherwise.
+
+### GetResourcesOk
+
+`func (o *ConnectorDetail) GetResourcesOk() (*[]map[string]interface{}, bool)`
+
+GetResourcesOk returns a tuple with the Resources field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResources
+
+`func (o *ConnectorDetail) SetResources(v []map[string]interface{})`
+
+SetResources sets Resources field to given value.
+
+### HasResources
+
+`func (o *ConnectorDetail) HasResources() bool`
+
+HasResources returns a boolean if a field has been set.
+
+### SetResourcesNil
+
+`func (o *ConnectorDetail) SetResourcesNil(b bool)`
+
+ SetResourcesNil sets the value for Resources to be an explicit nil
+
+### UnsetResources
+`func (o *ConnectorDetail) UnsetResources()`
+
+UnsetResources ensures that no value is present for Resources, not even an explicit nil
 

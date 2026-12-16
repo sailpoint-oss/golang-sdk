@@ -21,9 +21,9 @@ var _ MappedNullable = &ConnectorCustomizerVersionCreateResponse{}
 // ConnectorCustomizerVersionCreateResponse ConnectorCustomizerVersionCreateResponse
 type ConnectorCustomizerVersionCreateResponse struct {
 	// ID of connector customizer.
-	CustomizerID *string `json:"customizerID,omitempty"`
-	// ImageID of the connector customizer.
-	ImageID *string `json:"imageID,omitempty"`
+	ConnectorCustomizerId *string `json:"connectorCustomizerId,omitempty"`
+	// Image ID of the connector customizer version.
+	ImageId *string `json:"imageId,omitempty"`
 	// Image version of the connector customizer.
 	Version *int64 `json:"version,omitempty"`
 	// Date-time when the connector customizer version was created.
@@ -50,68 +50,68 @@ func NewConnectorCustomizerVersionCreateResponseWithDefaults() *ConnectorCustomi
 	return &this
 }
 
-// GetCustomizerID returns the CustomizerID field value if set, zero value otherwise.
-func (o *ConnectorCustomizerVersionCreateResponse) GetCustomizerID() string {
-	if o == nil || IsNil(o.CustomizerID) {
+// GetConnectorCustomizerId returns the ConnectorCustomizerId field value if set, zero value otherwise.
+func (o *ConnectorCustomizerVersionCreateResponse) GetConnectorCustomizerId() string {
+	if o == nil || IsNil(o.ConnectorCustomizerId) {
 		var ret string
 		return ret
 	}
-	return *o.CustomizerID
+	return *o.ConnectorCustomizerId
 }
 
-// GetCustomizerIDOk returns a tuple with the CustomizerID field value if set, nil otherwise
+// GetConnectorCustomizerIdOk returns a tuple with the ConnectorCustomizerId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ConnectorCustomizerVersionCreateResponse) GetCustomizerIDOk() (*string, bool) {
-	if o == nil || IsNil(o.CustomizerID) {
+func (o *ConnectorCustomizerVersionCreateResponse) GetConnectorCustomizerIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ConnectorCustomizerId) {
 		return nil, false
 	}
-	return o.CustomizerID, true
+	return o.ConnectorCustomizerId, true
 }
 
-// HasCustomizerID returns a boolean if a field has been set.
-func (o *ConnectorCustomizerVersionCreateResponse) HasCustomizerID() bool {
-	if o != nil && !IsNil(o.CustomizerID) {
+// HasConnectorCustomizerId returns a boolean if a field has been set.
+func (o *ConnectorCustomizerVersionCreateResponse) HasConnectorCustomizerId() bool {
+	if o != nil && !IsNil(o.ConnectorCustomizerId) {
 		return true
 	}
 
 	return false
 }
 
-// SetCustomizerID gets a reference to the given string and assigns it to the CustomizerID field.
-func (o *ConnectorCustomizerVersionCreateResponse) SetCustomizerID(v string) {
-	o.CustomizerID = &v
+// SetConnectorCustomizerId gets a reference to the given string and assigns it to the ConnectorCustomizerId field.
+func (o *ConnectorCustomizerVersionCreateResponse) SetConnectorCustomizerId(v string) {
+	o.ConnectorCustomizerId = &v
 }
 
-// GetImageID returns the ImageID field value if set, zero value otherwise.
-func (o *ConnectorCustomizerVersionCreateResponse) GetImageID() string {
-	if o == nil || IsNil(o.ImageID) {
+// GetImageId returns the ImageId field value if set, zero value otherwise.
+func (o *ConnectorCustomizerVersionCreateResponse) GetImageId() string {
+	if o == nil || IsNil(o.ImageId) {
 		var ret string
 		return ret
 	}
-	return *o.ImageID
+	return *o.ImageId
 }
 
-// GetImageIDOk returns a tuple with the ImageID field value if set, nil otherwise
+// GetImageIdOk returns a tuple with the ImageId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ConnectorCustomizerVersionCreateResponse) GetImageIDOk() (*string, bool) {
-	if o == nil || IsNil(o.ImageID) {
+func (o *ConnectorCustomizerVersionCreateResponse) GetImageIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ImageId) {
 		return nil, false
 	}
-	return o.ImageID, true
+	return o.ImageId, true
 }
 
-// HasImageID returns a boolean if a field has been set.
-func (o *ConnectorCustomizerVersionCreateResponse) HasImageID() bool {
-	if o != nil && !IsNil(o.ImageID) {
+// HasImageId returns a boolean if a field has been set.
+func (o *ConnectorCustomizerVersionCreateResponse) HasImageId() bool {
+	if o != nil && !IsNil(o.ImageId) {
 		return true
 	}
 
 	return false
 }
 
-// SetImageID gets a reference to the given string and assigns it to the ImageID field.
-func (o *ConnectorCustomizerVersionCreateResponse) SetImageID(v string) {
-	o.ImageID = &v
+// SetImageId gets a reference to the given string and assigns it to the ImageId field.
+func (o *ConnectorCustomizerVersionCreateResponse) SetImageId(v string) {
+	o.ImageId = &v
 }
 
 // GetVersion returns the Version field value if set, zero value otherwise.
@@ -188,11 +188,11 @@ func (o ConnectorCustomizerVersionCreateResponse) MarshalJSON() ([]byte, error) 
 
 func (o ConnectorCustomizerVersionCreateResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.CustomizerID) {
-		toSerialize["customizerID"] = o.CustomizerID
+	if !IsNil(o.ConnectorCustomizerId) {
+		toSerialize["connectorCustomizerId"] = o.ConnectorCustomizerId
 	}
-	if !IsNil(o.ImageID) {
-		toSerialize["imageID"] = o.ImageID
+	if !IsNil(o.ImageId) {
+		toSerialize["imageId"] = o.ImageId
 	}
 	if !IsNil(o.Version) {
 		toSerialize["version"] = o.Version
@@ -222,8 +222,8 @@ func (o *ConnectorCustomizerVersionCreateResponse) UnmarshalJSON(data []byte) (e
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "customizerID")
-		delete(additionalProperties, "imageID")
+		delete(additionalProperties, "connectorCustomizerId")
+		delete(additionalProperties, "imageId")
 		delete(additionalProperties, "version")
 		delete(additionalProperties, "created")
 		o.AdditionalProperties = additionalProperties

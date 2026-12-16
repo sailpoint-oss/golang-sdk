@@ -17,7 +17,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create-identity-attribute-v1**](#create-identity-attribute-v1) | **Post** `/identity-attributes/v1` | Create identity attribute
 [**delete-identity-attribute-v1**](#delete-identity-attribute-v1) | **Delete** `/identity-attributes/v1/{name}` | Delete identity attribute
-[**delete-identity-attributes-in-bulk-v1**](#delete-identity-attributes-in-bulk-v1) | **Delete** `/identity-attributes/v1/bulk-delete` | Bulk delete identity attributes
+[**delete-identity-attributes-in-bulk-v1**](#delete-identity-attributes-in-bulk-v1) | **Post** `/identity-attributes/v1/bulk-delete` | Bulk delete identity attributes
 [**get-identity-attribute-v1**](#get-identity-attribute-v1) | **Get** `/identity-attributes/v1/{name}` | Get identity attribute
 [**list-identity-attributes-v1**](#list-identity-attributes-v1) | **Get** `/identity-attributes/v1` | List identity attributes
 [**put-identity-attribute-v1**](#put-identity-attribute-v1) | **Put** `/identity-attributes/v1/{name}` | Update identity attribute
@@ -199,7 +199,8 @@ import (
 
 func main() {
     identityattributenamesJson := []byte(`{
-          "ids" : [ "name", "displayName" ]
+          "ids" : [ "name", "displayName" ],
+          "ensureNotUsedInCorrelation" : false
         }`) // IdentityAttributeNames | 
 
     var identityAttributeNames identity_attributes.IdentityAttributeNames

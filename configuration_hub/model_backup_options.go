@@ -22,7 +22,7 @@ type BackupOptions struct {
 	// Object type names to be included in a Configuration Hub backup command.
 	IncludeTypes []string `json:"includeTypes,omitempty"`
 	// Additional options targeting specific objects related to each item in the includeTypes field.
-	ObjectOptions *map[string]ObjectExportImportNames `json:"objectOptions,omitempty"`
+	ObjectOptions map[string]ObjectExportImportNames `json:"objectOptions,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -77,22 +77,23 @@ func (o *BackupOptions) SetIncludeTypes(v []string) {
 	o.IncludeTypes = v
 }
 
-// GetObjectOptions returns the ObjectOptions field value if set, zero value otherwise.
+// GetObjectOptions returns the ObjectOptions field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *BackupOptions) GetObjectOptions() map[string]ObjectExportImportNames {
-	if o == nil || IsNil(o.ObjectOptions) {
+	if o == nil {
 		var ret map[string]ObjectExportImportNames
 		return ret
 	}
-	return *o.ObjectOptions
+	return o.ObjectOptions
 }
 
 // GetObjectOptionsOk returns a tuple with the ObjectOptions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *BackupOptions) GetObjectOptionsOk() (*map[string]ObjectExportImportNames, bool) {
 	if o == nil || IsNil(o.ObjectOptions) {
 		return nil, false
 	}
-	return o.ObjectOptions, true
+	return &o.ObjectOptions, true
 }
 
 // HasObjectOptions returns a boolean if a field has been set.
@@ -106,7 +107,7 @@ func (o *BackupOptions) HasObjectOptions() bool {
 
 // SetObjectOptions gets a reference to the given map[string]ObjectExportImportNames and assigns it to the ObjectOptions field.
 func (o *BackupOptions) SetObjectOptions(v map[string]ObjectExportImportNames) {
-	o.ObjectOptions = &v
+	o.ObjectOptions = v
 }
 
 func (o BackupOptions) MarshalJSON() ([]byte, error) {
@@ -122,7 +123,7 @@ func (o BackupOptions) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.IncludeTypes) {
 		toSerialize["includeTypes"] = o.IncludeTypes
 	}
-	if !IsNil(o.ObjectOptions) {
+	if o.ObjectOptions != nil {
 		toSerialize["objectOptions"] = o.ObjectOptions
 	}
 

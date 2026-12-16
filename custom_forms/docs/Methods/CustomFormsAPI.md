@@ -227,6 +227,7 @@ func main() {
     bodyJson := []byte(`{
           "owner" : {
             "name" : "Grant Smith",
+            "fullName" : "Grant Smith",
             "id" : "2c9180867624cbd7017642d8c8c81f67",
             "type" : "IDENTITY"
           },
@@ -460,7 +461,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -488,14 +489,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.CustomFormsAPI.DeleteFormDefinitionV1(context.Background(), formDefinitionID).Execute()
-	  //resp, r, err := apiClient.CustomFormsAPI.DeleteFormDefinitionV1(context.Background(), formDefinitionID).Execute()
+    r, err := apiClient.CustomFormsAPI.DeleteFormDefinitionV1(context.Background(), formDefinitionID).Execute()
+	  //r, err := apiClient.CustomFormsAPI.DeleteFormDefinitionV1(context.Background(), formDefinitionID).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `CustomFormsAPI.DeleteFormDefinitionV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `DeleteFormDefinitionV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `CustomFormsAPI.DeleteFormDefinitionV1`: %v\n", resp)
+    
 }
 ```
 
@@ -860,7 +860,7 @@ Other parameters are passed through a pointer to a apiImportFormDefinitionsV1Req
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**[]ImportFormDefinitionsV1RequestInner**](../models/import-form-definitions-v1-request-inner) | Body is the request payload to import form definitions | 
+ **body** | [**[]ExportFormDefinitionsByTenantV1200ResponseInner**](../models/export-form-definitions-by-tenant-v1200-response-inner) | Body is the request payload to import form definitions | 
 
 ### Return type
 
@@ -886,7 +886,7 @@ import (
 )
 
 func main() {
-    bodyJson := []byte(`[{"version":1,"self":{"name":"All fields not required","id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","type":"FORM_DEFINITION"},"object":{"id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","name":"All fields not required","description":"description","owner":{"type":"IDENTITY","id":"3447d8ec2602455ab6f1e8408a0f0150"},"usedBy":[{"type":"WORKFLOW","id":"5008594c-dacc-4295-8fee-41df60477304"},{"type":"WORKFLOW","id":"97e75a75-c179-4fbc-a2da-b5fa4aaa8743"}],"formInput":[{"type":"STRING","label":"input1","description":"A single dynamic scalar value (i.e. number, string, date, etc) that can be passed into the form for use in conditional logic"}],"formElements":[{"id":"3069272797630701","elementType":"SECTION","config":{"label":"First Section","formElements":[{"id":"3069272797630700","elementType":"TEXT","key":"firstName","config":{"label":"First Name"}},{"id":"3498415402897539","elementType":"TEXT","key":"lastName","config":{"label":"Last Name"}}]}}],"formConditions":[{"ruleOperator":"AND","rules":[{"sourceType":"INPUT","source":"Department","operator":"EQ","valueType":"STRING","value":"Sales"}],"effects":[{"effectType":"HIDE","config":{"element":"2614088730489570"}}]}],"created":"2022-10-04T19:27:04.456Z","modified":"2022-11-16T20:45:02.172Z"}}]`) // []ImportFormDefinitionsV1RequestInner | Body is the request payload to import form definitions (optional)
+    bodyJson := []byte(`[{"version":1,"self":{"name":"All fields not required","id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","type":"FORM_DEFINITION"},"object":{"id":"05ed4edb-d0a9-41d9-ad0c-2f6e486ec4aa","name":"All fields not required","description":"description","owner":{"type":"IDENTITY","id":"3447d8ec2602455ab6f1e8408a0f0150"},"usedBy":[{"type":"WORKFLOW","id":"5008594c-dacc-4295-8fee-41df60477304"},{"type":"WORKFLOW","id":"97e75a75-c179-4fbc-a2da-b5fa4aaa8743"}],"formInput":[{"type":"STRING","label":"input1","description":"A single dynamic scalar value (i.e. number, string, date, etc) that can be passed into the form for use in conditional logic"}],"formElements":[{"id":"3069272797630701","elementType":"SECTION","config":{"label":"First Section","formElements":[{"id":"3069272797630700","elementType":"TEXT","key":"firstName","config":{"label":"First Name"}},{"id":"3498415402897539","elementType":"TEXT","key":"lastName","config":{"label":"Last Name"}}]}}],"formConditions":[{"ruleOperator":"AND","rules":[{"sourceType":"INPUT","source":"Department","operator":"EQ","valueType":"STRING","value":"Sales"}],"effects":[{"effectType":"HIDE","config":{"element":"2614088730489570"}}]}],"created":"2022-10-04T19:27:04.456Z","modified":"2022-11-16T20:45:02.172Z"}}]`) // []ExportFormDefinitionsByTenantV1200ResponseInner | Body is the request payload to import form definitions (optional)
 
     
 
@@ -927,7 +927,7 @@ Other parameters are passed through a pointer to a apiPatchFormDefinitionV1Reque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **body** | **[]map[string]map[string]interface{}** | Body is the request payload to patch a form definition, check: https://jsonpatch.com | 
+ **body** | [**[]Operation2**](../models/operation2) | Body is the request payload to patch a form definition, check: https://jsonpatch.com | 
 
 ### Return type
 
@@ -954,7 +954,7 @@ import (
 
 func main() {
     formDefinitionID := `00000000-0000-0000-0000-000000000000` // string | Form definition ID # string | Form definition ID
-    body := []byte(`[{"op":"replace","path":"/description","value":"test-description"}]`) // []map[string]map[string]interface{} | Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
+    bodyJson := []byte(`[{"op":"replace","path":"/description","value":"test-description"}]`) // []Operation2 | Body is the request payload to patch a form definition, check: https://jsonpatch.com (optional)
 
     
 
@@ -997,7 +997,7 @@ Other parameters are passed through a pointer to a apiPatchFormInstanceV1Request
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **body** | **[]map[string]map[string]interface{}** | Body is the request payload to patch a form instance, check: https://jsonpatch.com | 
+ **body** | [**[]Operation2**](../models/operation2) | Body is the request payload to patch a form instance, check: https://jsonpatch.com | 
 
 ### Return type
 
@@ -1024,7 +1024,7 @@ import (
 
 func main() {
     formInstanceID := `00000000-0000-0000-0000-000000000000` // string | Form instance ID # string | Form instance ID
-    body := []byte(`[{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]`) // []map[string]map[string]interface{} | Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
+    bodyJson := []byte(`[{"op":"replace","path":"/state","value":"SUBMITTED"},{"op":"replace","path":"/formData","value":{"a-key-1":"a-value-1","a-key-2":true,"a-key-3":1}}]`) // []Operation2 | Body is the request payload to patch a form instance, check: https://jsonpatch.com (optional)
 
     
 

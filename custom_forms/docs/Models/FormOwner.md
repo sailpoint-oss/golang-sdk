@@ -17,7 +17,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Type** | Pointer to **string** | FormOwnerType value. IDENTITY FormOwnerTypeIdentity | [optional] 
 **Id** | Pointer to **string** | Unique identifier of the form's owner. | [optional] 
-**Name** | Pointer to **string** | Name of the form's owner. | [optional] 
+**Name** | Pointer to **string** | Name of the form's owner. Only used by the export and import endpoints, where the owner is a reference with type, id and name. | [optional] 
+**FullName** | Pointer to **string** | Name of the form's owner, read from the identity service. It is returned in responses and ignored in requests. | [optional] [readonly] 
 
 ## Methods
 
@@ -112,5 +113,30 @@ SetName sets Name field to given value.
 `func (o *FormOwner) HasName() bool`
 
 HasName returns a boolean if a field has been set.
+
+### GetFullName
+
+`func (o *FormOwner) GetFullName() string`
+
+GetFullName returns the FullName field if non-nil, zero value otherwise.
+
+### GetFullNameOk
+
+`func (o *FormOwner) GetFullNameOk() (*string, bool)`
+
+GetFullNameOk returns a tuple with the FullName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFullName
+
+`func (o *FormOwner) SetFullName(v string)`
+
+SetFullName sets FullName field to given value.
+
+### HasFullName
+
+`func (o *FormOwner) HasFullName() bool`
+
+HasFullName returns a boolean if a field has been set.
 
 

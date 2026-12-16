@@ -30,7 +30,16 @@ type SourceConnectionsDto struct {
 	// A list of custom transforms associated with this source. A transform will be considered associated with a source if any attributes of the transform specify the source as the sourceName.
 	DependentCustomTransforms []TransformRead `json:"dependentCustomTransforms,omitempty"`
 	DependentApps []DependantAppConnections `json:"dependentApps,omitempty"`
+	// Dependencies that could not be checked, with the reason. This is null when every dependency was checked.
 	MissingDependents []DependantConnectionsMissingDto `json:"missingDependents,omitempty"`
+	// Access profiles that use entitlements of this source.
+	AccessProfiles []SourceConnectionsDtoAccessProfilesInner `json:"accessProfiles,omitempty"`
+	// Pending tasks in the identity cube store (CIS) that use this source. This is null when the pending tasks were not checked.
+	PendingCisTasks []string `json:"pendingCisTasks,omitempty"`
+	// Provisioning policies of other sources that refer to this source.
+	ProvisioningPolicies []SourceConnectionsDtoProvisioningPoliciesInner `json:"provisioningPolicies,omitempty"`
+	// IDs of active certifications that contain items of this source. This is null when the active certifications were not checked; missingDependents then tells why.
+	ActiveCertifications []string `json:"activeCertifications,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -245,9 +254,9 @@ func (o *SourceConnectionsDto) SetDependentApps(v []DependantAppConnections) {
 	o.DependentApps = v
 }
 
-// GetMissingDependents returns the MissingDependents field value if set, zero value otherwise.
+// GetMissingDependents returns the MissingDependents field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SourceConnectionsDto) GetMissingDependents() []DependantConnectionsMissingDto {
-	if o == nil || IsNil(o.MissingDependents) {
+	if o == nil {
 		var ret []DependantConnectionsMissingDto
 		return ret
 	}
@@ -256,6 +265,7 @@ func (o *SourceConnectionsDto) GetMissingDependents() []DependantConnectionsMiss
 
 // GetMissingDependentsOk returns a tuple with the MissingDependents field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SourceConnectionsDto) GetMissingDependentsOk() ([]DependantConnectionsMissingDto, bool) {
 	if o == nil || IsNil(o.MissingDependents) {
 		return nil, false
@@ -275,6 +285,138 @@ func (o *SourceConnectionsDto) HasMissingDependents() bool {
 // SetMissingDependents gets a reference to the given []DependantConnectionsMissingDto and assigns it to the MissingDependents field.
 func (o *SourceConnectionsDto) SetMissingDependents(v []DependantConnectionsMissingDto) {
 	o.MissingDependents = v
+}
+
+// GetAccessProfiles returns the AccessProfiles field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SourceConnectionsDto) GetAccessProfiles() []SourceConnectionsDtoAccessProfilesInner {
+	if o == nil {
+		var ret []SourceConnectionsDtoAccessProfilesInner
+		return ret
+	}
+	return o.AccessProfiles
+}
+
+// GetAccessProfilesOk returns a tuple with the AccessProfiles field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SourceConnectionsDto) GetAccessProfilesOk() ([]SourceConnectionsDtoAccessProfilesInner, bool) {
+	if o == nil || IsNil(o.AccessProfiles) {
+		return nil, false
+	}
+	return o.AccessProfiles, true
+}
+
+// HasAccessProfiles returns a boolean if a field has been set.
+func (o *SourceConnectionsDto) HasAccessProfiles() bool {
+	if o != nil && !IsNil(o.AccessProfiles) {
+		return true
+	}
+
+	return false
+}
+
+// SetAccessProfiles gets a reference to the given []SourceConnectionsDtoAccessProfilesInner and assigns it to the AccessProfiles field.
+func (o *SourceConnectionsDto) SetAccessProfiles(v []SourceConnectionsDtoAccessProfilesInner) {
+	o.AccessProfiles = v
+}
+
+// GetPendingCisTasks returns the PendingCisTasks field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SourceConnectionsDto) GetPendingCisTasks() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.PendingCisTasks
+}
+
+// GetPendingCisTasksOk returns a tuple with the PendingCisTasks field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SourceConnectionsDto) GetPendingCisTasksOk() ([]string, bool) {
+	if o == nil || IsNil(o.PendingCisTasks) {
+		return nil, false
+	}
+	return o.PendingCisTasks, true
+}
+
+// HasPendingCisTasks returns a boolean if a field has been set.
+func (o *SourceConnectionsDto) HasPendingCisTasks() bool {
+	if o != nil && !IsNil(o.PendingCisTasks) {
+		return true
+	}
+
+	return false
+}
+
+// SetPendingCisTasks gets a reference to the given []string and assigns it to the PendingCisTasks field.
+func (o *SourceConnectionsDto) SetPendingCisTasks(v []string) {
+	o.PendingCisTasks = v
+}
+
+// GetProvisioningPolicies returns the ProvisioningPolicies field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SourceConnectionsDto) GetProvisioningPolicies() []SourceConnectionsDtoProvisioningPoliciesInner {
+	if o == nil {
+		var ret []SourceConnectionsDtoProvisioningPoliciesInner
+		return ret
+	}
+	return o.ProvisioningPolicies
+}
+
+// GetProvisioningPoliciesOk returns a tuple with the ProvisioningPolicies field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SourceConnectionsDto) GetProvisioningPoliciesOk() ([]SourceConnectionsDtoProvisioningPoliciesInner, bool) {
+	if o == nil || IsNil(o.ProvisioningPolicies) {
+		return nil, false
+	}
+	return o.ProvisioningPolicies, true
+}
+
+// HasProvisioningPolicies returns a boolean if a field has been set.
+func (o *SourceConnectionsDto) HasProvisioningPolicies() bool {
+	if o != nil && !IsNil(o.ProvisioningPolicies) {
+		return true
+	}
+
+	return false
+}
+
+// SetProvisioningPolicies gets a reference to the given []SourceConnectionsDtoProvisioningPoliciesInner and assigns it to the ProvisioningPolicies field.
+func (o *SourceConnectionsDto) SetProvisioningPolicies(v []SourceConnectionsDtoProvisioningPoliciesInner) {
+	o.ProvisioningPolicies = v
+}
+
+// GetActiveCertifications returns the ActiveCertifications field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SourceConnectionsDto) GetActiveCertifications() []string {
+	if o == nil {
+		var ret []string
+		return ret
+	}
+	return o.ActiveCertifications
+}
+
+// GetActiveCertificationsOk returns a tuple with the ActiveCertifications field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *SourceConnectionsDto) GetActiveCertificationsOk() ([]string, bool) {
+	if o == nil || IsNil(o.ActiveCertifications) {
+		return nil, false
+	}
+	return o.ActiveCertifications, true
+}
+
+// HasActiveCertifications returns a boolean if a field has been set.
+func (o *SourceConnectionsDto) HasActiveCertifications() bool {
+	if o != nil && !IsNil(o.ActiveCertifications) {
+		return true
+	}
+
+	return false
+}
+
+// SetActiveCertifications gets a reference to the given []string and assigns it to the ActiveCertifications field.
+func (o *SourceConnectionsDto) SetActiveCertifications(v []string) {
+	o.ActiveCertifications = v
 }
 
 func (o SourceConnectionsDto) MarshalJSON() ([]byte, error) {
@@ -305,8 +447,20 @@ func (o SourceConnectionsDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DependentApps) {
 		toSerialize["dependentApps"] = o.DependentApps
 	}
-	if !IsNil(o.MissingDependents) {
+	if o.MissingDependents != nil {
 		toSerialize["missingDependents"] = o.MissingDependents
+	}
+	if o.AccessProfiles != nil {
+		toSerialize["accessProfiles"] = o.AccessProfiles
+	}
+	if o.PendingCisTasks != nil {
+		toSerialize["pendingCisTasks"] = o.PendingCisTasks
+	}
+	if o.ProvisioningPolicies != nil {
+		toSerialize["provisioningPolicies"] = o.ProvisioningPolicies
+	}
+	if o.ActiveCertifications != nil {
+		toSerialize["activeCertifications"] = o.ActiveCertifications
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -337,6 +491,10 @@ func (o *SourceConnectionsDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "dependentCustomTransforms")
 		delete(additionalProperties, "dependentApps")
 		delete(additionalProperties, "missingDependents")
+		delete(additionalProperties, "accessProfiles")
+		delete(additionalProperties, "pendingCisTasks")
+		delete(additionalProperties, "provisioningPolicies")
+		delete(additionalProperties, "activeCertifications")
 		o.AdditionalProperties = additionalProperties
 	}
 

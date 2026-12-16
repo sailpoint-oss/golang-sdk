@@ -1576,7 +1576,7 @@ components:
             $ref: '#/components/schemas/BusinessApplicationSignature'
           type: array
         owner:
-          $ref: '#/components/schemas/BusinessApplication_owner'
+          $ref: '#/components/schemas/BaseReferenceDto'
         additionalOwners:
           description: Additional (secondary) owners of the Business Application.
           items:
@@ -1593,7 +1593,7 @@ components:
           - $ref: '#/components/schemas/BusinessApplicationOrigin'
           readOnly: true
         source:
-          $ref: '#/components/schemas/BusinessApplication_source'
+          $ref: '#/components/schemas/BaseReferenceDto'
         created:
           description: Time the Business Application was created.
           example: 2026-01-15T13:45:12.312Z
@@ -2024,11 +2024,16 @@ components:
       type: object
     listBusinessApplicationsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listBusinessApplicationsV1_429_response:
       example:
@@ -2037,20 +2042,6 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
-      type: object
-    BusinessApplication_owner:
-      allOf:
-      - $ref: '#/components/schemas/BaseReferenceDto'
-      - example:
-          type: IDENTITY
-          id: 2c91808568c529c60168cca6f90c1313
-          name: William Wilson
-      description: Primary owner of the Business Application.
-      example:
-        name: William Wilson
-        id: 2c91808568c529c60168cca6f90c1313
-        type: IDENTITY
-      nullable: true
       type: object
     BusinessApplication_additionalOwners_inner:
       allOf:
@@ -2063,23 +2054,6 @@ components:
         name: William Wilson
         id: 2c91808568c529c60168cca6f90c1313
         type: IDENTITY
-    BusinessApplication_source:
-      allOf:
-      - $ref: '#/components/schemas/BaseReferenceDto'
-      - example:
-          type: SOURCE
-          id: 6d28b7c1-620c-49c6-b6d5-cbf81eb4b5fa
-          name: Active Directory
-      description: Discovery source of the Business Application. `null` for out-of-the-box
-        or administrator-defined Business Applications that were not discovered from
-        a source.
-      example:
-        name: William Wilson
-        id: 2c91808568c529c60168cca6f90c1313
-        type: IDENTITY
-      nullable: true
-      readOnly: true
-      type: object
     MCP_Connected_Agent_owners:
       description: Owners of the AI agent.
       example:
@@ -2189,6 +2163,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string

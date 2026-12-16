@@ -15,13 +15,14 @@ tags: ['SDK', 'Software Development Kit', 'TestWorkflowV1Request', 'V1TestWorkfl
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Input** | **map[string]interface{}** | The test input for the workflow. | 
+**Input** | Pointer to **map[string]interface{}** | The test input for the workflow. It should resemble the payload that the trigger sends. It is optional; without it, the workflow runs with no trigger input. | [optional] 
+**Options** | Pointer to [**TestWorkflowV1RequestOptions**](test-workflow-v1-request-options) |  | [optional] 
 
 ## Methods
 
 ### NewTestWorkflowV1Request
 
-`func NewTestWorkflowV1Request(input map[string]interface{}, ) *TestWorkflowV1Request`
+`func NewTestWorkflowV1Request() *TestWorkflowV1Request`
 
 NewTestWorkflowV1Request instantiates a new TestWorkflowV1Request object
 This constructor will assign default values to properties that have it defined,
@@ -55,5 +56,35 @@ and a boolean to check if the value has been set.
 
 SetInput sets Input field to given value.
 
+### HasInput
+
+`func (o *TestWorkflowV1Request) HasInput() bool`
+
+HasInput returns a boolean if a field has been set.
+
+### GetOptions
+
+`func (o *TestWorkflowV1Request) GetOptions() TestWorkflowV1RequestOptions`
+
+GetOptions returns the Options field if non-nil, zero value otherwise.
+
+### GetOptionsOk
+
+`func (o *TestWorkflowV1Request) GetOptionsOk() (*TestWorkflowV1RequestOptions, bool)`
+
+GetOptionsOk returns a tuple with the Options field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOptions
+
+`func (o *TestWorkflowV1Request) SetOptions(v TestWorkflowV1RequestOptions)`
+
+SetOptions sets Options field to given value.
+
+### HasOptions
+
+`func (o *TestWorkflowV1Request) HasOptions() bool`
+
+HasOptions returns a boolean if a field has been set.
 
 

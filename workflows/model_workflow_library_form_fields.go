@@ -29,8 +29,22 @@ type WorkflowLibraryFormFields struct {
 	Name *string `json:"name,omitempty"`
 	// Denotes if this field is a required attribute
 	Required *bool `json:"required,omitempty"`
-	// The type of the form field
+	// The type of the form field. The list of types is defined by the workflow library data and grows over time. Known values include `text`, `textarea`, `boolean`, `email`, `url`, `number`, `json`, `checkbox`, `jsonpath`, `select`, `multiType`, `duration`, `toggle`, `formPicker`, `identityPicker`, `governanceGroupPicker`, `string`, `object`, `array`, `secret`, `keyValuePairs`, `sensitiveKeyValuePairs`, `emailPicker`, `advancedToggle`, `variableCreator`, `variableUpdater`, `htmlEditor`, `conditionBuilder`, `resultSelector`, `date`, `pagInstancePicker` and `pagCommandPicker`.
 	Type NullableString `json:"type,omitempty"`
+	// Placeholder text that the UI shows in the empty form field.
+	Placeholder *string `json:"placeholder,omitempty"`
+	// Default value of the form field. Its type depends on the form field type.
+	Default interface{} `json:"default,omitempty"`
+	// Whether the field only accepts a literal value (and not a JSONPath expression).
+	ValueOnly *bool `json:"valueOnly,omitempty"`
+	// Label that the UI shows next to a `checkbox` form field.
+	CheckboxLabel *string `json:"checkboxLabel,omitempty"`
+	// The choices of a `select` or `multiType` form field. Each choice has a `label` and a `value` (or a `name` and `subfields` for `multiType`).
+	Options []map[string]interface{} `json:"options,omitempty"`
+	// Extra UI configuration of the form field, such as the subfields of an `advancedToggle` field.
+	Config map[string]interface{} `json:"config,omitempty"`
+	// Configuration that the UI uses to load the choices of the form field from an API, such as the service, method and path of the request.
+	DynamicConfig map[string]interface{} `json:"dynamicConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,6 +58,8 @@ func NewWorkflowLibraryFormFields() *WorkflowLibraryFormFields {
 	this := WorkflowLibraryFormFields{}
 	var required bool = false
 	this.Required = &required
+	var valueOnly bool = false
+	this.ValueOnly = &valueOnly
 	return &this
 }
 
@@ -54,6 +70,8 @@ func NewWorkflowLibraryFormFieldsWithDefaults() *WorkflowLibraryFormFields {
 	this := WorkflowLibraryFormFields{}
 	var required bool = false
 	this.Required = &required
+	var valueOnly bool = false
+	this.ValueOnly = &valueOnly
 	return &this
 }
 
@@ -259,6 +277,231 @@ func (o *WorkflowLibraryFormFields) UnsetType() {
 	o.Type.Unset()
 }
 
+// GetPlaceholder returns the Placeholder field value if set, zero value otherwise.
+func (o *WorkflowLibraryFormFields) GetPlaceholder() string {
+	if o == nil || IsNil(o.Placeholder) {
+		var ret string
+		return ret
+	}
+	return *o.Placeholder
+}
+
+// GetPlaceholderOk returns a tuple with the Placeholder field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryFormFields) GetPlaceholderOk() (*string, bool) {
+	if o == nil || IsNil(o.Placeholder) {
+		return nil, false
+	}
+	return o.Placeholder, true
+}
+
+// HasPlaceholder returns a boolean if a field has been set.
+func (o *WorkflowLibraryFormFields) HasPlaceholder() bool {
+	if o != nil && !IsNil(o.Placeholder) {
+		return true
+	}
+
+	return false
+}
+
+// SetPlaceholder gets a reference to the given string and assigns it to the Placeholder field.
+func (o *WorkflowLibraryFormFields) SetPlaceholder(v string) {
+	o.Placeholder = &v
+}
+
+// GetDefault returns the Default field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorkflowLibraryFormFields) GetDefault() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+	return o.Default
+}
+
+// GetDefaultOk returns a tuple with the Default field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorkflowLibraryFormFields) GetDefaultOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.Default) {
+		return nil, false
+	}
+	return &o.Default, true
+}
+
+// HasDefault returns a boolean if a field has been set.
+func (o *WorkflowLibraryFormFields) HasDefault() bool {
+	if o != nil && !IsNil(o.Default) {
+		return true
+	}
+
+	return false
+}
+
+// SetDefault gets a reference to the given interface{} and assigns it to the Default field.
+func (o *WorkflowLibraryFormFields) SetDefault(v interface{}) {
+	o.Default = v
+}
+
+// GetValueOnly returns the ValueOnly field value if set, zero value otherwise.
+func (o *WorkflowLibraryFormFields) GetValueOnly() bool {
+	if o == nil || IsNil(o.ValueOnly) {
+		var ret bool
+		return ret
+	}
+	return *o.ValueOnly
+}
+
+// GetValueOnlyOk returns a tuple with the ValueOnly field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryFormFields) GetValueOnlyOk() (*bool, bool) {
+	if o == nil || IsNil(o.ValueOnly) {
+		return nil, false
+	}
+	return o.ValueOnly, true
+}
+
+// HasValueOnly returns a boolean if a field has been set.
+func (o *WorkflowLibraryFormFields) HasValueOnly() bool {
+	if o != nil && !IsNil(o.ValueOnly) {
+		return true
+	}
+
+	return false
+}
+
+// SetValueOnly gets a reference to the given bool and assigns it to the ValueOnly field.
+func (o *WorkflowLibraryFormFields) SetValueOnly(v bool) {
+	o.ValueOnly = &v
+}
+
+// GetCheckboxLabel returns the CheckboxLabel field value if set, zero value otherwise.
+func (o *WorkflowLibraryFormFields) GetCheckboxLabel() string {
+	if o == nil || IsNil(o.CheckboxLabel) {
+		var ret string
+		return ret
+	}
+	return *o.CheckboxLabel
+}
+
+// GetCheckboxLabelOk returns a tuple with the CheckboxLabel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryFormFields) GetCheckboxLabelOk() (*string, bool) {
+	if o == nil || IsNil(o.CheckboxLabel) {
+		return nil, false
+	}
+	return o.CheckboxLabel, true
+}
+
+// HasCheckboxLabel returns a boolean if a field has been set.
+func (o *WorkflowLibraryFormFields) HasCheckboxLabel() bool {
+	if o != nil && !IsNil(o.CheckboxLabel) {
+		return true
+	}
+
+	return false
+}
+
+// SetCheckboxLabel gets a reference to the given string and assigns it to the CheckboxLabel field.
+func (o *WorkflowLibraryFormFields) SetCheckboxLabel(v string) {
+	o.CheckboxLabel = &v
+}
+
+// GetOptions returns the Options field value if set, zero value otherwise.
+func (o *WorkflowLibraryFormFields) GetOptions() []map[string]interface{} {
+	if o == nil || IsNil(o.Options) {
+		var ret []map[string]interface{}
+		return ret
+	}
+	return o.Options
+}
+
+// GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryFormFields) GetOptionsOk() ([]map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Options) {
+		return nil, false
+	}
+	return o.Options, true
+}
+
+// HasOptions returns a boolean if a field has been set.
+func (o *WorkflowLibraryFormFields) HasOptions() bool {
+	if o != nil && !IsNil(o.Options) {
+		return true
+	}
+
+	return false
+}
+
+// SetOptions gets a reference to the given []map[string]interface{} and assigns it to the Options field.
+func (o *WorkflowLibraryFormFields) SetOptions(v []map[string]interface{}) {
+	o.Options = v
+}
+
+// GetConfig returns the Config field value if set, zero value otherwise.
+func (o *WorkflowLibraryFormFields) GetConfig() map[string]interface{} {
+	if o == nil || IsNil(o.Config) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.Config
+}
+
+// GetConfigOk returns a tuple with the Config field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryFormFields) GetConfigOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.Config) {
+		return map[string]interface{}{}, false
+	}
+	return o.Config, true
+}
+
+// HasConfig returns a boolean if a field has been set.
+func (o *WorkflowLibraryFormFields) HasConfig() bool {
+	if o != nil && !IsNil(o.Config) {
+		return true
+	}
+
+	return false
+}
+
+// SetConfig gets a reference to the given map[string]interface{} and assigns it to the Config field.
+func (o *WorkflowLibraryFormFields) SetConfig(v map[string]interface{}) {
+	o.Config = v
+}
+
+// GetDynamicConfig returns the DynamicConfig field value if set, zero value otherwise.
+func (o *WorkflowLibraryFormFields) GetDynamicConfig() map[string]interface{} {
+	if o == nil || IsNil(o.DynamicConfig) {
+		var ret map[string]interface{}
+		return ret
+	}
+	return o.DynamicConfig
+}
+
+// GetDynamicConfigOk returns a tuple with the DynamicConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorkflowLibraryFormFields) GetDynamicConfigOk() (map[string]interface{}, bool) {
+	if o == nil || IsNil(o.DynamicConfig) {
+		return map[string]interface{}{}, false
+	}
+	return o.DynamicConfig, true
+}
+
+// HasDynamicConfig returns a boolean if a field has been set.
+func (o *WorkflowLibraryFormFields) HasDynamicConfig() bool {
+	if o != nil && !IsNil(o.DynamicConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetDynamicConfig gets a reference to the given map[string]interface{} and assigns it to the DynamicConfig field.
+func (o *WorkflowLibraryFormFields) SetDynamicConfig(v map[string]interface{}) {
+	o.DynamicConfig = v
+}
+
 func (o WorkflowLibraryFormFields) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -286,6 +529,27 @@ func (o WorkflowLibraryFormFields) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Type.IsSet() {
 		toSerialize["type"] = o.Type.Get()
+	}
+	if !IsNil(o.Placeholder) {
+		toSerialize["placeholder"] = o.Placeholder
+	}
+	if o.Default != nil {
+		toSerialize["default"] = o.Default
+	}
+	if !IsNil(o.ValueOnly) {
+		toSerialize["valueOnly"] = o.ValueOnly
+	}
+	if !IsNil(o.CheckboxLabel) {
+		toSerialize["checkboxLabel"] = o.CheckboxLabel
+	}
+	if !IsNil(o.Options) {
+		toSerialize["options"] = o.Options
+	}
+	if !IsNil(o.Config) {
+		toSerialize["config"] = o.Config
+	}
+	if !IsNil(o.DynamicConfig) {
+		toSerialize["dynamicConfig"] = o.DynamicConfig
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -315,6 +579,13 @@ func (o *WorkflowLibraryFormFields) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "name")
 		delete(additionalProperties, "required")
 		delete(additionalProperties, "type")
+		delete(additionalProperties, "placeholder")
+		delete(additionalProperties, "default")
+		delete(additionalProperties, "valueOnly")
+		delete(additionalProperties, "checkboxLabel")
+		delete(additionalProperties, "options")
+		delete(additionalProperties, "config")
+		delete(additionalProperties, "dynamicConfig")
 		o.AdditionalProperties = additionalProperties
 	}
 

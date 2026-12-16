@@ -21,6 +21,8 @@ var _ MappedNullable = &ViolationPrediction{}
 type ViolationPrediction struct {
 	// List of Violation Contexts
 	ViolationContexts []ViolationContext `json:"violationContexts,omitempty"`
+	// The preventive setting that applies to the predicted violations. It tells the caller how to handle the access request, for example `ALLOW` or `ALLOW_WITH_JUSTIFICATION`. The value is `NONE` when no preventive setting applies, for example when no violation is predicted.
+	PreventSetting *string `json:"preventSetting,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -75,6 +77,38 @@ func (o *ViolationPrediction) SetViolationContexts(v []ViolationContext) {
 	o.ViolationContexts = v
 }
 
+// GetPreventSetting returns the PreventSetting field value if set, zero value otherwise.
+func (o *ViolationPrediction) GetPreventSetting() string {
+	if o == nil || IsNil(o.PreventSetting) {
+		var ret string
+		return ret
+	}
+	return *o.PreventSetting
+}
+
+// GetPreventSettingOk returns a tuple with the PreventSetting field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ViolationPrediction) GetPreventSettingOk() (*string, bool) {
+	if o == nil || IsNil(o.PreventSetting) {
+		return nil, false
+	}
+	return o.PreventSetting, true
+}
+
+// HasPreventSetting returns a boolean if a field has been set.
+func (o *ViolationPrediction) HasPreventSetting() bool {
+	if o != nil && !IsNil(o.PreventSetting) {
+		return true
+	}
+
+	return false
+}
+
+// SetPreventSetting gets a reference to the given string and assigns it to the PreventSetting field.
+func (o *ViolationPrediction) SetPreventSetting(v string) {
+	o.PreventSetting = &v
+}
+
 func (o ViolationPrediction) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -87,6 +121,9 @@ func (o ViolationPrediction) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.ViolationContexts) {
 		toSerialize["violationContexts"] = o.ViolationContexts
+	}
+	if !IsNil(o.PreventSetting) {
+		toSerialize["preventSetting"] = o.PreventSetting
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -111,6 +148,7 @@ func (o *ViolationPrediction) UnmarshalJSON(data []byte) (err error) {
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "violationContexts")
+		delete(additionalProperties, "preventSetting")
 		o.AdditionalProperties = additionalProperties
 	}
 

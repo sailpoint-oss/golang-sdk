@@ -94,7 +94,6 @@ Class | Method | HTTP request | Description
 ## Documentation For Models
 
  - [ArrayInner](docs/ArrayInner.md)
- - [BaseCommonDto](docs/BaseCommonDto.md)
  - [BeforeProvisioningRuleDto](docs/BeforeProvisioningRuleDto.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)

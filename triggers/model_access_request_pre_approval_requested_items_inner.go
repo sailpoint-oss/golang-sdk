@@ -32,7 +32,7 @@ type AccessRequestPreApprovalRequestedItemsInner struct {
 	Operation string `json:"operation"`
 	// A comment from the identity requesting the access.
 	Comment NullableString `json:"comment,omitempty"`
-	Form *AccessRequestDynamicApproverRequestedItemsInnerForm `json:"form,omitempty"`
+	Form *AccessRequestPostApprovalRequestedItemsStatusInnerForm `json:"form,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -240,9 +240,9 @@ func (o *AccessRequestPreApprovalRequestedItemsInner) UnsetComment() {
 }
 
 // GetForm returns the Form field value if set, zero value otherwise.
-func (o *AccessRequestPreApprovalRequestedItemsInner) GetForm() AccessRequestDynamicApproverRequestedItemsInnerForm {
+func (o *AccessRequestPreApprovalRequestedItemsInner) GetForm() AccessRequestPostApprovalRequestedItemsStatusInnerForm {
 	if o == nil || IsNil(o.Form) {
-		var ret AccessRequestDynamicApproverRequestedItemsInnerForm
+		var ret AccessRequestPostApprovalRequestedItemsStatusInnerForm
 		return ret
 	}
 	return *o.Form
@@ -250,7 +250,7 @@ func (o *AccessRequestPreApprovalRequestedItemsInner) GetForm() AccessRequestDyn
 
 // GetFormOk returns a tuple with the Form field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AccessRequestPreApprovalRequestedItemsInner) GetFormOk() (*AccessRequestDynamicApproverRequestedItemsInnerForm, bool) {
+func (o *AccessRequestPreApprovalRequestedItemsInner) GetFormOk() (*AccessRequestPostApprovalRequestedItemsStatusInnerForm, bool) {
 	if o == nil || IsNil(o.Form) {
 		return nil, false
 	}
@@ -266,8 +266,8 @@ func (o *AccessRequestPreApprovalRequestedItemsInner) HasForm() bool {
 	return false
 }
 
-// SetForm gets a reference to the given AccessRequestDynamicApproverRequestedItemsInnerForm and assigns it to the Form field.
-func (o *AccessRequestPreApprovalRequestedItemsInner) SetForm(v AccessRequestDynamicApproverRequestedItemsInnerForm) {
+// SetForm gets a reference to the given AccessRequestPostApprovalRequestedItemsStatusInnerForm and assigns it to the Form field.
+func (o *AccessRequestPreApprovalRequestedItemsInner) SetForm(v AccessRequestPostApprovalRequestedItemsStatusInnerForm) {
 	o.Form = &v
 }
 

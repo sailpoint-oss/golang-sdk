@@ -295,21 +295,11 @@ paths:
         "404":
           content:
             application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
+              example:
+                message: Identity not found
               schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+                $ref: '#/components/schemas/IdentityAssociationDetails'
+          description: Not Found - no identity with this ID exists.
         "429":
           content:
             application/json:
@@ -815,23 +805,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found - no identity with this ID exists. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -1559,23 +1534,8 @@ paths:
           description: "Forbidden - Returned if the user you are running as, doesn't\
             \ have access to this end-point."
         "404":
-          content:
-            application/json:
-              examples:
-                "404":
-                  summary: An example of a 404 response object
-                  value:
-                    detailCode: 404 Not found
-                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
-                    messages:
-                    - locale: en-US
-                      localeOrigin: DEFAULT
-                      text: The server did not find a current representation for the
-                        target resource.
-              schema:
-                $ref: '#/components/schemas/ErrorResponseDto'
-          description: Not Found - returned if the request URL refers to a resource
-            or object that does not exist
+          description: Not Found - no identity with this ID exists. The response has
+            no body.
         "429":
           content:
             application/json:
@@ -1609,6 +1569,12 @@ paths:
       - Identities
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-rate-limit:
+        limit: 1
+        intervalSeconds: 10
+        type: url
+        description: This endpoint has a rate limit of 1 request per 10 seconds for
+          each client ID and resource URL.
   /identities/v1/invite:
     post:
       description: |
@@ -2147,15 +2113,46 @@ components:
       - stateName
       title: Lifecycle State Dto
       type: object
+    ProcessingDetails:
+      description: Details of the last processing failure of an identity.
+      properties:
+        date:
+          description: When the processing failed.
+          example: 2018-06-25T20:22:28.104Z
+          format: date-time
+          nullable: true
+          type: string
+        stage:
+          description: The processing stage in which the failure happened.
+          example: In Process
+          nullable: true
+          type: string
+        retryCount:
+          description: How many times processing was retried.
+          example: 0
+          format: int32
+          type: integer
+        stackTrace:
+          description: Stack trace of the processing error.
+          example: <stack trace>
+          nullable: true
+          type: string
+        message:
+          description: Message of the processing error.
+          example: <message>
+          nullable: true
+          type: string
+      title: ProcessingDetails
+      type: object
     Identity:
       example:
-        lifecycleState:
-          stateName: active
-          manuallyUpdated: true
+        lifecycleState: ""
         lastRefresh: 2020-11-22T15:42:31.123Z
         created: 2023-01-03T21:16:22.432Z
         processingState: ERROR
         emailAddress: walter.white@example.com
+        isProtected: false
+        processingDetails: ""
         identityStatus: LOCKED
         name: Walter White
         modified: 2023-01-03T21:16:22.432Z
@@ -2256,7 +2253,25 @@ components:
             lastname: White
           type: object
         lifecycleState:
-          $ref: '#/components/schemas/Identity_lifecycleState'
+          allOf:
+          - $ref: '#/components/schemas/LifecycleStateDto'
+          description: Lifecycle state details that include lifecycle state name and
+            whether this lifecycle state has been set manually. Null when the identity
+            has no lifecycle state.
+          nullable: true
+        isProtected:
+          default: false
+          description: Whether the identity is protected from accidental deletion
+            or modification.
+          example: false
+          type: boolean
+        processingDetails:
+          allOf:
+          - $ref: '#/components/schemas/ProcessingDetails'
+          description: "Details of the last processing failure of the identity: when\
+            \ it failed, in which stage, how many retries were made and the error\
+            \ message. Null when the identity has no processing error."
+          nullable: true
       required:
       - name
       title: IdentityDto
@@ -2394,32 +2409,79 @@ components:
     IdentityV2:
       description: Identity record returned by the search-backed identities v2 API.
       example:
-        lifecycleState:
-          stateName: active
-          manuallyUpdated: true
+        lastName: Mathews
+        roleCount: 1
+        access:
+        - id: 2c918087682f9a86016839c050861ab1
+          name: "CN=Information Access,OU=test,OU=test-service,DC=TestAD,DC=local"
+          type: ENTITLEMENT
+        privilegeLevel:
+          effective: HIGH
+        pod: stg01-useast1
+        displayName: John Mathews
+        accessProfileCount: 1
+        source:
+          name: ODS-HR-Employees
+          id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+        type: HUMAN
+        employeeNumber: 1a2a3d4e
+        emailAddress: john.mathews@example.com
+        inactive: false
+        protected: false
+        identityProfile:
+          name: HR Employees
+          id: 3bc8ad26b8664945866b31339d1ff7d2
+        visibleSegments:
+        - All Employees
+        alias: john.mathews
+        isManager: true
+        modified: 2023-01-03T21:16:22.432Z
+        owns:
+          sources:
+          - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+            name: ODS-HR-Employees
+        disabled: false
+        id: 01f04e428c484542a241dc89c303b178
+        locked: false
+        email: john.mathews@example.com
+        apps:
+        - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+          name: Workday
+        lifecycleState: ""
+        accessCount: 5
+        entitlementCount: 10
+        tagsCount: 1
         synced: 2023-01-03T21:16:22.432Z
+        accountCount: 3
         manager:
           name: Robert Robinson
           id: 2c4180a46faadee4016fb4e018c20626
           type: IDENTITY
-        privilegeLevel:
-          effective: HIGH
         lastRefresh: 2020-11-22T15:42:31.123Z
+        org: acme
         created: 2023-01-03T21:16:22.432Z
-        type: HUMAN
+        tags:
+        - TAG_1
         processingState: OK
-        emailAddress: john.mathews@example.com
-        inactive: false
-        protected: false
+        firstName: John
+        phone: +1 440-527-3672
         identityStatus: ACTIVE
         name: John Mathews
-        alias: john.mathews
-        isManager: true
-        modified: 2023-01-03T21:16:22.432Z
-        disabled: false
-        id: 01f04e428c484542a241dc89c303b178
-        locked: false
+        attributes:
+          uid: john.mathews
+          firstname: John
+          lastname: Mathews
+          email: john.mathews@example.com
+          cloudStatus: UNREGISTERED
+          identityState: ACTIVE
+        accounts:
+        - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+          name: john.mathews
+          source:
+            id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+            name: ODS-HR-Employees
         correlated: true
+        status: UNREGISTERED
       properties:
         id:
           description: System-generated unique ID of the identity.
@@ -2491,7 +2553,10 @@ components:
         manager:
           $ref: '#/components/schemas/IdentityV2_manager'
         lifecycleState:
-          $ref: '#/components/schemas/IdentityV2_lifecycleState'
+          allOf:
+          - $ref: '#/components/schemas/LifecycleStateDto'
+          description: Lifecycle state name and whether that state was set manually.
+          nullable: true
         created:
           description: Creation date of the identity.
           example: 2023-01-03T21:16:22.432Z
@@ -2518,6 +2583,165 @@ components:
           type: string
         privilegeLevel:
           $ref: '#/components/schemas/IdentityV2PrivilegeLevel'
+        firstName:
+          description: First name of the identity.
+          example: John
+          nullable: true
+          type: string
+        lastName:
+          description: Last name of the identity.
+          example: Mathews
+          nullable: true
+          type: string
+        displayName:
+          description: Display name of the identity.
+          example: John Mathews
+          nullable: true
+          type: string
+        email:
+          description: Primary email address of the identity.
+          example: john.mathews@example.com
+          nullable: true
+          type: string
+        phone:
+          description: Phone number of the identity.
+          example: +1 440-527-3672
+          nullable: true
+          type: string
+        status:
+          description: Status of the identity in SailPoint.
+          example: UNREGISTERED
+          nullable: true
+          type: string
+        employeeNumber:
+          description: Employee number of the identity.
+          example: 1a2a3d4e
+          nullable: true
+          type: string
+        accessCount:
+          description: Number of access items assigned to the identity.
+          example: 5
+          format: int32
+          nullable: true
+          type: integer
+        entitlementCount:
+          description: Number of entitlements assigned to the identity.
+          example: 10
+          format: int32
+          nullable: true
+          type: integer
+        tagsCount:
+          description: Number of tags on the identity.
+          example: 1
+          format: int32
+          nullable: true
+          type: integer
+        roleCount:
+          description: Number of roles assigned to the identity.
+          example: 1
+          format: int32
+          nullable: true
+          type: integer
+        accountCount:
+          description: Number of accounts of the identity.
+          example: 3
+          format: int32
+          nullable: true
+          type: integer
+        accessProfileCount:
+          description: Number of access profiles assigned to the identity.
+          example: 1
+          format: int32
+          nullable: true
+          type: integer
+        identityProfile:
+          $ref: '#/components/schemas/IdentityV2_identityProfile'
+        source:
+          $ref: '#/components/schemas/IdentityV2_source'
+        owns:
+          additionalProperties: true
+          description: "Objects that the identity owns, grouped by object type (for\
+            \ example sources, entitlements, accessProfiles, roles, apps, governanceGroups).\
+            \ Each group is a list of references."
+          example:
+            sources:
+            - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+              name: ODS-HR-Employees
+          nullable: true
+          type: object
+        attributes:
+          additionalProperties: true
+          description: Map of the identity attributes of the identity.
+          example:
+            uid: john.mathews
+            firstname: John
+            lastname: Mathews
+            email: john.mathews@example.com
+            cloudStatus: UNREGISTERED
+            identityState: ACTIVE
+          nullable: true
+          type: object
+        tags:
+          description: Tags on the identity.
+          example:
+          - TAG_1
+          items:
+            type: string
+          nullable: true
+          type: array
+        pod:
+          description: Name of the pod of the tenant.
+          example: stg01-useast1
+          nullable: true
+          type: string
+        org:
+          description: Name of the tenant.
+          example: acme
+          nullable: true
+          type: string
+        visibleSegments:
+          description: IDs of the segments that the identity is in.
+          example:
+          - All Employees
+          items:
+            type: string
+          nullable: true
+          type: array
+        access:
+          description: "Access items (roles, access profiles, entitlements) assigned\
+            \ to the identity."
+          example:
+          - id: 2c918087682f9a86016839c050861ab1
+            name: "CN=Information Access,OU=test,OU=test-service,DC=TestAD,DC=local"
+            type: ENTITLEMENT
+          items:
+            additionalProperties: true
+            type: object
+          nullable: true
+          type: array
+        accounts:
+          description: Accounts of the identity.
+          example:
+          - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+            name: john.mathews
+            source:
+              id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+              name: ODS-HR-Employees
+          items:
+            additionalProperties: true
+            type: object
+          nullable: true
+          type: array
+        apps:
+          description: Applications that the identity has access to.
+          example:
+          - id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+            name: Workday
+          items:
+            additionalProperties: true
+            type: object
+          nullable: true
+          type: array
       title: IdentityV2
       type: object
     IdentityOwnershipAssociationDetails:
@@ -2831,57 +3055,28 @@ components:
           type: string
       title: Role Assignment Dto
       type: object
-    TaggedObjectDto:
+    IdentityEntitlements:
+      description: Reference to an entitlement that the identity has.
       example:
-        name: William Wilson
-        id: 2c91808568c529c60168cca6f90c1313
-        type: IDENTITY
+        name: "CN=Information Access,OU=test,OU=test-service,DC=TestAD,DC=local"
+        id: 2c918087682f9a86016839c050861ab1
+        type: ENTITLEMENT
       properties:
         type:
-          description: DTO type
+          description: DTO type. Always ENTITLEMENT.
           enum:
-          - ACCESS_PROFILE
-          - APPLICATION
-          - CAMPAIGN
           - ENTITLEMENT
-          - IDENTITY
-          - ROLE
-          - SOD_POLICY
-          - SOURCE
-          example: IDENTITY
+          example: ENTITLEMENT
           type: string
         id:
-          description: ID of the object this reference applies to
-          example: 2c91808568c529c60168cca6f90c1313
+          description: ID of the entitlement.
+          example: 2c918087682f9a86016839c050861ab1
           type: string
         name:
-          description: Human-readable display name of the object this reference applies
-            to
-          example: William Wilson
+          description: Name of the entitlement.
+          example: "CN=Information Access,OU=test,OU=test-service,DC=TestAD,DC=local"
           nullable: true
           type: string
-      title: Tagged Object Dto
-      type: object
-    IdentityEntitlements:
-      example:
-        objectRef:
-          name: William Wilson
-          id: 2c91808568c529c60168cca6f90c1313
-          type: IDENTITY
-        tags:
-        - BU_FINANCE
-        - PCI
-      properties:
-        objectRef:
-          $ref: '#/components/schemas/TaggedObjectDto'
-        tags:
-          description: Labels to be applied to object.
-          example:
-          - BU_FINANCE
-          - PCI
-          items:
-            type: string
-          type: array
       title: Identity Entitlements
       type: object
     IdentitySyncPayload:
@@ -3348,11 +3543,16 @@ components:
       type: object
     listIdentitiesV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listIdentitiesV1_429_response:
       example:
@@ -3389,15 +3589,6 @@ components:
           example: Robert Robinson
           type: string
       type: object
-    Identity_lifecycleState:
-      allOf:
-      - $ref: '#/components/schemas/LifecycleStateDto'
-      - description: Lifecycle state details that include lifecycle state name and
-          whether this lifecycle state has been set manually
-        nullable: true
-      example:
-        stateName: active
-        manuallyUpdated: true
     IdentityEntities_identityEntity:
       properties:
         id:
@@ -3459,14 +3650,38 @@ components:
           nullable: true
           type: string
       type: object
-    IdentityV2_lifecycleState:
-      allOf:
-      - $ref: '#/components/schemas/LifecycleStateDto'
-      - description: Lifecycle state name and whether that state was set manually.
-        nullable: true
+    IdentityV2_identityProfile:
+      description: Identity profile of the identity.
       example:
-        stateName: active
-        manuallyUpdated: true
+        name: HR Employees
+        id: 3bc8ad26b8664945866b31339d1ff7d2
+      nullable: true
+      properties:
+        id:
+          description: ID of the identity profile.
+          example: 3bc8ad26b8664945866b31339d1ff7d2
+          type: string
+        name:
+          description: Name of the identity profile.
+          example: HR Employees
+          type: string
+      type: object
+    IdentityV2_source:
+      description: Authoritative source of the identity.
+      example:
+        name: ODS-HR-Employees
+        id: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+      nullable: true
+      properties:
+        id:
+          description: ID of the source.
+          example: 2c91808b6e9e6fb8016eec1a2b6f7b5f
+          type: string
+        name:
+          description: Display name of the source.
+          example: ODS-HR-Employees
+          type: string
+      type: object
     IdentityOwnershipAssociationDetails_associationDetails_inner:
       example:
         entities:

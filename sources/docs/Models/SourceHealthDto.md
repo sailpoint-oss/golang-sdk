@@ -16,6 +16,7 @@ tags: ['SDK', 'Software Development Kit', 'SourceHealthDto', 'V1SourceHealthDto'
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Id** | Pointer to **string** | the id of the Source | [optional] [readonly] 
+**ExternalId** | Pointer to **NullableString** | External (legacy numeric) ID of the source. This is null for a source that has no external ID yet. | [optional] 
 **Type** | Pointer to **string** | Specifies the type of system being managed e.g. Active Directory, Workday, etc.. If you are creating a Delimited File source, you must set the `provisionasCsv` query parameter to `true`.  | [optional] 
 **Name** | Pointer to **string** | the name of the source | [optional] 
 **Org** | Pointer to **string** | source's org | [optional] 
@@ -25,6 +26,7 @@ Name | Type | Description | Notes
 **Pod** | Pointer to **string** | source's pod | [optional] 
 **IqServiceVersion** | Pointer to **NullableString** | The version of the iqService | [optional] 
 **Status** | Pointer to **string** | connection test result | [optional] 
+**Since** | Pointer to **NullableTime** | Date-time when the source got its current health status. | [optional] 
 
 ## Methods
 
@@ -70,6 +72,41 @@ SetId sets Id field to given value.
 
 HasId returns a boolean if a field has been set.
 
+### GetExternalId
+
+`func (o *SourceHealthDto) GetExternalId() string`
+
+GetExternalId returns the ExternalId field if non-nil, zero value otherwise.
+
+### GetExternalIdOk
+
+`func (o *SourceHealthDto) GetExternalIdOk() (*string, bool)`
+
+GetExternalIdOk returns a tuple with the ExternalId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetExternalId
+
+`func (o *SourceHealthDto) SetExternalId(v string)`
+
+SetExternalId sets ExternalId field to given value.
+
+### HasExternalId
+
+`func (o *SourceHealthDto) HasExternalId() bool`
+
+HasExternalId returns a boolean if a field has been set.
+
+### SetExternalIdNil
+
+`func (o *SourceHealthDto) SetExternalIdNil(b bool)`
+
+ SetExternalIdNil sets the value for ExternalId to be an explicit nil
+
+### UnsetExternalId
+`func (o *SourceHealthDto) UnsetExternalId()`
+
+UnsetExternalId ensures that no value is present for ExternalId, not even an explicit nil
 ### GetType
 
 `func (o *SourceHealthDto) GetType() string`
@@ -305,4 +342,39 @@ SetStatus sets Status field to given value.
 
 HasStatus returns a boolean if a field has been set.
 
+### GetSince
+
+`func (o *SourceHealthDto) GetSince() SailPointTime`
+
+GetSince returns the Since field if non-nil, zero value otherwise.
+
+### GetSinceOk
+
+`func (o *SourceHealthDto) GetSinceOk() (*SailPointTime, bool)`
+
+GetSinceOk returns a tuple with the Since field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSince
+
+`func (o *SourceHealthDto) SetSince(v SailPointTime)`
+
+SetSince sets Since field to given value.
+
+### HasSince
+
+`func (o *SourceHealthDto) HasSince() bool`
+
+HasSince returns a boolean if a field has been set.
+
+### SetSinceNil
+
+`func (o *SourceHealthDto) SetSinceNil(b bool)`
+
+ SetSinceNil sets the value for Since to be an explicit nil
+
+### UnsetSince
+`func (o *SourceHealthDto) UnsetSince()`
+
+UnsetSince ensures that no value is present for Since, not even an explicit nil
 

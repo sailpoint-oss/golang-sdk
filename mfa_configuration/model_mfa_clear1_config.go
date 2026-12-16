@@ -18,16 +18,16 @@ import (
 // checks if the MfaClear1Config type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MfaClear1Config{}
 
-// MfaClear1Config Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig` or `establishedIdentityFlowConfig` must be configured.
+// MfaClear1Config Configuration of the CLEAR1 MFA method. At least one of `knownUserKeyFlowConfig` or `establishIdentityFlowConfig` must be configured.
 type MfaClear1Config struct {
-	// Mfa method name
-	MfaMethod string `json:"mfaMethod"`
+	// Mfa method name. Null when the CLEAR1 method was never configured.
+	MfaMethod NullableString `json:"mfaMethod"`
 	// If MFA method is enabled.
 	Enabled *bool `json:"enabled,omitempty"`
-	// The API key for authenticating requests to the CLEAR1 provider. This field is always required, regardless of whether the MFA method is enabled. This value is masked in responses.
-	ApiKey string `json:"apiKey"`
+	// **Secret.** The API key for authenticating requests to the CLEAR1 provider. This field is always required in a PUT request, regardless of whether the MFA method is enabled. Responses mask this value. A GET response contains null when the CLEAR1 method was never configured.
+	ApiKey NullableString `json:"apiKey"`
 	KnownUserKeyFlowConfig NullableMfaclear1knownuserkeyflowconfig `json:"knownUserKeyFlowConfig,omitempty"`
-	EstablishedIdentityFlowConfig NullableMfaclear1establishedidentityflowconfig `json:"establishedIdentityFlowConfig,omitempty"`
+	EstablishIdentityFlowConfig NullableMfaclear1establishedidentityflowconfig `json:"establishIdentityFlowConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -37,7 +37,7 @@ type _MfaClear1Config MfaClear1Config
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewMfaClear1Config(mfaMethod string, apiKey string) *MfaClear1Config {
+func NewMfaClear1Config(mfaMethod NullableString, apiKey NullableString) *MfaClear1Config {
 	this := MfaClear1Config{}
 	this.MfaMethod = mfaMethod
 	var enabled bool = false
@@ -57,27 +57,29 @@ func NewMfaClear1ConfigWithDefaults() *MfaClear1Config {
 }
 
 // GetMfaMethod returns the MfaMethod field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *MfaClear1Config) GetMfaMethod() string {
-	if o == nil {
+	if o == nil || o.MfaMethod.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.MfaMethod
+	return *o.MfaMethod.Get()
 }
 
 // GetMfaMethodOk returns a tuple with the MfaMethod field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MfaClear1Config) GetMfaMethodOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.MfaMethod, true
+	return o.MfaMethod.Get(), o.MfaMethod.IsSet()
 }
 
 // SetMfaMethod sets field value
 func (o *MfaClear1Config) SetMfaMethod(v string) {
-	o.MfaMethod = v
+	o.MfaMethod.Set(&v)
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
@@ -113,27 +115,29 @@ func (o *MfaClear1Config) SetEnabled(v bool) {
 }
 
 // GetApiKey returns the ApiKey field value
+// If the value is explicit nil, the zero value for string will be returned
 func (o *MfaClear1Config) GetApiKey() string {
-	if o == nil {
+	if o == nil || o.ApiKey.Get() == nil {
 		var ret string
 		return ret
 	}
 
-	return o.ApiKey
+	return *o.ApiKey.Get()
 }
 
 // GetApiKeyOk returns a tuple with the ApiKey field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *MfaClear1Config) GetApiKeyOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ApiKey, true
+	return o.ApiKey.Get(), o.ApiKey.IsSet()
 }
 
 // SetApiKey sets field value
 func (o *MfaClear1Config) SetApiKey(v string) {
-	o.ApiKey = v
+	o.ApiKey.Set(&v)
 }
 
 // GetKnownUserKeyFlowConfig returns the KnownUserKeyFlowConfig field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -178,46 +182,46 @@ func (o *MfaClear1Config) UnsetKnownUserKeyFlowConfig() {
 	o.KnownUserKeyFlowConfig.Unset()
 }
 
-// GetEstablishedIdentityFlowConfig returns the EstablishedIdentityFlowConfig field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *MfaClear1Config) GetEstablishedIdentityFlowConfig() Mfaclear1establishedidentityflowconfig {
-	if o == nil || IsNil(o.EstablishedIdentityFlowConfig.Get()) {
+// GetEstablishIdentityFlowConfig returns the EstablishIdentityFlowConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *MfaClear1Config) GetEstablishIdentityFlowConfig() Mfaclear1establishedidentityflowconfig {
+	if o == nil || IsNil(o.EstablishIdentityFlowConfig.Get()) {
 		var ret Mfaclear1establishedidentityflowconfig
 		return ret
 	}
-	return *o.EstablishedIdentityFlowConfig.Get()
+	return *o.EstablishIdentityFlowConfig.Get()
 }
 
-// GetEstablishedIdentityFlowConfigOk returns a tuple with the EstablishedIdentityFlowConfig field value if set, nil otherwise
+// GetEstablishIdentityFlowConfigOk returns a tuple with the EstablishIdentityFlowConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *MfaClear1Config) GetEstablishedIdentityFlowConfigOk() (*Mfaclear1establishedidentityflowconfig, bool) {
+func (o *MfaClear1Config) GetEstablishIdentityFlowConfigOk() (*Mfaclear1establishedidentityflowconfig, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.EstablishedIdentityFlowConfig.Get(), o.EstablishedIdentityFlowConfig.IsSet()
+	return o.EstablishIdentityFlowConfig.Get(), o.EstablishIdentityFlowConfig.IsSet()
 }
 
-// HasEstablishedIdentityFlowConfig returns a boolean if a field has been set.
-func (o *MfaClear1Config) HasEstablishedIdentityFlowConfig() bool {
-	if o != nil && o.EstablishedIdentityFlowConfig.IsSet() {
+// HasEstablishIdentityFlowConfig returns a boolean if a field has been set.
+func (o *MfaClear1Config) HasEstablishIdentityFlowConfig() bool {
+	if o != nil && o.EstablishIdentityFlowConfig.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEstablishedIdentityFlowConfig gets a reference to the given NullableMfaclear1establishedidentityflowconfig and assigns it to the EstablishedIdentityFlowConfig field.
-func (o *MfaClear1Config) SetEstablishedIdentityFlowConfig(v Mfaclear1establishedidentityflowconfig) {
-	o.EstablishedIdentityFlowConfig.Set(&v)
+// SetEstablishIdentityFlowConfig gets a reference to the given NullableMfaclear1establishedidentityflowconfig and assigns it to the EstablishIdentityFlowConfig field.
+func (o *MfaClear1Config) SetEstablishIdentityFlowConfig(v Mfaclear1establishedidentityflowconfig) {
+	o.EstablishIdentityFlowConfig.Set(&v)
 }
-// SetEstablishedIdentityFlowConfigNil sets the value for EstablishedIdentityFlowConfig to be an explicit nil
-func (o *MfaClear1Config) SetEstablishedIdentityFlowConfigNil() {
-	o.EstablishedIdentityFlowConfig.Set(nil)
+// SetEstablishIdentityFlowConfigNil sets the value for EstablishIdentityFlowConfig to be an explicit nil
+func (o *MfaClear1Config) SetEstablishIdentityFlowConfigNil() {
+	o.EstablishIdentityFlowConfig.Set(nil)
 }
 
-// UnsetEstablishedIdentityFlowConfig ensures that no value is present for EstablishedIdentityFlowConfig, not even an explicit nil
-func (o *MfaClear1Config) UnsetEstablishedIdentityFlowConfig() {
-	o.EstablishedIdentityFlowConfig.Unset()
+// UnsetEstablishIdentityFlowConfig ensures that no value is present for EstablishIdentityFlowConfig, not even an explicit nil
+func (o *MfaClear1Config) UnsetEstablishIdentityFlowConfig() {
+	o.EstablishIdentityFlowConfig.Unset()
 }
 
 func (o MfaClear1Config) MarshalJSON() ([]byte, error) {
@@ -230,16 +234,16 @@ func (o MfaClear1Config) MarshalJSON() ([]byte, error) {
 
 func (o MfaClear1Config) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["mfaMethod"] = o.MfaMethod
+	toSerialize["mfaMethod"] = o.MfaMethod.Get()
 	if !IsNil(o.Enabled) {
 		toSerialize["enabled"] = o.Enabled
 	}
-	toSerialize["apiKey"] = o.ApiKey
+	toSerialize["apiKey"] = o.ApiKey.Get()
 	if o.KnownUserKeyFlowConfig.IsSet() {
 		toSerialize["knownUserKeyFlowConfig"] = o.KnownUserKeyFlowConfig.Get()
 	}
-	if o.EstablishedIdentityFlowConfig.IsSet() {
-		toSerialize["establishedIdentityFlowConfig"] = o.EstablishedIdentityFlowConfig.Get()
+	if o.EstablishIdentityFlowConfig.IsSet() {
+		toSerialize["establishIdentityFlowConfig"] = o.EstablishIdentityFlowConfig.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -289,7 +293,7 @@ func (o *MfaClear1Config) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "apiKey")
 		delete(additionalProperties, "knownUserKeyFlowConfig")
-		delete(additionalProperties, "establishedIdentityFlowConfig")
+		delete(additionalProperties, "establishIdentityFlowConfig")
 		o.AdditionalProperties = additionalProperties
 	}
 

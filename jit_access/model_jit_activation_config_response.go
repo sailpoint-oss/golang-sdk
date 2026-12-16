@@ -32,7 +32,7 @@ type JITActivationConfigResponse struct {
 	DefaultMaxActivationPeriodMins NullableInt32 `json:"defaultMaxActivationPeriodMins,omitempty"`
 	// Default extension duration offered for an active JIT activation, in minutes; null if unset.
 	DefaultMaxActivationPeriodExtensionMins NullableInt32 `json:"defaultMaxActivationPeriodExtensionMins,omitempty"`
-	// Email addresses notified for JIT activation events (for example policy owners or a shared mailbox). 
+	// Recipients notified for JIT activation events. A value can be a recipient role, such as `ADMIN`, or an email address (for example a shared mailbox). 
 	NotificationRecipients []string `json:"notificationRecipients,omitempty"`
 	// Name or key of the email template used for JIT activation notifications; null if unset.
 	NotificationTemplate NullableString `json:"notificationTemplate,omitempty"`

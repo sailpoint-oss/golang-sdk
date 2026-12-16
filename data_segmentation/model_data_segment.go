@@ -40,6 +40,8 @@ type DataSegment struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// This boolean indicates whether the segment is being applied to the accounts. If unpublished its being actively modified to until published
 	Published *bool `json:"published,omitempty"`
+	// Indicates whether the segment also exists in the other state: for a published segment, whether an unpublished draft exists, and for an unpublished segment, whether a published copy exists. Can be `null`, for example in the response of a create request.
+	HasCounterpart NullableBool `json:"hasCounterpart,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -55,6 +57,8 @@ func NewDataSegment() *DataSegment {
 	this.Enabled = &enabled
 	var published bool = false
 	this.Published = &published
+	var hasCounterpart bool = false
+	this.HasCounterpart = *NewNullableBool(&hasCounterpart)
 	return &this
 }
 
@@ -67,6 +71,8 @@ func NewDataSegmentWithDefaults() *DataSegment {
 	this.Enabled = &enabled
 	var published bool = false
 	this.Published = &published
+	var hasCounterpart bool = false
+	this.HasCounterpart = *NewNullableBool(&hasCounterpart)
 	return &this
 }
 
@@ -422,6 +428,48 @@ func (o *DataSegment) SetPublished(v bool) {
 	o.Published = &v
 }
 
+// GetHasCounterpart returns the HasCounterpart field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *DataSegment) GetHasCounterpart() bool {
+	if o == nil || IsNil(o.HasCounterpart.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.HasCounterpart.Get()
+}
+
+// GetHasCounterpartOk returns a tuple with the HasCounterpart field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *DataSegment) GetHasCounterpartOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.HasCounterpart.Get(), o.HasCounterpart.IsSet()
+}
+
+// HasHasCounterpart returns a boolean if a field has been set.
+func (o *DataSegment) HasHasCounterpart() bool {
+	if o != nil && o.HasCounterpart.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHasCounterpart gets a reference to the given NullableBool and assigns it to the HasCounterpart field.
+func (o *DataSegment) SetHasCounterpart(v bool) {
+	o.HasCounterpart.Set(&v)
+}
+// SetHasCounterpartNil sets the value for HasCounterpart to be an explicit nil
+func (o *DataSegment) SetHasCounterpartNil() {
+	o.HasCounterpart.Set(nil)
+}
+
+// UnsetHasCounterpart ensures that no value is present for HasCounterpart, not even an explicit nil
+func (o *DataSegment) UnsetHasCounterpart() {
+	o.HasCounterpart.Unset()
+}
+
 func (o DataSegment) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -465,6 +513,9 @@ func (o DataSegment) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Published) {
 		toSerialize["published"] = o.Published
 	}
+	if o.HasCounterpart.IsSet() {
+		toSerialize["hasCounterpart"] = o.HasCounterpart.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -498,6 +549,7 @@ func (o *DataSegment) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "membership")
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "published")
+		delete(additionalProperties, "hasCounterpart")
 		o.AdditionalProperties = additionalProperties
 	}
 

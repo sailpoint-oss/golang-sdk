@@ -14,6 +14,7 @@ docs/AutoWriteSettingPatchValue.md
 docs/AutoWriteSettingResponse.md
 docs/BulkApproveEntitlementRecommendationItem.md
 docs/BulkApproveEntitlementRecommendationRequest.md
+docs/BulkApproveEntitlementRecommendationResponse.md
 docs/BulkApproveEntitlementRecommendationResult.md
 docs/CreateAutoWriteSettingsV1409Response.md
 docs/EntitlementRecommendationAssignRequest.md
@@ -30,6 +31,7 @@ docs/JsonPatchOperation.md
 docs/JsonPatchOperationValue.md
 docs/LocaleOrigin.md
 docs/Methods/Index.md
+docs/PatchEntitlementRecommendationV1404Response.md
 docs/PrivilegedRecommendationGroup.md
 docs/PrivilegedRecommendationInstance.md
 docs/SearchCriteria.md
@@ -41,6 +43,7 @@ docs/SearchCriteriaQuery.md
 docs/SearchCriteriaTextQuery.md
 docs/Sed.md
 docs/SedApproval.md
+docs/SedApprovalItems.md
 docs/SedApprovalStatus.md
 docs/SedAssignee.md
 docs/SedAssignment.md
@@ -50,6 +53,7 @@ docs/SedBatchRequest.md
 docs/SedBatchResponse.md
 docs/SedBatchStats.md
 docs/SedPatch.md
+docs/SubmitSedApprovalV1501Response.md
 docs/SuggestedEntitlementDescriptionAPI.md
 docs/SuggestedEntitlementDescriptionAPIdeveloperSite_code_examples.yaml
 git_push.sh
@@ -62,6 +66,7 @@ model_auto_write_setting_patch_value.go
 model_auto_write_setting_response.go
 model_bulk_approve_entitlement_recommendation_item.go
 model_bulk_approve_entitlement_recommendation_request.go
+model_bulk_approve_entitlement_recommendation_response.go
 model_bulk_approve_entitlement_recommendation_result.go
 model_create_auto_write_settings_v1_409_response.go
 model_entitlement_recommendation_assign_request.go
@@ -77,6 +82,7 @@ model_get_auto_write_settings_v1_429_response.go
 model_json_patch_operation.go
 model_json_patch_operation_value.go
 model_locale_origin.go
+model_patch_entitlement_recommendation_v1_404_response.go
 model_privileged_recommendation_group.go
 model_privileged_recommendation_instance.go
 model_search_criteria.go
@@ -88,6 +94,7 @@ model_search_criteria_query.go
 model_search_criteria_text_query.go
 model_sed.go
 model_sed_approval.go
+model_sed_approval_items.go
 model_sed_approval_status.go
 model_sed_assignee.go
 model_sed_assignment.go
@@ -97,6 +104,7 @@ model_sed_batch_request.go
 model_sed_batch_response.go
 model_sed_batch_stats.go
 model_sed_patch.go
+model_submit_sed_approval_v1_501_response.go
 response.go
 test/api_suggested_entitlement_description_test.go
 utils.go

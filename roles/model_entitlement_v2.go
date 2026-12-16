@@ -24,15 +24,16 @@ type EntitlementV2 struct {
 	Id *string `json:"id,omitempty"`
 	// The entitlement name
 	Name *string `json:"name,omitempty"`
-	// The entitlement attribute name
-	Attribute *string `json:"attribute,omitempty"`
+	// The entitlement attribute name. It can be null for entitlements that have no attribute name.
+	Attribute NullableString `json:"attribute,omitempty"`
 	// The value of the entitlement
 	Value *string `json:"value,omitempty"`
 	// The object type of the entitlement from the source schema
 	SourceSchemaObjectType *string `json:"sourceSchemaObjectType,omitempty"`
 	// The description of the entitlement
 	Description NullableString `json:"description,omitempty"`
-	PrivilegeLevel *EntitlementV2PrivilegeLevel `json:"privilegeLevel,omitempty"`
+	// Privilege level of the entitlement. It is null when no privilege level is set.
+	PrivilegeLevel NullableEntitlementPrivilegeLevel `json:"privilegeLevel,omitempty"`
 	// List of tags assigned to the entitlement
 	Tags []string `json:"tags,omitempty"`
 	// True if the entitlement is cloud governed
@@ -147,36 +148,46 @@ func (o *EntitlementV2) SetName(v string) {
 	o.Name = &v
 }
 
-// GetAttribute returns the Attribute field value if set, zero value otherwise.
+// GetAttribute returns the Attribute field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *EntitlementV2) GetAttribute() string {
-	if o == nil || IsNil(o.Attribute) {
+	if o == nil || IsNil(o.Attribute.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Attribute
+	return *o.Attribute.Get()
 }
 
 // GetAttributeOk returns a tuple with the Attribute field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *EntitlementV2) GetAttributeOk() (*string, bool) {
-	if o == nil || IsNil(o.Attribute) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Attribute, true
+	return o.Attribute.Get(), o.Attribute.IsSet()
 }
 
 // HasAttribute returns a boolean if a field has been set.
 func (o *EntitlementV2) HasAttribute() bool {
-	if o != nil && !IsNil(o.Attribute) {
+	if o != nil && o.Attribute.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAttribute gets a reference to the given string and assigns it to the Attribute field.
+// SetAttribute gets a reference to the given NullableString and assigns it to the Attribute field.
 func (o *EntitlementV2) SetAttribute(v string) {
-	o.Attribute = &v
+	o.Attribute.Set(&v)
+}
+// SetAttributeNil sets the value for Attribute to be an explicit nil
+func (o *EntitlementV2) SetAttributeNil() {
+	o.Attribute.Set(nil)
+}
+
+// UnsetAttribute ensures that no value is present for Attribute, not even an explicit nil
+func (o *EntitlementV2) UnsetAttribute() {
+	o.Attribute.Unset()
 }
 
 // GetValue returns the Value field value if set, zero value otherwise.
@@ -285,36 +296,46 @@ func (o *EntitlementV2) UnsetDescription() {
 	o.Description.Unset()
 }
 
-// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise.
-func (o *EntitlementV2) GetPrivilegeLevel() EntitlementV2PrivilegeLevel {
-	if o == nil || IsNil(o.PrivilegeLevel) {
-		var ret EntitlementV2PrivilegeLevel
+// GetPrivilegeLevel returns the PrivilegeLevel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *EntitlementV2) GetPrivilegeLevel() EntitlementPrivilegeLevel {
+	if o == nil || IsNil(o.PrivilegeLevel.Get()) {
+		var ret EntitlementPrivilegeLevel
 		return ret
 	}
-	return *o.PrivilegeLevel
+	return *o.PrivilegeLevel.Get()
 }
 
 // GetPrivilegeLevelOk returns a tuple with the PrivilegeLevel field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EntitlementV2) GetPrivilegeLevelOk() (*EntitlementV2PrivilegeLevel, bool) {
-	if o == nil || IsNil(o.PrivilegeLevel) {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *EntitlementV2) GetPrivilegeLevelOk() (*EntitlementPrivilegeLevel, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.PrivilegeLevel, true
+	return o.PrivilegeLevel.Get(), o.PrivilegeLevel.IsSet()
 }
 
 // HasPrivilegeLevel returns a boolean if a field has been set.
 func (o *EntitlementV2) HasPrivilegeLevel() bool {
-	if o != nil && !IsNil(o.PrivilegeLevel) {
+	if o != nil && o.PrivilegeLevel.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetPrivilegeLevel gets a reference to the given EntitlementV2PrivilegeLevel and assigns it to the PrivilegeLevel field.
-func (o *EntitlementV2) SetPrivilegeLevel(v EntitlementV2PrivilegeLevel) {
-	o.PrivilegeLevel = &v
+// SetPrivilegeLevel gets a reference to the given NullableEntitlementPrivilegeLevel and assigns it to the PrivilegeLevel field.
+func (o *EntitlementV2) SetPrivilegeLevel(v EntitlementPrivilegeLevel) {
+	o.PrivilegeLevel.Set(&v)
+}
+// SetPrivilegeLevelNil sets the value for PrivilegeLevel to be an explicit nil
+func (o *EntitlementV2) SetPrivilegeLevelNil() {
+	o.PrivilegeLevel.Set(nil)
+}
+
+// UnsetPrivilegeLevel ensures that no value is present for PrivilegeLevel, not even an explicit nil
+func (o *EntitlementV2) UnsetPrivilegeLevel() {
+	o.PrivilegeLevel.Unset()
 }
 
 // GetTags returns the Tags field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -730,8 +751,8 @@ func (o EntitlementV2) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}
-	if !IsNil(o.Attribute) {
-		toSerialize["attribute"] = o.Attribute
+	if o.Attribute.IsSet() {
+		toSerialize["attribute"] = o.Attribute.Get()
 	}
 	if !IsNil(o.Value) {
 		toSerialize["value"] = o.Value
@@ -742,8 +763,8 @@ func (o EntitlementV2) ToMap() (map[string]interface{}, error) {
 	if o.Description.IsSet() {
 		toSerialize["description"] = o.Description.Get()
 	}
-	if !IsNil(o.PrivilegeLevel) {
-		toSerialize["privilegeLevel"] = o.PrivilegeLevel
+	if o.PrivilegeLevel.IsSet() {
+		toSerialize["privilegeLevel"] = o.PrivilegeLevel.Get()
 	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags

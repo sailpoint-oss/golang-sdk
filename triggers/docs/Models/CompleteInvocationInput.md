@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'CompleteInvocationInput', 'V1Complete
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**LocalizedError** | Pointer to [**NullableLocalizedMessage**](localized-message) |  | [optional] 
+**LocalizedError** | Pointer to [**NullableCompleteInvocationInputLocalizedError**](complete-invocation-input-localized-error) |  | [optional] 
 **Output** | Pointer to **map[string]interface{}** | Trigger output that completed the invocation. Its schema is defined in the trigger definition. | [optional] 
 
 ## Methods
@@ -39,20 +39,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetLocalizedError
 
-`func (o *CompleteInvocationInput) GetLocalizedError() LocalizedMessage`
+`func (o *CompleteInvocationInput) GetLocalizedError() CompleteInvocationInputLocalizedError`
 
 GetLocalizedError returns the LocalizedError field if non-nil, zero value otherwise.
 
 ### GetLocalizedErrorOk
 
-`func (o *CompleteInvocationInput) GetLocalizedErrorOk() (*LocalizedMessage, bool)`
+`func (o *CompleteInvocationInput) GetLocalizedErrorOk() (*CompleteInvocationInputLocalizedError, bool)`
 
 GetLocalizedErrorOk returns a tuple with the LocalizedError field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetLocalizedError
 
-`func (o *CompleteInvocationInput) SetLocalizedError(v LocalizedMessage)`
+`func (o *CompleteInvocationInput) SetLocalizedError(v CompleteInvocationInputLocalizedError)`
 
 SetLocalizedError sets LocalizedError field to given value.
 

@@ -17,7 +17,7 @@ import (
 // checks if the MachineIdentityOwnersV2 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &MachineIdentityOwnersV2{}
 
-// MachineIdentityOwnersV2 Owner configuration for a machine identity. A single primary (human IDENTITY) owner plus additional owners that are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both.
+// MachineIdentityOwnersV2 Owner configuration for a machine identity. A single primary (human IDENTITY) owner plus additional owners that are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both. Null when no owners are assigned.
 type MachineIdentityOwnersV2 struct {
 	Primary *MachineIdentityOwnersV2Primary `json:"primary,omitempty"`
 	// Additional owners. Entries are either up to ten human (IDENTITY) references or exactly one GOVERNANCE_GROUP reference - not both. Governance-group owners appear here with type GOVERNANCE_GROUP.

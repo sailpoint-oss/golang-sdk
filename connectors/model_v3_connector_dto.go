@@ -35,6 +35,8 @@ type V3ConnectorDto struct {
 	ConnectorMetadata map[string]interface{} `json:"connectorMetadata,omitempty"`
 	// The connector status
 	Status *string `json:"status,omitempty"`
+	// License information for the connector. Each item maps a license key to the product flag name that the source needs (for example `integrations`).
+	Licenses []map[string]string `json:"licenses,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -328,6 +330,39 @@ func (o *V3ConnectorDto) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetLicenses returns the Licenses field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *V3ConnectorDto) GetLicenses() []map[string]string {
+	if o == nil {
+		var ret []map[string]string
+		return ret
+	}
+	return o.Licenses
+}
+
+// GetLicensesOk returns a tuple with the Licenses field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *V3ConnectorDto) GetLicensesOk() ([]map[string]string, bool) {
+	if o == nil || IsNil(o.Licenses) {
+		return nil, false
+	}
+	return o.Licenses, true
+}
+
+// HasLicenses returns a boolean if a field has been set.
+func (o *V3ConnectorDto) HasLicenses() bool {
+	if o != nil && !IsNil(o.Licenses) {
+		return true
+	}
+
+	return false
+}
+
+// SetLicenses gets a reference to the given []map[string]string and assigns it to the Licenses field.
+func (o *V3ConnectorDto) SetLicenses(v []map[string]string) {
+	o.Licenses = v
+}
+
 func (o V3ConnectorDto) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -362,6 +397,9 @@ func (o V3ConnectorDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+	if o.Licenses != nil {
+		toSerialize["licenses"] = o.Licenses
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -392,6 +430,7 @@ func (o *V3ConnectorDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "directConnect")
 		delete(additionalProperties, "connectorMetadata")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "licenses")
 		o.AdditionalProperties = additionalProperties
 	}
 

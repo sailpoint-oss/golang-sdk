@@ -19,7 +19,8 @@ var _ MappedNullable = &RecommendationResponseDto{}
 
 // RecommendationResponseDto struct for RecommendationResponseDto
 type RecommendationResponseDto struct {
-	Response []RecommendationResponse `json:"response,omitempty"`
+	// The recommendations, one for each item of the request.
+	Responses []RecommendationResponse `json:"responses,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -42,36 +43,36 @@ func NewRecommendationResponseDtoWithDefaults() *RecommendationResponseDto {
 	return &this
 }
 
-// GetResponse returns the Response field value if set, zero value otherwise.
-func (o *RecommendationResponseDto) GetResponse() []RecommendationResponse {
-	if o == nil || IsNil(o.Response) {
+// GetResponses returns the Responses field value if set, zero value otherwise.
+func (o *RecommendationResponseDto) GetResponses() []RecommendationResponse {
+	if o == nil || IsNil(o.Responses) {
 		var ret []RecommendationResponse
 		return ret
 	}
-	return o.Response
+	return o.Responses
 }
 
-// GetResponseOk returns a tuple with the Response field value if set, nil otherwise
+// GetResponsesOk returns a tuple with the Responses field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RecommendationResponseDto) GetResponseOk() ([]RecommendationResponse, bool) {
-	if o == nil || IsNil(o.Response) {
+func (o *RecommendationResponseDto) GetResponsesOk() ([]RecommendationResponse, bool) {
+	if o == nil || IsNil(o.Responses) {
 		return nil, false
 	}
-	return o.Response, true
+	return o.Responses, true
 }
 
-// HasResponse returns a boolean if a field has been set.
-func (o *RecommendationResponseDto) HasResponse() bool {
-	if o != nil && !IsNil(o.Response) {
+// HasResponses returns a boolean if a field has been set.
+func (o *RecommendationResponseDto) HasResponses() bool {
+	if o != nil && !IsNil(o.Responses) {
 		return true
 	}
 
 	return false
 }
 
-// SetResponse gets a reference to the given []RecommendationResponse and assigns it to the Response field.
-func (o *RecommendationResponseDto) SetResponse(v []RecommendationResponse) {
-	o.Response = v
+// SetResponses gets a reference to the given []RecommendationResponse and assigns it to the Responses field.
+func (o *RecommendationResponseDto) SetResponses(v []RecommendationResponse) {
+	o.Responses = v
 }
 
 func (o RecommendationResponseDto) MarshalJSON() ([]byte, error) {
@@ -84,8 +85,8 @@ func (o RecommendationResponseDto) MarshalJSON() ([]byte, error) {
 
 func (o RecommendationResponseDto) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Response) {
-		toSerialize["response"] = o.Response
+	if !IsNil(o.Responses) {
+		toSerialize["responses"] = o.Responses
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -109,7 +110,7 @@ func (o *RecommendationResponseDto) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "response")
+		delete(additionalProperties, "responses")
 		o.AdditionalProperties = additionalProperties
 	}
 

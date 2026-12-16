@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **RequestOnBehalfOfConfig** | Pointer to [**RequestOnBehalfOfConfig**](request-on-behalf-of-config) |  | [optional] 
 **ApprovalReminderAndEscalationConfig** | Pointer to [**ApprovalReminderAndEscalationConfig**](approval-reminder-and-escalation-config) |  | [optional] 
 **EntitlementRequestConfig** | Pointer to [**EntitlementRequestConfig**](entitlement-request-config) |  | [optional] 
+**GovGroupVisibilityEnabled** | Pointer to **bool** | If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed. | [optional] [default to false]
+**FallbackAccessDurationInDays** | Pointer to **NullableInt32** | Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set. | [optional] 
 
 ## Methods
 
@@ -191,4 +193,64 @@ SetEntitlementRequestConfig sets EntitlementRequestConfig field to given value.
 
 HasEntitlementRequestConfig returns a boolean if a field has been set.
 
+### GetGovGroupVisibilityEnabled
+
+`func (o *AccessRequestConfig) GetGovGroupVisibilityEnabled() bool`
+
+GetGovGroupVisibilityEnabled returns the GovGroupVisibilityEnabled field if non-nil, zero value otherwise.
+
+### GetGovGroupVisibilityEnabledOk
+
+`func (o *AccessRequestConfig) GetGovGroupVisibilityEnabledOk() (*bool, bool)`
+
+GetGovGroupVisibilityEnabledOk returns a tuple with the GovGroupVisibilityEnabled field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetGovGroupVisibilityEnabled
+
+`func (o *AccessRequestConfig) SetGovGroupVisibilityEnabled(v bool)`
+
+SetGovGroupVisibilityEnabled sets GovGroupVisibilityEnabled field to given value.
+
+### HasGovGroupVisibilityEnabled
+
+`func (o *AccessRequestConfig) HasGovGroupVisibilityEnabled() bool`
+
+HasGovGroupVisibilityEnabled returns a boolean if a field has been set.
+
+### GetFallbackAccessDurationInDays
+
+`func (o *AccessRequestConfig) GetFallbackAccessDurationInDays() int32`
+
+GetFallbackAccessDurationInDays returns the FallbackAccessDurationInDays field if non-nil, zero value otherwise.
+
+### GetFallbackAccessDurationInDaysOk
+
+`func (o *AccessRequestConfig) GetFallbackAccessDurationInDaysOk() (*int32, bool)`
+
+GetFallbackAccessDurationInDaysOk returns a tuple with the FallbackAccessDurationInDays field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFallbackAccessDurationInDays
+
+`func (o *AccessRequestConfig) SetFallbackAccessDurationInDays(v int32)`
+
+SetFallbackAccessDurationInDays sets FallbackAccessDurationInDays field to given value.
+
+### HasFallbackAccessDurationInDays
+
+`func (o *AccessRequestConfig) HasFallbackAccessDurationInDays() bool`
+
+HasFallbackAccessDurationInDays returns a boolean if a field has been set.
+
+### SetFallbackAccessDurationInDaysNil
+
+`func (o *AccessRequestConfig) SetFallbackAccessDurationInDaysNil(b bool)`
+
+ SetFallbackAccessDurationInDaysNil sets the value for FallbackAccessDurationInDays to be an explicit nil
+
+### UnsetFallbackAccessDurationInDays
+`func (o *AccessRequestConfig) UnsetFallbackAccessDurationInDays()`
+
+UnsetFallbackAccessDurationInDays ensures that no value is present for FallbackAccessDurationInDays, not even an explicit nil
 

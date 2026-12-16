@@ -18,9 +18,10 @@ Name | Type | Description | Notes
 **MfaMethod** | Pointer to **NullableString** | Mfa method name | [optional] 
 **Enabled** | Pointer to **bool** | If MFA method is enabled. | [optional] [default to false]
 **Host** | Pointer to **NullableString** | The server host name or IP address of the MFA provider. | [optional] 
-**AccessKey** | Pointer to **NullableString** | The secret key for authenticating requests to the MFA provider. | [optional] 
+**AccessKey** | Pointer to **NullableString** | **Secret.** The secret key for authenticating requests to the MFA provider. Responses always mask this value: they show only its first and last character, for example `q******y`. In a PUT request, a masked value keeps the access key that is stored already. If the value is missing, the service generates one. | [optional] 
 **IdentityAttribute** | Pointer to **NullableString** | Optional. The name of the attribute for mapping IdentityNow identity to the MFA provider. | [optional] 
-**ConfigProperties** | Pointer to **map[string]interface{}** | A map with additional config properties for the given MFA method - duo-web. | [optional] 
+**SecretKey** | Pointer to **NullableString** | **Secret.** The Duo secret key (skey) of the Duo Web SDK application. Required in a PUT request. Responses always mask this value: they show only its first and last character, for example `1******B`. In a PUT request, a masked value keeps the secret key that is stored already. | [optional] 
+**IntegrationKey** | Pointer to **NullableString** | The Duo integration key (ikey) of the Duo Web SDK application. Required in a PUT request. | [optional] 
 
 ## Methods
 
@@ -206,39 +207,74 @@ HasIdentityAttribute returns a boolean if a field has been set.
 `func (o *MfaDuoConfig) UnsetIdentityAttribute()`
 
 UnsetIdentityAttribute ensures that no value is present for IdentityAttribute, not even an explicit nil
-### GetConfigProperties
+### GetSecretKey
 
-`func (o *MfaDuoConfig) GetConfigProperties() map[string]interface{}`
+`func (o *MfaDuoConfig) GetSecretKey() string`
 
-GetConfigProperties returns the ConfigProperties field if non-nil, zero value otherwise.
+GetSecretKey returns the SecretKey field if non-nil, zero value otherwise.
 
-### GetConfigPropertiesOk
+### GetSecretKeyOk
 
-`func (o *MfaDuoConfig) GetConfigPropertiesOk() (*map[string]interface{}, bool)`
+`func (o *MfaDuoConfig) GetSecretKeyOk() (*string, bool)`
 
-GetConfigPropertiesOk returns a tuple with the ConfigProperties field if it's non-nil, zero value otherwise
+GetSecretKeyOk returns a tuple with the SecretKey field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
-### SetConfigProperties
+### SetSecretKey
 
-`func (o *MfaDuoConfig) SetConfigProperties(v map[string]interface{})`
+`func (o *MfaDuoConfig) SetSecretKey(v string)`
 
-SetConfigProperties sets ConfigProperties field to given value.
+SetSecretKey sets SecretKey field to given value.
 
-### HasConfigProperties
+### HasSecretKey
 
-`func (o *MfaDuoConfig) HasConfigProperties() bool`
+`func (o *MfaDuoConfig) HasSecretKey() bool`
 
-HasConfigProperties returns a boolean if a field has been set.
+HasSecretKey returns a boolean if a field has been set.
 
-### SetConfigPropertiesNil
+### SetSecretKeyNil
 
-`func (o *MfaDuoConfig) SetConfigPropertiesNil(b bool)`
+`func (o *MfaDuoConfig) SetSecretKeyNil(b bool)`
 
- SetConfigPropertiesNil sets the value for ConfigProperties to be an explicit nil
+ SetSecretKeyNil sets the value for SecretKey to be an explicit nil
 
-### UnsetConfigProperties
-`func (o *MfaDuoConfig) UnsetConfigProperties()`
+### UnsetSecretKey
+`func (o *MfaDuoConfig) UnsetSecretKey()`
 
-UnsetConfigProperties ensures that no value is present for ConfigProperties, not even an explicit nil
+UnsetSecretKey ensures that no value is present for SecretKey, not even an explicit nil
+### GetIntegrationKey
+
+`func (o *MfaDuoConfig) GetIntegrationKey() string`
+
+GetIntegrationKey returns the IntegrationKey field if non-nil, zero value otherwise.
+
+### GetIntegrationKeyOk
+
+`func (o *MfaDuoConfig) GetIntegrationKeyOk() (*string, bool)`
+
+GetIntegrationKeyOk returns a tuple with the IntegrationKey field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetIntegrationKey
+
+`func (o *MfaDuoConfig) SetIntegrationKey(v string)`
+
+SetIntegrationKey sets IntegrationKey field to given value.
+
+### HasIntegrationKey
+
+`func (o *MfaDuoConfig) HasIntegrationKey() bool`
+
+HasIntegrationKey returns a boolean if a field has been set.
+
+### SetIntegrationKeyNil
+
+`func (o *MfaDuoConfig) SetIntegrationKeyNil(b bool)`
+
+ SetIntegrationKeyNil sets the value for IntegrationKey to be an explicit nil
+
+### UnsetIntegrationKey
+`func (o *MfaDuoConfig) UnsetIntegrationKey()`
+
+UnsetIntegrationKey ensures that no value is present for IntegrationKey, not even an explicit nil
 

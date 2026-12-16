@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **EntitlementRequestConfig** | Pointer to [**EntitlementRequestConfig2**](entitlement-request-config2) |  | [optional] 
 **GovGroupVisibilityEnabled** | Pointer to **bool** | If this is true, requesters and requested-for users will be able to see the names of governance group members when a request is awaiting the group's approval. Up to the first 10 members of the group will be listed. | [optional] [default to false]
 **MachineIdentityAccessRequestEnabled** | Pointer to **bool** | If this is false, machine identity access requests and machine accounts-selection are rejected with 403 (for example, \"Machine identity access request is disabled in access request configuration.\"). Defaults to true. Exposed on access-request-config v2 only.  | [optional] [default to true]
+**FallbackAccessDurationInDays** | Pointer to **NullableInt32** | Number of days after which access is removed when a requested item needs a remove date and the request does not give one. Null means that no fallback duration is set. | [optional] 
+**SodConfig** | Pointer to [**AccessRequestConfig2SodConfig**](access-request-config2-sod-config) |  | [optional] 
 
 ## Methods
 
@@ -190,5 +192,65 @@ SetMachineIdentityAccessRequestEnabled sets MachineIdentityAccessRequestEnabled 
 `func (o *AccessRequestConfig2) HasMachineIdentityAccessRequestEnabled() bool`
 
 HasMachineIdentityAccessRequestEnabled returns a boolean if a field has been set.
+
+### GetFallbackAccessDurationInDays
+
+`func (o *AccessRequestConfig2) GetFallbackAccessDurationInDays() int32`
+
+GetFallbackAccessDurationInDays returns the FallbackAccessDurationInDays field if non-nil, zero value otherwise.
+
+### GetFallbackAccessDurationInDaysOk
+
+`func (o *AccessRequestConfig2) GetFallbackAccessDurationInDaysOk() (*int32, bool)`
+
+GetFallbackAccessDurationInDaysOk returns a tuple with the FallbackAccessDurationInDays field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetFallbackAccessDurationInDays
+
+`func (o *AccessRequestConfig2) SetFallbackAccessDurationInDays(v int32)`
+
+SetFallbackAccessDurationInDays sets FallbackAccessDurationInDays field to given value.
+
+### HasFallbackAccessDurationInDays
+
+`func (o *AccessRequestConfig2) HasFallbackAccessDurationInDays() bool`
+
+HasFallbackAccessDurationInDays returns a boolean if a field has been set.
+
+### SetFallbackAccessDurationInDaysNil
+
+`func (o *AccessRequestConfig2) SetFallbackAccessDurationInDaysNil(b bool)`
+
+ SetFallbackAccessDurationInDaysNil sets the value for FallbackAccessDurationInDays to be an explicit nil
+
+### UnsetFallbackAccessDurationInDays
+`func (o *AccessRequestConfig2) UnsetFallbackAccessDurationInDays()`
+
+UnsetFallbackAccessDurationInDays ensures that no value is present for FallbackAccessDurationInDays, not even an explicit nil
+### GetSodConfig
+
+`func (o *AccessRequestConfig2) GetSodConfig() AccessRequestConfig2SodConfig`
+
+GetSodConfig returns the SodConfig field if non-nil, zero value otherwise.
+
+### GetSodConfigOk
+
+`func (o *AccessRequestConfig2) GetSodConfigOk() (*AccessRequestConfig2SodConfig, bool)`
+
+GetSodConfigOk returns a tuple with the SodConfig field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSodConfig
+
+`func (o *AccessRequestConfig2) SetSodConfig(v AccessRequestConfig2SodConfig)`
+
+SetSodConfig sets SodConfig field to given value.
+
+### HasSodConfig
+
+`func (o *AccessRequestConfig2) HasSodConfig() bool`
+
+HasSodConfig returns a boolean if a field has been set.
 
 

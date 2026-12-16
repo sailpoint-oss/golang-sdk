@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **RightSetIds** | Pointer to **[]string** | List of unique identifiers for related RightSets, current RightSet contains rights from these RightSets. | [optional] 
 **UiAssignableChildRightSetIds** | Pointer to **[]string** | List of unique identifiers for UI-assignable child RightSets, used to build UI components. | [optional] 
 **UiAssignable** | Pointer to **bool** | Indicates whether the RightSet is UI-assignable. | [optional] [default to false]
+**Deprecate** | Pointer to **bool** | Indicates whether the RightSet is deprecated. A deprecated RightSet should not be assigned to new user levels. | [optional] [default to false]
 **TranslatedName** | Pointer to **string** | The translated name of the RightSet. | [optional] 
 **TranslatedDescription** | Pointer to **NullableString** | The translated description of the RightSet. | [optional] 
 **ParentId** | Pointer to **NullableString** | The unique identifier of the parent RightSet for UI Assignable RightSet. | [optional] 
@@ -245,6 +246,31 @@ SetUiAssignable sets UiAssignable field to given value.
 `func (o *RightSetDTO) HasUiAssignable() bool`
 
 HasUiAssignable returns a boolean if a field has been set.
+
+### GetDeprecate
+
+`func (o *RightSetDTO) GetDeprecate() bool`
+
+GetDeprecate returns the Deprecate field if non-nil, zero value otherwise.
+
+### GetDeprecateOk
+
+`func (o *RightSetDTO) GetDeprecateOk() (*bool, bool)`
+
+GetDeprecateOk returns a tuple with the Deprecate field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeprecate
+
+`func (o *RightSetDTO) SetDeprecate(v bool)`
+
+SetDeprecate sets Deprecate field to given value.
+
+### HasDeprecate
+
+`func (o *RightSetDTO) HasDeprecate() bool`
+
+HasDeprecate returns a boolean if a field has been set.
 
 ### GetTranslatedName
 

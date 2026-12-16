@@ -44,6 +44,7 @@ func (r ApiDeleteClassifyMachineAccountFromSourceV1Request) Execute() (*http.Res
 DeleteClassifyMachineAccountFromSourceV1 Cancel classify source's accounts process
 
 Use this API to cancel account classification process on a source.
+The API returns 404 when the source has no classification process, and 400 when the process can no longer be cancelled (it is not STARTED or COLLECTED).
 A token with API, ORG_ADMIN, ROLE_ADMIN, ROLE_SUBADMIN, SOURCE_ADMIN, or SOURCE_SUBADMIN authority is required to call this API.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
@@ -150,6 +151,17 @@ func (a *ClassifySourceAPIService) DeleteClassifyMachineAccountFromSourceV1Execu
 			return localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
+			var v ErrorResponseDto
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarHTTPResponse, newErr
+			}
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
 			var v ErrorResponseDto
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

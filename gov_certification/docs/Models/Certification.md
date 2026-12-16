@@ -18,9 +18,9 @@ Name | Type | Description | Notes
 **CampaignRef** | [**CampaignReference**](campaign-reference) |  | 
 **Phase** | **CertificationPhase** |  | 
 **ReviewProgress** | Pointer to **CertificationReviewProgress** |  | [optional] 
-**DueDate** | **SailPointTime** | The due date of the certification. | 
-**DateSigned** | Pointer to **SailPointTime** | The date the reviewer signed off on the certification. Omitted until the certification is signed off. | [optional] 
-**DateFinished** | Pointer to **SailPointTime** | The date the certification was finished. | [optional] 
+**DueDate** | **NullableTime** | The due date of the certification. | 
+**DateSigned** | Pointer to **NullableTime** | The date the reviewer signed off on the certification. Omitted until the certification is signed off. | [optional] 
+**DateFinished** | Pointer to **NullableTime** | The date the certification was finished. | [optional] 
 **Reviewer** | [**CertificationReviewer**](certification-reviewer) |  | 
 **Reassignment** | Pointer to [**Reassignment**](reassignment) |  | [optional] 
 **Completed** | **bool** | Indicates if all certification decisions have been made. | 
@@ -38,7 +38,7 @@ Name | Type | Description | Notes
 
 ### NewCertification
 
-`func NewCertification(campaignRef CampaignReference, phase CertificationPhase, dueDate SailPointTime, reviewer CertificationReviewer, completed bool, decisionsMade int32, decisionsTotal int32, completedSubjects int32, totalSubjects int32, ) *Certification`
+`func NewCertification(campaignRef CampaignReference, phase CertificationPhase, dueDate NullableTime, reviewer CertificationReviewer, completed bool, decisionsMade int32, decisionsTotal int32, completedSubjects int32, totalSubjects int32, ) *Certification`
 
 NewCertification instantiates a new Certification object
 This constructor will assign default values to properties that have it defined,
@@ -138,6 +138,16 @@ and a boolean to check if the value has been set.
 SetDueDate sets DueDate field to given value.
 
 
+### SetDueDateNil
+
+`func (o *Certification) SetDueDateNil(b bool)`
+
+ SetDueDateNil sets the value for DueDate to be an explicit nil
+
+### UnsetDueDate
+`func (o *Certification) UnsetDueDate()`
+
+UnsetDueDate ensures that no value is present for DueDate, not even an explicit nil
 ### GetDateSigned
 
 `func (o *Certification) GetDateSigned() SailPointTime`
@@ -163,6 +173,16 @@ SetDateSigned sets DateSigned field to given value.
 
 HasDateSigned returns a boolean if a field has been set.
 
+### SetDateSignedNil
+
+`func (o *Certification) SetDateSignedNil(b bool)`
+
+ SetDateSignedNil sets the value for DateSigned to be an explicit nil
+
+### UnsetDateSigned
+`func (o *Certification) UnsetDateSigned()`
+
+UnsetDateSigned ensures that no value is present for DateSigned, not even an explicit nil
 ### GetDateFinished
 
 `func (o *Certification) GetDateFinished() SailPointTime`
@@ -188,6 +208,16 @@ SetDateFinished sets DateFinished field to given value.
 
 HasDateFinished returns a boolean if a field has been set.
 
+### SetDateFinishedNil
+
+`func (o *Certification) SetDateFinishedNil(b bool)`
+
+ SetDateFinishedNil sets the value for DateFinished to be an explicit nil
+
+### UnsetDateFinished
+`func (o *Certification) UnsetDateFinished()`
+
+UnsetDateFinished ensures that no value is present for DateFinished, not even an explicit nil
 ### GetReviewer
 
 `func (o *Certification) GetReviewer() CertificationReviewer`

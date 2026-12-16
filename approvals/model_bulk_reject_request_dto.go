@@ -12,6 +12,7 @@ package approvals
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the BulkRejectRequestDTO type satisfies the MappedNullable interface at compile time
@@ -19,10 +20,10 @@ var _ MappedNullable = &BulkRejectRequestDTO{}
 
 // BulkRejectRequestDTO BulkRejectRequestDTO is the input struct that represents the request body required to facilitate a bulk reject action for a set of generic approval requests.
 type BulkRejectRequestDTO struct {
-	// Array of Approval IDs to be bulk rejected
-	ApprovalIds []string `json:"approvalIds,omitempty"`
-	// Optional comment to include with the bulk reject request
-	Comment *string `json:"comment,omitempty"`
+	// Array of Approval IDs (UUIDs) to be bulk rejected. At least one ID is required (400 otherwise).
+	ApprovalIds []string `json:"approvalIds"`
+	// Comment to include with the bulk reject request. Required; an empty or blank comment is rejected with 400.
+	Comment string `json:"comment"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,8 +33,10 @@ type _BulkRejectRequestDTO BulkRejectRequestDTO
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkRejectRequestDTO() *BulkRejectRequestDTO {
+func NewBulkRejectRequestDTO(approvalIds []string, comment string) *BulkRejectRequestDTO {
 	this := BulkRejectRequestDTO{}
+	this.ApprovalIds = approvalIds
+	this.Comment = comment
 	return &this
 }
 
@@ -45,68 +48,52 @@ func NewBulkRejectRequestDTOWithDefaults() *BulkRejectRequestDTO {
 	return &this
 }
 
-// GetApprovalIds returns the ApprovalIds field value if set, zero value otherwise.
+// GetApprovalIds returns the ApprovalIds field value
 func (o *BulkRejectRequestDTO) GetApprovalIds() []string {
-	if o == nil || IsNil(o.ApprovalIds) {
+	if o == nil {
 		var ret []string
 		return ret
 	}
+
 	return o.ApprovalIds
 }
 
-// GetApprovalIdsOk returns a tuple with the ApprovalIds field value if set, nil otherwise
+// GetApprovalIdsOk returns a tuple with the ApprovalIds field value
 // and a boolean to check if the value has been set.
 func (o *BulkRejectRequestDTO) GetApprovalIdsOk() ([]string, bool) {
-	if o == nil || IsNil(o.ApprovalIds) {
+	if o == nil {
 		return nil, false
 	}
 	return o.ApprovalIds, true
 }
 
-// HasApprovalIds returns a boolean if a field has been set.
-func (o *BulkRejectRequestDTO) HasApprovalIds() bool {
-	if o != nil && !IsNil(o.ApprovalIds) {
-		return true
-	}
-
-	return false
-}
-
-// SetApprovalIds gets a reference to the given []string and assigns it to the ApprovalIds field.
+// SetApprovalIds sets field value
 func (o *BulkRejectRequestDTO) SetApprovalIds(v []string) {
 	o.ApprovalIds = v
 }
 
-// GetComment returns the Comment field value if set, zero value otherwise.
+// GetComment returns the Comment field value
 func (o *BulkRejectRequestDTO) GetComment() string {
-	if o == nil || IsNil(o.Comment) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Comment
+
+	return o.Comment
 }
 
-// GetCommentOk returns a tuple with the Comment field value if set, nil otherwise
+// GetCommentOk returns a tuple with the Comment field value
 // and a boolean to check if the value has been set.
 func (o *BulkRejectRequestDTO) GetCommentOk() (*string, bool) {
-	if o == nil || IsNil(o.Comment) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Comment, true
+	return &o.Comment, true
 }
 
-// HasComment returns a boolean if a field has been set.
-func (o *BulkRejectRequestDTO) HasComment() bool {
-	if o != nil && !IsNil(o.Comment) {
-		return true
-	}
-
-	return false
-}
-
-// SetComment gets a reference to the given string and assigns it to the Comment field.
+// SetComment sets field value
 func (o *BulkRejectRequestDTO) SetComment(v string) {
-	o.Comment = &v
+	o.Comment = v
 }
 
 func (o BulkRejectRequestDTO) MarshalJSON() ([]byte, error) {
@@ -119,12 +106,8 @@ func (o BulkRejectRequestDTO) MarshalJSON() ([]byte, error) {
 
 func (o BulkRejectRequestDTO) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ApprovalIds) {
-		toSerialize["approvalIds"] = o.ApprovalIds
-	}
-	if !IsNil(o.Comment) {
-		toSerialize["comment"] = o.Comment
-	}
+	toSerialize["approvalIds"] = o.ApprovalIds
+	toSerialize["comment"] = o.Comment
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -134,6 +117,28 @@ func (o BulkRejectRequestDTO) ToMap() (map[string]interface{}, error) {
 }
 
 func (o *BulkRejectRequestDTO) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"approvalIds",
+		"comment",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
 	varBulkRejectRequestDTO := _BulkRejectRequestDTO{}
 
 	err = json.Unmarshal(data, &varBulkRejectRequestDTO)

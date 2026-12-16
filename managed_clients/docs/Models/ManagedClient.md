@@ -28,7 +28,7 @@ Name | Type | Description | Notes
 **Name** | Pointer to **NullableString** | ManagedClient name | [optional] [default to "VA-$clientId"]
 **SinceLastSeen** | Pointer to **NullableString** | Milliseconds since the ManagedClient has polled the server | [optional] [readonly] 
 **Status** | Pointer to **NullableString** | Status of the ManagedClient | [optional] [readonly] 
-**Type** | **string** | Type of the ManagedClient (VA, CCG) | 
+**Type** | **NullableString** | Type of the ManagedClient (VA, CCG). Null when the client was created without a type. | 
 **ClusterType** | Pointer to **NullableString** | Cluster Type of the ManagedClient | [optional] [readonly] 
 **VaDownloadUrl** | Pointer to **NullableString** | ManagedClient VA download URL | [optional] [readonly] 
 **VaVersion** | Pointer to **NullableString** | Version that the ManagedClient's VA is running | [optional] [readonly] 
@@ -36,12 +36,16 @@ Name | Type | Description | Notes
 **CreatedAt** | Pointer to **NullableTime** | The date/time this ManagedClient was created | [optional] 
 **UpdatedAt** | Pointer to **NullableTime** | The date/time this ManagedClient was last updated | [optional] 
 **ProvisionStatus** | Pointer to **NullableString** | The provisioning status of the ManagedClient | [optional] [readonly] 
+**HealthIndicators** | Pointer to [**map[string]HealthIndicatorCategory**](health-indicator-category) | Health indicators reported by the Managed Client, grouped by category (for example `container`, `memory` or `cpu`). Null when the client has reported no health indicators. | [optional] [readonly] 
+**ConsolidatedHealthIndicatorsStatus** | Pointer to **NullableString** | The consolidated status of all health indicators of the Managed Client. Null when there are no health indicators. | [optional] [readonly] 
+**Cpos** | Pointer to **bool** | Indicates whether the Managed Client runs CPOS (the containerized platform). | [optional] [readonly] [default to false]
+**DeployedProcesses** | Pointer to **[]DeployedProcess** | The processes deployed on the Managed Client. Null when the client has reported none. | [optional] [readonly] 
 
 ## Methods
 
 ### NewManagedClient
 
-`func NewManagedClient(clientId string, clusterId string, description string, type_ string, ) *ManagedClient`
+`func NewManagedClient(clientId string, clusterId string, description string, type_ NullableString, ) *ManagedClient`
 
 NewManagedClient instantiates a new ManagedClient object
 This constructor will assign default values to properties that have it defined,
@@ -486,6 +490,16 @@ and a boolean to check if the value has been set.
 SetType sets Type field to given value.
 
 
+### SetTypeNil
+
+`func (o *ManagedClient) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *ManagedClient) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
 ### GetClusterType
 
 `func (o *ManagedClient) GetClusterType() string`
@@ -731,4 +745,134 @@ HasProvisionStatus returns a boolean if a field has been set.
 `func (o *ManagedClient) UnsetProvisionStatus()`
 
 UnsetProvisionStatus ensures that no value is present for ProvisionStatus, not even an explicit nil
+### GetHealthIndicators
+
+`func (o *ManagedClient) GetHealthIndicators() map[string]HealthIndicatorCategory`
+
+GetHealthIndicators returns the HealthIndicators field if non-nil, zero value otherwise.
+
+### GetHealthIndicatorsOk
+
+`func (o *ManagedClient) GetHealthIndicatorsOk() (*map[string]HealthIndicatorCategory, bool)`
+
+GetHealthIndicatorsOk returns a tuple with the HealthIndicators field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetHealthIndicators
+
+`func (o *ManagedClient) SetHealthIndicators(v map[string]HealthIndicatorCategory)`
+
+SetHealthIndicators sets HealthIndicators field to given value.
+
+### HasHealthIndicators
+
+`func (o *ManagedClient) HasHealthIndicators() bool`
+
+HasHealthIndicators returns a boolean if a field has been set.
+
+### SetHealthIndicatorsNil
+
+`func (o *ManagedClient) SetHealthIndicatorsNil(b bool)`
+
+ SetHealthIndicatorsNil sets the value for HealthIndicators to be an explicit nil
+
+### UnsetHealthIndicators
+`func (o *ManagedClient) UnsetHealthIndicators()`
+
+UnsetHealthIndicators ensures that no value is present for HealthIndicators, not even an explicit nil
+### GetConsolidatedHealthIndicatorsStatus
+
+`func (o *ManagedClient) GetConsolidatedHealthIndicatorsStatus() string`
+
+GetConsolidatedHealthIndicatorsStatus returns the ConsolidatedHealthIndicatorsStatus field if non-nil, zero value otherwise.
+
+### GetConsolidatedHealthIndicatorsStatusOk
+
+`func (o *ManagedClient) GetConsolidatedHealthIndicatorsStatusOk() (*string, bool)`
+
+GetConsolidatedHealthIndicatorsStatusOk returns a tuple with the ConsolidatedHealthIndicatorsStatus field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetConsolidatedHealthIndicatorsStatus
+
+`func (o *ManagedClient) SetConsolidatedHealthIndicatorsStatus(v string)`
+
+SetConsolidatedHealthIndicatorsStatus sets ConsolidatedHealthIndicatorsStatus field to given value.
+
+### HasConsolidatedHealthIndicatorsStatus
+
+`func (o *ManagedClient) HasConsolidatedHealthIndicatorsStatus() bool`
+
+HasConsolidatedHealthIndicatorsStatus returns a boolean if a field has been set.
+
+### SetConsolidatedHealthIndicatorsStatusNil
+
+`func (o *ManagedClient) SetConsolidatedHealthIndicatorsStatusNil(b bool)`
+
+ SetConsolidatedHealthIndicatorsStatusNil sets the value for ConsolidatedHealthIndicatorsStatus to be an explicit nil
+
+### UnsetConsolidatedHealthIndicatorsStatus
+`func (o *ManagedClient) UnsetConsolidatedHealthIndicatorsStatus()`
+
+UnsetConsolidatedHealthIndicatorsStatus ensures that no value is present for ConsolidatedHealthIndicatorsStatus, not even an explicit nil
+### GetCpos
+
+`func (o *ManagedClient) GetCpos() bool`
+
+GetCpos returns the Cpos field if non-nil, zero value otherwise.
+
+### GetCposOk
+
+`func (o *ManagedClient) GetCposOk() (*bool, bool)`
+
+GetCposOk returns a tuple with the Cpos field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetCpos
+
+`func (o *ManagedClient) SetCpos(v bool)`
+
+SetCpos sets Cpos field to given value.
+
+### HasCpos
+
+`func (o *ManagedClient) HasCpos() bool`
+
+HasCpos returns a boolean if a field has been set.
+
+### GetDeployedProcesses
+
+`func (o *ManagedClient) GetDeployedProcesses() []DeployedProcess`
+
+GetDeployedProcesses returns the DeployedProcesses field if non-nil, zero value otherwise.
+
+### GetDeployedProcessesOk
+
+`func (o *ManagedClient) GetDeployedProcessesOk() (*[]DeployedProcess, bool)`
+
+GetDeployedProcessesOk returns a tuple with the DeployedProcesses field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDeployedProcesses
+
+`func (o *ManagedClient) SetDeployedProcesses(v []DeployedProcess)`
+
+SetDeployedProcesses sets DeployedProcesses field to given value.
+
+### HasDeployedProcesses
+
+`func (o *ManagedClient) HasDeployedProcesses() bool`
+
+HasDeployedProcesses returns a boolean if a field has been set.
+
+### SetDeployedProcessesNil
+
+`func (o *ManagedClient) SetDeployedProcessesNil(b bool)`
+
+ SetDeployedProcessesNil sets the value for DeployedProcesses to be an explicit nil
+
+### UnsetDeployedProcesses
+`func (o *ManagedClient) UnsetDeployedProcesses()`
+
+UnsetDeployedProcesses ensures that no value is present for DeployedProcesses, not even an explicit nil
 

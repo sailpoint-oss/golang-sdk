@@ -14,7 +14,7 @@ import (
 	"encoding/json"
 )
 
-// NonEmployeeSchemaAttributeType Enum representing the type of data a schema attribute accepts.
+// NonEmployeeSchemaAttributeType Enum representing the type of data a schema attribute accepts. Custom attributes can only be TEXT; the system attributes email and phone use EMAIL and PHONE.
 type NonEmployeeSchemaAttributeType string
 
 // List of NonEmployeeSchemaAttributeType
@@ -22,6 +22,8 @@ const (
 	NONEMPLOYEESCHEMAATTRIBUTETYPE_TEXT NonEmployeeSchemaAttributeType = "TEXT"
 	NONEMPLOYEESCHEMAATTRIBUTETYPE_DATE NonEmployeeSchemaAttributeType = "DATE"
 	NONEMPLOYEESCHEMAATTRIBUTETYPE_IDENTITY NonEmployeeSchemaAttributeType = "IDENTITY"
+	NONEMPLOYEESCHEMAATTRIBUTETYPE_EMAIL NonEmployeeSchemaAttributeType = "EMAIL"
+	NONEMPLOYEESCHEMAATTRIBUTETYPE_PHONE NonEmployeeSchemaAttributeType = "PHONE"
 )
 
 // All allowed values of NonEmployeeSchemaAttributeType enum
@@ -29,6 +31,8 @@ var AllowedNonEmployeeSchemaAttributeTypeEnumValues = []NonEmployeeSchemaAttribu
 	"TEXT",
 	"DATE",
 	"IDENTITY",
+	"EMAIL",
+	"PHONE",
 }
 
 func (v *NonEmployeeSchemaAttributeType) UnmarshalJSON(src []byte) error {

@@ -1600,12 +1600,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The approvals are processed asynchronously. The response
+            has no body.
         "400":
           content:
             application/json:
@@ -1706,12 +1702,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The approvals are processed asynchronously. The response
+            has no body.
         "400":
           content:
             application/json:
@@ -1814,12 +1806,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The approvals are processed asynchronously. The response
+            has no body.
         "400":
           content:
             application/json:
@@ -1916,12 +1904,8 @@ paths:
         required: true
       responses:
         "202":
-          content:
-            application/json:
-              schema:
-                type: object
-          description: Accepted - Returned if the request was successfully accepted
-            into the system.
+          description: Accepted. The approvals are processed asynchronously. The response
+            has no body.
         "400":
           content:
             application/json:
@@ -2056,13 +2040,6 @@ components:
         type: integer
       style: form
   responses:
-    "202":
-      content:
-        application/json:
-          schema:
-            type: object
-      description: Accepted - Returned if the request was successfully accepted into
-        the system.
     "204":
       description: No content - indicates the request was successful but there is
         no content to be returned in the response.
@@ -2301,7 +2278,16 @@ components:
           daysUntilTimeout: 2
           enabled: true
           timeoutResult: EXPIRED
-        requiresComment: ALL
+        teamsConfig:
+          requesteeCompletedTemplateKey: DEFAULT
+          commentedTemplateKey: DEFAULT
+          reminderTemplateKey: DEFAULT
+          requesterEscalationTemplateKey: DEFAULT
+          timeoutTemplateKey: "OFF"
+          requesterCompletedTemplateKey: DEFAULT
+          approverEscalationTemplateKey: DEFAULT
+          reassignedTemplateKey: DEFAULT
+          assignedTemplateKey: DEFAULT
         cronTimezone:
           offset: ""
           location: America/New_York
@@ -2313,24 +2299,69 @@ components:
           daysUntilFirstReminder: 0
           maxReminders: 5
           enabled: false
+        slackConfig:
+          requesteeCompletedTemplateKey: DEFAULT
+          commentedTemplateKey: DEFAULT
+          reminderTemplateKey: DEFAULT
+          requesterEscalationTemplateKey: DEFAULT
+          timeoutTemplateKey: "OFF"
+          requesterCompletedTemplateKey: DEFAULT
+          approverEscalationTemplateKey: DEFAULT
+          reassignedTemplateKey: DEFAULT
+          assignedTemplateKey: DEFAULT
+        machineIdentityManagerAssignment: MACHINE_IDENTITY_OWNER
+        autoApprove: "OFF"
+        emailConfig:
+          requesteeCompletedTemplateKey: DEFAULT
+          commentedTemplateKey: DEFAULT
+          reminderTemplateKey: DEFAULT
+          requesterEscalationTemplateKey: DEFAULT
+          timeoutTemplateKey: "OFF"
+          requesterCompletedTemplateKey: DEFAULT
+          approverEscalationTemplateKey: DEFAULT
+          reassignedTemplateKey: DEFAULT
+          assignedTemplateKey: DEFAULT
+        requiresComment: ALL
+        scope: DOMAIN_OBJECT
         circumventApprovalProcess: false
         escalationConfig:
           escalationCronSchedule: '@every 72h'
           escalationChain:
-          - identityType: IDENTITY
+          - tier: 1
+            identityType: IDENTITY
             identityId: fdfda352157d4cc79bb749953131b457
-          - identityType: IDENTITY
+          - tier: 1
+            identityType: IDENTITY
             identityId: fdfda352157d4cc79bb749953131b457
           daysUntilFirstEscalation: 2
           enabled: true
+        id: 2c91808568c529c60168cca6f90c1313
         serialChain:
-        - identityType: IDENTITY
+        - tier: 1
+          identityType: IDENTITY
           identityId: 2c9180858090ea8801809a0465e829da
-        - identityType: IDENTITY
+        - tier: 1
+          identityType: IDENTITY
           identityId: 2c9180858090ea8801809a0465e829da
-        machineIdentityManagerAssignment: MACHINE_IDENTITY_OWNER
-        autoApprove: "OFF"
       properties:
+        id:
+          description: "ID of the object that this configuration applies to. It depends\
+            \ on `scope`: the approval ID, the domain object ID (role, access profile,\
+            \ entitlement or other object), the approval type, or the tenant ID. Returned\
+            \ in lower case."
+          example: 2c91808568c529c60168cca6f90c1313
+          type: string
+        scope:
+          description: "Level that this configuration applies to. Configurations put\
+            \ with scope ROLE, ACCESS_PROFILE or ENTITLEMENT are stored and returned\
+            \ as DOMAIN_OBJECT."
+          enum:
+          - APPROVAL_REQUEST
+          - DOMAIN_OBJECT
+          - APPROVAL_TYPE
+          - TENANT
+          example: DOMAIN_OBJECT
+          type: string
         reminderConfig:
           $ref: '#/components/schemas/ApprovalConfig_reminderConfig'
         escalationConfig:
@@ -2344,6 +2375,7 @@ components:
             chain will be used to determine the assignment order.
           items:
             $ref: '#/components/schemas/ApprovalConfig_serialChain_inner'
+          nullable: true
           type: array
         requiresComment:
           description: Determines whether a comment is required when approving or
@@ -2354,13 +2386,14 @@ components:
           - ALL
           - "OFF"
           example: ALL
+          nullable: true
           type: string
         fallbackApprover:
           $ref: '#/components/schemas/ApprovalConfig_fallbackApprover'
         machineIdentityManagerAssignment:
-          default: MANAGER_OF_REQUESTER
-          description: Specifies how to treat the identity type "MANAGER_OF" when
-            the requestee is a machine identity.
+          description: "Specifies how to treat the identity type \"MANAGER_OF\" when\
+            \ the requestee is a machine identity. If it is not set, the default is\
+            \ MANAGER_OF_REQUESTER."
           enum:
           - MANAGER_OF_REQUESTER
           - MACHINE_IDENTITY_OWNER
@@ -2370,6 +2403,7 @@ components:
           - ACCOUNT_OWNER
           - MANAGER_OF_ACCOUNT_OWNER
           example: MACHINE_IDENTITY_OWNER
+          nullable: true
           type: string
         circumventApprovalProcess:
           default: false
@@ -2377,6 +2411,7 @@ components:
             PASSED\" effectively skipping the approval process. Note this field should\
             \ only be used for Machine Account or Machine related approvals."
           example: false
+          nullable: true
           type: boolean
         autoApprove:
           description: |-
@@ -2391,7 +2426,14 @@ components:
           - INDIRECT
           - SELF_REQUEST
           example: "OFF"
+          nullable: true
           type: string
+        emailConfig:
+          $ref: '#/components/schemas/ApprovalConfig_emailConfig'
+        teamsConfig:
+          $ref: '#/components/schemas/ApprovalConfig_teamsConfig'
+        slackConfig:
+          $ref: '#/components/schemas/ApprovalConfig_slackConfig'
       type: object
       x-sailpoint-lint-ignore:
         schema-property-names-must-not-be-type: Property name "type" is part of the
@@ -2815,7 +2857,16 @@ components:
             daysUntilTimeout: 2
             enabled: true
             timeoutResult: EXPIRED
-          requiresComment: ALL
+          teamsConfig:
+            requesteeCompletedTemplateKey: DEFAULT
+            commentedTemplateKey: DEFAULT
+            reminderTemplateKey: DEFAULT
+            requesterEscalationTemplateKey: DEFAULT
+            timeoutTemplateKey: "OFF"
+            requesterCompletedTemplateKey: DEFAULT
+            approverEscalationTemplateKey: DEFAULT
+            reassignedTemplateKey: DEFAULT
+            assignedTemplateKey: DEFAULT
           cronTimezone:
             offset: ""
             location: America/New_York
@@ -2827,23 +2878,50 @@ components:
             daysUntilFirstReminder: 0
             maxReminders: 5
             enabled: false
+          slackConfig:
+            requesteeCompletedTemplateKey: DEFAULT
+            commentedTemplateKey: DEFAULT
+            reminderTemplateKey: DEFAULT
+            requesterEscalationTemplateKey: DEFAULT
+            timeoutTemplateKey: "OFF"
+            requesterCompletedTemplateKey: DEFAULT
+            approverEscalationTemplateKey: DEFAULT
+            reassignedTemplateKey: DEFAULT
+            assignedTemplateKey: DEFAULT
+          machineIdentityManagerAssignment: MACHINE_IDENTITY_OWNER
+          autoApprove: "OFF"
+          emailConfig:
+            requesteeCompletedTemplateKey: DEFAULT
+            commentedTemplateKey: DEFAULT
+            reminderTemplateKey: DEFAULT
+            requesterEscalationTemplateKey: DEFAULT
+            timeoutTemplateKey: "OFF"
+            requesterCompletedTemplateKey: DEFAULT
+            approverEscalationTemplateKey: DEFAULT
+            reassignedTemplateKey: DEFAULT
+            assignedTemplateKey: DEFAULT
+          requiresComment: ALL
+          scope: DOMAIN_OBJECT
           circumventApprovalProcess: false
           escalationConfig:
             escalationCronSchedule: '@every 72h'
             escalationChain:
-            - identityType: IDENTITY
+            - tier: 1
+              identityType: IDENTITY
               identityId: fdfda352157d4cc79bb749953131b457
-            - identityType: IDENTITY
+            - tier: 1
+              identityType: IDENTITY
               identityId: fdfda352157d4cc79bb749953131b457
             daysUntilFirstEscalation: 2
             enabled: true
+          id: 2c91808568c529c60168cca6f90c1313
           serialChain:
-          - identityType: IDENTITY
+          - tier: 1
+            identityType: IDENTITY
             identityId: 2c9180858090ea8801809a0465e829da
-          - identityType: IDENTITY
+          - tier: 1
+            identityType: IDENTITY
             identityId: 2c9180858090ea8801809a0465e829da
-          machineIdentityManagerAssignment: MACHINE_IDENTITY_OWNER
-          autoApprove: "OFF"
         dueDate: 2024-05-12T23:10:50.11Z
         approvedBy:
         - identityID: 17e633e7d57e481569df76323169deb6a
@@ -3735,7 +3813,8 @@ components:
           urgency: high
       properties:
         approvalIds:
-          description: Array of Approval IDs to be bulk approved
+          description: Array of Approval IDs (UUIDs) to be bulk approved. At least
+            one ID is required (400 otherwise).
           example:
           - 38453251-6be2-5f8f-df93-5ce19e295837
           - 38453251-6be2-5f8f-df93-5ce19e295838
@@ -3743,7 +3822,8 @@ components:
             type: string
           type: array
         comment:
-          description: Optional comment to include with the bulk approval request
+          description: Comment to include with the bulk approval request. Required;
+            an empty or blank comment is rejected with 400.
           example: Bulk approved by admin for monthly review
           type: string
         additionalAttributes:
@@ -3753,6 +3833,9 @@ components:
             source: automation
             urgency: high
           type: object
+      required:
+      - approvalIds
+      - comment
       title: BulkApproveRequestDTO
       type: object
     BulkRejectRequestDTO:
@@ -3766,7 +3849,8 @@ components:
         - 38453251-6be2-5f8f-df93-5ce19e295838
       properties:
         approvalIds:
-          description: Array of Approval IDs to be bulk rejected
+          description: Array of Approval IDs (UUIDs) to be bulk rejected. At least
+            one ID is required (400 otherwise).
           example:
           - 38453251-6be2-5f8f-df93-5ce19e295837
           - 38453251-6be2-5f8f-df93-5ce19e295838
@@ -3774,9 +3858,13 @@ components:
             type: string
           type: array
         comment:
-          description: Optional comment to include with the bulk reject request
+          description: Comment to include with the bulk reject request. Required;
+            an empty or blank comment is rejected with 400.
           example: Bulk reject by admin
           type: string
+      required:
+      - approvalIds
+      - comment
       title: BulkRejectRequestDTO
       type: object
     BulkCancelRequestDTO:
@@ -3790,7 +3878,8 @@ components:
         - 38453251-6be2-5f8f-df93-5ce19e295838
       properties:
         approvalIds:
-          description: Array of Approval IDs to be bulk cancelled
+          description: Array of Approval IDs (UUIDs) to be bulk cancelled. At least
+            one ID is required (400 otherwise).
           example:
           - 38453251-6be2-5f8f-df93-5ce19e295837
           - 38453251-6be2-5f8f-df93-5ce19e295838
@@ -3798,9 +3887,13 @@ components:
             type: string
           type: array
         comment:
-          description: Optional comment to include with the bulk cancellation request
+          description: Comment to include with the bulk cancellation request. Required;
+            an empty or blank comment is rejected with 400.
           example: Bulk cancellation by admin
           type: string
+      required:
+      - approvalIds
+      - comment
       title: BulkCancelRequestDTO
       type: object
     BulkReassignRequestDTO:
@@ -3816,7 +3909,8 @@ components:
         - 38453251-6be2-5f8f-df93-5ce19e295838
       properties:
         approvalIds:
-          description: Array of Approval IDs to be bulk reassigned
+          description: Array of Approval IDs (UUIDs) to be bulk reassigned. At least
+            one ID is required (400 otherwise).
           example:
           - 38453251-6be2-5f8f-df93-5ce19e295837
           - 38453251-6be2-5f8f-df93-5ce19e295838
@@ -3824,7 +3918,8 @@ components:
             type: string
           type: array
         comment:
-          description: Optional comment to include with the bulk reassignment request
+          description: Comment to include with the bulk reassignment request. Required;
+            an empty or blank comment is rejected with 400.
           example: Bulk reassignment by admin
           type: string
         reassignFrom:
@@ -3836,15 +3931,23 @@ components:
             is being reassigned to
           example: 32454251-6ce2-5d8f-df93-5ce19e295238
           type: string
+      required:
+      - approvalIds
+      - comment
       title: BulkReassignRequestDTO
       type: object
     getApprovalsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     getApprovalsV1_429_response:
       example:
@@ -3905,6 +4008,7 @@ components:
         daysUntilFirstReminder: 0
         maxReminders: 5
         enabled: false
+      nullable: true
       properties:
         enabled:
           default: false
@@ -3931,9 +4035,16 @@ components:
       type: object
     ApprovalConfig_escalationConfig_escalationChain_inner:
       example:
+        tier: 1
         identityType: IDENTITY
         identityId: fdfda352157d4cc79bb749953131b457
       properties:
+        tier:
+          description: "Position of this entry in the chain, starting at 1. Entries\
+            \ are assigned in this order."
+          example: 1
+          format: int32
+          type: integer
         identityId:
           description: Optional Identity ID of the type of identity defined in the
             'identityType' field.
@@ -3996,12 +4107,15 @@ components:
       example:
         escalationCronSchedule: '@every 72h'
         escalationChain:
-        - identityType: IDENTITY
+        - tier: 1
+          identityType: IDENTITY
           identityId: fdfda352157d4cc79bb749953131b457
-        - identityType: IDENTITY
+        - tier: 1
+          identityType: IDENTITY
           identityId: fdfda352157d4cc79bb749953131b457
         daysUntilFirstEscalation: 2
         enabled: true
+      nullable: true
       properties:
         enabled:
           default: false
@@ -4024,6 +4138,7 @@ components:
           description: Escalation chain configuration.
           items:
             $ref: '#/components/schemas/ApprovalConfig_escalationConfig_escalationChain_inner'
+          nullable: true
           type: array
       type: object
     ApprovalConfig_timeoutConfig:
@@ -4033,6 +4148,7 @@ components:
         daysUntilTimeout: 2
         enabled: true
         timeoutResult: EXPIRED
+      nullable: true
       properties:
         enabled:
           default: false
@@ -4058,6 +4174,7 @@ components:
       example:
         offset: ""
         location: America/New_York
+      nullable: true
       properties:
         location:
           description: Timezone location for cron schedules.
@@ -4070,9 +4187,16 @@ components:
       type: object
     ApprovalConfig_serialChain_inner:
       example:
+        tier: 1
         identityType: IDENTITY
         identityId: 2c9180858090ea8801809a0465e829da
       properties:
+        tier:
+          description: "Position of this entry in the chain, starting at 1. Entries\
+            \ are assigned in this order."
+          example: 1
+          format: int32
+          type: integer
         identityId:
           description: Optional Identity ID of the type of identity defined in the
             'identityType' field.
@@ -4136,6 +4260,7 @@ components:
       example:
         identityID: fdfda352157d4cc79bb749953131b457
         type: MANAGER_OF
+      nullable: true
       properties:
         identityID:
           description: Optional Identity ID of the type of identity defined in the
@@ -4199,6 +4324,222 @@ components:
           the sp-approvals wire JSON; do not rename in the spec (SailPoint Rule 118).
         schema-references-must-use-id-names: Nested property "identityID" matches
           the sp-approvals wire JSON; do not rename in the spec (SailPoint Rule 313).
+    ApprovalConfig_emailConfig:
+      description: "Email notification templates for each notification type. Each\
+        \ template key can be null (use the parent configuration), \"OFF\" (send no\
+        \ notification), \"DEFAULT\" (use the default template), or the key of a custom\
+        \ notification template."
+      example:
+        requesteeCompletedTemplateKey: DEFAULT
+        commentedTemplateKey: DEFAULT
+        reminderTemplateKey: DEFAULT
+        requesterEscalationTemplateKey: DEFAULT
+        timeoutTemplateKey: "OFF"
+        requesterCompletedTemplateKey: DEFAULT
+        approverEscalationTemplateKey: DEFAULT
+        reassignedTemplateKey: DEFAULT
+        assignedTemplateKey: DEFAULT
+      nullable: true
+      properties:
+        assignedTemplateKey:
+          description: Template key used to notify assigned approvers that a request
+            is waiting for their review.
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesterCompletedTemplateKey:
+          description: "Template key used to notify the requester that their request\
+            \ has been approved, rejected, cancelled, or expired."
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesteeCompletedTemplateKey:
+          description: "Template key used to notify the requestee that their request\
+            \ has been approved, rejected, cancelled, or expired."
+          example: DEFAULT
+          nullable: true
+          type: string
+        commentedTemplateKey:
+          description: "Template key used to notify approvers, requester and requestees\
+            \ that another user has commented on the approval request."
+          example: DEFAULT
+          nullable: true
+          type: string
+        reassignedTemplateKey:
+          description: Template key used to notify a newly assigned approver that
+            the request has been reassigned to them.
+          example: DEFAULT
+          nullable: true
+          type: string
+        reminderTemplateKey:
+          description: Template key used to remind assigned approvers that a request
+            is still pending their review.
+          example: DEFAULT
+          nullable: true
+          type: string
+        approverEscalationTemplateKey:
+          description: Template key used to notify newly assigned approvers that a
+            request has been escalated to them.
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesterEscalationTemplateKey:
+          description: Template key used to notify the requester that their request
+            has been escalated to new approvers.
+          example: DEFAULT
+          nullable: true
+          type: string
+        timeoutTemplateKey:
+          description: "Template key used to notify approvers, requester and requestees\
+            \ that the pending request has timed out."
+          example: "OFF"
+          nullable: true
+          type: string
+      type: object
+    ApprovalConfig_teamsConfig:
+      description: "Microsoft Teams notification templates for each notification type.\
+        \ Each template key can be null (use the parent configuration), \"OFF\" (send\
+        \ no notification), \"DEFAULT\" (use the default template), or the key of\
+        \ a custom notification template."
+      example:
+        requesteeCompletedTemplateKey: DEFAULT
+        commentedTemplateKey: DEFAULT
+        reminderTemplateKey: DEFAULT
+        requesterEscalationTemplateKey: DEFAULT
+        timeoutTemplateKey: "OFF"
+        requesterCompletedTemplateKey: DEFAULT
+        approverEscalationTemplateKey: DEFAULT
+        reassignedTemplateKey: DEFAULT
+        assignedTemplateKey: DEFAULT
+      nullable: true
+      properties:
+        assignedTemplateKey:
+          description: Template key used to notify assigned approvers that a request
+            is waiting for their review.
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesterCompletedTemplateKey:
+          description: "Template key used to notify the requester that their request\
+            \ has been approved, rejected, cancelled, or expired."
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesteeCompletedTemplateKey:
+          description: "Template key used to notify the requestee that their request\
+            \ has been approved, rejected, cancelled, or expired."
+          example: DEFAULT
+          nullable: true
+          type: string
+        commentedTemplateKey:
+          description: "Template key used to notify approvers, requester and requestees\
+            \ that another user has commented on the approval request."
+          example: DEFAULT
+          nullable: true
+          type: string
+        reassignedTemplateKey:
+          description: Template key used to notify a newly assigned approver that
+            the request has been reassigned to them.
+          example: DEFAULT
+          nullable: true
+          type: string
+        reminderTemplateKey:
+          description: Template key used to remind assigned approvers that a request
+            is still pending their review.
+          example: DEFAULT
+          nullable: true
+          type: string
+        approverEscalationTemplateKey:
+          description: Template key used to notify newly assigned approvers that a
+            request has been escalated to them.
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesterEscalationTemplateKey:
+          description: Template key used to notify the requester that their request
+            has been escalated to new approvers.
+          example: DEFAULT
+          nullable: true
+          type: string
+        timeoutTemplateKey:
+          description: "Template key used to notify approvers, requester and requestees\
+            \ that the pending request has timed out."
+          example: "OFF"
+          nullable: true
+          type: string
+      type: object
+    ApprovalConfig_slackConfig:
+      description: "Slack notification templates for each notification type. Each\
+        \ template key can be null (use the parent configuration), \"OFF\" (send no\
+        \ notification), \"DEFAULT\" (use the default template), or the key of a custom\
+        \ notification template."
+      example:
+        requesteeCompletedTemplateKey: DEFAULT
+        commentedTemplateKey: DEFAULT
+        reminderTemplateKey: DEFAULT
+        requesterEscalationTemplateKey: DEFAULT
+        timeoutTemplateKey: "OFF"
+        requesterCompletedTemplateKey: DEFAULT
+        approverEscalationTemplateKey: DEFAULT
+        reassignedTemplateKey: DEFAULT
+        assignedTemplateKey: DEFAULT
+      nullable: true
+      properties:
+        assignedTemplateKey:
+          description: Template key used to notify assigned approvers that a request
+            is waiting for their review.
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesterCompletedTemplateKey:
+          description: "Template key used to notify the requester that their request\
+            \ has been approved, rejected, cancelled, or expired."
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesteeCompletedTemplateKey:
+          description: "Template key used to notify the requestee that their request\
+            \ has been approved, rejected, cancelled, or expired."
+          example: DEFAULT
+          nullable: true
+          type: string
+        commentedTemplateKey:
+          description: "Template key used to notify approvers, requester and requestees\
+            \ that another user has commented on the approval request."
+          example: DEFAULT
+          nullable: true
+          type: string
+        reassignedTemplateKey:
+          description: Template key used to notify a newly assigned approver that
+            the request has been reassigned to them.
+          example: DEFAULT
+          nullable: true
+          type: string
+        reminderTemplateKey:
+          description: Template key used to remind assigned approvers that a request
+            is still pending their review.
+          example: DEFAULT
+          nullable: true
+          type: string
+        approverEscalationTemplateKey:
+          description: Template key used to notify newly assigned approvers that a
+            request has been escalated to them.
+          example: DEFAULT
+          nullable: true
+          type: string
+        requesterEscalationTemplateKey:
+          description: Template key used to notify the requester that their request
+            has been escalated to new approvers.
+          example: DEFAULT
+          nullable: true
+          type: string
+        timeoutTemplateKey:
+          description: "Template key used to notify approvers, requester and requestees\
+            \ that the pending request has timed out."
+          example: "OFF"
+          nullable: true
+          type: string
+      type: object
     Approval_2_approvalCriteria_approval:
       description: Criteria for approval
       example:

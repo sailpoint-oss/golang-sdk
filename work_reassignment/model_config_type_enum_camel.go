@@ -14,7 +14,7 @@ import (
 	"encoding/json"
 )
 
-// ConfigTypeEnumCamel Enum list of valid work types that can be selected for a Reassignment Configuration
+// ConfigTypeEnumCamel Enum list of valid work types that can be selected for a Reassignment Configuration. `genericApprovals` is returned only when generic approvals reassignment is enabled for the tenant.
 type ConfigTypeEnumCamel string
 
 // List of ConfigTypeEnumCamel
@@ -22,6 +22,7 @@ const (
 	CONFIGTYPEENUMCAMEL_ACCESS_REQUESTS ConfigTypeEnumCamel = "accessRequests"
 	CONFIGTYPEENUMCAMEL_CERTIFICATIONS ConfigTypeEnumCamel = "certifications"
 	CONFIGTYPEENUMCAMEL_MANUAL_TASKS ConfigTypeEnumCamel = "manualTasks"
+	CONFIGTYPEENUMCAMEL_GENERIC_APPROVALS ConfigTypeEnumCamel = "genericApprovals"
 )
 
 // All allowed values of ConfigTypeEnumCamel enum
@@ -29,6 +30,7 @@ var AllowedConfigTypeEnumCamelEnumValues = []ConfigTypeEnumCamel{
 	"accessRequests",
 	"certifications",
 	"manualTasks",
+	"genericApprovals",
 }
 
 func (v *ConfigTypeEnumCamel) UnmarshalJSON(src []byte) error {

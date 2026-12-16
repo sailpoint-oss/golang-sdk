@@ -269,6 +269,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}:
     get:
       description: 'Use this API to return the details for a single machine account
@@ -387,6 +393,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
     patch:
       description: |
         Use this API to update machine accounts details.
@@ -554,6 +566,12 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}/enable:
     post:
       description: |
@@ -676,6 +694,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}/disable:
     post:
       description: |
@@ -798,6 +822,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}/reload:
     post:
       description: |
@@ -919,6 +949,12 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}/remove:
     post:
       description: |
@@ -1048,6 +1084,12 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}/unlock:
     post:
       description: |
@@ -1170,6 +1212,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}/delete:
     post:
       description: |
@@ -1299,6 +1347,12 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}/entitlements:
     get:
       description: |
@@ -1452,6 +1506,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/{id}/machine-identities:
     get:
       description: |
@@ -1578,6 +1638,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/machine-accounts-summary:
     get:
       description: |
@@ -1705,6 +1771,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v1/bulk-update:
     post:
       description: |
@@ -2488,6 +2560,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
   /machine-accounts/v2/{id}:
     get:
       description: |
@@ -2610,6 +2688,12 @@ paths:
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
       - HELPDESK
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
     patch:
       description: |
         Use this API to update a machine account with a [JSON Patch](https://tools.ietf.org/html/rfc6902) document. The response is the updated machine account.
@@ -2790,6 +2874,12 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+      x-sailpoint-rate-limit:
+        limit: 500
+        intervalSeconds: 10
+        type: client
+        description: This endpoint has a rate limit of 500 requests per 10 seconds
+          for each client ID.
 components:
   parameters:
     limit:
@@ -2942,6 +3032,56 @@ components:
       - name
       title: Base Common Dto
       type: object
+    DtoType:
+      description: An enumeration of the types of DTOs supported within the IdentityNow
+        infrastructure.
+      enum:
+      - ACCOUNT_CORRELATION_CONFIG
+      - ACCESS_PROFILE
+      - ACCESS_REQUEST_APPROVAL
+      - ACCOUNT
+      - APPLICATION
+      - CAMPAIGN
+      - CAMPAIGN_FILTER
+      - CERTIFICATION
+      - CLUSTER
+      - CONNECTOR_SCHEMA
+      - ENTITLEMENT
+      - GOVERNANCE_GROUP
+      - IDENTITY
+      - IDENTITY_PROFILE
+      - IDENTITY_REQUEST
+      - MACHINE_IDENTITY
+      - LIFECYCLE_STATE
+      - PASSWORD_POLICY
+      - ROLE
+      - RULE
+      - SOD_POLICY
+      - SOURCE
+      - TAG
+      - TAG_CATEGORY
+      - TASK_RESULT
+      - REPORT_RESULT
+      - SOD_VIOLATION
+      - ACCOUNT_ACTIVITY
+      - WORKGROUP
+      example: IDENTITY
+      type: string
+    BaseReferenceDto:
+      properties:
+        type:
+          $ref: '#/components/schemas/DtoType'
+        id:
+          description: ID of the object to which this reference applies
+          example: 2c91808568c529c60168cca6f90c1313
+          type: string
+        name:
+          description: Human-readable display name of the object to which this reference
+            applies
+          example: William Wilson
+          type: string
+      title: Base Reference Dto
+      type: object
     MachineAccount:
       allOf:
       - $ref: '#/components/schemas/BaseCommonDto'
@@ -2985,14 +3125,14 @@ components:
               name: Adam Kennedy
             nullable: true
           accessType:
-            description: The connection type of the source this account is from
+            description: The connection type of the source this account is from.
             example: direct
-            type: string
-          subtype:
-            description: The sub-type
             nullable: true
             type: string
-            example: null
+          owners:
+            $ref: '#/components/schemas/MachineAccount_allOf_owners'
+          subtype:
+            $ref: '#/components/schemas/MachineAccount_allOf_subtype'
           environment:
             description: Environment
             example: TEST
@@ -3079,6 +3219,39 @@ components:
             nullable: true
             readOnly: true
             type: string
+          resource:
+            $ref: '#/components/schemas/MachineAccount_allOf_resource'
+          datasetId:
+            description: ID of the dataset the machine account was aggregated from.
+              Null for accounts that were not aggregated from a dataset.
+            example: aws-iam-roles
+            nullable: true
+            type: string
+          type:
+            description: The classification of the machine account.
+            enum:
+            - MACHINE
+            - MACHINE_DATASET
+            - CANDIDATE
+            - CANDIDATE_BY_SOURCE
+            - DISCOVERED
+            - AGENT
+            example: MACHINE
+            nullable: true
+            type: string
+          accountType:
+            deprecated: true
+            description: "Deprecated. Use `type`, which always has the same value."
+            enum:
+            - MACHINE
+            - MACHINE_DATASET
+            - CANDIDATE
+            - CANDIDATE_BY_SOURCE
+            - DISCOVERED
+            - AGENT
+            example: MACHINE
+            nullable: true
+            type: string
         required:
         - classificationMethod
         - connectorAttributes
@@ -3091,10 +3264,20 @@ components:
         type: object
       example:
         description: Service account for Active Directory
+        owners:
+          secondary:
+          - id: 2c9180858082150f0180893dbaf44202
+            type: IDENTITY
+            name: Jane Doe
+          primary:
+            id: 2c918084660f45d6016617daa9210584
+            type: IDENTITY
+            name: Adam Kennedy
         source:
           id: 8d3e0094e99445de98eef6c75e25jc04
           type: SOURCE
           name: Active Directory
+        type: MACHINE
         uuid: "{b0dce506-d6d4-44d2-8a32-d9a5b21fb175}"
         enabled: false
         machineIdentity:
@@ -3106,16 +3289,28 @@ components:
           type: IDENTITY
           name: Adam Kennedy
         accessType: direct
-        subtype: subtype
+        subtype:
+          displayName: Service Account
+          id: 43bdd144-4b17-4fce-a744-17c7fd3e717b
+          technicalName: serviceAccount
         modified: 2015-05-28T14:07:17Z
+        datasetId: aws-iam-roles
         hasEntitlements: false
         id: id12345
         locked: false
+        resource:
+          features:
+          - PROVISIONING
+          - AUTHENTICATION
+          name: nightly-batch-role
+          id: 8886e5e3-63d0-462f-a195-d98da885b8dc
+          type: aws:iam-role
         created: 2015-05-28T14:07:17Z
         connectorAttributes:
           mail: machine-178@sailpoint.com
           givenName: Support
           displayName: SailPoint Support
+        accountType: MACHINE
         manuallyCorrelated: true
         nativeIdentity: "552775"
         environment: TEST
@@ -3250,56 +3445,6 @@ components:
       required:
       - accountRequestId
       title: Machine Account Request Async Result
-      type: object
-    DtoType:
-      description: An enumeration of the types of DTOs supported within the IdentityNow
-        infrastructure.
-      enum:
-      - ACCOUNT_CORRELATION_CONFIG
-      - ACCESS_PROFILE
-      - ACCESS_REQUEST_APPROVAL
-      - ACCOUNT
-      - APPLICATION
-      - CAMPAIGN
-      - CAMPAIGN_FILTER
-      - CERTIFICATION
-      - CLUSTER
-      - CONNECTOR_SCHEMA
-      - ENTITLEMENT
-      - GOVERNANCE_GROUP
-      - IDENTITY
-      - IDENTITY_PROFILE
-      - IDENTITY_REQUEST
-      - MACHINE_IDENTITY
-      - LIFECYCLE_STATE
-      - PASSWORD_POLICY
-      - ROLE
-      - RULE
-      - SOD_POLICY
-      - SOURCE
-      - TAG
-      - TAG_CATEGORY
-      - TASK_RESULT
-      - REPORT_RESULT
-      - SOD_VIOLATION
-      - ACCOUNT_ACTIVITY
-      - WORKGROUP
-      example: IDENTITY
-      type: string
-    BaseReferenceDto:
-      properties:
-        type:
-          $ref: '#/components/schemas/DtoType'
-        id:
-          description: ID of the object to which this reference applies
-          example: 2c91808568c529c60168cca6f90c1313
-          type: string
-        name:
-          description: Human-readable display name of the object to which this reference
-            applies
-          example: William Wilson
-          type: string
-      title: Base Reference Dto
       type: object
     MachineAccountEntitlement:
       allOf:
@@ -3768,9 +3913,9 @@ components:
               name: Adam Kennedy
             nullable: true
           owners:
-            $ref: '#/components/schemas/MachineAccountV2_allOf_owners'
+            $ref: '#/components/schemas/MachineAccount_allOf_owners'
           subtype:
-            $ref: '#/components/schemas/MachineAccountV2_allOf_subtype'
+            $ref: '#/components/schemas/MachineAccount_allOf_subtype'
           accessType:
             description: The connection type of the source this account is from.
             example: direct
@@ -3843,7 +3988,7 @@ components:
               type: SOURCE
               name: Active Directory
           resource:
-            $ref: '#/components/schemas/MachineAccountV2_allOf_resource'
+            $ref: '#/components/schemas/MachineAccount_allOf_resource'
           datasetId:
             description: ID of the dataset the machine account was aggregated from.
               Null for accounts that were not aggregated from a dataset.
@@ -3980,11 +4125,16 @@ components:
       type: object
     listMachineAccountsV1_401_response:
       example:
+        error_description: Full authentication is required to access this resource
         error: "JWT validation failed: JWT is expired"
       properties:
         error:
           description: A message describing the error
           example: "JWT validation failed: JWT is expired"
+        error_description:
+          description: "A longer description of the error, returned by some services."
+          example: Full authentication is required to access this resource
+          type: string
       type: object
     listMachineAccountsV1_429_response:
       example:
@@ -3993,6 +4143,62 @@ components:
         message:
           description: A message describing the error
           example: ' Rate Limit Exceeded '
+      type: object
+    MachineAccount_allOf_owners:
+      description: "The owners of the machine account: a primary owner plus secondary\
+        \ owners, which are either up to ten identities or one governance group."
+      example:
+        secondary:
+        - id: 2c9180858082150f0180893dbaf44202
+          type: IDENTITY
+          name: Jane Doe
+        primary:
+          id: 2c918084660f45d6016617daa9210584
+          type: IDENTITY
+          name: Adam Kennedy
+      nullable: true
+      properties:
+        primary:
+          allOf:
+          - $ref: '#/components/schemas/BaseReferenceDto'
+          description: The identity selected as the primary owner.
+          example:
+            id: 2c918084660f45d6016617daa9210584
+            type: IDENTITY
+            name: Adam Kennedy
+        secondary:
+          description: "The secondary owners. Entries are either up to ten identities\
+            \ (type `IDENTITY`) or one governance group (type `GOVERNANCE_GROUP`),\
+            \ not both."
+          example:
+          - id: 2c9180858082150f0180893dbaf44202
+            type: IDENTITY
+            name: Jane Doe
+          items:
+            $ref: '#/components/schemas/BaseReferenceDto'
+          maxItems: 10
+          type: array
+      type: object
+    MachineAccount_allOf_subtype:
+      description: The machine account subtype assigned to this machine account.
+      example:
+        displayName: Service Account
+        id: 43bdd144-4b17-4fce-a744-17c7fd3e717b
+        technicalName: serviceAccount
+      nullable: true
+      properties:
+        id:
+          description: ID of the subtype.
+          example: 43bdd144-4b17-4fce-a744-17c7fd3e717b
+          type: string
+        technicalName:
+          description: The technical name of the subtype.
+          example: serviceAccount
+          type: string
+        displayName:
+          description: The display name of the subtype.
+          example: Service Account
+          type: string
       type: object
     MachineAccount_allOf_risk:
       description: Entro risk for this machine account. Present when Entro enrichment
@@ -4033,6 +4239,41 @@ components:
           example: SOC2-CC6.1
           nullable: true
           type: string
+      type: object
+    MachineAccount_allOf_resource:
+      description: The source resource the machine account is derived from. Null when
+        the account has no source resource.
+      example:
+        features:
+        - PROVISIONING
+        - AUTHENTICATION
+        name: nightly-batch-role
+        id: 8886e5e3-63d0-462f-a195-d98da885b8dc
+        type: aws:iam-role
+      nullable: true
+      properties:
+        id:
+          description: The source resource identifier.
+          example: 8886e5e3-63d0-462f-a195-d98da885b8dc
+          type: string
+        type:
+          description: The type of the source resource.
+          example: aws:iam-role
+          type: string
+        name:
+          description: The display name of the source resource.
+          example: nightly-batch-role
+          nullable: true
+          type: string
+        features:
+          description: The features supported by the source resource.
+          example:
+          - PROVISIONING
+          - AUTHENTICATION
+          items:
+            type: string
+          nullable: true
+          type: array
       type: object
     MachineAccountLinkedMachineIdentity_allOf_owners:
       description: The owners of the machine identity.
@@ -4150,6 +4391,7 @@ components:
       description: "The value to be used for the operation, required for \"add\" and\
         \ \"replace\" operations"
       example: New description
+      nullable: true
       oneOf:
       - example: New description
         title: string
@@ -4194,97 +4436,6 @@ components:
           example: APPLICATION
           nullable: true
           type: string
-      type: object
-    MachineAccountV2_allOf_owners:
-      description: "The owners of the machine account: a primary owner plus secondary\
-        \ owners, which are either up to ten identities or one governance group."
-      example:
-        secondary:
-        - id: 2c9180858082150f0180893dbaf44202
-          type: IDENTITY
-          name: Jane Doe
-        primary:
-          id: 2c918084660f45d6016617daa9210584
-          type: IDENTITY
-          name: Adam Kennedy
-      nullable: true
-      properties:
-        primary:
-          allOf:
-          - $ref: '#/components/schemas/BaseReferenceDto'
-          description: The identity selected as the primary owner.
-          example:
-            id: 2c918084660f45d6016617daa9210584
-            type: IDENTITY
-            name: Adam Kennedy
-        secondary:
-          description: "The secondary owners. Entries are either up to ten identities\
-            \ (type `IDENTITY`) or one governance group (type `GOVERNANCE_GROUP`),\
-            \ not both."
-          example:
-          - id: 2c9180858082150f0180893dbaf44202
-            type: IDENTITY
-            name: Jane Doe
-          items:
-            $ref: '#/components/schemas/BaseReferenceDto'
-          maxItems: 10
-          type: array
-      type: object
-    MachineAccountV2_allOf_subtype:
-      description: The machine account subtype assigned to this machine account.
-      example:
-        displayName: Service Account
-        id: 43bdd144-4b17-4fce-a744-17c7fd3e717b
-        technicalName: serviceAccount
-      nullable: true
-      properties:
-        id:
-          description: ID of the subtype.
-          example: 43bdd144-4b17-4fce-a744-17c7fd3e717b
-          type: string
-        technicalName:
-          description: The technical name of the subtype.
-          example: serviceAccount
-          type: string
-        displayName:
-          description: The display name of the subtype.
-          example: Service Account
-          type: string
-      type: object
-    MachineAccountV2_allOf_resource:
-      description: The source resource the machine account is derived from. Null when
-        the account has no source resource.
-      example:
-        features:
-        - PROVISIONING
-        - AUTHENTICATION
-        name: nightly-batch-role
-        id: 8886e5e3-63d0-462f-a195-d98da885b8dc
-        type: aws:iam-role
-      nullable: true
-      properties:
-        id:
-          description: The source resource identifier.
-          example: 8886e5e3-63d0-462f-a195-d98da885b8dc
-          type: string
-        type:
-          description: The type of the source resource.
-          example: aws:iam-role
-          type: string
-        name:
-          description: The display name of the source resource.
-          example: nightly-batch-role
-          nullable: true
-          type: string
-        features:
-          description: The features supported by the source resource.
-          example:
-          - PROVISIONING
-          - AUTHENTICATION
-          items:
-            type: string
-          nullable: true
-          type: array
       type: object
     MachineAccountV2_allOf_risk:
       description: "Risk for this machine account, set by enrichment. Null when no\

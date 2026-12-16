@@ -13,124 +13,60 @@ package intelligence
 import (
 	"encoding/json"
 	"fmt"
-	"gopkg.in/validator.v2"
 )
 
-// GetIntelIdentityAccountsV1200Response - struct for GetIntelIdentityAccountsV1200Response
+
+// GetIntelIdentityAccountsV1200Response struct for GetIntelIdentityAccountsV1200Response
 type GetIntelIdentityAccountsV1200Response struct {
-	IntelAccountsSlice *IntelAccountsSlice
+	ArrayOfIntelAccessAccountWire *[]IntelAccessAccountWire
 	ArrayOfIntelmachineaccountwire *[]Intelmachineaccountwire
 }
 
-// IntelAccountsSliceAsGetIntelIdentityAccountsV1200Response is a convenience function that returns IntelAccountsSlice wrapped in GetIntelIdentityAccountsV1200Response
-func IntelAccountsSliceAsGetIntelIdentityAccountsV1200Response(v *IntelAccountsSlice) GetIntelIdentityAccountsV1200Response {
-	return GetIntelIdentityAccountsV1200Response{
-		IntelAccountsSlice: v,
-	}
-}
-
-// []IntelmachineaccountwireAsGetIntelIdentityAccountsV1200Response is a convenience function that returns []Intelmachineaccountwire wrapped in GetIntelIdentityAccountsV1200Response
-func ArrayOfIntelmachineaccountwireAsGetIntelIdentityAccountsV1200Response(v *[]Intelmachineaccountwire) GetIntelIdentityAccountsV1200Response {
-	return GetIntelIdentityAccountsV1200Response{
-		ArrayOfIntelmachineaccountwire: v,
-	}
-}
-
-
-// Unmarshal JSON data into one of the pointers in the struct
+// Unmarshal JSON data into any of the pointers in the struct
 func (dst *GetIntelIdentityAccountsV1200Response) UnmarshalJSON(data []byte) error {
 	var err error
-	match := 0
-	// try to unmarshal data into IntelAccountsSlice
-	err = newStrictDecoder(data).Decode(&dst.IntelAccountsSlice)
+	// try to unmarshal JSON data into ArrayOfIntelAccessAccountWire
+	err = json.Unmarshal(data, &dst.ArrayOfIntelAccessAccountWire);
 	if err == nil {
-		jsonIntelAccountsSlice, _ := json.Marshal(dst.IntelAccountsSlice)
-		if string(jsonIntelAccountsSlice) == "{}" { // empty struct
-			dst.IntelAccountsSlice = nil
+		jsonArrayOfIntelAccessAccountWire, _ := json.Marshal(dst.ArrayOfIntelAccessAccountWire)
+		if string(jsonArrayOfIntelAccessAccountWire) == "{}" { // empty struct
+			dst.ArrayOfIntelAccessAccountWire = nil
 		} else {
-			if err = validator.Validate(dst.IntelAccountsSlice); err != nil {
-				dst.IntelAccountsSlice = nil
-			} else {
-				match++
-			}
+			return nil // data stored in dst.ArrayOfIntelAccessAccountWire, return on the first match
 		}
 	} else {
-		dst.IntelAccountsSlice = nil
+		dst.ArrayOfIntelAccessAccountWire = nil
 	}
 
-	// try to unmarshal data into ArrayOfIntelmachineaccountwire
-	err = newStrictDecoder(data).Decode(&dst.ArrayOfIntelmachineaccountwire)
+	// try to unmarshal JSON data into ArrayOfIntelmachineaccountwire
+	err = json.Unmarshal(data, &dst.ArrayOfIntelmachineaccountwire);
 	if err == nil {
 		jsonArrayOfIntelmachineaccountwire, _ := json.Marshal(dst.ArrayOfIntelmachineaccountwire)
 		if string(jsonArrayOfIntelmachineaccountwire) == "{}" { // empty struct
 			dst.ArrayOfIntelmachineaccountwire = nil
 		} else {
-			if err = validator.Validate(dst.ArrayOfIntelmachineaccountwire); err != nil {
-				dst.ArrayOfIntelmachineaccountwire = nil
-			} else {
-				match++
-			}
+			return nil // data stored in dst.ArrayOfIntelmachineaccountwire, return on the first match
 		}
 	} else {
 		dst.ArrayOfIntelmachineaccountwire = nil
 	}
 
-	if match > 1 { // more than 1 match
-		// reset to nil
-		dst.IntelAccountsSlice = nil
-		dst.ArrayOfIntelmachineaccountwire = nil
-
-		return fmt.Errorf("data matches more than one schema in oneOf(GetIntelIdentityAccountsV1200Response)")
-	} else if match == 1 {
-		return nil // exactly one match
-	} else { // no match
-		return fmt.Errorf("data failed to match schemas in oneOf(GetIntelIdentityAccountsV1200Response)")
-	}
+	return fmt.Errorf("data failed to match schemas in anyOf(GetIntelIdentityAccountsV1200Response)")
 }
 
 // Marshal data from the first non-nil pointers in the struct to JSON
-func (src GetIntelIdentityAccountsV1200Response) MarshalJSON() ([]byte, error) {
-	if src.IntelAccountsSlice != nil {
-		return json.Marshal(&src.IntelAccountsSlice)
+func (src *GetIntelIdentityAccountsV1200Response) MarshalJSON() ([]byte, error) {
+	if src.ArrayOfIntelAccessAccountWire != nil {
+		return json.Marshal(&src.ArrayOfIntelAccessAccountWire)
 	}
 
 	if src.ArrayOfIntelmachineaccountwire != nil {
 		return json.Marshal(&src.ArrayOfIntelmachineaccountwire)
 	}
 
-	return nil, nil // no data in oneOf schemas
+	return nil, nil // no data in anyOf schemas
 }
 
-// Get the actual instance
-func (obj *GetIntelIdentityAccountsV1200Response) GetActualInstance() (interface{}) {
-	if obj == nil {
-		return nil
-	}
-	if obj.IntelAccountsSlice != nil {
-		return obj.IntelAccountsSlice
-	}
-
-	if obj.ArrayOfIntelmachineaccountwire != nil {
-		return obj.ArrayOfIntelmachineaccountwire
-	}
-
-	// all schemas are nil
-	return nil
-}
-
-// Get the actual instance value
-func (obj GetIntelIdentityAccountsV1200Response) GetActualInstanceValue() (interface{}) {
-	if obj.IntelAccountsSlice != nil {
-		return *obj.IntelAccountsSlice
-	}
-
-	if obj.ArrayOfIntelmachineaccountwire != nil {
-		return *obj.ArrayOfIntelmachineaccountwire
-	}
-
-	// all schemas are nil
-	return nil
-}
 
 type NullableGetIntelIdentityAccountsV1200Response struct {
 	value *GetIntelIdentityAccountsV1200Response

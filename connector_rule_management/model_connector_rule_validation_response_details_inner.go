@@ -25,7 +25,7 @@ type ConnectorRuleValidationResponseDetailsInner struct {
 	// the column number where the issue occurred
 	Column int32 `json:"column"`
 	// a description of the issue in the code
-	Messsage *string `json:"messsage,omitempty"`
+	Message string `json:"message"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -35,10 +35,11 @@ type _ConnectorRuleValidationResponseDetailsInner ConnectorRuleValidationRespons
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewConnectorRuleValidationResponseDetailsInner(line int32, column int32) *ConnectorRuleValidationResponseDetailsInner {
+func NewConnectorRuleValidationResponseDetailsInner(line int32, column int32, message string) *ConnectorRuleValidationResponseDetailsInner {
 	this := ConnectorRuleValidationResponseDetailsInner{}
 	this.Line = line
 	this.Column = column
+	this.Message = message
 	return &this
 }
 
@@ -98,36 +99,28 @@ func (o *ConnectorRuleValidationResponseDetailsInner) SetColumn(v int32) {
 	o.Column = v
 }
 
-// GetMesssage returns the Messsage field value if set, zero value otherwise.
-func (o *ConnectorRuleValidationResponseDetailsInner) GetMesssage() string {
-	if o == nil || IsNil(o.Messsage) {
+// GetMessage returns the Message field value
+func (o *ConnectorRuleValidationResponseDetailsInner) GetMessage() string {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Messsage
+
+	return o.Message
 }
 
-// GetMesssageOk returns a tuple with the Messsage field value if set, nil otherwise
+// GetMessageOk returns a tuple with the Message field value
 // and a boolean to check if the value has been set.
-func (o *ConnectorRuleValidationResponseDetailsInner) GetMesssageOk() (*string, bool) {
-	if o == nil || IsNil(o.Messsage) {
+func (o *ConnectorRuleValidationResponseDetailsInner) GetMessageOk() (*string, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Messsage, true
+	return &o.Message, true
 }
 
-// HasMesssage returns a boolean if a field has been set.
-func (o *ConnectorRuleValidationResponseDetailsInner) HasMesssage() bool {
-	if o != nil && !IsNil(o.Messsage) {
-		return true
-	}
-
-	return false
-}
-
-// SetMesssage gets a reference to the given string and assigns it to the Messsage field.
-func (o *ConnectorRuleValidationResponseDetailsInner) SetMesssage(v string) {
-	o.Messsage = &v
+// SetMessage sets field value
+func (o *ConnectorRuleValidationResponseDetailsInner) SetMessage(v string) {
+	o.Message = v
 }
 
 func (o ConnectorRuleValidationResponseDetailsInner) MarshalJSON() ([]byte, error) {
@@ -142,9 +135,7 @@ func (o ConnectorRuleValidationResponseDetailsInner) ToMap() (map[string]interfa
 	toSerialize := map[string]interface{}{}
 	toSerialize["line"] = o.Line
 	toSerialize["column"] = o.Column
-	if !IsNil(o.Messsage) {
-		toSerialize["messsage"] = o.Messsage
-	}
+	toSerialize["message"] = o.Message
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -160,6 +151,7 @@ func (o *ConnectorRuleValidationResponseDetailsInner) UnmarshalJSON(data []byte)
 	requiredProperties := []string{
 		"line",
 		"column",
+		"message",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -191,7 +183,7 @@ func (o *ConnectorRuleValidationResponseDetailsInner) UnmarshalJSON(data []byte)
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "line")
 		delete(additionalProperties, "column")
-		delete(additionalProperties, "messsage")
+		delete(additionalProperties, "message")
 		o.AdditionalProperties = additionalProperties
 	}
 

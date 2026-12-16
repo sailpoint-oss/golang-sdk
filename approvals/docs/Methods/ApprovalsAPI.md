@@ -56,7 +56,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -96,14 +96,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApprovalsAPI.ApproveApprovalInBulkV1(context.Background()).BulkApproveRequestDTO(bulkApproveRequestDTO).Execute()
-	  //resp, r, err := apiClient.ApprovalsAPI.ApproveApprovalInBulkV1(context.Background()).BulkApproveRequestDTO(bulkApproveRequestDTO).Execute()
+    r, err := apiClient.ApprovalsAPI.ApproveApprovalInBulkV1(context.Background()).BulkApproveRequestDTO(bulkApproveRequestDTO).Execute()
+	  //r, err := apiClient.ApprovalsAPI.ApproveApprovalInBulkV1(context.Background()).BulkApproveRequestDTO(bulkApproveRequestDTO).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `ApprovalsAPI.ApproveApprovalInBulkV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `ApproveApprovalInBulkV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `ApprovalsAPI.ApproveApprovalInBulkV1`: %v\n", resp)
+    
 }
 ```
 
@@ -284,7 +283,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -320,14 +319,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApprovalsAPI.CancelApprovalV1(context.Background()).BulkCancelRequestDTO(bulkCancelRequestDTO).Execute()
-	  //resp, r, err := apiClient.ApprovalsAPI.CancelApprovalV1(context.Background()).BulkCancelRequestDTO(bulkCancelRequestDTO).Execute()
+    r, err := apiClient.ApprovalsAPI.CancelApprovalV1(context.Background()).BulkCancelRequestDTO(bulkCancelRequestDTO).Execute()
+	  //r, err := apiClient.ApprovalsAPI.CancelApprovalV1(context.Background()).BulkCancelRequestDTO(bulkCancelRequestDTO).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `ApprovalsAPI.CancelApprovalV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `CancelApprovalV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `ApprovalsAPI.CancelApprovalV1`: %v\n", resp)
+    
 }
 ```
 
@@ -651,7 +649,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -689,14 +687,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApprovalsAPI.MoveApprovalV1(context.Background()).BulkReassignRequestDTO(bulkReassignRequestDTO).Execute()
-	  //resp, r, err := apiClient.ApprovalsAPI.MoveApprovalV1(context.Background()).BulkReassignRequestDTO(bulkReassignRequestDTO).Execute()
+    r, err := apiClient.ApprovalsAPI.MoveApprovalV1(context.Background()).BulkReassignRequestDTO(bulkReassignRequestDTO).Execute()
+	  //r, err := apiClient.ApprovalsAPI.MoveApprovalV1(context.Background()).BulkReassignRequestDTO(bulkReassignRequestDTO).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `ApprovalsAPI.MoveApprovalV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `MoveApprovalV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `ApprovalsAPI.MoveApprovalV1`: %v\n", resp)
+    
 }
 ```
 
@@ -761,7 +758,17 @@ func main() {
             "enabled" : true,
             "timeoutResult" : "EXPIRED"
           },
-          "requiresComment" : "ALL",
+          "teamsConfig" : {
+            "requesteeCompletedTemplateKey" : "DEFAULT",
+            "commentedTemplateKey" : "DEFAULT",
+            "reminderTemplateKey" : "DEFAULT",
+            "requesterEscalationTemplateKey" : "DEFAULT",
+            "timeoutTemplateKey" : "OFF",
+            "requesterCompletedTemplateKey" : "DEFAULT",
+            "approverEscalationTemplateKey" : "DEFAULT",
+            "reassignedTemplateKey" : "DEFAULT",
+            "assignedTemplateKey" : "DEFAULT"
+          },
           "cronTimezone" : {
             "offset" : "",
             "location" : "America/New_York"
@@ -776,28 +783,57 @@ func main() {
             "maxReminders" : 5,
             "enabled" : false
           },
+          "slackConfig" : {
+            "requesteeCompletedTemplateKey" : "DEFAULT",
+            "commentedTemplateKey" : "DEFAULT",
+            "reminderTemplateKey" : "DEFAULT",
+            "requesterEscalationTemplateKey" : "DEFAULT",
+            "timeoutTemplateKey" : "OFF",
+            "requesterCompletedTemplateKey" : "DEFAULT",
+            "approverEscalationTemplateKey" : "DEFAULT",
+            "reassignedTemplateKey" : "DEFAULT",
+            "assignedTemplateKey" : "DEFAULT"
+          },
+          "machineIdentityManagerAssignment" : "MACHINE_IDENTITY_OWNER",
+          "autoApprove" : "OFF",
+          "emailConfig" : {
+            "requesteeCompletedTemplateKey" : "DEFAULT",
+            "commentedTemplateKey" : "DEFAULT",
+            "reminderTemplateKey" : "DEFAULT",
+            "requesterEscalationTemplateKey" : "DEFAULT",
+            "timeoutTemplateKey" : "OFF",
+            "requesterCompletedTemplateKey" : "DEFAULT",
+            "approverEscalationTemplateKey" : "DEFAULT",
+            "reassignedTemplateKey" : "DEFAULT",
+            "assignedTemplateKey" : "DEFAULT"
+          },
+          "requiresComment" : "ALL",
+          "scope" : "DOMAIN_OBJECT",
           "circumventApprovalProcess" : false,
           "escalationConfig" : {
             "escalationCronSchedule" : "@every 72h",
             "escalationChain" : [ {
+              "tier" : 1,
               "identityType" : "IDENTITY",
               "identityId" : "fdfda352157d4cc79bb749953131b457"
             }, {
+              "tier" : 1,
               "identityType" : "IDENTITY",
               "identityId" : "fdfda352157d4cc79bb749953131b457"
             } ],
             "daysUntilFirstEscalation" : 2,
             "enabled" : true
           },
+          "id" : "2c91808568c529c60168cca6f90c1313",
           "serialChain" : [ {
+            "tier" : 1,
             "identityType" : "IDENTITY",
             "identityId" : "2c9180858090ea8801809a0465e829da"
           }, {
+            "tier" : 1,
             "identityType" : "IDENTITY",
             "identityId" : "2c9180858090ea8801809a0465e829da"
-          } ],
-          "machineIdentityManagerAssignment" : "MACHINE_IDENTITY_OWNER",
-          "autoApprove" : "OFF"
+          } ]
         }`) // ApprovalConfig | 
 
     var approvalConfig approvals.ApprovalConfig
@@ -843,7 +879,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**map[string]interface{}**
+ (empty response body)
 
 ### HTTP request headers
 
@@ -879,14 +915,13 @@ func main() {
 
     configuration := sailpoint.NewDefaultConfiguration()
     apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.ApprovalsAPI.RejectApprovalInBulkV1(context.Background()).BulkRejectRequestDTO(bulkRejectRequestDTO).Execute()
-	  //resp, r, err := apiClient.ApprovalsAPI.RejectApprovalInBulkV1(context.Background()).BulkRejectRequestDTO(bulkRejectRequestDTO).Execute()
+    r, err := apiClient.ApprovalsAPI.RejectApprovalInBulkV1(context.Background()).BulkRejectRequestDTO(bulkRejectRequestDTO).Execute()
+	  //r, err := apiClient.ApprovalsAPI.RejectApprovalInBulkV1(context.Background()).BulkRejectRequestDTO(bulkRejectRequestDTO).Execute()
     if err != nil {
 	    fmt.Fprintf(os.Stderr, "Error when calling `ApprovalsAPI.RejectApprovalInBulkV1``: %v\n", err)
 	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
     }
-    // response from `RejectApprovalInBulkV1`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `ApprovalsAPI.RejectApprovalInBulkV1`: %v\n", resp)
+    
 }
 ```
 

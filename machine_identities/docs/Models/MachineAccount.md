@@ -25,8 +25,9 @@ Name | Type | Description | Notes
 **ClassificationMethod** | **string** | Classification Method | 
 **MachineIdentity** | Pointer to **interface{}** | The machine identity this account is associated with | [optional] 
 **OwnerIdentity** | Pointer to **interface{}** | The identity who owns this account. | [optional] 
-**AccessType** | Pointer to **string** | The connection type of the source this account is from | [optional] 
-**Subtype** | Pointer to **NullableString** | The sub-type | [optional] 
+**AccessType** | Pointer to **NullableString** | The connection type of the source this account is from. | [optional] 
+**Owners** | Pointer to [**NullableMachineAccountAllOfOwners**](machine-account-all-of-owners) |  | [optional] 
+**Subtype** | Pointer to [**NullableMachineAccountAllOfSubtype**](machine-account-all-of-subtype) |  | [optional] 
 **Environment** | Pointer to **NullableString** | Environment | [optional] 
 **Attributes** | Pointer to **map[string]interface{}** | Custom attributes specific to the machine account | [optional] 
 **ConnectorAttributes** | **map[string]interface{}** | The connector attributes for the account | 
@@ -40,6 +41,10 @@ Name | Type | Description | Notes
 **PermissionLevel** | Pointer to **NullableString** | Entro permission level. Null when not enriched. Read-only; written only by aggregation. | [optional] [readonly] 
 **Compliance** | Pointer to [**[]MachineAccountAllOfCompliance**](machine-account-all-of-compliance) | Entro compliance control ids. Null when absent; empty when Entro recorded no violations. A violations count is the length of this array. There is no `complianceViolationsCount` field, and `compliance` is not a list filter or sort field. Read-only; written only by aggregation. | [optional] [readonly] 
 **LastUsedAt** | Pointer to **NullableTime** | When the machine account was last used, from Entro. Null when not enriched. Read-only; written only by aggregation. | [optional] [readonly] 
+**Resource** | Pointer to [**NullableMachineAccountAllOfResource**](machine-account-all-of-resource) |  | [optional] 
+**DatasetId** | Pointer to **NullableString** | ID of the dataset the machine account was aggregated from. Null for accounts that were not aggregated from a dataset. | [optional] 
+**Type** | Pointer to **NullableString** | The classification of the machine account. | [optional] 
+**AccountType** | Pointer to **NullableString** | Deprecated. Use `type`, which always has the same value. | [optional] 
 
 ## Methods
 
@@ -370,22 +375,67 @@ SetAccessType sets AccessType field to given value.
 
 HasAccessType returns a boolean if a field has been set.
 
+### SetAccessTypeNil
+
+`func (o *MachineAccount) SetAccessTypeNil(b bool)`
+
+ SetAccessTypeNil sets the value for AccessType to be an explicit nil
+
+### UnsetAccessType
+`func (o *MachineAccount) UnsetAccessType()`
+
+UnsetAccessType ensures that no value is present for AccessType, not even an explicit nil
+### GetOwners
+
+`func (o *MachineAccount) GetOwners() MachineAccountAllOfOwners`
+
+GetOwners returns the Owners field if non-nil, zero value otherwise.
+
+### GetOwnersOk
+
+`func (o *MachineAccount) GetOwnersOk() (*MachineAccountAllOfOwners, bool)`
+
+GetOwnersOk returns a tuple with the Owners field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetOwners
+
+`func (o *MachineAccount) SetOwners(v MachineAccountAllOfOwners)`
+
+SetOwners sets Owners field to given value.
+
+### HasOwners
+
+`func (o *MachineAccount) HasOwners() bool`
+
+HasOwners returns a boolean if a field has been set.
+
+### SetOwnersNil
+
+`func (o *MachineAccount) SetOwnersNil(b bool)`
+
+ SetOwnersNil sets the value for Owners to be an explicit nil
+
+### UnsetOwners
+`func (o *MachineAccount) UnsetOwners()`
+
+UnsetOwners ensures that no value is present for Owners, not even an explicit nil
 ### GetSubtype
 
-`func (o *MachineAccount) GetSubtype() string`
+`func (o *MachineAccount) GetSubtype() MachineAccountAllOfSubtype`
 
 GetSubtype returns the Subtype field if non-nil, zero value otherwise.
 
 ### GetSubtypeOk
 
-`func (o *MachineAccount) GetSubtypeOk() (*string, bool)`
+`func (o *MachineAccount) GetSubtypeOk() (*MachineAccountAllOfSubtype, bool)`
 
 GetSubtypeOk returns a tuple with the Subtype field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSubtype
 
-`func (o *MachineAccount) SetSubtype(v string)`
+`func (o *MachineAccount) SetSubtype(v MachineAccountAllOfSubtype)`
 
 SetSubtype sets Subtype field to given value.
 
@@ -780,4 +830,144 @@ HasLastUsedAt returns a boolean if a field has been set.
 `func (o *MachineAccount) UnsetLastUsedAt()`
 
 UnsetLastUsedAt ensures that no value is present for LastUsedAt, not even an explicit nil
+### GetResource
+
+`func (o *MachineAccount) GetResource() MachineAccountAllOfResource`
+
+GetResource returns the Resource field if non-nil, zero value otherwise.
+
+### GetResourceOk
+
+`func (o *MachineAccount) GetResourceOk() (*MachineAccountAllOfResource, bool)`
+
+GetResourceOk returns a tuple with the Resource field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetResource
+
+`func (o *MachineAccount) SetResource(v MachineAccountAllOfResource)`
+
+SetResource sets Resource field to given value.
+
+### HasResource
+
+`func (o *MachineAccount) HasResource() bool`
+
+HasResource returns a boolean if a field has been set.
+
+### SetResourceNil
+
+`func (o *MachineAccount) SetResourceNil(b bool)`
+
+ SetResourceNil sets the value for Resource to be an explicit nil
+
+### UnsetResource
+`func (o *MachineAccount) UnsetResource()`
+
+UnsetResource ensures that no value is present for Resource, not even an explicit nil
+### GetDatasetId
+
+`func (o *MachineAccount) GetDatasetId() string`
+
+GetDatasetId returns the DatasetId field if non-nil, zero value otherwise.
+
+### GetDatasetIdOk
+
+`func (o *MachineAccount) GetDatasetIdOk() (*string, bool)`
+
+GetDatasetIdOk returns a tuple with the DatasetId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDatasetId
+
+`func (o *MachineAccount) SetDatasetId(v string)`
+
+SetDatasetId sets DatasetId field to given value.
+
+### HasDatasetId
+
+`func (o *MachineAccount) HasDatasetId() bool`
+
+HasDatasetId returns a boolean if a field has been set.
+
+### SetDatasetIdNil
+
+`func (o *MachineAccount) SetDatasetIdNil(b bool)`
+
+ SetDatasetIdNil sets the value for DatasetId to be an explicit nil
+
+### UnsetDatasetId
+`func (o *MachineAccount) UnsetDatasetId()`
+
+UnsetDatasetId ensures that no value is present for DatasetId, not even an explicit nil
+### GetType
+
+`func (o *MachineAccount) GetType() string`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *MachineAccount) GetTypeOk() (*string, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *MachineAccount) SetType(v string)`
+
+SetType sets Type field to given value.
+
+### HasType
+
+`func (o *MachineAccount) HasType() bool`
+
+HasType returns a boolean if a field has been set.
+
+### SetTypeNil
+
+`func (o *MachineAccount) SetTypeNil(b bool)`
+
+ SetTypeNil sets the value for Type to be an explicit nil
+
+### UnsetType
+`func (o *MachineAccount) UnsetType()`
+
+UnsetType ensures that no value is present for Type, not even an explicit nil
+### GetAccountType
+
+`func (o *MachineAccount) GetAccountType() string`
+
+GetAccountType returns the AccountType field if non-nil, zero value otherwise.
+
+### GetAccountTypeOk
+
+`func (o *MachineAccount) GetAccountTypeOk() (*string, bool)`
+
+GetAccountTypeOk returns a tuple with the AccountType field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetAccountType
+
+`func (o *MachineAccount) SetAccountType(v string)`
+
+SetAccountType sets AccountType field to given value.
+
+### HasAccountType
+
+`func (o *MachineAccount) HasAccountType() bool`
+
+HasAccountType returns a boolean if a field has been set.
+
+### SetAccountTypeNil
+
+`func (o *MachineAccount) SetAccountTypeNil(b bool)`
+
+ SetAccountTypeNil sets the value for AccountType to be an explicit nil
+
+### UnsetAccountType
+`func (o *MachineAccount) UnsetAccountType()`
+
+UnsetAccountType ensures that no value is present for AccountType, not even an explicit nil
 

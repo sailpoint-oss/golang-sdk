@@ -17,8 +17,8 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ActiveCertifications** | Pointer to **int32** | The number of active certifications | [optional] 
 **OverdueCertifications** | Pointer to **int32** | The number of certifications passed the due date | [optional] 
-**MaximumDaysOverdue** | Pointer to **int32** | The maximum number of days past due the most overdue certification is | [optional] 
-**MinimumDaysLeftToComplete** | Pointer to **int32** | The closest number of days to completion | [optional] 
+**MaximumDaysOverdue** | Pointer to **NullableInt32** | The maximum number of days past due the most overdue certification is | [optional] 
+**MinimumDaysLeftToComplete** | Pointer to **NullableInt32** | The closest number of days to completion | [optional] 
 **CompletedDecisionsForActiveCerts** | Pointer to **int32** | The number of of decisions that have been made | [optional] 
 **PendingDecisionsForActiveCerts** | Pointer to **int32** | The number of decisions that are pending | [optional] 
 
@@ -116,6 +116,16 @@ SetMaximumDaysOverdue sets MaximumDaysOverdue field to given value.
 
 HasMaximumDaysOverdue returns a boolean if a field has been set.
 
+### SetMaximumDaysOverdueNil
+
+`func (o *CertificationStatusSummary) SetMaximumDaysOverdueNil(b bool)`
+
+ SetMaximumDaysOverdueNil sets the value for MaximumDaysOverdue to be an explicit nil
+
+### UnsetMaximumDaysOverdue
+`func (o *CertificationStatusSummary) UnsetMaximumDaysOverdue()`
+
+UnsetMaximumDaysOverdue ensures that no value is present for MaximumDaysOverdue, not even an explicit nil
 ### GetMinimumDaysLeftToComplete
 
 `func (o *CertificationStatusSummary) GetMinimumDaysLeftToComplete() int32`
@@ -141,6 +151,16 @@ SetMinimumDaysLeftToComplete sets MinimumDaysLeftToComplete field to given value
 
 HasMinimumDaysLeftToComplete returns a boolean if a field has been set.
 
+### SetMinimumDaysLeftToCompleteNil
+
+`func (o *CertificationStatusSummary) SetMinimumDaysLeftToCompleteNil(b bool)`
+
+ SetMinimumDaysLeftToCompleteNil sets the value for MinimumDaysLeftToComplete to be an explicit nil
+
+### UnsetMinimumDaysLeftToComplete
+`func (o *CertificationStatusSummary) UnsetMinimumDaysLeftToComplete()`
+
+UnsetMinimumDaysLeftToComplete ensures that no value is present for MinimumDaysLeftToComplete, not even an explicit nil
 ### GetCompletedDecisionsForActiveCerts
 
 `func (o *CertificationStatusSummary) GetCompletedDecisionsForActiveCerts() int32`

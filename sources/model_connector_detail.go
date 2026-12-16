@@ -53,6 +53,14 @@ type ConnectorDetail struct {
 	ConnectorMetadata map[string]interface{} `json:"connectorMetadata,omitempty"`
 	// The connector status
 	Status *string `json:"status,omitempty"`
+	// Criteria from the connector that classify accounts of the source as machine accounts. This is a tree of conditions (operation, attribute, value and children). This is null when the connector has no machine classification criteria.
+	MachineClassificationCriteria interface{} `json:"machineClassificationCriteria,omitempty"`
+	// Schema attributes that the connector adds when some features are enabled, as configured in the connector. This is null when the connector has none.
+	FeatureDependentSchemaAttributes interface{} `json:"featureDependentSchemaAttributes,omitempty"`
+	// Express setup configuration of the connector. This is null when the connector has no express setup.
+	ExpressSetupConfig interface{} `json:"expressSetupConfig,omitempty"`
+	// Default account correlation configuration of the connector. This is null when the connector has no default account correlation configuration.
+	AccountCorrelationConfig NullableString `json:"accountCorrelationConfig,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -648,6 +656,147 @@ func (o *ConnectorDetail) SetStatus(v string) {
 	o.Status = &v
 }
 
+// GetMachineClassificationCriteria returns the MachineClassificationCriteria field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetMachineClassificationCriteria() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+	return o.MachineClassificationCriteria
+}
+
+// GetMachineClassificationCriteriaOk returns a tuple with the MachineClassificationCriteria field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetMachineClassificationCriteriaOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.MachineClassificationCriteria) {
+		return nil, false
+	}
+	return &o.MachineClassificationCriteria, true
+}
+
+// HasMachineClassificationCriteria returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasMachineClassificationCriteria() bool {
+	if o != nil && !IsNil(o.MachineClassificationCriteria) {
+		return true
+	}
+
+	return false
+}
+
+// SetMachineClassificationCriteria gets a reference to the given interface{} and assigns it to the MachineClassificationCriteria field.
+func (o *ConnectorDetail) SetMachineClassificationCriteria(v interface{}) {
+	o.MachineClassificationCriteria = v
+}
+
+// GetFeatureDependentSchemaAttributes returns the FeatureDependentSchemaAttributes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetFeatureDependentSchemaAttributes() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+	return o.FeatureDependentSchemaAttributes
+}
+
+// GetFeatureDependentSchemaAttributesOk returns a tuple with the FeatureDependentSchemaAttributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetFeatureDependentSchemaAttributesOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.FeatureDependentSchemaAttributes) {
+		return nil, false
+	}
+	return &o.FeatureDependentSchemaAttributes, true
+}
+
+// HasFeatureDependentSchemaAttributes returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasFeatureDependentSchemaAttributes() bool {
+	if o != nil && !IsNil(o.FeatureDependentSchemaAttributes) {
+		return true
+	}
+
+	return false
+}
+
+// SetFeatureDependentSchemaAttributes gets a reference to the given interface{} and assigns it to the FeatureDependentSchemaAttributes field.
+func (o *ConnectorDetail) SetFeatureDependentSchemaAttributes(v interface{}) {
+	o.FeatureDependentSchemaAttributes = v
+}
+
+// GetExpressSetupConfig returns the ExpressSetupConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetExpressSetupConfig() interface{} {
+	if o == nil {
+		var ret interface{}
+		return ret
+	}
+	return o.ExpressSetupConfig
+}
+
+// GetExpressSetupConfigOk returns a tuple with the ExpressSetupConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetExpressSetupConfigOk() (*interface{}, bool) {
+	if o == nil || IsNil(o.ExpressSetupConfig) {
+		return nil, false
+	}
+	return &o.ExpressSetupConfig, true
+}
+
+// HasExpressSetupConfig returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasExpressSetupConfig() bool {
+	if o != nil && !IsNil(o.ExpressSetupConfig) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpressSetupConfig gets a reference to the given interface{} and assigns it to the ExpressSetupConfig field.
+func (o *ConnectorDetail) SetExpressSetupConfig(v interface{}) {
+	o.ExpressSetupConfig = v
+}
+
+// GetAccountCorrelationConfig returns the AccountCorrelationConfig field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ConnectorDetail) GetAccountCorrelationConfig() string {
+	if o == nil || IsNil(o.AccountCorrelationConfig.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AccountCorrelationConfig.Get()
+}
+
+// GetAccountCorrelationConfigOk returns a tuple with the AccountCorrelationConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ConnectorDetail) GetAccountCorrelationConfigOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AccountCorrelationConfig.Get(), o.AccountCorrelationConfig.IsSet()
+}
+
+// HasAccountCorrelationConfig returns a boolean if a field has been set.
+func (o *ConnectorDetail) HasAccountCorrelationConfig() bool {
+	if o != nil && o.AccountCorrelationConfig.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAccountCorrelationConfig gets a reference to the given NullableString and assigns it to the AccountCorrelationConfig field.
+func (o *ConnectorDetail) SetAccountCorrelationConfig(v string) {
+	o.AccountCorrelationConfig.Set(&v)
+}
+// SetAccountCorrelationConfigNil sets the value for AccountCorrelationConfig to be an explicit nil
+func (o *ConnectorDetail) SetAccountCorrelationConfigNil() {
+	o.AccountCorrelationConfig.Set(nil)
+}
+
+// UnsetAccountCorrelationConfig ensures that no value is present for AccountCorrelationConfig, not even an explicit nil
+func (o *ConnectorDetail) UnsetAccountCorrelationConfig() {
+	o.AccountCorrelationConfig.Unset()
+}
+
 func (o ConnectorDetail) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -709,6 +858,18 @@ func (o ConnectorDetail) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
 	}
+	if o.MachineClassificationCriteria != nil {
+		toSerialize["machineClassificationCriteria"] = o.MachineClassificationCriteria
+	}
+	if o.FeatureDependentSchemaAttributes != nil {
+		toSerialize["featureDependentSchemaAttributes"] = o.FeatureDependentSchemaAttributes
+	}
+	if o.ExpressSetupConfig != nil {
+		toSerialize["expressSetupConfig"] = o.ExpressSetupConfig
+	}
+	if o.AccountCorrelationConfig.IsSet() {
+		toSerialize["accountCorrelationConfig"] = o.AccountCorrelationConfig.Get()
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -748,6 +909,10 @@ func (o *ConnectorDetail) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "translationProperties")
 		delete(additionalProperties, "connectorMetadata")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "machineClassificationCriteria")
+		delete(additionalProperties, "featureDependentSchemaAttributes")
+		delete(additionalProperties, "expressSetupConfig")
+		delete(additionalProperties, "accountCorrelationConfig")
 		o.AdditionalProperties = additionalProperties
 	}
 

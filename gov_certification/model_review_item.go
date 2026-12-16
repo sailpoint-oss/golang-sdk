@@ -29,18 +29,20 @@ type ReviewItem struct {
 	NewAccess *bool `json:"newAccess,omitempty"`
 	Decision *CertificationDecision `json:"decision,omitempty"`
 	// The end date proposed as part of decision to sunset a user's access
-	ProposedEndDate *SailPointTime `json:"proposedEndDate,omitempty"`
+	ProposedEndDate NullableTime `json:"proposedEndDate,omitempty"`
 	// Comments for this review item
-	Comments *string `json:"comments,omitempty"`
+	Comments NullableString `json:"comments,omitempty"`
 	ReviewData *ReviewData `json:"reviewData,omitempty"`
 	CertificationSubjectSummary *CertificationSubjectSummary `json:"certificationSubjectSummary,omitempty"`
-	Actor *IdentityReference `json:"actor,omitempty"`
-	// The name of the account to which this access profile belongs
-	AccountName *string `json:"accountName,omitempty"`
-	// The name of the source for which this access profile belongs
-	SourceName *string `json:"sourceName,omitempty"`
+	Actor NullableIdentityReference `json:"actor,omitempty"`
+	// The name of the account to which this access profile belongs. It can be null.
+	AccountName NullableString `json:"accountName,omitempty"`
+	// The name of the source for which this access profile belongs. It can be null.
+	SourceName NullableString `json:"sourceName,omitempty"`
 	// Indicates whether the review item requires a reauthentication for the approver
 	ReauthRequired *bool `json:"reauthRequired,omitempty"`
+	// The effective privilege level of the access being reviewed. Possible values are HIGH, MEDIUM, LOW and NONE. Replaces the deprecated `privileged` flag of the reviewed access. Null when the privilege level is not known.
+	EffectivePrivilege NullableString `json:"effectivePrivilege,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -235,68 +237,88 @@ func (o *ReviewItem) SetDecision(v CertificationDecision) {
 	o.Decision = &v
 }
 
-// GetProposedEndDate returns the ProposedEndDate field value if set, zero value otherwise.
+// GetProposedEndDate returns the ProposedEndDate field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewItem) GetProposedEndDate() SailPointTime {
-	if o == nil || IsNil(o.ProposedEndDate) {
+	if o == nil || IsNil(o.ProposedEndDate.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.ProposedEndDate
+	return *o.ProposedEndDate.Get()
 }
 
 // GetProposedEndDateOk returns a tuple with the ProposedEndDate field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewItem) GetProposedEndDateOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.ProposedEndDate) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ProposedEndDate, true
+	return o.ProposedEndDate.Get(), o.ProposedEndDate.IsSet()
 }
 
 // HasProposedEndDate returns a boolean if a field has been set.
 func (o *ReviewItem) HasProposedEndDate() bool {
-	if o != nil && !IsNil(o.ProposedEndDate) {
+	if o != nil && o.ProposedEndDate.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetProposedEndDate gets a reference to the given SailPointTime and assigns it to the ProposedEndDate field.
+// SetProposedEndDate gets a reference to the given NullableTime and assigns it to the ProposedEndDate field.
 func (o *ReviewItem) SetProposedEndDate(v SailPointTime) {
-	o.ProposedEndDate = &v
+	o.ProposedEndDate.Set(&v)
+}
+// SetProposedEndDateNil sets the value for ProposedEndDate to be an explicit nil
+func (o *ReviewItem) SetProposedEndDateNil() {
+	o.ProposedEndDate.Set(nil)
 }
 
-// GetComments returns the Comments field value if set, zero value otherwise.
+// UnsetProposedEndDate ensures that no value is present for ProposedEndDate, not even an explicit nil
+func (o *ReviewItem) UnsetProposedEndDate() {
+	o.ProposedEndDate.Unset()
+}
+
+// GetComments returns the Comments field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewItem) GetComments() string {
-	if o == nil || IsNil(o.Comments) {
+	if o == nil || IsNil(o.Comments.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.Comments
+	return *o.Comments.Get()
 }
 
 // GetCommentsOk returns a tuple with the Comments field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewItem) GetCommentsOk() (*string, bool) {
-	if o == nil || IsNil(o.Comments) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Comments, true
+	return o.Comments.Get(), o.Comments.IsSet()
 }
 
 // HasComments returns a boolean if a field has been set.
 func (o *ReviewItem) HasComments() bool {
-	if o != nil && !IsNil(o.Comments) {
+	if o != nil && o.Comments.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetComments gets a reference to the given string and assigns it to the Comments field.
+// SetComments gets a reference to the given NullableString and assigns it to the Comments field.
 func (o *ReviewItem) SetComments(v string) {
-	o.Comments = &v
+	o.Comments.Set(&v)
+}
+// SetCommentsNil sets the value for Comments to be an explicit nil
+func (o *ReviewItem) SetCommentsNil() {
+	o.Comments.Set(nil)
+}
+
+// UnsetComments ensures that no value is present for Comments, not even an explicit nil
+func (o *ReviewItem) UnsetComments() {
+	o.Comments.Unset()
 }
 
 // GetReviewData returns the ReviewData field value if set, zero value otherwise.
@@ -363,100 +385,130 @@ func (o *ReviewItem) SetCertificationSubjectSummary(v CertificationSubjectSummar
 	o.CertificationSubjectSummary = &v
 }
 
-// GetActor returns the Actor field value if set, zero value otherwise.
+// GetActor returns the Actor field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewItem) GetActor() IdentityReference {
-	if o == nil || IsNil(o.Actor) {
+	if o == nil || IsNil(o.Actor.Get()) {
 		var ret IdentityReference
 		return ret
 	}
-	return *o.Actor
+	return *o.Actor.Get()
 }
 
 // GetActorOk returns a tuple with the Actor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewItem) GetActorOk() (*IdentityReference, bool) {
-	if o == nil || IsNil(o.Actor) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Actor, true
+	return o.Actor.Get(), o.Actor.IsSet()
 }
 
 // HasActor returns a boolean if a field has been set.
 func (o *ReviewItem) HasActor() bool {
-	if o != nil && !IsNil(o.Actor) {
+	if o != nil && o.Actor.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetActor gets a reference to the given IdentityReference and assigns it to the Actor field.
+// SetActor gets a reference to the given NullableIdentityReference and assigns it to the Actor field.
 func (o *ReviewItem) SetActor(v IdentityReference) {
-	o.Actor = &v
+	o.Actor.Set(&v)
+}
+// SetActorNil sets the value for Actor to be an explicit nil
+func (o *ReviewItem) SetActorNil() {
+	o.Actor.Set(nil)
 }
 
-// GetAccountName returns the AccountName field value if set, zero value otherwise.
+// UnsetActor ensures that no value is present for Actor, not even an explicit nil
+func (o *ReviewItem) UnsetActor() {
+	o.Actor.Unset()
+}
+
+// GetAccountName returns the AccountName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewItem) GetAccountName() string {
-	if o == nil || IsNil(o.AccountName) {
+	if o == nil || IsNil(o.AccountName.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.AccountName
+	return *o.AccountName.Get()
 }
 
 // GetAccountNameOk returns a tuple with the AccountName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewItem) GetAccountNameOk() (*string, bool) {
-	if o == nil || IsNil(o.AccountName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.AccountName, true
+	return o.AccountName.Get(), o.AccountName.IsSet()
 }
 
 // HasAccountName returns a boolean if a field has been set.
 func (o *ReviewItem) HasAccountName() bool {
-	if o != nil && !IsNil(o.AccountName) {
+	if o != nil && o.AccountName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetAccountName gets a reference to the given string and assigns it to the AccountName field.
+// SetAccountName gets a reference to the given NullableString and assigns it to the AccountName field.
 func (o *ReviewItem) SetAccountName(v string) {
-	o.AccountName = &v
+	o.AccountName.Set(&v)
+}
+// SetAccountNameNil sets the value for AccountName to be an explicit nil
+func (o *ReviewItem) SetAccountNameNil() {
+	o.AccountName.Set(nil)
 }
 
-// GetSourceName returns the SourceName field value if set, zero value otherwise.
+// UnsetAccountName ensures that no value is present for AccountName, not even an explicit nil
+func (o *ReviewItem) UnsetAccountName() {
+	o.AccountName.Unset()
+}
+
+// GetSourceName returns the SourceName field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ReviewItem) GetSourceName() string {
-	if o == nil || IsNil(o.SourceName) {
+	if o == nil || IsNil(o.SourceName.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.SourceName
+	return *o.SourceName.Get()
 }
 
 // GetSourceNameOk returns a tuple with the SourceName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *ReviewItem) GetSourceNameOk() (*string, bool) {
-	if o == nil || IsNil(o.SourceName) {
+	if o == nil {
 		return nil, false
 	}
-	return o.SourceName, true
+	return o.SourceName.Get(), o.SourceName.IsSet()
 }
 
 // HasSourceName returns a boolean if a field has been set.
 func (o *ReviewItem) HasSourceName() bool {
-	if o != nil && !IsNil(o.SourceName) {
+	if o != nil && o.SourceName.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetSourceName gets a reference to the given string and assigns it to the SourceName field.
+// SetSourceName gets a reference to the given NullableString and assigns it to the SourceName field.
 func (o *ReviewItem) SetSourceName(v string) {
-	o.SourceName = &v
+	o.SourceName.Set(&v)
+}
+// SetSourceNameNil sets the value for SourceName to be an explicit nil
+func (o *ReviewItem) SetSourceNameNil() {
+	o.SourceName.Set(nil)
+}
+
+// UnsetSourceName ensures that no value is present for SourceName, not even an explicit nil
+func (o *ReviewItem) UnsetSourceName() {
+	o.SourceName.Unset()
 }
 
 // GetReauthRequired returns the ReauthRequired field value if set, zero value otherwise.
@@ -491,6 +543,48 @@ func (o *ReviewItem) SetReauthRequired(v bool) {
 	o.ReauthRequired = &v
 }
 
+// GetEffectivePrivilege returns the EffectivePrivilege field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ReviewItem) GetEffectivePrivilege() string {
+	if o == nil || IsNil(o.EffectivePrivilege.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EffectivePrivilege.Get()
+}
+
+// GetEffectivePrivilegeOk returns a tuple with the EffectivePrivilege field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ReviewItem) GetEffectivePrivilegeOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EffectivePrivilege.Get(), o.EffectivePrivilege.IsSet()
+}
+
+// HasEffectivePrivilege returns a boolean if a field has been set.
+func (o *ReviewItem) HasEffectivePrivilege() bool {
+	if o != nil && o.EffectivePrivilege.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEffectivePrivilege gets a reference to the given NullableString and assigns it to the EffectivePrivilege field.
+func (o *ReviewItem) SetEffectivePrivilege(v string) {
+	o.EffectivePrivilege.Set(&v)
+}
+// SetEffectivePrivilegeNil sets the value for EffectivePrivilege to be an explicit nil
+func (o *ReviewItem) SetEffectivePrivilegeNil() {
+	o.EffectivePrivilege.Set(nil)
+}
+
+// UnsetEffectivePrivilege ensures that no value is present for EffectivePrivilege, not even an explicit nil
+func (o *ReviewItem) UnsetEffectivePrivilege() {
+	o.EffectivePrivilege.Unset()
+}
+
 func (o ReviewItem) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -516,11 +610,11 @@ func (o ReviewItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Decision) {
 		toSerialize["decision"] = o.Decision
 	}
-	if !IsNil(o.ProposedEndDate) {
-		toSerialize["proposedEndDate"] = o.ProposedEndDate
+	if o.ProposedEndDate.IsSet() {
+		toSerialize["proposedEndDate"] = o.ProposedEndDate.Get()
 	}
-	if !IsNil(o.Comments) {
-		toSerialize["comments"] = o.Comments
+	if o.Comments.IsSet() {
+		toSerialize["comments"] = o.Comments.Get()
 	}
 	if !IsNil(o.ReviewData) {
 		toSerialize["reviewData"] = o.ReviewData
@@ -528,17 +622,20 @@ func (o ReviewItem) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CertificationSubjectSummary) {
 		toSerialize["certificationSubjectSummary"] = o.CertificationSubjectSummary
 	}
-	if !IsNil(o.Actor) {
-		toSerialize["actor"] = o.Actor
+	if o.Actor.IsSet() {
+		toSerialize["actor"] = o.Actor.Get()
 	}
-	if !IsNil(o.AccountName) {
-		toSerialize["accountName"] = o.AccountName
+	if o.AccountName.IsSet() {
+		toSerialize["accountName"] = o.AccountName.Get()
 	}
-	if !IsNil(o.SourceName) {
-		toSerialize["sourceName"] = o.SourceName
+	if o.SourceName.IsSet() {
+		toSerialize["sourceName"] = o.SourceName.Get()
 	}
 	if !IsNil(o.ReauthRequired) {
 		toSerialize["reauthRequired"] = o.ReauthRequired
+	}
+	if o.EffectivePrivilege.IsSet() {
+		toSerialize["effectivePrivilege"] = o.EffectivePrivilege.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -575,6 +672,7 @@ func (o *ReviewItem) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "accountName")
 		delete(additionalProperties, "sourceName")
 		delete(additionalProperties, "reauthRequired")
+		delete(additionalProperties, "effectivePrivilege")
 		o.AdditionalProperties = additionalProperties
 	}
 

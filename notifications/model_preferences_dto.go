@@ -25,7 +25,9 @@ type PreferencesDto struct {
 	// List of preferred notification mediums, i.e., the mediums (or method) for which notifications are enabled. An empty list means the notification is disabled for the tenant. More mediums may be added in the future.
 	Mediums []Medium `json:"mediums,omitempty"`
 	// Modified date of preference.
-	Modified *SailPointTime `json:"modified,omitempty"`
+	Modified NullableTime `json:"modified,omitempty"`
+	// Returned by the set preferences endpoint. It is null.
+	Value NullableString `json:"value,omitempty"`
 	// Optional CC recipients for email notifications for this key. Requires EMAIL to be included in `mediums`. Maximum of five entries. The same recipient cannot appear in both `ccList` and `bccList`.
 	CcList []CcBccPreferenceEntry `json:"ccList,omitempty"`
 	// Optional BCC recipients for email notifications for this key. Requires EMAIL to be included in `mediums`. Maximum of five entries. The same recipient cannot appear in both `ccList` and `bccList`.
@@ -116,41 +118,93 @@ func (o *PreferencesDto) SetMediums(v []Medium) {
 	o.Mediums = v
 }
 
-// GetModified returns the Modified field value if set, zero value otherwise.
+// GetModified returns the Modified field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PreferencesDto) GetModified() SailPointTime {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil || IsNil(o.Modified.Get()) {
 		var ret SailPointTime
 		return ret
 	}
-	return *o.Modified
+	return *o.Modified.Get()
 }
 
 // GetModifiedOk returns a tuple with the Modified field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PreferencesDto) GetModifiedOk() (*SailPointTime, bool) {
-	if o == nil || IsNil(o.Modified) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Modified, true
+	return o.Modified.Get(), o.Modified.IsSet()
 }
 
 // HasModified returns a boolean if a field has been set.
 func (o *PreferencesDto) HasModified() bool {
-	if o != nil && !IsNil(o.Modified) {
+	if o != nil && o.Modified.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetModified gets a reference to the given SailPointTime and assigns it to the Modified field.
+// SetModified gets a reference to the given NullableTime and assigns it to the Modified field.
 func (o *PreferencesDto) SetModified(v SailPointTime) {
-	o.Modified = &v
+	o.Modified.Set(&v)
+}
+// SetModifiedNil sets the value for Modified to be an explicit nil
+func (o *PreferencesDto) SetModifiedNil() {
+	o.Modified.Set(nil)
 }
 
-// GetCcList returns the CcList field value if set, zero value otherwise.
+// UnsetModified ensures that no value is present for Modified, not even an explicit nil
+func (o *PreferencesDto) UnsetModified() {
+	o.Modified.Unset()
+}
+
+// GetValue returns the Value field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *PreferencesDto) GetValue() string {
+	if o == nil || IsNil(o.Value.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Value.Get()
+}
+
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *PreferencesDto) GetValueOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Value.Get(), o.Value.IsSet()
+}
+
+// HasValue returns a boolean if a field has been set.
+func (o *PreferencesDto) HasValue() bool {
+	if o != nil && o.Value.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given NullableString and assigns it to the Value field.
+func (o *PreferencesDto) SetValue(v string) {
+	o.Value.Set(&v)
+}
+// SetValueNil sets the value for Value to be an explicit nil
+func (o *PreferencesDto) SetValueNil() {
+	o.Value.Set(nil)
+}
+
+// UnsetValue ensures that no value is present for Value, not even an explicit nil
+func (o *PreferencesDto) UnsetValue() {
+	o.Value.Unset()
+}
+
+// GetCcList returns the CcList field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PreferencesDto) GetCcList() []CcBccPreferenceEntry {
-	if o == nil || IsNil(o.CcList) {
+	if o == nil {
 		var ret []CcBccPreferenceEntry
 		return ret
 	}
@@ -159,6 +213,7 @@ func (o *PreferencesDto) GetCcList() []CcBccPreferenceEntry {
 
 // GetCcListOk returns a tuple with the CcList field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PreferencesDto) GetCcListOk() ([]CcBccPreferenceEntry, bool) {
 	if o == nil || IsNil(o.CcList) {
 		return nil, false
@@ -180,9 +235,9 @@ func (o *PreferencesDto) SetCcList(v []CcBccPreferenceEntry) {
 	o.CcList = v
 }
 
-// GetBccList returns the BccList field value if set, zero value otherwise.
+// GetBccList returns the BccList field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *PreferencesDto) GetBccList() []CcBccPreferenceEntry {
-	if o == nil || IsNil(o.BccList) {
+	if o == nil {
 		var ret []CcBccPreferenceEntry
 		return ret
 	}
@@ -191,6 +246,7 @@ func (o *PreferencesDto) GetBccList() []CcBccPreferenceEntry {
 
 // GetBccListOk returns a tuple with the BccList field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *PreferencesDto) GetBccListOk() ([]CcBccPreferenceEntry, bool) {
 	if o == nil || IsNil(o.BccList) {
 		return nil, false
@@ -228,13 +284,16 @@ func (o PreferencesDto) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Mediums) {
 		toSerialize["mediums"] = o.Mediums
 	}
-	if !IsNil(o.Modified) {
-		toSerialize["modified"] = o.Modified
+	if o.Modified.IsSet() {
+		toSerialize["modified"] = o.Modified.Get()
 	}
-	if !IsNil(o.CcList) {
+	if o.Value.IsSet() {
+		toSerialize["value"] = o.Value.Get()
+	}
+	if o.CcList != nil {
 		toSerialize["ccList"] = o.CcList
 	}
-	if !IsNil(o.BccList) {
+	if o.BccList != nil {
 		toSerialize["bccList"] = o.BccList
 	}
 
@@ -262,6 +321,7 @@ func (o *PreferencesDto) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "key")
 		delete(additionalProperties, "mediums")
 		delete(additionalProperties, "modified")
+		delete(additionalProperties, "value")
 		delete(additionalProperties, "ccList")
 		delete(additionalProperties, "bccList")
 		o.AdditionalProperties = additionalProperties

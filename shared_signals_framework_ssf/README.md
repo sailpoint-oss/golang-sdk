@@ -81,8 +81,8 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *SharedSignalsFrameworkSSFAPI* | [**CreateStreamV1**](docs/SharedSignalsFrameworkSSFAPI.md#createstreamv1) | **Post** /ssf/v1/streams | Create stream
 *SharedSignalsFrameworkSSFAPI* | [**DeleteStreamV1**](docs/SharedSignalsFrameworkSSFAPI.md#deletestreamv1) | **Delete** /ssf/v1/streams | Delete stream
-*SharedSignalsFrameworkSSFAPI* | [**GetJWKSDataV1**](docs/SharedSignalsFrameworkSSFAPI.md#getjwksdatav1) | **Get** /ssf/v1/jwks | Get JWKS
-*SharedSignalsFrameworkSSFAPI* | [**GetSSFConfigurationV1**](docs/SharedSignalsFrameworkSSFAPI.md#getssfconfigurationv1) | **Get** /.well-known/v1/ssf-configuration | Get SSF configuration
+*SharedSignalsFrameworkSSFAPI* | [**GetJWKSDataV1**](docs/SharedSignalsFrameworkSSFAPI.md#getjwksdatav1) | **Get** /ssf/jwks | Get JWKS
+*SharedSignalsFrameworkSSFAPI* | [**GetSSFConfigurationV1**](docs/SharedSignalsFrameworkSSFAPI.md#getssfconfigurationv1) | **Get** /.well-known/ssf-configuration | Get SSF configuration
 *SharedSignalsFrameworkSSFAPI* | [**GetStreamStatusV1**](docs/SharedSignalsFrameworkSSFAPI.md#getstreamstatusv1) | **Get** /ssf/v1/streams/status | Get stream status
 *SharedSignalsFrameworkSSFAPI* | [**GetStreamV1**](docs/SharedSignalsFrameworkSSFAPI.md#getstreamv1) | **Get** /ssf/v1/streams | Get stream(s)
 *SharedSignalsFrameworkSSFAPI* | [**SendStreamVerificationV1**](docs/SharedSignalsFrameworkSSFAPI.md#sendstreamverificationv1) | **Post** /ssf/v1/streams/verify | Verify stream

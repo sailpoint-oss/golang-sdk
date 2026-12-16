@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'ActivityInsights', 'V1ActivityInsight
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**UsageDays** | Pointer to **int32** | The number of usage days in the last 90 days | [optional] 
+**UsageDays** | Pointer to **NullableInt32** | The number of usage days in the last 90 days | [optional] 
 **UsageDaysState** | Pointer to **string** | The state indicates whether data is missing, or whether there is usage data with no value | [optional] 
 
 ## Methods
@@ -62,6 +62,16 @@ SetUsageDays sets UsageDays field to given value.
 
 HasUsageDays returns a boolean if a field has been set.
 
+### SetUsageDaysNil
+
+`func (o *ActivityInsights) SetUsageDaysNil(b bool)`
+
+ SetUsageDaysNil sets the value for UsageDays to be an explicit nil
+
+### UnsetUsageDays
+`func (o *ActivityInsights) UnsetUsageDays()`
+
+UnsetUsageDays ensures that no value is present for UsageDays, not even an explicit nil
 ### GetUsageDaysState
 
 `func (o *ActivityInsights) GetUsageDaysState() string`

@@ -20,7 +20,8 @@ var _ MappedNullable = &ImportFormDefinitionsV1202Response{}
 // ImportFormDefinitionsV1202Response struct for ImportFormDefinitionsV1202Response
 type ImportFormDefinitionsV1202Response struct {
 	Errors []ImportFormDefinitionsV1202ResponseErrorsInner `json:"errors,omitempty"`
-	ImportedObjects []ImportFormDefinitionsV1RequestInner `json:"importedObjects,omitempty"`
+	// References to the form definitions that were imported.
+	ImportedObjects []FormDefinitionSelfImportExportDto `json:"importedObjects,omitempty"`
 	Infos []ImportFormDefinitionsV1202ResponseErrorsInner `json:"infos,omitempty"`
 	Warnings []ImportFormDefinitionsV1202ResponseErrorsInner `json:"warnings,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -78,9 +79,9 @@ func (o *ImportFormDefinitionsV1202Response) SetErrors(v []ImportFormDefinitions
 }
 
 // GetImportedObjects returns the ImportedObjects field value if set, zero value otherwise.
-func (o *ImportFormDefinitionsV1202Response) GetImportedObjects() []ImportFormDefinitionsV1RequestInner {
+func (o *ImportFormDefinitionsV1202Response) GetImportedObjects() []FormDefinitionSelfImportExportDto {
 	if o == nil || IsNil(o.ImportedObjects) {
-		var ret []ImportFormDefinitionsV1RequestInner
+		var ret []FormDefinitionSelfImportExportDto
 		return ret
 	}
 	return o.ImportedObjects
@@ -88,7 +89,7 @@ func (o *ImportFormDefinitionsV1202Response) GetImportedObjects() []ImportFormDe
 
 // GetImportedObjectsOk returns a tuple with the ImportedObjects field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ImportFormDefinitionsV1202Response) GetImportedObjectsOk() ([]ImportFormDefinitionsV1RequestInner, bool) {
+func (o *ImportFormDefinitionsV1202Response) GetImportedObjectsOk() ([]FormDefinitionSelfImportExportDto, bool) {
 	if o == nil || IsNil(o.ImportedObjects) {
 		return nil, false
 	}
@@ -104,8 +105,8 @@ func (o *ImportFormDefinitionsV1202Response) HasImportedObjects() bool {
 	return false
 }
 
-// SetImportedObjects gets a reference to the given []ImportFormDefinitionsV1RequestInner and assigns it to the ImportedObjects field.
-func (o *ImportFormDefinitionsV1202Response) SetImportedObjects(v []ImportFormDefinitionsV1RequestInner) {
+// SetImportedObjects gets a reference to the given []FormDefinitionSelfImportExportDto and assigns it to the ImportedObjects field.
+func (o *ImportFormDefinitionsV1202Response) SetImportedObjects(v []FormDefinitionSelfImportExportDto) {
 	o.ImportedObjects = v
 }
 

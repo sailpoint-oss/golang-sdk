@@ -34,8 +34,8 @@ type SodPolicySchedule struct {
 	EmailEmptyResults *bool `json:"emailEmptyResults,omitempty"`
 	// Policy's creator ID
 	CreatorId *string `json:"creatorId,omitempty"`
-	// Policy's modifier ID
-	ModifierId *string `json:"modifierId,omitempty"`
+	// ID of the identity that last changed the schedule. It is null when the schedule was never changed.
+	ModifierId NullableString `json:"modifierId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -318,36 +318,46 @@ func (o *SodPolicySchedule) SetCreatorId(v string) {
 	o.CreatorId = &v
 }
 
-// GetModifierId returns the ModifierId field value if set, zero value otherwise.
+// GetModifierId returns the ModifierId field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SodPolicySchedule) GetModifierId() string {
-	if o == nil || IsNil(o.ModifierId) {
+	if o == nil || IsNil(o.ModifierId.Get()) {
 		var ret string
 		return ret
 	}
-	return *o.ModifierId
+	return *o.ModifierId.Get()
 }
 
 // GetModifierIdOk returns a tuple with the ModifierId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *SodPolicySchedule) GetModifierIdOk() (*string, bool) {
-	if o == nil || IsNil(o.ModifierId) {
+	if o == nil {
 		return nil, false
 	}
-	return o.ModifierId, true
+	return o.ModifierId.Get(), o.ModifierId.IsSet()
 }
 
 // HasModifierId returns a boolean if a field has been set.
 func (o *SodPolicySchedule) HasModifierId() bool {
-	if o != nil && !IsNil(o.ModifierId) {
+	if o != nil && o.ModifierId.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetModifierId gets a reference to the given string and assigns it to the ModifierId field.
+// SetModifierId gets a reference to the given NullableString and assigns it to the ModifierId field.
 func (o *SodPolicySchedule) SetModifierId(v string) {
-	o.ModifierId = &v
+	o.ModifierId.Set(&v)
+}
+// SetModifierIdNil sets the value for ModifierId to be an explicit nil
+func (o *SodPolicySchedule) SetModifierIdNil() {
+	o.ModifierId.Set(nil)
+}
+
+// UnsetModifierId ensures that no value is present for ModifierId, not even an explicit nil
+func (o *SodPolicySchedule) UnsetModifierId() {
+	o.ModifierId.Unset()
 }
 
 func (o SodPolicySchedule) MarshalJSON() ([]byte, error) {
@@ -384,8 +394,8 @@ func (o SodPolicySchedule) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.CreatorId) {
 		toSerialize["creatorId"] = o.CreatorId
 	}
-	if !IsNil(o.ModifierId) {
-		toSerialize["modifierId"] = o.ModifierId
+	if o.ModifierId.IsSet() {
+		toSerialize["modifierId"] = o.ModifierId.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
