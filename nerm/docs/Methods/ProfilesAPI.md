@@ -98,7 +98,7 @@ func main() {
 
 ## delete-profile-by-id
 Delete a single profile
-Delete a single profile
+Delete a single profile. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-profile-by-id)
 
@@ -163,7 +163,7 @@ func main() {
 
 ## delete-profiles
 Delete multiple profiles
-Delete multiple profiles
+Delete multiple profiles. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-profiles)
 

@@ -3135,7 +3135,9 @@ paths:
       - profiles
   /profiles:
     delete:
-      description: Delete multiple profiles
+      description: "Delete multiple profiles. Please note, using the DELETE /profiles\
+        \ API from a REST API workflow action will result in an HTTP 409 response\
+        \ if the workflow is executed with the profile in context."
       operationId: deleteProfiles
       requestBody:
         $ref: '#/components/requestBodies/Profiles'
@@ -3340,7 +3342,9 @@ paths:
       - profiles
   /profiles/{id}:
     delete:
-      description: Delete a single profile
+      description: "Delete a single profile. Please note, using the DELETE /profiles\
+        \ API from a REST API workflow action will result in an HTTP 409 response\
+        \ if the workflow is executed with the profile in context."
       operationId: deleteProfileById
       parameters:
       - description: "ID of the object to retrieve, update, or delete"
@@ -6863,7 +6867,9 @@ paths:
         \ need to be created after this action is created (which are tied together\
         \ via workflow_action_id) - rest_api_action_configuration, api_configuration_attributes.\
         \ These supporting objects must be created for this action to be complete\
-        \ (APIs for these supporting objects not yet implemented, use UI)."
+        \ (APIs for these supporting objects not yet implemented, use UI). Please\
+        \ note, using the DELETE /profiles API will result in an HTTP 409 response\
+        \ if the workflow is executed with the profile in context."
       operationId: createRestApiAction
       requestBody:
         $ref: '#/components/requestBodies/RestApiAction'

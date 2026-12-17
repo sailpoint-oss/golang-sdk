@@ -168,7 +168,7 @@ func (r ApiDeleteProfileByIdRequest) Execute() (*http.Response, error) {
 /*
 DeleteProfileById Delete a single profile
 
-Delete a single profile
+Delete a single profile. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id ID of the object to retrieve, update, or delete
@@ -286,7 +286,7 @@ func (r ApiDeleteProfilesRequest) Execute() (*DeleteProfiles200Response, *http.R
 /*
 DeleteProfiles Delete multiple profiles
 
-Delete multiple profiles
+Delete multiple profiles. Please note, using the DELETE /profiles API from a REST API workflow action will result in an HTTP 409 response if the workflow is executed with the profile in context.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiDeleteProfilesRequest
