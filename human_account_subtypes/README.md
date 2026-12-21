@@ -79,12 +79,16 @@ All URIs are relative to *https://sailpoint.api.identitynow.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*HumanAccountSubtypesAPI* | [**CreateHumanAccountSubtypeProvisioningPolicyV2**](docs/HumanAccountSubtypesAPI.md#createhumanaccountsubtypeprovisioningpolicyv2) | **Post** /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy | Create human subtype provisioning policy
 *HumanAccountSubtypesAPI* | [**CreateHumanAccountSubtypeV2**](docs/HumanAccountSubtypesAPI.md#createhumanaccountsubtypev2) | **Post** /accounts/v2/sources/{sourceId}/subtypes | Create a human account subtype
+*HumanAccountSubtypesAPI* | [**DeleteHumanAccountSubtypeProvisioningPolicyV2**](docs/HumanAccountSubtypesAPI.md#deletehumanaccountsubtypeprovisioningpolicyv2) | **Delete** /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy | Delete human subtype provisioning policy
 *HumanAccountSubtypesAPI* | [**DeleteHumanAccountSubtypeV2**](docs/HumanAccountSubtypesAPI.md#deletehumanaccountsubtypev2) | **Delete** /accounts/v2/sources/{sourceId}/subtypes/{subtypeId} | Delete a human account subtype
 *HumanAccountSubtypesAPI* | [**GetHumanAccountSubtypeConfigV2**](docs/HumanAccountSubtypesAPI.md#gethumanaccountsubtypeconfigv2) | **Get** /accounts/v2/source-subtypes/{subtypeId}/human-config | Get human subtype config
+*HumanAccountSubtypesAPI* | [**GetHumanAccountSubtypeProvisioningPolicyV2**](docs/HumanAccountSubtypesAPI.md#gethumanaccountsubtypeprovisioningpolicyv2) | **Get** /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy | Get human subtype provisioning policy
 *HumanAccountSubtypesAPI* | [**GetHumanAccountSubtypeV2**](docs/HumanAccountSubtypesAPI.md#gethumanaccountsubtypev2) | **Get** /accounts/v2/sources/{sourceId}/subtypes/{subtypeId} | Get a human account subtype
 *HumanAccountSubtypesAPI* | [**ListHumanAccountSubtypesV2**](docs/HumanAccountSubtypesAPI.md#listhumanaccountsubtypesv2) | **Get** /accounts/v2/sources/{sourceId}/subtypes | List human account subtypes
 *HumanAccountSubtypesAPI* | [**UpdateHumanAccountSubtypeConfigV2**](docs/HumanAccountSubtypesAPI.md#updatehumanaccountsubtypeconfigv2) | **Patch** /accounts/v2/source-subtypes/{subtypeId}/human-config | Update human subtype config
+*HumanAccountSubtypesAPI* | [**UpdateHumanAccountSubtypeProvisioningPolicyV2**](docs/HumanAccountSubtypesAPI.md#updatehumanaccountsubtypeprovisioningpolicyv2) | **Patch** /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy | Update human subtype provisioning policy
 *HumanAccountSubtypesAPI* | [**UpdateHumanAccountSubtypeV2**](docs/HumanAccountSubtypesAPI.md#updatehumanaccountsubtypev2) | **Patch** /accounts/v2/sources/{sourceId}/subtypes/{subtypeId} | Update a human account subtype
 
 
@@ -93,11 +97,13 @@ Class | Method | HTTP request | Description
  - [ArrayInner](docs/ArrayInner.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
+ - [FieldDetailsDto](docs/FieldDetailsDto.md)
  - [HumanAccountSubtype](docs/HumanAccountSubtype.md)
  - [HumanAccountSubtypeConfig](docs/HumanAccountSubtypeConfig.md)
  - [HumanAccountSubtypeConfigHumanAccountCreate](docs/HumanAccountSubtypeConfigHumanAccountCreate.md)
  - [HumanAccountSubtypeConfigHumanAccountCreateApprovalConfig](docs/HumanAccountSubtypeConfigHumanAccountCreateApprovalConfig.md)
  - [HumanAccountSubtypeCreateRequest](docs/HumanAccountSubtypeCreateRequest.md)
+ - [HumanAccountSubtypeProvisioningPolicy](docs/HumanAccountSubtypeProvisioningPolicy.md)
  - [JsonPatchOperation](docs/JsonPatchOperation.md)
  - [JsonPatchOperationValue](docs/JsonPatchOperationValue.md)
  - [ListHumanAccountSubtypesV2401Response](docs/ListHumanAccountSubtypesV2401Response.md)

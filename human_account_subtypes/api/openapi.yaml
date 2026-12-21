@@ -32,9 +32,9 @@ security:
   - sp:scopes:all
 tags:
 - description: |
-    Use these APIs to get, create, update, and delete human account subtypes for sources, and to get and update
-    the account-create configuration of a human account subtype. These APIs are experimental and require the
-    `X-SailPoint-Experimental` header.
+    Use these APIs to get, create, update, and delete human account subtypes for sources, to get and update
+    the account-create configuration of a human account subtype, and to manage its CREATE provisioning policy.
+    These APIs are experimental and require the `X-SailPoint-Experimental` header.
   name: Human Account Subtypes
 paths:
   /accounts/v2/sources/{sourceId}/subtypes:
@@ -1057,6 +1057,643 @@ paths:
       - ORG_ADMIN
       - SOURCE_ADMIN
       - SOURCE_SUBADMIN
+  /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy:
+    delete:
+      description: |
+        Delete the CREATE provisioning policy of a human account subtype. New accounts of the subtype no longer get its
+        attributes. This works whether or not creating human accounts by subtype is enabled for the tenant.
+
+        Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or
+        when the experimental header is missing or human account subtype management is not enabled for the tenant.
+
+        The caller needs `idn:source-subtypes:delete`.
+      operationId: deleteHumanAccountSubtypeProvisioningPolicyV2
+      parameters:
+      - description: ID of the human account subtype.
+        example: 38453251-6be2-5f8f-df93-5ce19e295838
+        explode: false
+        in: path
+        name: subtypeId
+        required: true
+        schema:
+          type: string
+        style: simple
+        x-sailpoint-resource-operation-id: listHumanAccountSubtypesV2
+      - description: Use this header to enable this experimental API.
+        example: "true"
+        explode: false
+        in: header
+        name: X-SailPoint-Experimental
+        required: true
+        schema:
+          default: "true"
+          type: string
+        style: simple
+      responses:
+        "204":
+          description: No content - indicates the request was successful but there
+            is no content to be returned in the response.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Client Error - Returned if the request body is invalid.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listHumanAccountSubtypesV2_401_response'
+          description: "Unauthorized - Returned if there is no authorization header,\
+            \ or if the JWT token is expired."
+        "403":
+          content:
+            application/json:
+              examples:
+                "403":
+                  summary: An example of a 403 response object
+                  value:
+                    detailCode: 403 Forbidden
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server understood the request but refuses to authorize
+                        it.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Forbidden - Returned if the user you are running as, doesn't\
+            \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listHumanAccountSubtypesV2_429_response'
+          description: Too Many Requests - Returned in response to too many requests
+            in a given period of time - rate limited. The Retry-After header in the
+            response includes how long to wait before trying again.
+        "500":
+          content:
+            application/json:
+              examples:
+                "500":
+                  summary: An example of a 500 response object
+                  value:
+                    detailCode: 500.0 Internal Fault
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: An internal fault occurred.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Internal Server Error - Returned if there is an unexpected
+            error.
+      security:
+      - userAuth:
+        - idn:source-subtypes:delete
+      - applicationAuth:
+        - idn:source-subtypes:delete
+      summary: Delete human subtype provisioning policy
+      tags:
+      - Human Account Subtypes
+      x-sailpoint-userLevels:
+      - ORG_ADMIN
+      - SOURCE_ADMIN
+      - SOURCE_SUBADMIN
+    get:
+      description: |
+        Get the CREATE provisioning policy of a human account subtype. The policy lists the attributes a new account of
+        the subtype gets.
+
+        Returns **404** when the subtype is unknown or is not a human account subtype, when it has no policy, or when the
+        experimental header is missing or human account subtype management is not enabled for the tenant.
+
+        The caller needs `idn:source-subtypes:read`.
+      operationId: getHumanAccountSubtypeProvisioningPolicyV2
+      parameters:
+      - description: ID of the human account subtype.
+        example: 38453251-6be2-5f8f-df93-5ce19e295838
+        explode: false
+        in: path
+        name: subtypeId
+        required: true
+        schema:
+          type: string
+        style: simple
+        x-sailpoint-resource-operation-id: listHumanAccountSubtypesV2
+      - description: Use this header to enable this experimental API.
+        example: "true"
+        explode: false
+        in: header
+        name: X-SailPoint-Experimental
+        required: true
+        schema:
+          default: "true"
+          type: string
+        style: simple
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Policy:
+                  value:
+                    id: 54f626b4-c9d8-4f7e-b768-046c20583abb
+                    subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+                    name: Create Contractor Account
+                    description: Fields used when creating an account for this human
+                      account subtype
+                    usageType: CREATE
+                    fields:
+                    - name: mail
+                      transform:
+                        type: identityAttribute
+                        attributes:
+                          name: email
+                      attributes: {}
+                      isRequired: false
+                      type: string
+                      isMultiValued: false
+              schema:
+                $ref: '#/components/schemas/HumanAccountSubtypeProvisioningPolicy'
+          description: CREATE provisioning policy of the human account subtype.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Client Error - Returned if the request body is invalid.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listHumanAccountSubtypesV2_401_response'
+          description: "Unauthorized - Returned if there is no authorization header,\
+            \ or if the JWT token is expired."
+        "403":
+          content:
+            application/json:
+              examples:
+                "403":
+                  summary: An example of a 403 response object
+                  value:
+                    detailCode: 403 Forbidden
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server understood the request but refuses to authorize
+                        it.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Forbidden - Returned if the user you are running as, doesn't\
+            \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listHumanAccountSubtypesV2_429_response'
+          description: Too Many Requests - Returned in response to too many requests
+            in a given period of time - rate limited. The Retry-After header in the
+            response includes how long to wait before trying again.
+        "500":
+          content:
+            application/json:
+              examples:
+                "500":
+                  summary: An example of a 500 response object
+                  value:
+                    detailCode: 500.0 Internal Fault
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: An internal fault occurred.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Internal Server Error - Returned if there is an unexpected
+            error.
+      security:
+      - userAuth:
+        - idn:source-subtypes:read
+      - applicationAuth:
+        - idn:source-subtypes:read
+      summary: Get human subtype provisioning policy
+      tags:
+      - Human Account Subtypes
+      x-sailpoint-userLevels:
+      - ORG_ADMIN
+      - SOURCE_ADMIN
+      - SOURCE_SUBADMIN
+    patch:
+      description: |
+        Update the CREATE provisioning policy of a human account subtype with
+        [JSON Patch](https://tools.ietf.org/html/rfc6902) operations. Only `/name`, `/description` and `/fields` (and
+        paths under them) can be patched (**400** otherwise). The operations can be sent as
+        `application/json-patch+json` or `application/json`.
+
+        Returns **404** when the subtype has no policy, when the subtype is unknown or is not a human account subtype, or
+        when the experimental header is missing or human account subtype management is not enabled for the tenant.
+        Returns **409** when creating human accounts by subtype is not enabled for the tenant.
+
+        The caller needs `idn:source-subtypes:update`.
+      operationId: updateHumanAccountSubtypeProvisioningPolicyV2
+      parameters:
+      - description: ID of the human account subtype.
+        example: 38453251-6be2-5f8f-df93-5ce19e295838
+        explode: false
+        in: path
+        name: subtypeId
+        required: true
+        schema:
+          type: string
+        style: simple
+        x-sailpoint-resource-operation-id: listHumanAccountSubtypesV2
+      - description: Use this header to enable this experimental API.
+        example: "true"
+        explode: false
+        in: header
+        name: X-SailPoint-Experimental
+        required: true
+        schema:
+          default: "true"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json-patch+json:
+            examples:
+              ReplaceDescription:
+                value:
+                - op: replace
+                  path: /description
+                  value: Updated contractor account create fields
+            schema:
+              items:
+                $ref: '#/components/schemas/JsonPatchOperation'
+              type: array
+          application/json:
+            examples:
+              AddField:
+                value:
+                - op: add
+                  path: /fields/-
+                  value:
+                    name: displayName
+                    transform:
+                      type: identityAttribute
+                      attributes:
+                        name: displayName
+                    attributes: {}
+                    isRequired: false
+                    type: string
+                    isMultiValued: false
+            schema:
+              items:
+                $ref: '#/components/schemas/JsonPatchOperation'
+              type: array
+        description: "JSON Patch operations on `/name`, `/description` or `/fields`,\
+          \ as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902)."
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                Policy:
+                  value:
+                    id: 54f626b4-c9d8-4f7e-b768-046c20583abb
+                    subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+                    name: Create Contractor Account
+                    description: Updated contractor account create fields
+                    usageType: CREATE
+                    fields:
+                    - name: mail
+                      transform:
+                        type: identityAttribute
+                        attributes:
+                          name: email
+                      attributes: {}
+                      isRequired: false
+                      type: string
+                      isMultiValued: false
+              schema:
+                $ref: '#/components/schemas/HumanAccountSubtypeProvisioningPolicy'
+          description: Updated CREATE provisioning policy of the human account subtype.
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Client Error - Returned if the request body is invalid.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listHumanAccountSubtypesV2_401_response'
+          description: "Unauthorized - Returned if there is no authorization header,\
+            \ or if the JWT token is expired."
+        "403":
+          content:
+            application/json:
+              examples:
+                "403":
+                  summary: An example of a 403 response object
+                  value:
+                    detailCode: 403 Forbidden
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server understood the request but refuses to authorize
+                        it.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Forbidden - Returned if the user you are running as, doesn't\
+            \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Conflict - creating human accounts by subtype is not enabled
+            for the tenant.
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listHumanAccountSubtypesV2_429_response'
+          description: Too Many Requests - Returned in response to too many requests
+            in a given period of time - rate limited. The Retry-After header in the
+            response includes how long to wait before trying again.
+        "500":
+          content:
+            application/json:
+              examples:
+                "500":
+                  summary: An example of a 500 response object
+                  value:
+                    detailCode: 500.0 Internal Fault
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: An internal fault occurred.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Internal Server Error - Returned if there is an unexpected
+            error.
+      security:
+      - userAuth:
+        - idn:source-subtypes:update
+      - applicationAuth:
+        - idn:source-subtypes:update
+      summary: Update human subtype provisioning policy
+      tags:
+      - Human Account Subtypes
+      x-sailpoint-userLevels:
+      - ORG_ADMIN
+      - SOURCE_ADMIN
+      - SOURCE_SUBADMIN
+    post:
+      description: |
+        Create the CREATE provisioning policy of a human account subtype. A subtype has at most one policy.
+
+        The body must not contain `id` or `subtypeId`, and `usageType` must be `CREATE` (**400** otherwise). A blank
+        `name` defaults to the subtype's display name.
+
+        Returns **409** when the subtype already has a policy, or when creating human accounts by subtype is not enabled
+        for the tenant. Returns **404** when the subtype is unknown or is not a human account subtype, or when the
+        experimental header is missing or human account subtype management is not enabled for the tenant.
+
+        The caller needs `idn:source-subtypes:update`.
+      operationId: createHumanAccountSubtypeProvisioningPolicyV2
+      parameters:
+      - description: ID of the human account subtype.
+        example: 38453251-6be2-5f8f-df93-5ce19e295838
+        explode: false
+        in: path
+        name: subtypeId
+        required: true
+        schema:
+          type: string
+        style: simple
+        x-sailpoint-resource-operation-id: listHumanAccountSubtypesV2
+      - description: Use this header to enable this experimental API.
+        example: "true"
+        explode: false
+        in: header
+        name: X-SailPoint-Experimental
+        required: true
+        schema:
+          default: "true"
+          type: string
+        style: simple
+      requestBody:
+        content:
+          application/json:
+            examples:
+              Policy:
+                value:
+                  name: Create Contractor Account
+                  description: Fields used when creating an account for this human
+                    account subtype
+                  usageType: CREATE
+                  fields:
+                  - name: mail
+                    transform:
+                      type: identityAttribute
+                      attributes:
+                        name: email
+                    attributes: {}
+                    isRequired: false
+                    type: string
+                    isMultiValued: false
+            schema:
+              $ref: '#/components/schemas/HumanAccountSubtypeProvisioningPolicy'
+        required: true
+      responses:
+        "201":
+          content:
+            application/json:
+              examples:
+                Policy:
+                  value:
+                    id: 54f626b4-c9d8-4f7e-b768-046c20583abb
+                    subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+                    name: Create Contractor Account
+                    description: Fields used when creating an account for this human
+                      account subtype
+                    usageType: CREATE
+                    fields:
+                    - name: mail
+                      transform:
+                        type: identityAttribute
+                        attributes:
+                          name: email
+                      attributes: {}
+                      isRequired: false
+                      type: string
+                      isMultiValued: false
+              schema:
+                $ref: '#/components/schemas/HumanAccountSubtypeProvisioningPolicy'
+          description: Stored CREATE provisioning policy of the human account subtype.
+          headers:
+            location:
+              description: URL of the stored provisioning policy.
+              explode: false
+              schema:
+                format: uri
+                type: string
+              style: simple
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Client Error - Returned if the request body is invalid.
+        "401":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listHumanAccountSubtypesV2_401_response'
+          description: "Unauthorized - Returned if there is no authorization header,\
+            \ or if the JWT token is expired."
+        "403":
+          content:
+            application/json:
+              examples:
+                "403":
+                  summary: An example of a 403 response object
+                  value:
+                    detailCode: 403 Forbidden
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server understood the request but refuses to authorize
+                        it.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Forbidden - Returned if the user you are running as, doesn't\
+            \ have access to this end-point."
+        "404":
+          content:
+            application/json:
+              examples:
+                "404":
+                  summary: An example of a 404 response object
+                  value:
+                    detailCode: 404 Not found
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: The server did not find a current representation for the
+                        target resource.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Not Found - returned if the request URL refers to a resource
+            or object that does not exist
+        "409":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: "Conflict - the subtype already has a provisioning policy,\
+            \ or creating human accounts by subtype is not enabled for the tenant."
+        "429":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listHumanAccountSubtypesV2_429_response'
+          description: Too Many Requests - Returned in response to too many requests
+            in a given period of time - rate limited. The Retry-After header in the
+            response includes how long to wait before trying again.
+        "500":
+          content:
+            application/json:
+              examples:
+                "500":
+                  summary: An example of a 500 response object
+                  value:
+                    detailCode: 500.0 Internal Fault
+                    trackingId: b21b1f7ce4da4d639f2c62a57171b427
+                    messages:
+                    - locale: en-US
+                      localeOrigin: DEFAULT
+                      text: An internal fault occurred.
+              schema:
+                $ref: '#/components/schemas/ErrorResponseDto'
+          description: Internal Server Error - Returned if there is an unexpected
+            error.
+      security:
+      - userAuth:
+        - idn:source-subtypes:update
+      - applicationAuth:
+        - idn:source-subtypes:update
+      summary: Create human subtype provisioning policy
+      tags:
+      - Human Account Subtypes
+      x-sailpoint-userLevels:
+      - ORG_ADMIN
+      - SOURCE_ADMIN
+      - SOURCE_SUBADMIN
 components:
   parameters:
     count:
@@ -1107,6 +1744,9 @@ components:
         type: integer
       style: form
   responses:
+    "204":
+      description: No content - indicates the request was successful but there is
+        no content to be returned in the response.
     "400":
       content:
         application/json:
@@ -1412,6 +2052,145 @@ components:
         humanAccountCreate:
           $ref: '#/components/schemas/HumanAccountSubtypeConfig_humanAccountCreate'
       title: Human Account Subtype Config
+      type: object
+    FieldDetailsDto:
+      example:
+        isRequired: false
+        transform:
+          type: rule
+          attributes:
+            name: Create Unique LDAP Attribute
+        isMultiValued: false
+        name: userName
+        attributes:
+          template: firstname.lastname.uniqueCounter
+          cloudMaxUniqueChecks: "50"
+          cloudMaxSize: "20"
+          cloudRequired: "true"
+        type: string
+      properties:
+        name:
+          default: ""
+          description: The name of the attribute.
+          example: userName
+          type: string
+        transform:
+          default: {}
+          description: The transform to apply to the field. Null when the field has
+            no transform.
+          example:
+            type: rule
+            attributes:
+              name: Create Unique LDAP Attribute
+          nullable: true
+          type: object
+        attributes:
+          default: {}
+          description: Attributes required for the transform.
+          example:
+            template: firstname.lastname.uniqueCounter
+            cloudMaxUniqueChecks: "50"
+            cloudMaxSize: "20"
+            cloudRequired: "true"
+          type: object
+        isRequired:
+          default: false
+          description: Flag indicating whether or not the attribute is required.
+          example: false
+          type: boolean
+        type:
+          default: string
+          description: The type of the attribute.
+          example: string
+          type: string
+          x-sailpoint-lint-ignore:
+            schema-property-names-must-not-be-type: "The service returns this field\
+              \ as type. It is the provisioning attribute type, for example string."
+        isMultiValued:
+          default: false
+          description: Flag indicating whether or not the attribute is multi-valued.
+          example: false
+          type: boolean
+      title: Field Details Dto
+      type: object
+    HumanAccountSubtypeProvisioningPolicy:
+      description: CREATE provisioning policy of a human account subtype. It lists
+        the attributes a new account of the subtype gets. Field-compatible with source
+        provisioning-policy documents.
+      example:
+        name: Create Contractor Account
+        description: Fields used when creating an account for this human account subtype
+        id: 54f626b4-c9d8-4f7e-b768-046c20583abb
+        subtypeId: 38453251-6be2-5f8f-df93-5ce19e295838
+        fields:
+        - isRequired: false
+          transform:
+            type: rule
+            attributes:
+              name: Create Unique LDAP Attribute
+          isMultiValued: false
+          name: userName
+          attributes:
+            template: firstname.lastname.uniqueCounter
+            cloudMaxUniqueChecks: "50"
+            cloudMaxSize: "20"
+            cloudRequired: "true"
+          type: string
+        - isRequired: false
+          transform:
+            type: rule
+            attributes:
+              name: Create Unique LDAP Attribute
+          isMultiValued: false
+          name: userName
+          attributes:
+            template: firstname.lastname.uniqueCounter
+            cloudMaxUniqueChecks: "50"
+            cloudMaxSize: "20"
+            cloudRequired: "true"
+          type: string
+        usageType: CREATE
+      properties:
+        id:
+          description: Unique identifier of the provisioning policy. Set by the service;
+            not accepted on create.
+          example: 54f626b4-c9d8-4f7e-b768-046c20583abb
+          format: uuid
+          readOnly: true
+          type: string
+        subtypeId:
+          description: ID of the human account subtype that owns this policy. Set
+            by the service; not accepted on create.
+          example: 38453251-6be2-5f8f-df93-5ce19e295838
+          format: uuid
+          readOnly: true
+          type: string
+        name:
+          description: Name of the provisioning policy. A blank name on create defaults
+            to the subtype's display name.
+          example: Create Contractor Account
+          nullable: true
+          type: string
+        description:
+          description: Description of the provisioning policy.
+          example: Fields used when creating an account for this human account subtype
+          nullable: true
+          type: string
+        usageType:
+          default: CREATE
+          description: Usage type of the policy. This API stores only `CREATE`.
+          enum:
+          - CREATE
+          example: CREATE
+          type: string
+        fields:
+          default: []
+          description: Fields in the provisioning policy. Field order is not semantically
+            meaningful.
+          items:
+            $ref: '#/components/schemas/FieldDetailsDto'
+          type: array
+      title: Human Account Subtype Provisioning Policy
       type: object
     listHumanAccountSubtypesV2_401_response:
       example:

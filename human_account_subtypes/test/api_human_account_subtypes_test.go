@@ -22,6 +22,20 @@ func Test_human_account_subtypes_HumanAccountSubtypesAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test HumanAccountSubtypesAPIService CreateHumanAccountSubtypeProvisioningPolicyV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var subtypeId string
+
+		resp, httpRes, err := apiClient.HumanAccountSubtypesAPI.CreateHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test HumanAccountSubtypesAPIService CreateHumanAccountSubtypeV2", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -32,6 +46,19 @@ func Test_human_account_subtypes_HumanAccountSubtypesAPIService(t *testing.T) {
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HumanAccountSubtypesAPIService DeleteHumanAccountSubtypeProvisioningPolicyV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var subtypeId string
+
+		httpRes, err := apiClient.HumanAccountSubtypesAPI.DeleteHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).Execute()
+
+		require.Nil(t, err)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -57,6 +84,20 @@ func Test_human_account_subtypes_HumanAccountSubtypesAPIService(t *testing.T) {
 		var subtypeId string
 
 		resp, httpRes, err := apiClient.HumanAccountSubtypesAPI.GetHumanAccountSubtypeConfigV2(context.Background(), subtypeId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HumanAccountSubtypesAPIService GetHumanAccountSubtypeProvisioningPolicyV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var subtypeId string
+
+		resp, httpRes, err := apiClient.HumanAccountSubtypesAPI.GetHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -100,6 +141,20 @@ func Test_human_account_subtypes_HumanAccountSubtypesAPIService(t *testing.T) {
 		var subtypeId string
 
 		resp, httpRes, err := apiClient.HumanAccountSubtypesAPI.UpdateHumanAccountSubtypeConfigV2(context.Background(), subtypeId).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test HumanAccountSubtypesAPIService UpdateHumanAccountSubtypeProvisioningPolicyV2", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var subtypeId string
+
+		resp, httpRes, err := apiClient.HumanAccountSubtypesAPI.UpdateHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

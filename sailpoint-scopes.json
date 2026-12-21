@@ -1021,6 +1021,24 @@
         "HELPDESK"
       ]
     },
+    "createHumanAccountSubtypeProvisioningPolicyV2": {
+      "resource": "human-account-subtypes",
+      "tag": "Human Account Subtypes",
+      "sdkName": "CreateHumanAccountSubtypeProvisioningPolicyV2",
+      "httpMethod": "POST",
+      "path": "/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy",
+      "userAuth": [
+        "idn:source-subtypes:update"
+      ],
+      "applicationAuth": [
+        "idn:source-subtypes:update"
+      ],
+      "userLevels": [
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "SOURCE_SUBADMIN"
+      ]
+    },
     "createHumanAccountSubtypeV2": {
       "resource": "human-account-subtypes",
       "tag": "Human Account Subtypes",
@@ -2701,6 +2719,24 @@
       "userLevels": [
         "ORG_ADMIN",
         "CERT_ADMIN"
+      ]
+    },
+    "deleteHumanAccountSubtypeProvisioningPolicyV2": {
+      "resource": "human-account-subtypes",
+      "tag": "Human Account Subtypes",
+      "sdkName": "DeleteHumanAccountSubtypeProvisioningPolicyV2",
+      "httpMethod": "DELETE",
+      "path": "/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy",
+      "userAuth": [
+        "idn:source-subtypes:delete"
+      ],
+      "applicationAuth": [
+        "idn:source-subtypes:delete"
+      ],
+      "userLevels": [
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "SOURCE_SUBADMIN"
       ]
     },
     "deleteHumanAccountSubtypeV2": {
@@ -6294,6 +6330,24 @@
       "sdkName": "GetHumanAccountSubtypeConfigV2",
       "httpMethod": "GET",
       "path": "/accounts/v2/source-subtypes/{subtypeId}/human-config",
+      "userAuth": [
+        "idn:source-subtypes:read"
+      ],
+      "applicationAuth": [
+        "idn:source-subtypes:read"
+      ],
+      "userLevels": [
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "SOURCE_SUBADMIN"
+      ]
+    },
+    "getHumanAccountSubtypeProvisioningPolicyV2": {
+      "resource": "human-account-subtypes",
+      "tag": "Human Account Subtypes",
+      "sdkName": "GetHumanAccountSubtypeProvisioningPolicyV2",
+      "httpMethod": "GET",
+      "path": "/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy",
       "userAuth": [
         "idn:source-subtypes:read"
       ],
@@ -16514,6 +16568,24 @@
       "sdkName": "UpdateHumanAccountSubtypeConfigV2",
       "httpMethod": "PATCH",
       "path": "/accounts/v2/source-subtypes/{subtypeId}/human-config",
+      "userAuth": [
+        "idn:source-subtypes:update"
+      ],
+      "applicationAuth": [
+        "idn:source-subtypes:update"
+      ],
+      "userLevels": [
+        "ORG_ADMIN",
+        "SOURCE_ADMIN",
+        "SOURCE_SUBADMIN"
+      ]
+    },
+    "updateHumanAccountSubtypeProvisioningPolicyV2": {
+      "resource": "human-account-subtypes",
+      "tag": "Human Account Subtypes",
+      "sdkName": "UpdateHumanAccountSubtypeProvisioningPolicyV2",
+      "httpMethod": "PATCH",
+      "path": "/accounts/v2/source-subtypes/{subtypeId}/provisioning-policy",
       "userAuth": [
         "idn:source-subtypes:update"
       ],

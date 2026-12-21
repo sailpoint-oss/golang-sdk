@@ -1,3 +1,86 @@
+- path: /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy
+  method: Post
+  xCodeSample:
+    - lang: Go
+      label: SDK_tools/sdk/go/humanaccountsubtypes/methods/human-account-subtypes#create-human-account-subtype-provisioning-policy-v2
+      source: |
+        package main
+
+        import (
+          "context"
+          "fmt"
+          "os"
+             "encoding/json"
+            human_account_subtypes "github.com/sailpoint-oss/golang-sdk/v3/human_account_subtypes"
+          sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+        )
+
+        func main() {
+          subtypeId := `38453251-6be2-5f8f-df93-5ce19e295838` // string | ID of the human account subtype. # string | ID of the human account subtype.
+          xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+           humanaccountsubtypeprovisioningpolicyJson := []byte(`{
+          "name" : "Create Contractor Account",
+          "description" : "Fields used when creating an account for this human account subtype",
+          "id" : "54f626b4-c9d8-4f7e-b768-046c20583abb",
+          "subtypeId" : "38453251-6be2-5f8f-df93-5ce19e295838",
+          "fields" : [ {
+            "isRequired" : false,
+            "transform" : {
+              "type" : "rule",
+              "attributes" : {
+                "name" : "Create Unique LDAP Attribute"
+              }
+            },
+            "isMultiValued" : false,
+            "name" : "userName",
+            "attributes" : {
+              "template" : "firstname.lastname.uniqueCounter",
+              "cloudMaxUniqueChecks" : "50",
+              "cloudMaxSize" : "20",
+              "cloudRequired" : "true"
+            },
+            "type" : "string"
+          }, {
+            "isRequired" : false,
+            "transform" : {
+              "type" : "rule",
+              "attributes" : {
+                "name" : "Create Unique LDAP Attribute"
+              }
+            },
+            "isMultiValued" : false,
+            "name" : "userName",
+            "attributes" : {
+              "template" : "firstname.lastname.uniqueCounter",
+              "cloudMaxUniqueChecks" : "50",
+              "cloudMaxSize" : "20",
+              "cloudRequired" : "true"
+            },
+            "type" : "string"
+          } ],
+          "usageType" : "CREATE"
+        }`) // HumanAccountSubtypeProvisioningPolicy | 
+
+          
+          var humanAccountSubtypeProvisioningPolicy human_account_subtypes.HumanAccountSubtypeProvisioningPolicy
+          if err := json.Unmarshal(humanaccountsubtypeprovisioningpolicyJson, &humanAccountSubtypeProvisioningPolicy); err != nil {
+            fmt.Println("Error:", err)
+            return
+          }
+          
+
+
+          configuration := sailpoint.NewDefaultConfiguration()
+          apiClient := sailpoint.NewAPIClient(configuration)
+          resp, r, err := apiClient.HumanAccountSubtypesAPI.CreateHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).XSailPointExperimental(xSailPointExperimental).HumanAccountSubtypeProvisioningPolicy(humanAccountSubtypeProvisioningPolicy).Execute()
+          //resp, r, err := apiClient.HumanAccountSubtypesAPI.CreateHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).XSailPointExperimental(xSailPointExperimental).HumanAccountSubtypeProvisioningPolicy(humanAccountSubtypeProvisioningPolicy).Execute()
+          if err != nil {
+            fmt.Fprintf(os.Stderr, "Error when calling `HumanAccountSubtypesAPI.CreateHumanAccountSubtypeProvisioningPolicyV2``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+          }
+          // response from `CreateHumanAccountSubtypeProvisioningPolicyV2`: HumanAccountSubtypeProvisioningPolicy
+          fmt.Fprintf(os.Stdout, "Response from `HumanAccountSubtypesAPI.CreateHumanAccountSubtypeProvisioningPolicyV2`: %v\n", resp)
+        }
 - path: /accounts/v2/sources/{sourceId}/subtypes
   method: Post
   xCodeSample:
@@ -44,6 +127,39 @@
           }
           // response from `CreateHumanAccountSubtypeV2`: HumanAccountSubtype
           fmt.Fprintf(os.Stdout, "Response from `HumanAccountSubtypesAPI.CreateHumanAccountSubtypeV2`: %v\n", resp)
+        }
+- path: /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy
+  method: Delete
+  xCodeSample:
+    - lang: Go
+      label: SDK_tools/sdk/go/humanaccountsubtypes/methods/human-account-subtypes#delete-human-account-subtype-provisioning-policy-v2
+      source: |
+        package main
+
+        import (
+          "context"
+          "fmt"
+          "os"
+            
+            
+          sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+        )
+
+        func main() {
+          subtypeId := `38453251-6be2-5f8f-df93-5ce19e295838` // string | ID of the human account subtype. # string | ID of the human account subtype.
+          xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+
+          
+
+
+          configuration := sailpoint.NewDefaultConfiguration()
+          apiClient := sailpoint.NewAPIClient(configuration)
+          r, err := apiClient.HumanAccountSubtypesAPI.DeleteHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).XSailPointExperimental(xSailPointExperimental).Execute()
+          //r, err := apiClient.HumanAccountSubtypesAPI.DeleteHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).XSailPointExperimental(xSailPointExperimental).Execute()
+          if err != nil {
+            fmt.Fprintf(os.Stderr, "Error when calling `HumanAccountSubtypesAPI.DeleteHumanAccountSubtypeProvisioningPolicyV2``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+          }
         }
 - path: /accounts/v2/sources/{sourceId}/subtypes/{subtypeId}
   method: Delete
@@ -113,6 +229,41 @@
           }
           // response from `GetHumanAccountSubtypeConfigV2`: HumanAccountSubtypeConfig
           fmt.Fprintf(os.Stdout, "Response from `HumanAccountSubtypesAPI.GetHumanAccountSubtypeConfigV2`: %v\n", resp)
+        }
+- path: /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy
+  method: Get
+  xCodeSample:
+    - lang: Go
+      label: SDK_tools/sdk/go/humanaccountsubtypes/methods/human-account-subtypes#get-human-account-subtype-provisioning-policy-v2
+      source: |
+        package main
+
+        import (
+          "context"
+          "fmt"
+          "os"
+            
+            
+          sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+        )
+
+        func main() {
+          subtypeId := `38453251-6be2-5f8f-df93-5ce19e295838` // string | ID of the human account subtype. # string | ID of the human account subtype.
+          xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+
+          
+
+
+          configuration := sailpoint.NewDefaultConfiguration()
+          apiClient := sailpoint.NewAPIClient(configuration)
+          resp, r, err := apiClient.HumanAccountSubtypesAPI.GetHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).XSailPointExperimental(xSailPointExperimental).Execute()
+          //resp, r, err := apiClient.HumanAccountSubtypesAPI.GetHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).XSailPointExperimental(xSailPointExperimental).Execute()
+          if err != nil {
+            fmt.Fprintf(os.Stderr, "Error when calling `HumanAccountSubtypesAPI.GetHumanAccountSubtypeProvisioningPolicyV2``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+          }
+          // response from `GetHumanAccountSubtypeProvisioningPolicyV2`: HumanAccountSubtypeProvisioningPolicy
+          fmt.Fprintf(os.Stdout, "Response from `HumanAccountSubtypesAPI.GetHumanAccountSubtypeProvisioningPolicyV2`: %v\n", resp)
         }
 - path: /accounts/v2/sources/{sourceId}/subtypes/{subtypeId}
   method: Get
@@ -230,6 +381,48 @@
           }
           // response from `UpdateHumanAccountSubtypeConfigV2`: HumanAccountSubtypeConfig
           fmt.Fprintf(os.Stdout, "Response from `HumanAccountSubtypesAPI.UpdateHumanAccountSubtypeConfigV2`: %v\n", resp)
+        }
+- path: /accounts/v2/source-subtypes/{subtypeId}/provisioning-policy
+  method: Patch
+  xCodeSample:
+    - lang: Go
+      label: SDK_tools/sdk/go/humanaccountsubtypes/methods/human-account-subtypes#update-human-account-subtype-provisioning-policy-v2
+      source: |
+        package main
+
+        import (
+          "context"
+          "fmt"
+          "os"
+             "encoding/json"
+            human_account_subtypes "github.com/sailpoint-oss/golang-sdk/v3/human_account_subtypes"
+          sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+        )
+
+        func main() {
+          subtypeId := `38453251-6be2-5f8f-df93-5ce19e295838` // string | ID of the human account subtype. # string | ID of the human account subtype.
+          xSailPointExperimental := `true` // string | Use this header to enable this experimental API. (default to "true") # string | Use this header to enable this experimental API. (default to "true")
+          jsonpatchoperationJson := []byte(`[{"op":"replace","path":"/description","value":"Updated contractor account create fields"}]`) // []JsonPatchOperation | JSON Patch operations on `/name`, `/description` or `/fields`, as defined by [RFC 6902](https://tools.ietf.org/html/rfc6902).
+
+          
+          var jsonPatchOperation []human_account_subtypes.JsonPatchOperation
+          if err := json.Unmarshal(jsonpatchoperationJson, &jsonPatchOperation); err != nil {
+            fmt.Println("Error:", err)
+            return
+          }
+          
+
+
+          configuration := sailpoint.NewDefaultConfiguration()
+          apiClient := sailpoint.NewAPIClient(configuration)
+          resp, r, err := apiClient.HumanAccountSubtypesAPI.UpdateHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
+          //resp, r, err := apiClient.HumanAccountSubtypesAPI.UpdateHumanAccountSubtypeProvisioningPolicyV2(context.Background(), subtypeId).XSailPointExperimental(xSailPointExperimental).JsonPatchOperation(jsonPatchOperation).Execute()
+          if err != nil {
+            fmt.Fprintf(os.Stderr, "Error when calling `HumanAccountSubtypesAPI.UpdateHumanAccountSubtypeProvisioningPolicyV2``: %v\n", err)
+            fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+          }
+          // response from `UpdateHumanAccountSubtypeProvisioningPolicyV2`: HumanAccountSubtypeProvisioningPolicy
+          fmt.Fprintf(os.Stdout, "Response from `HumanAccountSubtypesAPI.UpdateHumanAccountSubtypeProvisioningPolicyV2`: %v\n", resp)
         }
 - path: /accounts/v2/sources/{sourceId}/subtypes/{subtypeId}
   method: Patch
