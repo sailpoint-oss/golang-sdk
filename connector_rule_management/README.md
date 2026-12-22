@@ -81,6 +81,7 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *ConnectorRuleManagementAPI* | [**CreateConnectorRuleV1**](docs/ConnectorRuleManagementAPI.md#createconnectorrulev1) | **Post** /connector-rules/v1 | Create connector rule
 *ConnectorRuleManagementAPI* | [**DeleteConnectorRuleV1**](docs/ConnectorRuleManagementAPI.md#deleteconnectorrulev1) | **Delete** /connector-rules/v1/{id} | Delete connector rule
+*ConnectorRuleManagementAPI* | [**GetConnectorRuleDraftV1**](docs/ConnectorRuleManagementAPI.md#getconnectorruledraftv1) | **Get** /connector-rules/v1/{id}/draft | Get pending connector rule change
 *ConnectorRuleManagementAPI* | [**GetConnectorRuleListV1**](docs/ConnectorRuleManagementAPI.md#getconnectorrulelistv1) | **Get** /connector-rules/v1 | List connector rules
 *ConnectorRuleManagementAPI* | [**GetConnectorRuleV1**](docs/ConnectorRuleManagementAPI.md#getconnectorrulev1) | **Get** /connector-rules/v1/{id} | Get connector rule
 *ConnectorRuleManagementAPI* | [**PutConnectorRuleV1**](docs/ConnectorRuleManagementAPI.md#putconnectorrulev1) | **Put** /connector-rules/v1/{id} | Update connector rule
@@ -92,6 +93,12 @@ Class | Method | HTTP request | Description
  - [Argument](docs/Argument.md)
  - [ConnectorRuleCreateRequest](docs/ConnectorRuleCreateRequest.md)
  - [ConnectorRuleCreateRequestSignature](docs/ConnectorRuleCreateRequestSignature.md)
+ - [ConnectorRuleDraftApproval](docs/ConnectorRuleDraftApproval.md)
+ - [ConnectorRuleDraftComment](docs/ConnectorRuleDraftComment.md)
+ - [ConnectorRuleDraftMetadata](docs/ConnectorRuleDraftMetadata.md)
+ - [ConnectorRuleDraftMetadataApproval](docs/ConnectorRuleDraftMetadataApproval.md)
+ - [ConnectorRuleDraftResponse](docs/ConnectorRuleDraftResponse.md)
+ - [ConnectorRuleDraftSubmission](docs/ConnectorRuleDraftSubmission.md)
  - [ConnectorRuleResponse](docs/ConnectorRuleResponse.md)
  - [ConnectorRuleUpdateRequest](docs/ConnectorRuleUpdateRequest.md)
  - [ConnectorRuleValidationResponse](docs/ConnectorRuleValidationResponse.md)

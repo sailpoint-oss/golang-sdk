@@ -20,6 +20,7 @@ var _ MappedNullable = &ConnectorRuleValidationResponse{}
 
 // ConnectorRuleValidationResponse ConnectorRuleValidationResponse
 type ConnectorRuleValidationResponse struct {
+	// `OK` when the code has no issues, `ERROR` when `details` lists issues to fix.
 	State string `json:"state"`
 	Details []ConnectorRuleValidationResponseDetailsInner `json:"details"`
 	AdditionalProperties map[string]interface{}

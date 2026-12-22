@@ -50,7 +50,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourcesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -145,6 +145,8 @@ paths:
       summary: Delete source's machine account mappings
       tags:
       - Machine Account Mappings
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -194,7 +196,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourcesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -296,6 +298,8 @@ paths:
       summary: Machine account mapping for source
       tags:
       - Machine Account Mappings
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -317,7 +321,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourcesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -408,6 +412,11 @@ paths:
       summary: Create machine account mappings
       tags:
       - Machine Account Mappings
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: Clients rely on the documented 200
+          response. Changing it would break them.
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -431,7 +440,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourcesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -540,6 +549,8 @@ paths:
       summary: Update source's machine account mappings
       tags:
       - Machine Account Mappings
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN

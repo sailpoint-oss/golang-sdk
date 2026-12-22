@@ -48,7 +48,7 @@ paths:
       operationId: getMachineMappingTargetIdentityAttributesV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -152,6 +152,8 @@ paths:
       summary: List target identity attributes
       tags:
       - Machine Mapping Metadata
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -174,7 +176,7 @@ paths:
       operationId: getMachineMappingTargetAccountAttributesV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -278,6 +280,8 @@ paths:
       summary: List target account attributes
       tags:
       - Machine Mapping Metadata
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN

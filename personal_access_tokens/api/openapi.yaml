@@ -155,8 +155,16 @@ paths:
       summary: List personal access tokens
       tags:
       - Personal Access Tokens
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole
+          list and does not take limit or offset. Adding pagination is an API change
+          for the owning team.
+        path-query-parameters-must-be-camel-case: owner-id is the existing wire name
+          of this parameter. Renaming it would break existing clients.
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
     post:
       description: |-
         This creates a personal access token.
@@ -249,8 +257,13 @@ paths:
       summary: Create personal access token
       tags:
       - Personal Access Tokens
+      x-sailpoint-lint-ignore:
+        path-create-operations-must-return-201: "The service returns 200, as the contract\
+          \ tests confirm. Changing the documented status would break existing clients."
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
   /personal-access-tokens/v1/{id}:
     delete:
       description: This deletes a personal access token.
@@ -337,6 +350,8 @@ paths:
       - Personal Access Tokens
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
     patch:
       description: |-
         This performs a targeted update to the field(s) of a Personal Access Token.
@@ -480,6 +495,8 @@ paths:
       - Personal Access Tokens
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
   /personal-access-tokens/v1/bulk-update:
     patch:
       description: |-
@@ -597,6 +614,8 @@ paths:
       - Personal Access Tokens
       x-sailpoint-userLevels:
       - ORG_ADMIN
+      x-sailpoint-labels:
+      - SAF
 components:
   responses:
     "400":

@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Line** | **int32** | The line number where the issue occurred | 
 **Column** | **int32** | the column number where the issue occurred | 
-**Message** | **string** | a description of the issue in the code | 
+**Message** | **string** | a description of the issue in the code. Some uses of APIs that are not permitted in connector rules are reported as a single generic message at line 1, column 1. | 
 
 ## Methods
 

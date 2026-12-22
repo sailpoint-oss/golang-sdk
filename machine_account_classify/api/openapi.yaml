@@ -70,7 +70,7 @@ paths:
           type: string
         style: form
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -168,6 +168,8 @@ paths:
       summary: Classify single machine account
       tags:
       - Machine Account Classify
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - API
       - ORG_ADMIN
@@ -203,7 +205,7 @@ paths:
           type: string
         style: form
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -318,6 +320,8 @@ paths:
       summary: Classify multiple machine accounts
       tags:
       - Machine Account Classify
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN

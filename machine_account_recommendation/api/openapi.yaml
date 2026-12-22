@@ -50,7 +50,7 @@ paths:
       operationId: getMachineAccountRecommendationV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -160,6 +160,8 @@ paths:
       summary: Get machine account recommendation
       tags:
       - Machine Account Recommendation
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -184,7 +186,7 @@ paths:
       operationId: listMachineAccountDiscoveryReasonsV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -296,6 +298,12 @@ paths:
       summary: List machine account discovery reasons
       tags:
       - Machine Account Recommendation
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole
+          list and does not take limit or offset. Adding pagination is an API change
+          for the owning team.
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN

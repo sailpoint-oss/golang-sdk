@@ -50,7 +50,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourcesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -145,6 +145,8 @@ paths:
       summary: Delete source's classification config
       tags:
       - Machine Classification Config
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -165,7 +167,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourcesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -265,6 +267,8 @@ paths:
       summary: Machine classification config for source
       tags:
       - Machine Classification Config
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -286,7 +290,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourcesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -390,6 +394,8 @@ paths:
       summary: Update source's classification config
       tags:
       - Machine Classification Config
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN

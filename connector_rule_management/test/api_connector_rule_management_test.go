@@ -47,6 +47,20 @@ func Test_connector_rule_management_ConnectorRuleManagementAPIService(t *testing
 
 	})
 
+	t.Run("Test ConnectorRuleManagementAPIService GetConnectorRuleDraftV1", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.ConnectorRuleManagementAPI.GetConnectorRuleDraftV1(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ConnectorRuleManagementAPIService GetConnectorRuleListV1", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test

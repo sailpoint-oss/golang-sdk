@@ -1701,7 +1701,7 @@ paths:
       operationId: sendIdentityVerificationAccountTokenV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -1717,7 +1717,6 @@ paths:
         name: id
         required: true
         schema:
-          format: uuid
           type: string
         style: simple
         x-sailpoint-resource-operation-id: listIdentitiesV1

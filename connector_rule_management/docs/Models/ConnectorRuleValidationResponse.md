@@ -15,7 +15,7 @@ tags: ['SDK', 'Software Development Kit', 'ConnectorRuleValidationResponse', 'V1
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**State** | **string** |  | 
+**State** | **string** | `OK` when the code has no issues, `ERROR` when `details` lists issues to fix. | 
 **Details** | [**[]ConnectorRuleValidationResponseDetailsInner**](connector-rule-validation-response-details-inner) |  | 
 
 ## Methods

@@ -166,7 +166,7 @@ paths:
           type: string
         style: form
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -264,6 +264,12 @@ paths:
       summary: List machine accounts
       tags:
       - Machine Accounts
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for
+          this optional value. A default would make generated SDKs send it on every
+          request.
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -388,6 +394,8 @@ paths:
       summary: Get machine account details
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -562,6 +570,8 @@ paths:
       summary: Update machine account details
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -689,6 +699,8 @@ paths:
       summary: Enable machine account
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -817,6 +829,8 @@ paths:
       summary: Disable machine account
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -847,7 +861,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listMachineAccountsV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -945,6 +959,8 @@ paths:
       summary: Reload machine account
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -982,7 +998,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listMachineAccountsV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -1080,6 +1096,8 @@ paths:
       summary: Remove machine account
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1207,6 +1225,8 @@ paths:
       summary: Unlock machine account
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1239,7 +1259,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listMachineAccountsV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -1343,6 +1363,8 @@ paths:
       summary: Delete machine account
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1403,7 +1425,7 @@ paths:
           type: integer
         style: form
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -1501,6 +1523,8 @@ paths:
       summary: List machine account entitlements
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1535,7 +1559,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listMachineAccountsV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -1633,6 +1657,12 @@ paths:
       summary: List linked machine identities
       tags:
       - Machine Accounts
+      x-sailpoint-lint-ignore:
+        path-list-endpoints-must-support-pagination: The service returns the whole
+          list and does not take limit or offset. Adding pagination is an API change
+          for the owning team.
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1653,7 +1683,7 @@ paths:
       operationId: getMachineAccountsSummaryV1
       parameters:
       - description: |-
-          Filter results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+          Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
           Filtering is supported for the following fields and operators:
 
@@ -1669,7 +1699,7 @@ paths:
           type: string
         style: form
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -1766,6 +1796,8 @@ paths:
       summary: Get machine account candidate summary
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1907,6 +1939,8 @@ paths:
       summary: Update machine accounts in bulk
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2028,6 +2062,8 @@ paths:
       summary: Enable machine accounts in bulk
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2153,6 +2189,8 @@ paths:
       summary: Disable machine accounts in bulk
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2278,6 +2316,8 @@ paths:
       summary: Reload machine accounts in bulk
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2353,7 +2393,7 @@ paths:
           type: string
         style: form
       - description: |-
-          Filter results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#filtering-results)
+          Filter results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#filtering-results)
 
           Filtering is supported for the following fields and operators:
 
@@ -2441,7 +2481,7 @@ paths:
           type: string
         style: form
       - description: |-
-          Sort results using the standard syntax described in [V3 API Standard Collection Parameters](https://developer.sailpoint.com/idn/api/standard-collection-parameters#sorting-results)
+          Sort results using the standard syntax described in [API Standard Collection Parameters](https://developer.sailpoint.com/docs/api/standard-collection-parameters#sorting-results)
 
           Sorting is supported for the following fields: **id, name, nativeIdentity, uuid, description, machineIdentity.id, machineIdentity.name, subtype.technicalName, subtype.displayName, accessType, environment, ownerIdentity, ownerIdentity.id, ownerIdentity.name, owners.primary.id, owners.primary.name, owners.secondaryIdentity.id, owners.secondaryIdentity.name, owners.governanceGroup.id, owners.governanceGroup.name, manuallyCorrelated, enabled, locked, hasEntitlements, attributes, connectorAttributes, source.id, source.name, datasetId, resource.id, type, created, modified, risk.severity, permissionLevel, lastUsedAt**
 
@@ -2456,7 +2496,7 @@ paths:
           type: string
         style: form
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -2555,6 +2595,12 @@ paths:
       summary: List machine accounts
       tags:
       - Machine Accounts
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for
+          this optional value. A default would make generated SDKs send it on every
+          request.
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2683,6 +2729,8 @@ paths:
       summary: Get machine account details
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2870,6 +2918,8 @@ paths:
       summary: Update machine account details
       tags:
       - Machine Accounts
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN

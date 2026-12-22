@@ -5509,6 +5509,21 @@
         "SOURCE_SUBADMIN"
       ]
     },
+    "getConnectorRuleDraftV1": {
+      "resource": "connector-rule-management",
+      "tag": "Connector Rule Management",
+      "sdkName": "GetConnectorRuleDraftV1",
+      "httpMethod": "GET",
+      "path": "/connector-rules/v1/{id}/draft",
+      "userAuth": [
+        "idn:rule-management-connector:read",
+        "idn:rule-management-connector:manage"
+      ],
+      "applicationAuth": null,
+      "userLevels": [
+        "ORG_ADMIN"
+      ]
+    },
     "getConnectorRuleListV1": {
       "resource": "connector-rule-management",
       "tag": "Connector Rule Management",

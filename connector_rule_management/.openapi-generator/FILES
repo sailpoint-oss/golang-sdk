@@ -10,6 +10,12 @@ configuration.go
 docs/Argument.md
 docs/ConnectorRuleCreateRequest.md
 docs/ConnectorRuleCreateRequestSignature.md
+docs/ConnectorRuleDraftApproval.md
+docs/ConnectorRuleDraftComment.md
+docs/ConnectorRuleDraftMetadata.md
+docs/ConnectorRuleDraftMetadataApproval.md
+docs/ConnectorRuleDraftResponse.md
+docs/ConnectorRuleDraftSubmission.md
 docs/ConnectorRuleManagementAPI.md
 docs/ConnectorRuleManagementAPIdeveloperSite_code_examples.yaml
 docs/ConnectorRuleResponse.md
@@ -29,6 +35,12 @@ go.sum
 model_argument.go
 model_connector_rule_create_request.go
 model_connector_rule_create_request_signature.go
+model_connector_rule_draft_approval.go
+model_connector_rule_draft_comment.go
+model_connector_rule_draft_metadata.go
+model_connector_rule_draft_metadata_approval.go
+model_connector_rule_draft_response.go
+model_connector_rule_draft_submission.go
 model_connector_rule_response.go
 model_connector_rule_update_request.go
 model_connector_rule_validation_response.go

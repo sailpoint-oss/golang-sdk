@@ -182,6 +182,8 @@ paths:
       summary: Submit machine identity lifecycle action
       tags:
       - Machine Identity Lifecycle Actions
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -397,6 +399,8 @@ paths:
       x-sailpoint-lint-ignore:
         path-list-operations-must-return-object: The list response is already released
           as a top-level array. Wrapping it in an object would break existing callers.
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -522,6 +526,8 @@ paths:
       summary: Get machine identity lifecycle action
       tags:
       - Machine Identity Lifecycle Actions
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -665,6 +671,8 @@ paths:
       summary: Cancel machine identity lifecycle action
       tags:
       - Machine Identity Lifecycle Actions
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN

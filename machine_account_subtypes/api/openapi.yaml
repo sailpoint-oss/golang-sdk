@@ -42,7 +42,7 @@ paths:
       operationId: loadBulkSourceSubtypesV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -148,6 +148,12 @@ paths:
       summary: Bulk Retrieve of Source Subtypes
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
+      x-sailpoint-lint-ignore:
+        path-bulk-operations-must-return-207: "The service returns 200 with the subtypes\
+          \ it found, as the contract tests confirm. Changing the documented status\
+          \ would break existing clients."
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -191,7 +197,7 @@ paths:
           type: string
         style: form
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -335,6 +341,12 @@ paths:
       summary: Retrieve all subtypes
       tags:
       - Machine Account Subtypes
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for
+          this optional value. A default would make generated SDKs send it on every
+          request.
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -344,7 +356,7 @@ paths:
       operationId: createSourceSubtypeV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -454,6 +466,16 @@ paths:
       summary: Create subtype
       tags:
       - Machine Account Subtypes
+      x-sailpoint-lint-ignore:
+        schema-optional-properties-must-have-default: The service has no default for
+          this optional value. A default would make generated SDKs send it on every
+          request.
+        schema-property-names-must-not-be-type: type is the existing wire name of
+          this property. Renaming it would break existing clients.
+        path-create-operations-must-return-201: "The service returns 200, as the contract\
+          \ tests confirm. Changing the documented status would break existing clients."
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -477,7 +499,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourceSubtypesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -553,6 +575,12 @@ paths:
       summary: Delete subtype by ID
       tags:
       - Machine Account Subtypes
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: "The contract tests don't\
+          \ confirm that the service returns 404 for an unknown ID, so 404 is not\
+          \ documented until the owning team confirms it."
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -572,7 +600,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourceSubtypesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -672,6 +700,8 @@ paths:
       summary: Get subtype by ID
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -693,7 +723,7 @@ paths:
         style: simple
         x-sailpoint-resource-operation-id: listSourceSubtypesV1
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -789,6 +819,12 @@ paths:
       summary: Patch subtype by ID
       tags:
       - Machine Account Subtypes
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: "The contract tests don't\
+          \ confirm that the service returns 404 for an unknown ID, so 404 is not\
+          \ documented until the owning team confirms it."
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -808,7 +844,7 @@ paths:
       operationId: getMachineAccountSubtypeApprovalConfigV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -916,6 +952,8 @@ paths:
       summary: Machine Subtype Approval Config
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -931,7 +969,7 @@ paths:
       operationId: updateMachineAccountSubtypeApprovalConfigV1
       parameters:
       - description: Use this header to enable this experimental API.
-        example: true
+        example: "true"
         explode: false
         in: header
         name: X-SailPoint-Experimental
@@ -1068,6 +1106,8 @@ paths:
       summary: Machine Subtype Approval Config
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1379,6 +1419,8 @@ paths:
       summary: Retrieve all tiered subtypes
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1557,6 +1599,8 @@ paths:
       summary: Create a tiered subtype
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1762,6 +1806,8 @@ paths:
       summary: List subtype targets
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -1891,6 +1937,8 @@ paths:
       summary: Delete tiered subtype by ID
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2044,6 +2092,8 @@ paths:
       summary: Get tiered subtype by ID
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2196,6 +2246,8 @@ paths:
       summary: Patch tiered subtype by ID
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2367,6 +2419,8 @@ paths:
       summary: Create a source-tier override
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2492,6 +2546,8 @@ paths:
       summary: Delete subtype provisioning policy
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2648,6 +2704,8 @@ paths:
       summary: Get subtype provisioning policy
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2793,6 +2851,8 @@ paths:
       summary: Patch subtype provisioning policy
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN
@@ -2975,6 +3035,8 @@ paths:
       summary: Create subtype provisioning policy
       tags:
       - Machine Account Subtypes
+      x-sailpoint-labels:
+      - SAF
       x-sailpoint-userLevels:
       - ORG_ADMIN
       - SOURCE_ADMIN

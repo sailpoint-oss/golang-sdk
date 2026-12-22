@@ -55,7 +55,7 @@ tags:
     ## Pagination
 
     The aggregated Human GET embeds the first page of each paged slice. Each upstream paged call
-    sends `count=true` and reads `X-Total-Count`. Parent slices expose `totalCount` when `items` is
+    sends `count=true` and reads `x-total-count`. Parent slices expose `totalCount` when `items` is
     non-empty and set `next` when `totalCount > offset + len(items)` (aggregate offset is always 0).
     Empty slices render as `items: []` with no `totalCount`. `privilegedAccess` is never paged and
     carries no `totalCount`. When licensed, `nonHumanIdentityOwnership` pages each
@@ -65,7 +65,7 @@ tags:
 
     Human child routes (`/accounts`, `/outliers/rare-access`, `/access-history/*`,
     `/non-human-identity-ownership/{category}`) follow the SailPoint V3 pattern: pass `count=true`
-    to receive `X-Total-Count` (including `0` on empty pages). When `count` is omitted, upstream
+    to receive `x-total-count` (including `0` on empty pages). When `count` is omitted, upstream
     count work is skipped and the header is omitted.
   name: Intelligence
 paths:
@@ -167,13 +167,21 @@ paths:
       summary: Get identity by filter
       tags:
       - Intelligence
+      x-sailpoint-lint-ignore:
+        path-error-responses-must-use-standard-error-schema: The service returns its
+          own error body with a detailCode (IDC_IDENTITY_NOT_FOUND or IDC_IDENTITY_AMBIGUOUS).
+          The contract tests confirm the 404 body.
+        path-response-codes-must-be-standard: The service returns 409 (detailCode
+          IDC_IDENTITY_AMBIGUOUS) when the filter matches more than one identity.
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
   /intelligence/v1/identities/{id}/accounts:
     get:
       description: |
-        Continuation endpoint for `accounts.next`. Pass `count=true` for `X-Total-Count`.
+        Continuation endpoint for `accounts.next`. Pass `count=true` for `x-total-count`.
 
         - Human (default): omit `isNHI` or set it to `false`. Slice object (`items`).
         - Non-human identity (NHI): set `isNHI=true` (required for NHI aggregate `accounts.next` links). Bare JSON array.
@@ -243,6 +251,9 @@ paths:
           default: false
           type: boolean
         style: form
+        x-sailpoint-lint-ignore:
+          path-query-parameters-must-be-camel-case: isNHI is the existing wire name
+            of this parameter. Renaming it would break existing clients.
       responses:
         "200":
           content:
@@ -294,7 +305,7 @@ paths:
             Accounts wire objects. The NHI path (`isNHI=true`) returns machine account
             wire objects.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of accounts for this identity; present only
                 when `count=true` was sent (including `0` on empty pages).
               explode: false
@@ -343,17 +354,23 @@ paths:
       summary: List identity accounts
       tags:
       - Intelligence
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: "The contract tests don't\
+          \ confirm that the service returns 404 for an unknown ID, so 404 is not\
+          \ documented until the owning team confirms it."
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
   /intelligence/v1/identities/{id}/outliers/rare-access:
     get:
       description: |
         Continuation endpoint for the parent response's `outliers.rareAccess.next` link.
         Resolves the identity's first outlier, then returns one page of rare access
         items for the supplied limit and offset values. Pass `count=true` to receive
-        `X-Total-Count` (including `0` on empty pages). An identity with no outlier
-        returns an empty array with `X-Total-Count: 0` when `count=true`. Requires
+        `x-total-count` (including `0` on empty pages). An identity with no outlier
+        returns an empty array with `x-total-count: 0` when `count=true`. Requires
         tenant license idn:response-and-remediation and the IDA-outliers license.
 
         Not applicable to non-human identities (no outliers slice on the NHI envelope).
@@ -429,7 +446,7 @@ paths:
                 type: array
           description: One page of rare access items.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of rare-access items for the resolved outlier;
                 present only when `count=true` was sent (including `0` on empty pages).
               explode: false
@@ -478,9 +495,15 @@ paths:
       summary: List identity rare access
       tags:
       - Intelligence
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: "The contract tests don't\
+          \ confirm that the service returns 404 for an unknown ID, so 404 is not\
+          \ documented until the owning team confirms it."
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
     x-sailpoint-lint-ignore:
       paths-should-not-have-more-than-three-sub-resources: Published intelligence
         path; shortening the URL would break existing clients and aggregate links.
@@ -489,7 +512,7 @@ paths:
       description: |
         Continuation endpoint for the parent response's `accessHistory.accessItems.next` link.
         Returns one page of access-item history events for the supplied limit and offset values.
-        Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+        Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
         Unsupported event types and per-record decode failures are dropped server-side.
         Requires tenant license idn:response-and-remediation.
 
@@ -567,7 +590,7 @@ paths:
                 type: array
           description: One page of access-item history events.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of access-item history events for this identity;
                 present only when `count=true` was sent (including `0` on empty pages).
               explode: false
@@ -616,9 +639,15 @@ paths:
       summary: List identity access item history
       tags:
       - Intelligence
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: "The contract tests don't\
+          \ confirm that the service returns 404 for an unknown ID, so 404 is not\
+          \ documented until the owning team confirms it."
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
     x-sailpoint-lint-ignore:
       paths-should-not-have-more-than-three-sub-resources: Published intelligence
         path; shortening the URL would break existing clients and aggregate links.
@@ -627,7 +656,7 @@ paths:
       description: |
         Continuation endpoint for the parent response's `accessHistory.certifications.next` link.
         Returns one page of certification history events for the supplied limit and offset values.
-        Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+        Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
         Per-record decode failures are dropped server-side.
         Requires tenant license idn:response-and-remediation.
 
@@ -703,7 +732,7 @@ paths:
                 type: array
           description: One page of certification history events.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of certification history events for this identity;
                 present only when `count=true` was sent (including `0` on empty pages).
               explode: false
@@ -752,9 +781,15 @@ paths:
       summary: List identity certification history
       tags:
       - Intelligence
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: "The contract tests don't\
+          \ confirm that the service returns 404 for an unknown ID, so 404 is not\
+          \ documented until the owning team confirms it."
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
     x-sailpoint-lint-ignore:
       paths-should-not-have-more-than-three-sub-resources: Published intelligence
         path; shortening the URL would break existing clients and aggregate links.
@@ -769,7 +804,7 @@ paths:
         (`{ id, displayName, source? }`).
 
         When `ownershipRole` is omitted, the request defaults to `primary`. Pass `count=true` to
-        receive `X-Total-Count` (including `0` on empty pages). The `filters` query parameter is not
+        receive `x-total-count` (including `0` on empty pages). The `filters` query parameter is not
         supported on this route (HTTP 400).
 
         Requires tenant licenses `idn:response-and-remediation` and `idn:machine-identity-security`.
@@ -878,7 +913,7 @@ paths:
           description: One page of owned non-human identities for the requested category
             and role.
           headers:
-            X-Total-Count:
+            x-total-count:
               description: Total number of owned non-human identities for the requested
                 ownership role; present only when `count=true` was sent (including
                 `0` on empty pages).
@@ -932,9 +967,15 @@ paths:
       summary: List owned NHI identities
       tags:
       - Intelligence
+      x-sailpoint-lint-ignore:
+        path-single-resource-operations-must-define-404: "The contract tests don't\
+          \ confirm that the service returns 404 for an unknown ID, so 404 is not\
+          \ documented until the owning team confirms it."
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
     x-sailpoint-lint-ignore:
       path-resource-names-must-be-plural: Published intelligence path; renaming the
         segment would break aggregate links and existing clients.
@@ -1145,6 +1186,8 @@ paths:
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
   /intelligence/v1/identities/{id}/risk-signals:
     get:
       description: |
@@ -1334,6 +1377,8 @@ paths:
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
   /intelligence/v1/identities/{id}/change-history:
     get:
       description: |
@@ -1549,6 +1594,8 @@ paths:
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
   /intelligence/v1/response-actions:
     post:
       description: "Creates a response action: the request is validated, a requestId\
@@ -1677,6 +1724,8 @@ paths:
       x-required-right: sp:identity-sec-intel:write
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
   /intelligence/v1/response-actions/{id}/status:
     get:
       description: |
@@ -1779,6 +1828,8 @@ paths:
       x-required-right: sp:identity-sec-intel:read
       x-sailpoint-userLevels:
       - Any
+      x-sailpoint-labels:
+      - SAF
 components:
   examples:
     intel-identity-human-envelope:
@@ -2121,6 +2172,9 @@ components:
         default: false
         type: boolean
       style: form
+      x-sailpoint-lint-ignore:
+        path-query-parameters-must-be-camel-case: isNHI is the existing wire name
+          of this parameter. Renaming it would break existing clients.
     intelligence-ownership-category:
       description: |
         Non-human identity ownership category. Use `agents` for AI Agent subtypes and

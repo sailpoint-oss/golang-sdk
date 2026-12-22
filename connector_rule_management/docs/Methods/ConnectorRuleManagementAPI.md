@@ -17,6 +17,8 @@ In SailPoint Identity Security, [rules](https://developer.sailpoint.com/docs/ext
 [Connector-executed rules](https://developer.sailpoint.com/docs/extensibility/rules/connector-rules) are rules that are executed in the SailPoint Identity Security virtual appliance (VA), usually extensions of the [connector](https://documentation.sailpoint.com/connectors/isc/landingpages/help/landingpages/isc_landing.html) itself, the bridge between the data source and SailPoint Identity Security. 
 
 This API allows administrators to view existing connector-executed rules, make changes to them, delete them, and create new ones from the available types.
+
+Creating or updating a connector rule can require approval. When it does, the change is saved as a pending change and the API returns &#x60;202 Accepted&#x60;. The active rule is not changed until the change is approved, and approvers must re-authenticate to approve it. A rule can have only one pending change at a time. Use [Get pending connector rule change](https://developer.sailpoint.com/docs/api/get-connector-rule-draft-v-1) to read it.
  
 All URIs are relative to *https://sailpoint.api.identitynow.com*
 
@@ -24,6 +26,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create-connector-rule-v1**](#create-connector-rule-v1) | **Post** `/connector-rules/v1` | Create connector rule
 [**delete-connector-rule-v1**](#delete-connector-rule-v1) | **Delete** `/connector-rules/v1/{id}` | Delete connector rule
+[**get-connector-rule-draft-v1**](#get-connector-rule-draft-v1) | **Get** `/connector-rules/v1/{id}/draft` | Get pending connector rule change
 [**get-connector-rule-list-v1**](#get-connector-rule-list-v1) | **Get** `/connector-rules/v1` | List connector rules
 [**get-connector-rule-v1**](#get-connector-rule-v1) | **Get** `/connector-rules/v1/{id}` | Get connector rule
 [**put-connector-rule-v1**](#put-connector-rule-v1) | **Put** `/connector-rules/v1/{id}` | Update connector rule
@@ -33,6 +36,10 @@ Method | HTTP request | Description
 ## create-connector-rule-v1
 Create connector rule
 Create a connector rule from the available types.
+
+When connector rule changes require approval, the rule is saved as a pending change and the response is `202 Accepted`. Until the change is approved, the rule is not listed and getting it by ID returns `404`. Use the returned `id` to get the pending change.
+
+Returns `400` when the name is already used by a connector rule or by a pending change, or when connector rule changes are disabled for the tenant.
 
 [API Spec](https://developer.sailpoint.com/docs/api/create-connector-rule-v-1)
 
@@ -124,7 +131,7 @@ func main() {
 
 ## delete-connector-rule-v1
 Delete connector rule
-Delete the connector rule for the given ID.
+Delete the connector rule for the given ID. Returns `400` when the rule has a pending change, or when connector rule changes are disabled for the tenant.
 
 [API Spec](https://developer.sailpoint.com/docs/api/delete-connector-rule-v-1)
 
@@ -187,9 +194,75 @@ func main() {
 
 [[Back to top]](#)
 
+## get-connector-rule-draft-v1
+Get pending connector rule change
+Get the pending change to a connector rule, whether it is under review, waiting for approval, rejected by the review, or rejected, cancelled or expired in approval. When the approval ended without approving the change, the response includes how it ended and the approval's comments. This works for a new rule as well as for an update to an existing rule. Returns `404` when the rule has no pending change.
+
+[API Spec](https://developer.sailpoint.com/docs/api/get-connector-rule-draft-v-1)
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**id** | **string** | ID of the connector rule, as returned when the change was submitted. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiGetConnectorRuleDraftV1Request struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+
+### Return type
+
+[**ConnectorRuleDraftResponse**](../models/connector-rule-draft-response)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+  
+    
+	sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
+)
+
+func main() {
+    id := `8c190e6787aa4ed9a90bd9d5344523fb` // string | ID of the connector rule, as returned when the change was submitted. # string | ID of the connector rule, as returned when the change was submitted.
+
+    
+
+    configuration := sailpoint.NewDefaultConfiguration()
+    apiClient := sailpoint.NewAPIClient(configuration)
+    resp, r, err := apiClient.ConnectorRuleManagementAPI.GetConnectorRuleDraftV1(context.Background(), id).Execute()
+	  //resp, r, err := apiClient.ConnectorRuleManagementAPI.GetConnectorRuleDraftV1(context.Background(), id).Execute()
+    if err != nil {
+	    fmt.Fprintf(os.Stderr, "Error when calling `ConnectorRuleManagementAPI.GetConnectorRuleDraftV1``: %v\n", err)
+	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+    }
+    // response from `GetConnectorRuleDraftV1`: ConnectorRuleDraftResponse
+    fmt.Fprintf(os.Stdout, "Response from `ConnectorRuleManagementAPI.GetConnectorRuleDraftV1`: %v\n", resp)
+}
+```
+
+[[Back to top]](#)
+
 ## get-connector-rule-list-v1
 List connector rules
-List existing connector rules.
+List existing connector rules. New rules that are waiting for approval are not included.
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-connector-rule-list-v-1)
 
@@ -255,7 +328,7 @@ func main() {
 
 ## get-connector-rule-v1
 Get connector rule
-Get a connector rule by ID.
+Get a connector rule by ID. Returns `404` for a new rule that is waiting for approval. While an update is waiting for approval, this returns the active version of the rule.
 
 [API Spec](https://developer.sailpoint.com/docs/api/get-connector-rule-v-1)
 
@@ -321,7 +394,11 @@ func main() {
 
 ## put-connector-rule-v1
 Update connector rule
-Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`
+Update an existing connector rule with the one provided in the request body. These fields are immutable: `id`, `name`, `type`.
+
+When connector rule changes require approval, the change is saved as a pending change and the response is `202 Accepted`. The active rule is not changed until the change is approved.
+
+Returns `400` when the rule already has a pending change, or when connector rule changes are disabled for the tenant.
 
 [API Spec](https://developer.sailpoint.com/docs/api/put-connector-rule-v-1)
 

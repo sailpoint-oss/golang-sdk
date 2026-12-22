@@ -24,7 +24,7 @@ type ConnectorRuleValidationResponseDetailsInner struct {
 	Line int32 `json:"line"`
 	// the column number where the issue occurred
 	Column int32 `json:"column"`
-	// a description of the issue in the code
+	// a description of the issue in the code. Some uses of APIs that are not permitted in connector rules are reported as a single generic message at line 1, column 1.
 	Message string `json:"message"`
 	AdditionalProperties map[string]interface{}
 }

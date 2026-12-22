@@ -429,7 +429,7 @@ GetIntelIdentityAccessItemHistoryV1 List identity access item history
 
 Continuation endpoint for the parent response's `accessHistory.accessItems.next` link.
 Returns one page of access-item history events for the supplied limit and offset values.
-Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
 Unsupported event types and per-record decode failures are dropped server-side.
 Requires tenant license idn:response-and-remediation.
 
@@ -643,7 +643,7 @@ func (r ApiGetIntelIdentityAccountsV1Request) Execute() (*GetIntelIdentityAccoun
 /*
 GetIntelIdentityAccountsV1 List identity accounts
 
-Continuation endpoint for `accounts.next`. Pass `count=true` for `X-Total-Count`.
+Continuation endpoint for `accounts.next`. Pass `count=true` for `x-total-count`.
 
 - Human (default): omit `isNHI` or set it to `false`. Slice object (`items`).
 - Non-human identity (NHI): set `isNHI=true` (required for NHI aggregate `accounts.next` links). Bare JSON array.
@@ -1092,7 +1092,7 @@ GetIntelIdentityCertificationHistoryV1 List identity certification history
 
 Continuation endpoint for the parent response's `accessHistory.certifications.next` link.
 Returns one page of certification history events for the supplied limit and offset values.
-Pass `count=true` to receive `X-Total-Count` (including `0` on empty pages).
+Pass `count=true` to receive `x-total-count` (including `0` on empty pages).
 Per-record decode failures are dropped server-side.
 Requires tenant license idn:response-and-remediation.
 
@@ -1542,7 +1542,7 @@ owned non-human identity summary rows for the given `category`, optional `owners
 (`{ id, displayName, source? }`).
 
 When `ownershipRole` is omitted, the request defaults to `primary`. Pass `count=true` to
-receive `X-Total-Count` (including `0` on empty pages). The `filters` query parameter is not
+receive `x-total-count` (including `0` on empty pages). The `filters` query parameter is not
 supported on this route (HTTP 400).
 
 Requires tenant licenses `idn:response-and-remediation` and `idn:machine-identity-security`.
@@ -1763,8 +1763,8 @@ GetIntelIdentityRareAccessV1 List identity rare access
 Continuation endpoint for the parent response's `outliers.rareAccess.next` link.
 Resolves the identity's first outlier, then returns one page of rare access
 items for the supplied limit and offset values. Pass `count=true` to receive
-`X-Total-Count` (including `0` on empty pages). An identity with no outlier
-returns an empty array with `X-Total-Count: 0` when `count=true`. Requires
+`x-total-count` (including `0` on empty pages). An identity with no outlier
+returns an empty array with `x-total-count: 0` when `count=true`. Requires
 tenant license idn:response-and-remediation and the IDA-outliers license.
 
 Not applicable to non-human identities (no outliers slice on the NHI envelope).
