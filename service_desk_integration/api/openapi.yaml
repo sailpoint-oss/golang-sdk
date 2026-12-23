@@ -42,17 +42,17 @@ tags:
     \ required information on the General Settings page, the Connectivity and Authentication\
     \ information, Ticket Creation information, Status Mapping information, and Requester\
     \ Source information on the Configure page. \nRefer to [Integrating SailPoint\
-    \ with Generic Service Desk](https://documentation.sailpoint.com/connectors/generic_sd/help/integrating_generic_service_desk/intro.html)\
+    \ with Generic Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/generic/help/index.html)\
     \ for more information about the process of setting up a Generic Service Desk\
     \ in SailPoint Identity Security.\n\nAdministrators can create various service\
     \ desk integrations, all with their own nuances. \nThe following service desk\
-    \ integrations are available: \n\n- [Atlassian Cloud Jira Service Management](https://documentation.sailpoint.com/connectors/atlassian/jira_cloud/help/integrating_jira_cloud_sd/introduction.html)\n\
+    \ integrations are available: \n\n- [Atlassian Cloud Jira Service Management](https://documentation.sailpoint.com/connectors/service_desk_integrations/atlassian_jira_cloud/help/index.html)\n\
     \n- [Atlassian Server Jira Service Management](https://documentation.sailpoint.com/connectors/atlassian/jira_server/help/integrating_jira_server_sd/introduction.html)\n\
-    \n- [BMC Helix ITSM Service Desk](https://documentation.sailpoint.com/connectors/bmc/helix_ITSM_sd/help/integrating_bmc_helix_itsm_sd/intro.html)\n\
-    \n- [BMC Helix Remedyforce Service Desk](https://documentation.sailpoint.com/connectors/bmc/helix_remedyforce_sd/help/integrating_bmc_helix_remedyforce_sd/intro.html)\n\
-    \n- [Generic Service Desk](https://documentation.sailpoint.com/connectors/generic_sd/help/integrating_generic_service_desk/intro.html)\n\
-    \n- [ServiceNow Service Desk](https://documentation.sailpoint.com/connectors/servicenow/sdim/help/integrating_servicenow_sdim/intro.html)\n\
-    \n- [Zendesk Service Desk](https://documentation.sailpoint.com/connectors/zendesk/help/integrating_zendesk_sd/introduction.html)\n"
+    \n- [BMC Helix ITSM Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/bmc_helix_itsm/help/index.html)\n\
+    \n- [BMC Helix Remedyforce Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/bmc_helix_remedyforce/help/index.html)\n\
+    \n- [Generic Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/generic/help/index.html)\n\
+    \n- [ServiceNow Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/servicenow/help/index.html)\n\
+    \n- [Zendesk Service Desk](https://documentation.sailpoint.com/connectors/service_desk_integrations/zendesk/help/index.html)\n"
   name: Service Desk Integration
 paths:
   /service-desk-integrations/v1:

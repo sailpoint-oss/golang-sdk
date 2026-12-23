@@ -12968,20 +12968,6 @@
         "ROLE_SUBADMIN"
       ]
     },
-    "patchEntitlementConnectionByIdV1": {
-      "resource": "entitlement-connections",
-      "tag": "Entitlement Connections",
-      "sdkName": "PatchEntitlementConnectionByIdV1",
-      "httpMethod": "PATCH",
-      "path": "/entitlement-connections/v1/{connectionId}",
-      "userAuth": [
-        "idn:entitlement-connections:manage"
-      ],
-      "applicationAuth": null,
-      "userLevels": [
-        "ORG_ADMIN"
-      ]
-    },
     "patchEntitlementRecommendationV1": {
       "resource": "suggested-entitlement-description",
       "tag": "Suggested Entitlement Description",

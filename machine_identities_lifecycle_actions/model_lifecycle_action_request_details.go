@@ -45,6 +45,8 @@ type LifecycleActionRequestDetails struct {
 	ApprovalRequestId *string `json:"approvalRequestId,omitempty"`
 	// ID of the approval settings used for the request.
 	ApprovalSettingsId *string `json:"approvalSettingsId,omitempty"`
+	// ID of the workflow definition used when the request uses the WORKFLOW approval scheme.
+	WorkflowId *string `json:"workflowId,omitempty"`
 	Provisioning *LifecycleProvisioning `json:"provisioning,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -580,6 +582,38 @@ func (o *LifecycleActionRequestDetails) SetApprovalSettingsId(v string) {
 	o.ApprovalSettingsId = &v
 }
 
+// GetWorkflowId returns the WorkflowId field value if set, zero value otherwise.
+func (o *LifecycleActionRequestDetails) GetWorkflowId() string {
+	if o == nil || IsNil(o.WorkflowId) {
+		var ret string
+		return ret
+	}
+	return *o.WorkflowId
+}
+
+// GetWorkflowIdOk returns a tuple with the WorkflowId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LifecycleActionRequestDetails) GetWorkflowIdOk() (*string, bool) {
+	if o == nil || IsNil(o.WorkflowId) {
+		return nil, false
+	}
+	return o.WorkflowId, true
+}
+
+// HasWorkflowId returns a boolean if a field has been set.
+func (o *LifecycleActionRequestDetails) HasWorkflowId() bool {
+	if o != nil && !IsNil(o.WorkflowId) {
+		return true
+	}
+
+	return false
+}
+
+// SetWorkflowId gets a reference to the given string and assigns it to the WorkflowId field.
+func (o *LifecycleActionRequestDetails) SetWorkflowId(v string) {
+	o.WorkflowId = &v
+}
+
 // GetProvisioning returns the Provisioning field value if set, zero value otherwise.
 func (o *LifecycleActionRequestDetails) GetProvisioning() LifecycleProvisioning {
 	if o == nil || IsNil(o.Provisioning) {
@@ -670,6 +704,9 @@ func (o LifecycleActionRequestDetails) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ApprovalSettingsId) {
 		toSerialize["approvalSettingsId"] = o.ApprovalSettingsId
 	}
+	if !IsNil(o.WorkflowId) {
+		toSerialize["workflowId"] = o.WorkflowId
+	}
 	if !IsNil(o.Provisioning) {
 		toSerialize["provisioning"] = o.Provisioning
 	}
@@ -711,6 +748,7 @@ func (o *LifecycleActionRequestDetails) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "requester")
 		delete(additionalProperties, "approvalRequestId")
 		delete(additionalProperties, "approvalSettingsId")
+		delete(additionalProperties, "workflowId")
 		delete(additionalProperties, "provisioning")
 		o.AdditionalProperties = additionalProperties
 	}

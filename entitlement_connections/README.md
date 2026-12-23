@@ -81,20 +81,15 @@ Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *EntitlementConnectionsAPI* | [**ListEntitlementConnectionsForCurrentIdentityV1**](docs/EntitlementConnectionsAPI.md#listentitlementconnectionsforcurrentidentityv1) | **Get** /entitlement-connections/v1/current-identity | List my entitlement connections
 *EntitlementConnectionsAPI* | [**ListEntitlementConnectionsV1**](docs/EntitlementConnectionsAPI.md#listentitlementconnectionsv1) | **Get** /entitlement-connections/v1 | List entitlement connections
-*EntitlementConnectionsAPI* | [**PatchEntitlementConnectionByIdV1**](docs/EntitlementConnectionsAPI.md#patchentitlementconnectionbyidv1) | **Patch** /entitlement-connections/v1/{connectionId} | Update entitlement connection
 
 
 ## Documentation For Models
 
- - [ArrayInner](docs/ArrayInner.md)
- - [EntitlementConnection](docs/EntitlementConnection.md)
  - [EntitlementConnectionSearchHit](docs/EntitlementConnectionSearchHit.md)
  - [EntitlementConnectionSearchHitEntitlement](docs/EntitlementConnectionSearchHitEntitlement.md)
  - [EntitlementConnectionSearchHitEntitlementPrivilegeLevel](docs/EntitlementConnectionSearchHitEntitlementPrivilegeLevel.md)
  - [ErrorMessageDto](docs/ErrorMessageDto.md)
  - [ErrorResponseDto](docs/ErrorResponseDto.md)
- - [JsonPatchOperation](docs/JsonPatchOperation.md)
- - [JsonPatchOperationValue](docs/JsonPatchOperationValue.md)
  - [ListEntitlementConnectionsV1401Response](docs/ListEntitlementConnectionsV1401Response.md)
  - [ListEntitlementConnectionsV1412Response](docs/ListEntitlementConnectionsV1412Response.md)
  - [ListEntitlementConnectionsV1429Response](docs/ListEntitlementConnectionsV1429Response.md)

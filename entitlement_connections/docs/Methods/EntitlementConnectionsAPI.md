@@ -19,7 +19,6 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**list-entitlement-connections-for-current-identity-v1**](#list-entitlement-connections-for-current-identity-v1) | **Get** `/entitlement-connections/v1/current-identity` | List my entitlement connections
 [**list-entitlement-connections-v1**](#list-entitlement-connections-v1) | **Get** `/entitlement-connections/v1` | List entitlement connections
-[**patch-entitlement-connection-by-id-v1**](#patch-entitlement-connection-by-id-v1) | **Patch** `/entitlement-connections/v1/{connectionId}` | Update entitlement connection
 
 
 ## list-entitlement-connections-for-current-identity-v1
@@ -167,80 +166,6 @@ func main() {
     }
     // response from `ListEntitlementConnectionsV1`: []EntitlementConnectionSearchHit
     fmt.Fprintf(os.Stdout, "Response from `EntitlementConnectionsAPI.ListEntitlementConnectionsV1`: %v\n", resp)
-}
-```
-
-[[Back to top]](#)
-
-## patch-entitlement-connection-by-id-v1
-Update entitlement connection
-Applies JSON Patch operations to an entitlement connection selected by `connectionId`.
-
-
-[API Spec](https://developer.sailpoint.com/docs/api/patch-entitlement-connection-by-id-v-1)
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**connectionId** | **string** | Connection ID (UUID with or without hyphens). | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiPatchEntitlementConnectionByIdV1Request struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
- **jsonPatchOperation** | [**[]JsonPatchOperation**](../models/json-patch-operation) |  | 
-
-### Return type
-
-[**EntitlementConnection**](../models/entitlement-connection)
-
-### HTTP request headers
-
-- **Content-Type**: application/json-patch+json
-- **Accept**: application/json
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-  "encoding/json"
-    entitlement_connections "github.com/sailpoint-oss/golang-sdk/v3/entitlement_connections"
-	sailpoint "github.com/sailpoint-oss/golang-sdk/v3"
-)
-
-func main() {
-    connectionId := `6c692d9972f8400ca4560a68f62c4c5f` // string | Connection ID (UUID with or without hyphens). # string | Connection ID (UUID with or without hyphens).
-    jsonpatchoperationJson := []byte(``) // []JsonPatchOperation | 
-
-    var jsonPatchOperation []entitlement_connections.JsonPatchOperation
-    if err := json.Unmarshal(jsonpatchoperationJson, &jsonPatchOperation); err != nil {
-      fmt.Println("Error:", err)
-      return
-    }
-    
-
-    configuration := sailpoint.NewDefaultConfiguration()
-    apiClient := sailpoint.NewAPIClient(configuration)
-    resp, r, err := apiClient.EntitlementConnectionsAPI.PatchEntitlementConnectionByIdV1(context.Background(), connectionId).JsonPatchOperation(jsonPatchOperation).Execute()
-	  //resp, r, err := apiClient.EntitlementConnectionsAPI.PatchEntitlementConnectionByIdV1(context.Background(), connectionId).JsonPatchOperation(jsonPatchOperation).Execute()
-    if err != nil {
-	    fmt.Fprintf(os.Stderr, "Error when calling `EntitlementConnectionsAPI.PatchEntitlementConnectionByIdV1``: %v\n", err)
-	    fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `PatchEntitlementConnectionByIdV1`: EntitlementConnection
-    fmt.Fprintf(os.Stdout, "Response from `EntitlementConnectionsAPI.PatchEntitlementConnectionByIdV1`: %v\n", resp)
 }
 ```
 

@@ -31,6 +31,7 @@ Name | Type | Description | Notes
 **Requester** | Pointer to [**LifecycleRequesterReference**](lifecycle-requester-reference) |  | [optional] 
 **ApprovalRequestId** | Pointer to **string** | ID of the approval request created for this lifecycle request. | [optional] 
 **ApprovalSettingsId** | Pointer to **string** | ID of the approval settings used for the request. | [optional] 
+**WorkflowId** | Pointer to **string** | ID of the workflow definition used when the request uses the WORKFLOW approval scheme. | [optional] 
 **Provisioning** | Pointer to [**LifecycleProvisioning**](lifecycle-provisioning) |  | [optional] 
 
 ## Methods
@@ -451,6 +452,31 @@ SetApprovalSettingsId sets ApprovalSettingsId field to given value.
 `func (o *LifecycleActionRequestDetails) HasApprovalSettingsId() bool`
 
 HasApprovalSettingsId returns a boolean if a field has been set.
+
+### GetWorkflowId
+
+`func (o *LifecycleActionRequestDetails) GetWorkflowId() string`
+
+GetWorkflowId returns the WorkflowId field if non-nil, zero value otherwise.
+
+### GetWorkflowIdOk
+
+`func (o *LifecycleActionRequestDetails) GetWorkflowIdOk() (*string, bool)`
+
+GetWorkflowIdOk returns a tuple with the WorkflowId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetWorkflowId
+
+`func (o *LifecycleActionRequestDetails) SetWorkflowId(v string)`
+
+SetWorkflowId sets WorkflowId field to given value.
+
+### HasWorkflowId
+
+`func (o *LifecycleActionRequestDetails) HasWorkflowId() bool`
+
+HasWorkflowId returns a boolean if a field has been set.
 
 ### GetProvisioning
 
